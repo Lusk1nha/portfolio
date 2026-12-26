@@ -1,17 +1,11 @@
-import { lazy } from "react"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
 import { ProjectCard } from "@/presentation/components/ui/ProjectCard/ProjectCard"
-import { WhenVisible } from "@/presentation/components/ui/WhenVisible/WhenVisible"
+import { ProjectFeature } from "@/presentation/components/ui/ProjectFeature/ProjectFeature"
+import { ProjectLanguageBar } from "@/presentation/components/ui/ProjectLanguageBar/ProjectLanguageBar"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { useSeo } from "@/presentation/hooks/useSeo"
 import { StaticProjectRepository } from "@/infrastructure/repositories/StaticProjectRepository"
 import { GetAllProjects } from "@/application/use-cases/GetAllProjects"
-
-const ProjectLanguageDonut = lazy(() =>
-  import("@/presentation/components/ui/ProjectLanguageDonut/ProjectLanguageDonut").then(
-    (m) => ({ default: m.ProjectLanguageDonut })
-  )
-)
 
 const projects = new GetAllProjects(new StaticProjectRepository()).execute()
 
@@ -23,6 +17,11 @@ const languageData = Object.entries(
 )
   .map(([language, count]) => ({ language, count }))
   .sort((a, b) => b.count - a.count)
+
+const GROUPS = (["professional", "personal"] as const).map((context) => {
+  const [lead, ...rest] = projects.filter((p) => p.context === context)
+  return { context, lead, rest }
+})
 
 export function ProjectsPage() {
   useSeo({
@@ -44,28 +43,41 @@ export function ProjectsPage() {
           subtitle={t.projects.subtitle}
         />
 
-        <div className="grid gap-5 md:grid-cols-2">
-          {projects.map((project, i) => (
-            <div key={project.slug} className={i === 0 ? "md:col-span-2" : ""}>
-              <ProjectCard project={project} headingAs="h2" wide={i === 0} />
-            </div>
+        <div className="space-y-16">
+          {GROUPS.map(({ context, lead, rest }, i) => (
+            <section key={context} aria-labelledby={context}>
+              <h2
+                id={context}
+                className="mb-5 flex items-center gap-4 text-lg font-bold text-(--fg)"
+              >
+                {t.projects.group[context]}
+                <span aria-hidden className="h-px flex-1 bg-(--border)" />
+                <span
+                  aria-hidden
+                  className="text-[13px] font-normal text-(--muted)"
+                >
+                  {rest.length + 1}
+                </span>
+              </h2>
+              <div className="space-y-5">
+                <ProjectFeature grouped project={lead} flip={i % 2 === 1} />
+                <div
+                  className={`grid gap-5 md:grid-cols-2 ${rest.length === 3 ? "lg:grid-cols-3" : ""}`}
+                >
+                  {rest.map((project) => (
+                    <ProjectCard key={project.slug} grouped project={project} />
+                  ))}
+                </div>
+              </div>
+            </section>
           ))}
         </div>
 
-        <div className="mt-5 overflow-hidden rounded-sm border border-(--border) bg-(--surface)">
-          <div className="flex items-center gap-1.5 border-b border-(--border) bg-(--surface-2) px-4 py-2.5">
-            <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-            <span className="size-2.5 rounded-full bg-[#febc2e]" />
-            <span className="size-2.5 rounded-full bg-[#28c840]" />
-            <span className="ml-2 text-[12px] text-(--muted)">
-              {t.projects.language_chart}
-            </span>
-          </div>
-          <div className="mx-auto max-w-md p-4">
-            <WhenVisible height={180}>
-              <ProjectLanguageDonut data={languageData} />
-            </WhenVisible>
-          </div>
+        <div className="mt-16">
+          <ProjectLanguageBar
+            title={t.projects.language_chart}
+            data={languageData}
+          />
         </div>
       </div>
     </div>

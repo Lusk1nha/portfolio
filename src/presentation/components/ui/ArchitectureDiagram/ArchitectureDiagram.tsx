@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { localText } from "@/domain/value-objects/LocalText"
 import type { ArchitectureLayer } from "@/domain/entities/Project"
@@ -7,7 +8,7 @@ interface ArchitectureDiagramProps {
   compact?: boolean
 }
 
-/** Layered view of a system, top to bottom, drawn with plain list markup. */
+/** Layers of a system from top to bottom, with a signal running through. */
 export function ArchitectureDiagram({
   layers,
   compact = false,
@@ -17,37 +18,30 @@ export function ArchitectureDiagram({
   return (
     <ol className="w-full">
       {layers.map(({ label, parts }, i) => (
-        <li key={label.en} className="group/layer">
+        <li key={label.en}>
           {i > 0 && (
             <span
               aria-hidden
-              className={`mx-auto block w-px bg-linear-to-b from-(--accent) to-(--border) ${
-                compact ? "h-2.5" : "h-5"
-              }`}
+              className={`signal ${compact ? "h-5" : "h-8"}`}
+              style={{ "--i": i } as CSSProperties}
             />
           )}
           <div
-            className={`flex items-center gap-x-4 gap-y-2 rounded-sm border border-(--border) bg-(--surface) ${
-              compact
-                ? "px-3 py-2"
-                : "flex-col items-start p-4 sm:flex-row sm:items-center"
-            }`}
+            className={`rounded-md border border-(--border) bg-(--surface) ${compact ? "p-2.5" : "p-3 sm:p-4"}`}
           >
             <span
-              className={`shrink-0 text-(--muted) ${
-                compact ? "w-20 text-[12px] sm:w-24" : "text-[13px] sm:w-32"
-              }`}
+              className={`block text-(--muted) ${compact ? "mb-1.5 text-[12px]" : "mb-2.5 text-[13px]"}`}
             >
               {localText(label, language)}
             </span>
-            <span className="flex flex-wrap gap-1.5">
+            <span className="flex flex-wrap gap-2">
               {parts.map((part) => (
                 <span
                   key={part}
-                  className={`rounded-sm border border-(--accent)/40 text-(--fg) ${
+                  className={`flex-auto rounded-sm bg-(--accent)/10 text-center font-medium text-(--fg) ${
                     compact
-                      ? "px-1.5 py-0.5 text-[12px]"
-                      : "bg-(--accent)/8 px-2.5 py-1 text-[14px]"
+                      ? "px-2 py-1 text-[12px]"
+                      : "px-3 py-2.5 text-[14px]"
                   }`}
                 >
                   {part}
