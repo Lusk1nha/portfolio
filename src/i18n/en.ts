@@ -184,6 +184,8 @@ export const en: Translations = {
     },
   },
   footer: {
+    recording: "This site records visits with Microsoft Clarity to improve it.",
+    privacy: "Privacy",
     built_with: "Built with",
     and: "and",
     source: "Source code on GitHub",
