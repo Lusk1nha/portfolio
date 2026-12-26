@@ -28,6 +28,7 @@ for (const { code, lang, contact } of [
   { code: "pt", lang: "pt-BR", contact: "Contato" },
   { code: "es", lang: "es", contact: "Contacto" },
   { code: "fr", lang: "fr", contact: "Contact" },
+  { code: "zh", lang: "zh-Hans", contact: "联系" },
 ]) {
   test(`/${code} pages are complete, indexable and fit a phone`, async ({
     page,
@@ -42,7 +43,7 @@ for (const { code, lang, contact } of [
       expect(html).toContain(
         `rel="canonical" href="https://lucaspedro.dev${url}"`
       )
-      expect(html.match(/rel="alternate"/g)).toHaveLength(5)
+      expect(html.match(/rel="alternate"/g)).toHaveLength(6)
 
       await page.goto(url)
       await expect(page.locator("html")).toHaveAttribute("lang", lang)
@@ -99,6 +100,17 @@ test("unknown pages answer 404 in the visitor's language", async ({ page }) => {
   await expect(page).toHaveURL("/pt")
 })
 
+test("Chinese pages keep the name and have their own 404", async ({ page }) => {
+  await page.goto("/zh")
+  await expect(page).toHaveTitle("Lucas Pedro da Hora — 高级全栈开发工程师")
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Lucas Pedro da Hora"
+  )
+  const response = await page.goto("/zh/nope")
+  expect(response?.status()).toBe(404)
+  await expect(page).toHaveTitle("页面未找到 · Lucas Pedro da Hora")
+})
+
 test("the terminal speaks the page's language", async ({ page }) => {
   await page.goto("/pt")
   const output = page.getByTestId("terminal-output")
@@ -112,12 +124,10 @@ test("the terminal speaks the page's language", async ({ page }) => {
   await expect(page).toHaveURL("/pt/cv")
 })
 
-test("the sitemap lists every page in the four languages", async ({
-  request,
-}) => {
+test("the sitemap lists every page in every language", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text()
-  expect(xml.match(/<loc>/g)).toHaveLength(60)
-  expect(xml.match(/<xhtml:link/g)).toHaveLength(300)
+  expect(xml.match(/<loc>/g)).toHaveLength(75)
+  expect(xml.match(/<xhtml:link/g)).toHaveLength(450)
 })
 
 test("the email is never cut off on the contact page", async ({ page }) => {

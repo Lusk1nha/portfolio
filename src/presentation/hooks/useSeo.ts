@@ -2,6 +2,7 @@ import { useEffect } from "react"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import {
   DEFAULT_LANGUAGE,
+  HREFLANG,
   HTML_LANG,
   type Language,
   LANGUAGES,
@@ -121,7 +122,10 @@ function resolveSeo(
     alternates: noindex
       ? []
       : [
-          ...LANGUAGES.map((l) => ({ hrefLang: l, href: pageUrl(l, path) })),
+          ...LANGUAGES.map((l) => ({
+            hrefLang: HREFLANG[l],
+            href: pageUrl(l, path),
+          })),
           { hrefLang: "x-default", href: pageUrl(DEFAULT_LANGUAGE, path) },
         ],
     image: `${SITE.url}/og/${image}.png`,

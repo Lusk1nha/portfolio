@@ -13,6 +13,7 @@ const LANG_OPTIONS: { code: Language; label: string; native: string }[] = [
   { code: "en", label: "English", native: "EN" },
   { code: "es", label: "Español", native: "ES" },
   { code: "fr", label: "Français", native: "FR" },
+  { code: "zh", label: "简体中文", native: "中文" },
 ]
 
 /** Read by the inline script in index.html, which sends returning visitors on. */
