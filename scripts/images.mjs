@@ -50,14 +50,48 @@ function toIco(png, size) {
   return Buffer.concat([header, png])
 }
 
-async function buildIcons() {
-  const svg = fs.readFileSync("public/favicon.svg")
-  const icon = (size) => sharp(svg, { density: 1200 }).resize(size, size)
+/** The mark as SVG shapes, with the clock or its small-size dot. */
+function mark({ colors, letters, cursor, clock, dot }, small) {
+  const { cx, cy, r, strokeWidth, hands } = clock
+  return [
+    ...letters.map(
+      (d) => `<path fill="${colors.letters}" fill-rule="evenodd" d="${d}"/>`
+    ),
+    `<path fill="${colors.accent}" d="${cursor}"/>`,
+    small
+      ? `<circle fill="${colors.accent}" cx="${dot.cx}" cy="${dot.cy}" r="${dot.r}"/>`
+      : `<g fill="none" stroke="${colors.accent}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round"><circle cx="${cx}" cy="${cy}" r="${r}"/><path d="${hands}"/></g>`,
+  ].join("")
+}
+
+const logoSvg = (brand) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${brand.viewBox}">${mark(brand)}</svg>\n`
+
+/** The mark centred on a rounded square of the given side. */
+function iconSvg(brand, side, small) {
+  const x = 814 - side / 2
+  const y = 804.5 - side / 2
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${side} ${side}"><rect x="${x}" y="${y}" width="${side}" height="${side}" rx="${side * 0.2}" fill="${brand.colors.background}"/>${mark(brand, small)}</svg>\n`
+}
+
+async function buildIcons({ BRAND }) {
+  const favicon = iconSvg(BRAND, 880, true)
+  fs.writeFileSync("public/favicon.svg", favicon)
+  fs.writeFileSync("public/logo.svg", logoSvg(BRAND))
+
+  const render = (svg, size) => sharp(Buffer.from(svg)).resize(size, size)
+  const large = iconSvg(BRAND, 1020)
+  const icon = (size) => render(large, size)
   // Opaque and full-bleed: the platform applies its own mask.
   const padded = async (size, scale) => {
     const inner = Math.round(size * scale)
     return sharp({
-      create: { width: size, height: size, channels: 4, background: "#0d1117" },
+      create: {
+        width: size,
+        height: size,
+        channels: 4,
+        background: BRAND.colors.background,
+      },
     })
       .composite([{ input: await icon(inner).png().toBuffer() }])
       .png()
@@ -65,12 +99,12 @@ async function buildIcons() {
 
   fs.writeFileSync(
     "public/favicon.ico",
-    toIco(await icon(48).png().toBuffer(), 48)
+    toIco(await render(favicon, 48).png().toBuffer(), 48)
   )
   await icon(192).png().toFile("public/icon-192.png")
   await icon(512).png().toFile("public/icon-512.png")
-  await (await padded(180, 0.86)).toFile("public/apple-touch-icon.png")
-  await (await padded(512, 0.7)).toFile("public/icon-maskable-512.png")
+  await (await padded(180, 1)).toFile("public/apple-touch-icon.png")
+  await (await padded(512, 0.86)).toFile("public/icon-maskable-512.png")
 }
 
 // ─── Open Graph cards ─────────────────────────────────────────────────────────
@@ -82,36 +116,37 @@ function cardHtml(card, assets) {
   return `<!doctype html><style>
     @font-face { font-family: Mono; src: url(${assets.font}); font-weight: 100 800 }
     * { box-sizing: border-box; margin: 0; padding: 0 }
-    body { width: 1200px; height: 630px; padding: 44px; background: #0d1117;
-      color: #e6edf3; font-family: Mono; position: relative; overflow: hidden }
+    body { width: 1200px; height: 630px; padding: 44px; background: #0b0e14;
+      color: #efe6da; font-family: Mono; position: relative; overflow: hidden }
     body::before { content: ""; position: absolute; inset: 0; opacity: .45;
-      background-image: linear-gradient(#30363d 1px, transparent 1px),
-        linear-gradient(90deg, #30363d 1px, transparent 1px);
+      background-image: linear-gradient(#1f2a3a 1px, transparent 1px),
+        linear-gradient(90deg, #1f2a3a 1px, transparent 1px);
       background-size: 48px 48px;
       mask-image: radial-gradient(ellipse 90% 90% at 80% 0, #000, transparent) }
-    .strip { position: absolute; inset: 0 0 auto; height: 6px; background: #58a6ff }
+    .strip { position: absolute; inset: 0 0 auto; height: 6px; background: #ff9f38 }
     .window { position: relative; height: 100%; display: flex; flex-direction: column;
-      border: 1px solid #30363d; border-radius: 10px; background: #161b22; overflow: hidden }
+      border: 1px solid #1f2a3a; border-radius: 10px; background: #0d121b; overflow: hidden }
     .bar { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 24px;
-      border-bottom: 1px solid #30363d; background: #21262d; color: #9da7b3; font-size: 20px }
+      border-bottom: 1px solid #1f2a3a; background: #111824; color: #8f9baa; font-size: 20px }
     .bar i { width: 14px; height: 14px; border-radius: 50% }
-    .bar b { margin-left: auto; font-weight: 500; color: #58a6ff }
+    .bar b { display: flex; align-items: center; gap: 14px; margin-left: auto; font-weight: 600; color: #efe6da }
+    .bar b svg { height: 32px }
     .body { flex: 1; display: flex; flex-direction: column; justify-content: center;
       padding: 0 56px }
-    .cmd { font-size: 24px; color: #9da7b3; margin-bottom: 22px }
-    .cmd em { color: #58a6ff; font-style: normal }
+    .cmd { font-size: 24px; color: #8f9baa; margin-bottom: 22px }
+    .cmd em { color: #ff9f38; font-style: normal }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 48px }
     h1 { font-size: ${card.title.length > 22 ? 58 : 68}px; line-height: 1.08;
       letter-spacing: -.035em; font-weight: 800 }
-    .sub { margin-top: 18px; font-size: 30px; line-height: 1.35; font-weight: 500; color: #58a6ff }
+    .sub { margin-top: 18px; font-size: 30px; line-height: 1.35; font-weight: 500; color: #ff9f38 }
     img { width: 208px; height: 208px; border-radius: 50%; flex: none;
-      border: 4px solid #58a6ff; outline: 8px solid #58a6ff2e }
+      border: 4px solid #ff9f38; outline: 8px solid #ff9f382e }
     ul { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; list-style: none }
-    li { padding: 8px 16px; border: 1px solid #58a6ff66; border-radius: 4px;
-      background: #58a6ff14; font-size: 22px; color: #e6edf3 }
+    li { padding: 8px 16px; border: 1px solid #ff9f3866; border-radius: 4px;
+      background: #ff9f3814; font-size: 22px; color: #efe6da }
   </style><div class="strip"></div><div class="window">
     <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i>
-      <i style="background:#28c840"></i><span>lucas@portfolio</span><b>lucaspedro.dev</b></div>
+      <i style="background:#28c840"></i><span>lucas@portfolio</span><b>${assets.logo}lucaspedro.dev</b></div>
     <div class="body"><p class="cmd"><em>$</em> ${escape(card.command)}</p>
       <div class="row"><div><h1>${escape(card.title)}</h1>
         <p class="sub">${escape(card.subtitle)}</p></div>
@@ -119,18 +154,33 @@ function cardHtml(card, assets) {
       <ul>${chips}</ul></div></div>`
 }
 
+/** Home card: the full mark next to the stacked name. */
+function homeCardHtml({ SITE }, assets) {
+  const chips = SITE.stack.map((c) => `<li>${escape(c)}</li>`).join("")
+  return `${cardHtml({ title: "", subtitle: "", command: "", chips: [] }, assets).split('<div class="strip">')[0]}<style>
+    .home { flex: 1; display: grid; grid-template-columns: 400px 1fr; align-items: center }
+    .home > svg { height: 330px; justify-self: center }
+    .home > div { padding-left: 52px; border-left: 1px solid #1f2a3a }
+    .home h1 { font-size: 66px; line-height: 1.04 }
+    .home em { color: #ff9f38; font-style: normal }
+    .home .sub { margin-top: 24px; font-size: 28px; color: #8f9baa }
+    .home ul { gap: 10px; margin-top: 26px; padding-right: 40px }
+    .home li { padding: 6px 13px; font-size: 20px }
+    .status { display: flex; justify-content: space-between; padding: 13px 24px;
+      border-top: 1px solid #1f2a3a; background: #111824; color: #8f9baa; font-size: 18px }
+  </style><div class="strip"></div><div class="window">
+    <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i>
+      <i style="background:#28c840"></i><span>lucas@portfolio: ~/home</span></div>
+    <div class="home">${assets.logo}<div>
+      <h1>lucas pedro<br><em>da hora</em><br><em>.</em>dev</h1>
+      <p class="sub">${escape(SITE.role)}</p><ul>${chips}</ul></div></div>
+    <div class="status"><span>~/home</span><span>TypeScript · UTF-8 · LF</span></div></div>`
+}
+
 function pageCards({ SITE, SITE_TITLE }, { PROJECTS }) {
   const by = SITE_TITLE
   const stack = SITE.stack
   return [
-    {
-      file: "home",
-      command: "whoami",
-      title: SITE.name,
-      subtitle: SITE.role,
-      chips: stack,
-      photo: true,
-    },
     {
       file: "projects",
       command: "ls ~/projects",
@@ -184,29 +234,40 @@ function pageCards({ SITE, SITE_TITLE }, { PROJECTS }) {
   ]
 }
 
-async function buildCards() {
+async function loadData() {
   const vite = await createServer({
     server: { middlewareMode: true },
     appType: "custom",
     logLevel: "error",
     optimizeDeps: { noDiscovery: true },
   })
-  const cards = pageCards(
-    await vite.ssrLoadModule("/src/infrastructure/data/site.data.ts"),
-    await vite.ssrLoadModule("/src/infrastructure/data/projects.data.ts")
-  )
+  const load = (name) =>
+    vite.ssrLoadModule(`/src/infrastructure/data/${name}.data.ts`)
+  const data = {
+    site: await load("site"),
+    projects: await load("projects"),
+    brand: await load("brand"),
+  }
   await vite.close()
+  return data
+}
+
+async function buildCards({ site, projects, brand }) {
+  const cards = [{ file: "home" }, ...pageCards(site, projects)]
 
   const assets = {
     font: dataUri("font/woff2", fs.readFileSync(FONT)),
     photo: dataUri("image/jpeg", fs.readFileSync(PHOTO)),
+    logo: logoSvg(brand.BRAND),
   }
   const browser = await chromium.launch({ channel: "chrome" })
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
   fs.mkdirSync("public/og", { recursive: true })
 
   for (const card of cards) {
-    await page.setContent(cardHtml(card, assets))
+    await page.setContent(
+      card.file === "home" ? homeCardHtml(site, assets) : cardHtml(card, assets)
+    )
     await page.evaluate(() => document.fonts.ready)
     await sharp(await page.screenshot())
       .png({ palette: true, quality: 90, compressionLevel: 9 })
@@ -216,4 +277,5 @@ async function buildCards() {
   console.log(`${cards.length} Open Graph cards`)
 }
 
-await Promise.all([buildAvatar(), buildIcons(), buildCards()])
+const data = await loadData()
+await Promise.all([buildAvatar(), buildIcons(data.brand), buildCards(data)])

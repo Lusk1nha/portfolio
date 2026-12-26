@@ -4,7 +4,7 @@
   "description": "Portfolio of Lucas Pedro da Hora, Senior Full Stack Developer working with React, Next.js, TypeScript, Node.js, NestJS and PostgreSQL.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0d1117",
+  "background_color": "#0b0e14",
   "theme_color": "#0d1117",
   "icons": [
     {

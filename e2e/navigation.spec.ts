@@ -12,7 +12,7 @@ test.describe("navigation", () => {
     await expect(page).toHaveURL("/")
     // Header logo is always present
     await expect(
-      page.getByRole("link", { name: /lucas.*portfolio/i })
+      page.getByRole("link", { name: /lucaspedro\.dev/i })
     ).toBeVisible()
   })
 
@@ -67,7 +67,7 @@ test.describe("navigation", () => {
 
   test("can navigate back to home from any page", async ({ page }) => {
     await page.goto("/projects")
-    await page.getByRole("link", { name: /lucas.*portfolio/i }).click()
+    await page.getByRole("link", { name: /lucaspedro\.dev/i }).click()
     await expect(page).toHaveURL("/")
   })
 })

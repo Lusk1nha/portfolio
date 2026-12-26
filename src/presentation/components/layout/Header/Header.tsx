@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useLocation } from "react-router-dom"
 import { CaretRightIcon, ListIcon, XIcon } from "@phosphor-icons/react"
+import { Logo } from "@/presentation/components/ui/Logo/Logo"
 import { ThemeSwitcher } from "../../shared/ThemeSwitcher/ThemeSwitcher"
 import { LanguageToggle } from "../../shared/LanguageToggle/LanguageToggle"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
@@ -48,18 +49,12 @@ export function Header() {
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className="group flex h-11 shrink-0 items-center gap-2 text-[15px] font-bold"
+          className="group flex h-11 shrink-0 items-center gap-2.5 text-[15px] font-bold"
         >
-          <span
-            aria-hidden
-            className="flex size-7 items-center justify-center rounded-sm bg-(--accent) text-(--accent-fg)"
-          >
-            ◈
-          </span>
+          <Logo className="h-7 w-auto text-(--fg)" />
           <span>
-            <span className="text-(--fg)">lucas</span>
-            <span className="text-(--muted)">/</span>
-            <span className="text-(--accent)">portfolio</span>
+            <span className="text-(--fg)">lucaspedro</span>
+            <span className="text-(--accent)">.dev</span>
           </span>
         </Link>
 
