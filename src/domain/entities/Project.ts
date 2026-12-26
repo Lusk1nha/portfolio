@@ -5,7 +5,7 @@ interface Text {
   readonly en: string
 }
 
-export type ProjectStatus = "active" | "released" | "wip"
+export type ProjectStatus = "active" | "delivered" | "released" | "wip"
 
 /** One row of the simplified architecture view. */
 export interface ArchitectureLayer {

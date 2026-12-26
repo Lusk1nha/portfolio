@@ -3,6 +3,7 @@ import type { ProjectStatus as Status } from "@/domain/entities/Project"
 
 const DOT: Record<Status, string> = {
   active: "bg-(--success)",
+  delivered: "bg-(--muted)",
   released: "bg-(--accent)",
   wip: "border border-(--muted)",
 }

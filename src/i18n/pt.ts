@@ -64,6 +64,7 @@ export interface Translations {
     view_demo: string
     status: {
       active: string
+      delivered: string
       released: string
       wip: string
     }
@@ -265,6 +266,7 @@ export const pt: Translations = {
     view_demo: "Ver demo",
     status: {
       active: "ativo",
+      delivered: "entregue",
       released: "publicado",
       wip: "em andamento",
     },

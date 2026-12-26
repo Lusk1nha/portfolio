@@ -80,6 +80,7 @@ export const es: Translations = {
     view_demo: "Ver demo",
     status: {
       active: "activo",
+      delivered: "entregado",
       released: "publicado",
       wip: "en curso",
     },
