@@ -1,0 +1,38 @@
+import { test, expect } from "@playwright/test"
+
+test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+const ROUTES = [
+  "/",
+  "/projects",
+  "/projects/workflow-platform",
+  "/projects/baixou",
+  "/experience",
+  "/stack",
+  "/clients",
+  "/contact",
+  "/cv",
+  "/does-not-exist",
+]
+
+for (const route of ROUTES) {
+  test(`${route} fits a 390px screen and has one h1`, async ({ page }) => {
+    await page.goto(route)
+    await expect(page.locator("main h1")).toHaveCount(1)
+    const width = await page.evaluate(
+      () => document.documentElement.scrollWidth
+    )
+    expect(width).toBeLessThanOrEqual(390)
+  })
+}
+
+test("the menu opens, navigates and closes", async ({ page }) => {
+  await page.goto("/")
+  await page.getByRole("button", { name: /menu/i }).click()
+  await page.getByRole("banner").getByRole("link", { name: "projects" }).click()
+  await expect(page).toHaveURL("/projects")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Projects"
+  )
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
+})

@@ -6,7 +6,10 @@ import {
   Link,
   StyleSheet,
 } from "@react-pdf/renderer"
-import { EXPERIENCES } from "@/infrastructure/data/experiences.data"
+import {
+  CAREER_INTERLUDES,
+  EXPERIENCES,
+} from "@/infrastructure/data/experiences.data"
 import { STACK_ITEMS } from "@/infrastructure/data/stack.data"
 import { localText, localTextArray } from "@/domain/value-objects/LocalText"
 import {
@@ -345,8 +348,8 @@ export function CvDocument({ language, t }: CvDocumentProps) {
     <Document
       title={`${t.cv.title} — Lucas Pedro da Hora`}
       author="Lucas Pedro da Hora"
-      subject="Full Stack Developer"
-      keywords="React, Node.js, Rust, TypeScript, Full Stack, Developer"
+      subject={t.hero.title}
+      keywords="Senior Full Stack Developer, React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL"
       creator="lucaspedro.dev"
     >
       <Page size="A4" style={s.page}>
@@ -354,7 +357,7 @@ export function CvDocument({ language, t }: CvDocumentProps) {
         <View style={s.header}>
           <View style={s.accentBar} />
           <Text style={s.name}>Lucas Pedro da Hora</Text>
-          <Text style={s.role}>Full Stack Developer</Text>
+          <Text style={s.role}>{t.hero.title}</Text>
 
           <View style={s.contactRow}>
             <View style={s.contactItem}>
@@ -436,6 +439,20 @@ export function CvDocument({ language, t }: CvDocumentProps) {
               )}
             </View>
           ))}
+          {CAREER_INTERLUDES.map((item) => (
+            <View key={item.id} style={s.expTopRow} wrap={false}>
+              <Text style={s.expDescription}>
+                {localText(item.title, language)}
+              </Text>
+              <Text style={s.expPeriod}>
+                {formatPeriod(
+                  item.startDate,
+                  item.endDate,
+                  t.experience.present
+                )}
+              </Text>
+            </View>
+          ))}
         </Section>
 
         {/* ── Education ───────────────────────────────────────── */}
@@ -474,9 +491,7 @@ export function CvDocument({ language, t }: CvDocumentProps) {
 
         {/* ── Footer ──────────────────────────────────────────── */}
         <View style={s.footer} fixed>
-          <Text style={s.footerText}>
-            Lucas Pedro da Hora · Full Stack Developer
-          </Text>
+          <Text style={s.footerText}>Lucas Pedro da Hora · {t.hero.title}</Text>
           <Link src="https://lucaspedro.dev" style={s.footerAccent}>
             lucaspedro.dev
           </Link>

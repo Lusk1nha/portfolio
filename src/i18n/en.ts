@@ -2,43 +2,36 @@ import type { Translations } from "./pt"
 
 export const en: Translations = {
   nav: {
-    home: "~/home",
-    projects: "~/projects",
-    experience: "~/experience",
-    stack: "~/stack",
-    clients: "~/clients",
-    contact: "~/contact",
-    cv: "~/resume",
+    home: "home",
+    projects: "projects",
+    experience: "experience",
+    stack: "stack",
+    clients: "clients",
+    contact: "contact",
+    cv: "resume",
   },
   hero: {
-    badge: "● passionate about architecture & code",
+    badge: "passionate about architecture & code",
     greeting: "Hey, I am",
     name: "Lucas Pedro da Hora",
-    title: "Full Stack Developer",
-    subtitle: "Specialist in React, Node.js & Rust",
+    title: "Senior Full Stack Developer",
+    subtitle: "React · Next.js · TypeScript · Node.js · NestJS · PostgreSQL",
     description:
-      "Developer with {years} of experience building high-performance web systems. Focused on scalable architecture, clean code, and AI integration.",
+      "I design and ship web platforms end to end, with {years} of experience, Clean Architecture and DDD at the core, and AI automation where it earns its place.",
     cta_projects: "View projects",
     cta_contact: "Get in touch",
     cta_cv: "View resume",
     location: "São Paulo, SP",
-    available: "Available",
     languages: "PT Native · EN Intermediate",
-    terminal: {
-      line1: "$ whoami",
-      line2: "> lucas-pedro-da-hora",
-      line3: "$ cat skills.txt",
-      line4: "> React · Node.js · Rust · TypeScript",
-      line5: "> DDD · Clean Architecture · Microservices",
-      line6: "$ cat location.txt",
-      line7: "> São Paulo, SP · Hybrid / Remote",
-      line8: "$ status --check",
-      line9: "> ● always building something new",
-    },
   },
   about: {
     title: "About me",
     subtitle: "$ cat about.md",
+    outcomes: {
+      throughput: "delivery throughput on the Workflow platform",
+      response: "less response time after a core package refactor",
+      years: "years of professional experience",
+    },
     pillars: {
       quality: {
         title: "Quality Code",
@@ -48,7 +41,7 @@ export const en: Translations = {
       performance: {
         title: "Performance & Impact",
         description:
-          "I seek optimizations that generate real value — like refactoring a core package that reduced response time by 70%.",
+          "I look for results that can be measured: about 5x more delivery throughput on the Workflow platform, and about 70% less response time after refactoring a core package.",
       },
       leadership: {
         title: "Technical Leadership",
@@ -76,6 +69,7 @@ export const en: Translations = {
     },
     stack_label: "Stack:",
     timeline_chart: "$ git log --graph --career",
+    view_all: "View full timeline",
   },
   projects: {
     title: "Projects",
@@ -85,17 +79,31 @@ export const en: Translations = {
     view_demo: "View demo",
     status: {
       active: "active",
-      wip: "in development",
-      archived: "archived",
+      delivered: "delivered",
+      released: "released",
+      wip: "in progress",
     },
-    source: {
-      local: "local",
-      github: "github",
-    },
-    no_projects: "No projects found.",
     featured_title: "Featured Projects",
     language_chart: "$ du -h --by-language",
-    stars_chart: "$ top --sort=stars",
+    context: {
+      professional: "Internal project",
+      personal: "Personal project",
+    },
+    problem: "Problem",
+    built: "What was built",
+    result: "Result",
+    architecture: "Architecture",
+    private_note:
+      "Simplified view. This is an internal system, so its code and screens are not public.",
+    read_case: "Read the case",
+    view_release: "Download",
+    next: "Next project",
+    origin: "Origin",
+    previous: "Previous project",
+    group: {
+      professional: "At work",
+      personal: "Personal projects",
+    },
   },
   stack: {
     title: "Stack",
@@ -114,7 +122,7 @@ export const en: Translations = {
   clients: {
     title: "Clients",
     subtitle: "$ ls -la ~/clients",
-    note: "I never signed an NDA covering these projects, but out of respect for former employers I only share the client's name and the type of project, without internal details.",
+    note: "Companies whose systems I helped deliver. Only the name and the type of system are listed: internal details stay with each company.",
   },
   contact: {
     title: "Contact",
@@ -127,12 +135,7 @@ export const en: Translations = {
     cta: "Send email",
     cta_cv: "View resume",
     open_to: "Interested in",
-    opportunities: [
-      "Software architecture",
-      "AI integration",
-      "Technical consulting",
-      "Open source",
-    ],
+    opportunities: ["Software architecture", "AI integration", "Open source"],
     form: {
       name_label: "Name",
       name_placeholder: "Your name",
@@ -160,7 +163,7 @@ export const en: Translations = {
     download_loading: "Generating PDF...",
     summary: {
       title: "Professional Summary",
-      text: "Full Stack Developer with {years} of experience building high-performance web systems. Specialist in React, Node.js, Nest.js, and Rust, with solid expertise in microservices architecture, DDD, Clean Architecture, and AI integration. Worked as Tech Lead, guiding teams and defining technical governance standards.",
+      text: "Senior Full Stack Developer with {years} of experience building high-performance web systems. Specialist in React, Next.js, TypeScript, Node.js, NestJS, and PostgreSQL, with solid expertise in microservices architecture, DDD, Clean Architecture, and AI integration. Worked as Tech Lead, guiding teams and defining technical governance standards.",
     },
     education: {
       title: "Education",
@@ -188,6 +191,8 @@ export const en: Translations = {
   theme: {
     label: "Theme",
     toggle: "Switch theme",
+    shuffle: "Shuffle themes",
+    shuffle_stop: "Stop shuffling",
   },
   language: {
     toggle: "PT",

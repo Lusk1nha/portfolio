@@ -1,28 +1,28 @@
 # ◈ lucas/portfolio
 
-> Portfolio pessoal de Lucas Pedro da Hora — desenvolvedor Full Stack com foco em React, Node.js e Rust.
+> Portfolio pessoal de Lucas Pedro da Hora — Senior Full Stack Developer. No ar em [lucaspedro.dev](https://lucaspedro.dev).
 
 [![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Vite](https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-0055ff?style=flat-square&logo=framer&logoColor=white)](https://www.framer.com/motion)
 
 ---
 
 ## ✦ Visão geral
 
-Site portfolio com estética **terminal/DEV** — fonte monospace, grid background, multi-tema e animações. Construído com arquitetura **DDD + Clean Architecture + SOLID** e suporte bilíngue **PT-BR / EN**.
+Site portfolio com estética **terminal/DEV** — fonte monospace, grid background, multi-tema e animações. Construído com arquitetura **DDD + Clean Architecture + SOLID** e interface em **EN, PT-BR, ES e FR**.
 
 ## ✦ Funcionalidades
 
-- **14 temas** — 10 dark (Midnight, Terminal, Cyberpunk, Dracula, Tokyo Night, Synthwave, Nord, Night Runner, Forest, Rosé Pine) + 4 light (Coffee, Paper, Latte, Sakura)
-- **Bilíngue** — PT-BR e EN com troca instantânea via contexto React
-- **Currículo online** — página `/cv` completa com exportação via print nativo do browser
-- **GitHub API** — projetos em destaque carregados direto do GitHub com fallback local
-- **Roteamento** — 6 páginas com lazy loading e transições suaves (Framer Motion)
-- **Performance** — code splitting por rota, vendor chunks separados, compressão Brotli + gzip, imagens otimizadas
-- **Responsive** — mobile-first, menu hamburguer, layout adaptável
+- **29 temas**, todos com contraste WCAG AA verificado por teste
+- **4 idiomas**: inglês (padrão e único indexado), PT-BR, ES e FR
+- **Projetos como estudos de caso**: cada um tem página própria em `/projects/:slug`
+- **HTML pré-renderizado**: todo o conteúdo existe sem JavaScript, com metadados, JSON-LD, sitemap e 404 reais por página
+- **Splash de boot**: uma vez por sessão, dispensável com qualquer toque ou tecla, desligado com `prefers-reduced-motion`
+- **Currículo online**: `/cv` com impressão e download em PDF
+- **Performance**: code splitting por rota, gráficos e PDF sob demanda, Brotli + gzip
+- **Mobile-first**: testado em 390px
 
 ## ✦ Stack
 
@@ -30,11 +30,11 @@ Site portfolio com estética **terminal/DEV** — fonte monospace, grid backgrou
 | -------------- | ------------------------------------------------------ |
 | **Framework**  | React 19 + TypeScript 6 + Vite 8                       |
 | **Estilo**     | Tailwind CSS v4 + CSS Custom Properties                |
-| **Animações**  | Framer Motion 12                                       |
+| **Animações**  | CSS (scroll-driven, `prefers-reduced-motion`)          |
 | **Roteamento** | React Router v7                                        |
 | **Ícones**     | Phosphor Icons                                         |
 | **Fonte**      | JetBrains Mono Variable                                |
-| **API**        | @octokit/rest (GitHub API)                             |
+| **Testes**     | Vitest + Playwright                                    |
 | **Build**      | vite-plugin-compression2 + vite-plugin-image-optimizer |
 
 ## ✦ Arquitetura
@@ -43,28 +43,30 @@ Site portfolio com estética **terminal/DEV** — fonte monospace, grid backgrou
 src/
   domain/          # Entidades e value-objects puros
   application/     # Use-cases
-  infrastructure/  # Dados estáticos + GitHub client + repositórios
+  infrastructure/  # Dados estáticos + repositórios
   presentation/    # React (componentes, páginas, contextos, router)
-  i18n/            # Traduções PT e EN
-  styles/          # Temas CSS (14 temas via data-theme)
+  i18n/            # Traduções EN, PT, ES e FR
+  styles/          # Temas CSS (29 temas via data-theme)
 ```
 
 A separação segue **DDD**: o domínio não conhece React, a infrastructure não conhece a UI, e a presentation apenas chama use-cases ou repositórios via interfaces (princípio D do SOLID).
 
 ## ✦ Páginas
 
-| Rota          | Descrição                                           |
-| ------------- | --------------------------------------------------- |
-| `/`           | Home — Hero, resumo de seções, projetos em destaque |
-| `/projects`   | Todos os projetos (local + GitHub)                  |
-| `/experience` | Timeline completo de experiência profissional       |
-| `/stack`      | Stack técnica agrupada por categoria                |
-| `/contact`    | Contato + links sociais                             |
-| `/cv`         | Currículo completo (PT ou EN) com impressão nativa  |
+| Rota              | Descrição                                                               |
+| ----------------- | ----------------------------------------------------------------------- |
+| `/`               | Home — Hero, resumo de seções, projetos em destaque                     |
+| `/projects`       | Todos os projetos                                                       |
+| `/projects/:slug` | Estudo de caso: problema, o que foi construído, resultado e arquitetura |
+| `/experience`     | Timeline completo de experiência profissional                           |
+| `/stack`          | Stack técnica agrupada por categoria                                    |
+| `/clients`        | Clientes por tipo de sistema                                            |
+| `/contact`        | Contato + links sociais                                                 |
+| `/cv`             | Currículo completo com impressão e PDF                                  |
 
 ## ✦ Primeiros passos
 
-**Pré-requisitos:** Node.js 18+ e pnpm
+**Pré-requisitos:** Node.js 20+ e pnpm
 
 ```bash
 # Instalar dependências
@@ -76,23 +78,23 @@ pnpm dev
 # Build de produção
 pnpm build
 
-# Preview do build
-pnpm preview
+# Serve o build como a Vercel (URLs limpas, headers e 404)
+node scripts/serve.mjs
+
+# Testes unitários e e2e (o e2e roda sobre o build)
+pnpm test
+pnpm test:e2e
+
+# Regera cards Open Graph, ícones e avatares
+pnpm images
 
 # Formatação do código
 pnpm format
 ```
 
-## ✦ Variáveis de ambiente
+## ✦ Novo projeto
 
-Não há variáveis obrigatórias. A GitHub API funciona sem token (rate limit de 60 req/h). Para aumentar o limite:
-
-```env
-# .env.local (opcional)
-VITE_GITHUB_TOKEN=ghp_...
-```
-
-> O `GithubClient` em `src/infrastructure/github/GithubClient.ts` já aceita o token se presente.
+Adicione a entrada em `src/infrastructure/data/projects.data.ts` e rode `pnpm images`. A página, os metadados, o JSON-LD e o sitemap saem do build.
 
 ## ✦ Temas
 
@@ -100,7 +102,7 @@ Os temas são definidos em `src/styles/themes.css` via `data-theme` no `<html>`.
 
 ## ✦ i18n
 
-As traduções vivem em `src/i18n/pt.ts` (PT-BR, define a interface `Translations`) e `src/i18n/en.ts` (EN). Para adicionar uma nova string: adicione o campo na interface em `pt.ts` e o valor correspondente em `en.ts`.
+As traduções vivem em `src/i18n/pt.ts` (PT-BR, define a interface `Translations`) e `en.ts`, `es.ts` e `fr.ts`. Para adicionar uma nova string: adicione o campo na interface em `pt.ts` e o valor correspondente nos quatro arquivos.
 
 ---
 

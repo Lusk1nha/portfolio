@@ -11,18 +11,26 @@ test.describe("navigation", () => {
     await page.goto("/")
     await expect(page).toHaveURL("/")
     // Header logo is always present
-    await expect(page.getByRole("link", { name: /lucas.*portfolio/i })).toBeVisible()
+    await expect(
+      page.getByRole("link", { name: /lucaspedro\.dev/i })
+    ).toBeVisible()
   })
 
   test("navigates to projects page", async ({ page }) => {
     await page.goto("/")
-    await page.getByRole("link", { name: /projects/i }).first().click()
+    await page
+      .getByRole("link", { name: /projects/i })
+      .first()
+      .click()
     await expect(page).toHaveURL("/projects")
   })
 
   test("navigates to experience page", async ({ page }) => {
     await page.goto("/")
-    await page.getByRole("link", { name: /experience/i }).first().click()
+    await page
+      .getByRole("link", { name: /experience/i })
+      .first()
+      .click()
     await expect(page).toHaveURL("/experience")
   })
 
@@ -34,20 +42,32 @@ test.describe("navigation", () => {
 
   test("navigates to contact page", async ({ page }) => {
     await page.goto("/")
-    await page.getByRole("link", { name: /contact/i }).first().click()
+    await page
+      .getByRole("link", { name: /contact/i })
+      .first()
+      .click()
     await expect(page).toHaveURL("/contact")
   })
 
   test("shows 404 for unknown routes", async ({ page }) => {
     await page.goto("/does-not-exist")
-    await expect(page).toHaveURL("/does-not-exist")
-    // The not-found page should render without crashing
-    await expect(page.locator("body")).toBeVisible()
+    await expect(page).toHaveTitle(/not found/i)
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+  })
+
+  test("highlights the home section in view", async ({ page }) => {
+    await page.goto("/")
+    const current = page
+      .getByRole("banner")
+      .getByRole("link", { name: "projects" })
+    await expect(current).not.toHaveAttribute("aria-current")
+    await page.locator("#projects").evaluate((el) => el.scrollIntoView())
+    await expect(current).toHaveAttribute("aria-current", "true")
   })
 
   test("can navigate back to home from any page", async ({ page }) => {
     await page.goto("/projects")
-    await page.getByRole("link", { name: /lucas.*portfolio/i }).click()
+    await page.getByRole("link", { name: /lucaspedro\.dev/i }).click()
     await expect(page).toHaveURL("/")
   })
 })

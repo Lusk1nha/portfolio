@@ -33,7 +33,7 @@ export const THEMES: Record<ThemeName, Theme> = {
   dracula: {
     name: "dracula",
     label: "Dracula",
-    accent: "#bd93f9",
+    accent: "#c49efa",
     bg: "#282a36",
     fg: "#f8f8f2",
     description: "Purple Classic",
@@ -60,7 +60,7 @@ export const THEMES: Record<ThemeName, Theme> = {
   nord: {
     name: "nord",
     label: "Nord",
-    accent: "#88c0d0",
+    accent: "#92c5d4",
     bg: "#2e3440",
     fg: "#eceff4",
     description: "Arctic Blue",
@@ -97,7 +97,7 @@ export const THEMES: Record<ThemeName, Theme> = {
   gruvbox: {
     name: "gruvbox",
     label: "Gruvbox",
-    accent: "#d79921",
+    accent: "#dda740",
     bg: "#282828",
     fg: "#ebdbb2",
     description: "Warm Retro",
@@ -115,7 +115,7 @@ export const THEMES: Record<ThemeName, Theme> = {
   cs16: {
     name: "cs16",
     label: "CS 1.6",
-    accent: "#e7a113",
+    accent: "#ebb039",
     bg: "#2d3529",
     fg: "#e1e9db",
     description: "Classic Valve & Steam 2003",
@@ -124,7 +124,7 @@ export const THEMES: Record<ThemeName, Theme> = {
   doom: {
     name: "doom",
     label: "Doom",
-    accent: "#cc2200",
+    accent: "#d8573d",
     bg: "#0f0404",
     fg: "#e8d5d5",
     description: "Blood & Fire",
@@ -142,7 +142,7 @@ export const THEMES: Record<ThemeName, Theme> = {
   "solarized-dark": {
     name: "solarized-dark",
     label: "Solarized",
-    accent: "#268bd2",
+    accent: "#67aee0",
     bg: "#002b36",
     fg: "#839496",
     description: "Classic Dark",
@@ -189,7 +189,7 @@ export const THEMES: Record<ThemeName, Theme> = {
   sakura: {
     name: "sakura",
     label: "Sakura",
-    accent: "#c94070",
+    accent: "#a9365e",
     bg: "#fff5f7",
     fg: "#2d1520",
     description: "Petal Pink",
@@ -198,7 +198,7 @@ export const THEMES: Record<ThemeName, Theme> = {
   citrus: {
     name: "citrus",
     label: "Citrus",
-    accent: "#d06000",
+    accent: "#ab4f00",
     bg: "#fffef5",
     fg: "#3a2800",
     description: "Zesty Orange",
@@ -207,7 +207,7 @@ export const THEMES: Record<ThemeName, Theme> = {
   bubblegum: {
     name: "bubblegum",
     label: "Bubblegum",
-    accent: "#aa00cc",
+    accent: "#a300c4",
     bg: "#fef5ff",
     fg: "#38004a",
     description: "Vivid Magenta",
@@ -216,7 +216,7 @@ export const THEMES: Record<ThemeName, Theme> = {
   dune: {
     name: "dune",
     label: "Dune",
-    accent: "#8a3800",
+    accent: "#843600",
     bg: "#e8d5a0",
     fg: "#1e1000",
     description: "Desert Amber",
@@ -225,7 +225,7 @@ export const THEMES: Record<ThemeName, Theme> = {
   glacier: {
     name: "glacier",
     label: "Glacier",
-    accent: "#006898",
+    accent: "#00628f",
     bg: "#ddf0f8",
     fg: "#001e28",
     description: "Arctic Aqua",
@@ -243,7 +243,7 @@ export const THEMES: Record<ThemeName, Theme> = {
   sunset: {
     name: "sunset",
     label: "Sunset",
-    accent: "#c03000",
+    accent: "#9d2700",
     bg: "#fce0cc",
     fg: "#1e0800",
     description: "Warm Dusk",
@@ -261,7 +261,7 @@ export const THEMES: Record<ThemeName, Theme> = {
   blossom: {
     name: "blossom",
     label: "Blossom",
-    accent: "#b00048",
+    accent: "#a50044",
     bg: "#fddce8",
     fg: "#1e0010",
     description: "Deep Rose",

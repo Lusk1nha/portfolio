@@ -98,4 +98,4 @@ export const LIGHT_THEMES: ThemeName[] = [
   "blossom",
 ]
 
-export const DEFAULT_THEME: ThemeName = "midnight"
+export const DEFAULT_THEME: ThemeName = "ayu-dark"

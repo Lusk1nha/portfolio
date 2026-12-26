@@ -3,9 +3,6 @@ import { test, expect } from "@playwright/test"
 test.describe("interactive terminal", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/")
-    // Dismiss the boot sequence if it appears
-    await page.waitForTimeout(1500)
-    // Click anywhere on the terminal to focus it
     const terminal = page.locator('[placeholder="type a command..."]')
     await terminal.waitFor({ state: "visible", timeout: 10_000 })
   })
@@ -57,7 +54,9 @@ test.describe("interactive terminal", () => {
     await input.fill("notacommand")
     await input.press("Enter")
 
-    await expect(page.getByText(/not found|unknown|command not found/i)).toBeVisible()
+    await expect(
+      page.getByText(/not found|unknown|command not found/i)
+    ).toBeVisible()
   })
 
   test("history navigation with arrow keys", async ({ page }) => {

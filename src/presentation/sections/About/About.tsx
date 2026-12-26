@@ -1,4 +1,3 @@
-import { motion } from "framer-motion"
 import {
   SealCheckIcon,
   RocketIcon,
@@ -7,85 +6,75 @@ import {
 } from "@phosphor-icons/react"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
-
-const PILLAR_ICONS = [SealCheckIcon, RocketIcon, UsersThreeIcon]
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
-}
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.45 } },
-}
+import { getYearsOfExperience } from "@/domain/value-objects/YearsOfExperience"
 
 export function About() {
   const { t } = useLanguage()
+  const outcomes = [
+    { value: "~5x", label: t.about.outcomes.throughput },
+    { value: "~70%", label: t.about.outcomes.response },
+    { value: `${getYearsOfExperience()}+`, label: t.about.outcomes.years },
+  ]
   const pillars = [
-    t.about.pillars.quality,
-    t.about.pillars.performance,
-    t.about.pillars.leadership,
+    { icon: RocketIcon, ...t.about.pillars.performance },
+    { icon: SealCheckIcon, ...t.about.pillars.quality },
+    { icon: UsersThreeIcon, ...t.about.pillars.leadership },
   ]
 
   return (
-    <section className="px-4 py-16 sm:px-6">
+    <section aria-labelledby="about-title" className="px-4 py-16 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <SectionTitle title={t.about.title} subtitle={t.about.subtitle} />
+        <SectionTitle
+          id="about-title"
+          title={t.about.title}
+          subtitle={t.about.subtitle}
+        />
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
-          className="grid gap-4 sm:grid-cols-3"
-        >
-          {pillars.map(({ title, description }, i) => {
-            const Icon = PILLAR_ICONS[i]
-            return (
-              <motion.div
-                key={i}
-                variants={cardVariants}
-                className="overflow-hidden rounded-sm border border-(--border) bg-(--surface)"
-              >
-                <div
-                  className="h-0.5"
-                  style={{ background: "var(--accent)" }}
+        <dl className="reveal mb-6 grid divide-y divide-(--border) rounded-sm border border-(--border) bg-(--surface) sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {outcomes.map(({ value, label }) => (
+            <div
+              key={value}
+              className="flex items-center gap-4 p-5 sm:flex-col sm:items-start sm:gap-1 sm:p-6"
+            >
+              <dt className="order-2 text-[13px] leading-relaxed text-(--muted)">
+                {label}
+              </dt>
+              <dd className="order-1 w-20 shrink-0 text-3xl font-bold text-(--accent) sm:w-auto sm:text-4xl">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {pillars.map(({ icon: Icon, title, description }) => (
+            <div
+              key={title}
+              className="reveal rounded-sm border border-t-2 border-(--border) border-t-(--accent) bg-(--surface) p-5"
+            >
+              <h3 className="mb-3 flex items-center gap-2 text-[15px] font-semibold text-(--fg)">
+                <Icon
+                  size={18}
+                  aria-hidden
+                  className="shrink-0 text-(--accent)"
                 />
-                <div className="p-5">
-                  <div className="mb-3 flex items-center gap-2">
-                    <Icon
-                      size={16}
-                      className="shrink-0"
-                      style={{ color: "var(--accent)" }}
-                    />
-                    <h3 className="text-[13px] font-semibold text-(--fg)">
-                      {title}
-                    </h3>
-                  </div>
-                  <p className="text-[11px] leading-relaxed text-(--muted)">
-                    {description}
-                  </p>
-                </div>
-              </motion.div>
-            )
-          })}
-        </motion.div>
+                {title}
+              </h3>
+              <p className="text-[14px] leading-relaxed text-(--muted)">
+                {description}
+              </p>
+            </div>
+          ))}
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.4, delay: 0.3 }}
-          className="mt-6 flex items-center gap-2 rounded-sm border border-(--border) bg-(--surface) px-4 py-3 text-[11px] text-(--muted)"
-        >
+        <p className="mt-6 flex items-center gap-2.5 rounded-sm border border-(--border) bg-(--surface) px-4 py-3 text-[13px] text-(--muted)">
           <GraduationCapIcon
-            size={13}
-            className="shrink-0"
-            style={{ color: "var(--accent)" }}
+            size={16}
+            aria-hidden
+            className="shrink-0 text-(--accent)"
           />
           {t.about.formation}
-        </motion.div>
+        </p>
       </div>
     </section>
   )

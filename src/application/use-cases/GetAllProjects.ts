@@ -4,7 +4,7 @@ import type { Project } from "@/domain/entities/Project"
 export class GetAllProjects {
   constructor(private readonly repository: IProjectRepository) {}
 
-  async execute(): Promise<Project[]> {
+  execute(): Project[] {
     return this.repository.getAll()
   }
 }

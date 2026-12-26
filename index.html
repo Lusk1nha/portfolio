@@ -4,130 +4,92 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Lucas Pedro da Hora — Full Stack Developer</title>
-    <meta
-      name="description"
-      content="Full Stack Developer specializing in React, Node.js and Rust. 4+ years building high-performance web systems with a focus on scalable architecture, DDD and AI integration. Based in São Paulo, Brazil."
-    />
-    <meta name="author" content="Lucas Pedro da Hora" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://lucaspedro.dev/" />
+    <!-- Runs before first paint. Its hash is in vercel.json. -->
+    <script>
+      !(function () {
+        var root = document.documentElement
+        try {
+          var theme =
+            new URLSearchParams(location.search).get("theme") ||
+            localStorage.getItem("portfolio:theme")
+          if (theme && /^[\w-]+$/.test(theme)) root.dataset.theme = theme
+        } catch (e) {}
 
-    <!-- hreflang: all langs point to same URL (language toggled client-side) -->
-    <link rel="alternate" hreflang="pt-BR" href="https://lucaspedro.dev/" />
-    <link rel="alternate" hreflang="en" href="https://lucaspedro.dev/" />
-    <link rel="alternate" hreflang="es" href="https://lucaspedro.dev/" />
-    <link rel="alternate" hreflang="fr" href="https://lucaspedro.dev/" />
-    <link rel="alternate" hreflang="x-default" href="https://lucaspedro.dev/" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://lucaspedro.dev/" />
-    <meta
-      property="og:title"
-      content="Lucas Pedro da Hora — Full Stack Developer - Portfolio"
-    />
-    <meta
-      property="og:description"
-      content="Full Stack Developer specializing in React, Node.js and Rust. Building high-performance web systems with a focus on scalable architecture and AI integration."
-    />
-    <meta property="og:image" content="https://lucaspedro.dev/og_image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Lucas Pedro da Hora — Full Stack Developer - Portfolio"
-    />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="pt_BR" />
-    <meta property="og:site_name" content="Lucas Pedro da Hora" />
-
-    <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://lucaspedro.dev/" />
-    <meta
-      name="twitter:title"
-      content="Lucas Pedro da Hora — Full Stack Developer - Portfolio"
-    />
-    <meta
-      name="twitter:description"
-      content="Full Stack Developer specializing in React, Node.js and Rust. Building high-performance web systems with a focus on scalable architecture and AI integration."
-    />
-    <meta name="twitter:image" content="https://lucaspedro.dev/og_image.png" />
-    <meta
-      name="twitter:image:alt"
-      content="Lucas Pedro da Hora — Full Stack Developer - Portfolio"
-    />
-
-    <!-- JSON-LD: Person schema -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Lucas Pedro da Hora",
-        "jobTitle": "Full Stack Developer",
-        "description": "Full Stack Developer specializing in React, Node.js and Rust with 4+ years of experience building high-performance web systems.",
-        "url": "https://lucaspedro.dev",
-        "email": "lucaspedro517@gmail.com",
-        "image": "https://lucaspedro.dev/og_image.png",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "São Paulo",
-          "addressRegion": "SP",
-          "addressCountry": "BR"
-        },
-        "sameAs": [
-          "https://github.com/Lusk1nha",
-          "https://www.linkedin.com/in/olucaspedro/"
-        ],
-        "knowsAbout": [
-          "React",
-          "Node.js",
-          "Rust",
-          "TypeScript",
-          "NestJS",
-          "FastAPI",
-          "Domain-Driven Design",
-          "Microservices",
-          "Clean Architecture",
-          "PostgreSQL",
-          "RabbitMQ",
-          "Google Cloud Platform"
-        ]
-      }
+        // Boot splash: once per browser session, across tabs.
+        if (
+          /(^|; )booted=1/.test(document.cookie) ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          return
+        document.cookie = "booted=1; path=/; SameSite=Lax"
+        root.dataset.boot = ""
+        var events = ["keydown", "pointerdown", "wheel", "touchstart"]
+        function dismiss() {
+          delete root.dataset.boot
+          events.forEach(function (e) {
+            removeEventListener(e, dismiss)
+          })
+        }
+        events.forEach(function (e) {
+          addEventListener(e, dismiss, { passive: true })
+        })
+        setTimeout(dismiss, 1700)
+      })()
     </script>
 
-    <script type="text/javascript">
-      ;(function (c, l, a, r, i, t, y) {
-        c[a] =
-          c[a] ||
-          function () {
-            ;(c[a].q = c[a].q || []).push(arguments)
-          }
-        t = l.createElement(r)
-        t.async = 1
-        t.src = "https://www.clarity.ms/tag/" + i
-        y = l.getElementsByTagName(r)[0]
-        y.parentNode.insertBefore(t, y)
-      })(window, document, "clarity", "script", "wwvq7yufor")
+    <!-- Replaced per page by scripts/prerender.mjs; these serve the dev server. -->
+    <!-- seo:start -->
+    <title>Lucas Pedro da Hora — Senior Full Stack Developer</title>
+    <!-- seo:end -->
+
+    <meta name="author" content="Lucas Pedro da Hora" />
+
+    <script>
+      // Microsoft Clarity, held back until the page is loaded and idle.
+      addEventListener("load", function () {
+        setTimeout(function () {
+          window.clarity =
+            window.clarity ||
+            function () {
+              ;(window.clarity.q = window.clarity.q || []).push(arguments)
+            }
+          var tag = document.createElement("script")
+          tag.async = true
+          tag.src = "https://www.clarity.ms/tag/wwvq7yufor"
+          document.head.appendChild(tag)
+        }, 3000)
+      })
     </script>
 
     <!-- Icons & manifest -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <meta name="theme-color" content="#0d1117" />
+    <meta name="theme-color" content="#0b0e14" />
     <meta name="color-scheme" content="dark" />
   </head>
   <body>
-    <noscript>
-      <div style="padding: 2rem; text-align: center; font-family: sans-serif">
-        To view Lucas Pedro's portfolio, please enable JavaScript in your
-        browser.
-      </div>
-    </noscript>
-
     <div id="root"></div>
+
+    <div class="boot" aria-hidden="true" data-nosnippet>
+      <div>
+        <p style="--i: 0"><b>LUCAS/OS v1.0.0 · BIOS Terminal Edition</b></p>
+        <p style="--i: 1">Checking hardware...</p>
+        <p style="--i: 2">
+          <i>[ OK ]</i> CPU: Full Stack Engine · 5+ years uptime
+        </p>
+        <p style="--i: 3"><i>[ OK ]</i> RAM: Clean Architecture Cache</p>
+        <p style="--i: 4"><i>[ OK ]</i> SSD: PostgreSQL</p>
+        <p style="--i: 5">Loading modules...</p>
+        <p style="--i: 6"><i>[ OK ]</i> react · typescript · tailwindcss</p>
+        <p style="--i: 7"><i>[ OK ]</i> portfolio.service</p>
+        <p style="--i: 8"><b>Welcome, visitor.</b></p>
+        <div class="boot-bar"></div>
+      </div>
+      <p>tap or press any key to skip</p>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

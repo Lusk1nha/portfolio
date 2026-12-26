@@ -12,7 +12,9 @@ test.describe("contact form", () => {
     await expect(page.getByRole("textbox", { name: /name/i })).toBeVisible()
     await expect(page.getByRole("textbox", { name: /email/i })).toBeVisible()
     await expect(page.getByRole("textbox", { name: /message/i })).toBeVisible()
-    await expect(page.getByRole("button", { name: /send message/i })).toBeVisible()
+    await expect(
+      page.getByRole("button", { name: /send message/i })
+    ).toBeVisible()
   })
 
   test("shows social links", async ({ page }) => {
@@ -28,11 +30,15 @@ test.describe("contact form", () => {
 
     await page.getByRole("textbox", { name: /name/i }).fill("Test User")
     await page.getByRole("textbox", { name: /email/i }).fill("test@example.com")
-    await page.getByRole("textbox", { name: /message/i }).fill("This is a test message from Playwright.")
+    await page
+      .getByRole("textbox", { name: /message/i })
+      .fill("This is a test message from Playwright.")
 
     await page.getByRole("button", { name: /send message/i }).click()
 
-    await expect(page.getByText(/message sent/i)).toBeVisible({ timeout: 5_000 })
+    await expect(page.getByText(/message sent/i)).toBeVisible({
+      timeout: 5_000,
+    })
   })
 
   test("shows error state on API failure", async ({ page }) => {
@@ -42,11 +48,15 @@ test.describe("contact form", () => {
 
     await page.getByRole("textbox", { name: /name/i }).fill("Test User")
     await page.getByRole("textbox", { name: /email/i }).fill("test@example.com")
-    await page.getByRole("textbox", { name: /message/i }).fill("Testing error state.")
+    await page
+      .getByRole("textbox", { name: /message/i })
+      .fill("Testing error state.")
 
     await page.getByRole("button", { name: /send message/i }).click()
 
-    await expect(page.getByText(/something went wrong/i)).toBeVisible({ timeout: 5_000 })
+    await expect(page.getByText(/something went wrong/i)).toBeVisible({
+      timeout: 5_000,
+    })
   })
 
   test("shows rate limit message on 429", async ({ page }) => {
@@ -56,10 +66,14 @@ test.describe("contact form", () => {
 
     await page.getByRole("textbox", { name: /name/i }).fill("Test User")
     await page.getByRole("textbox", { name: /email/i }).fill("test@example.com")
-    await page.getByRole("textbox", { name: /message/i }).fill("Rate limit test.")
+    await page
+      .getByRole("textbox", { name: /message/i })
+      .fill("Rate limit test.")
 
     await page.getByRole("button", { name: /send message/i }).click()
 
-    await expect(page.getByText(/too many attempts/i)).toBeVisible({ timeout: 5_000 })
+    await expect(page.getByText(/too many attempts/i)).toBeVisible({
+      timeout: 5_000,
+    })
   })
 })

@@ -1,4 +1,5 @@
-import { createContext, useContext, useState } from "react"
+import { createContext, useContext, useEffect } from "react"
+import { createStore } from "./createStore"
 import type { Language } from "@/domain/value-objects/Language"
 import { DEFAULT_LANGUAGE, LANGUAGES } from "@/domain/value-objects/Language"
 import { pt } from "@/i18n/pt"
@@ -20,18 +21,29 @@ const LanguageContext = createContext<LanguageContextValue | null>(null)
 const TRANSLATIONS: Record<Language, Translations> = { pt, en, es, fr }
 
 function resolveStoredLanguage(): Language {
-  if (typeof window === "undefined") return DEFAULT_LANGUAGE
-
   const stored = localStorage.getItem(STORAGE_KEY) as Language | null
   if (stored && LANGUAGES.includes(stored)) return stored
   return DEFAULT_LANGUAGE
 }
 
+const languageStore = createStore(resolveStoredLanguage, DEFAULT_LANGUAGE)
+
+const HTML_LANG: Record<Language, string> = {
+  pt: "pt-BR",
+  en: "en",
+  es: "es",
+  fr: "fr",
+}
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(resolveStoredLanguage)
+  const language = languageStore.use()
+
+  useEffect(() => {
+    document.documentElement.lang = HTML_LANG[language]
+  }, [language])
 
   function setLanguage(lang: Language) {
-    setLanguageState(lang)
+    languageStore.set(lang)
     localStorage.setItem(STORAGE_KEY, lang)
   }
 

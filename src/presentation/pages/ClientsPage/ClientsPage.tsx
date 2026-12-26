@@ -1,27 +1,35 @@
-import { motion, type Variants } from "framer-motion"
+import {
+  ChatsCircleIcon,
+  GraduationCapIcon,
+  type Icon,
+  ListChecksIcon,
+  MegaphoneIcon,
+  StethoscopeIcon,
+  TicketIcon,
+} from "@phosphor-icons/react"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
-import { Card } from "@/presentation/components/ui/Card/Card"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { useSeo } from "@/presentation/hooks/useSeo"
 import { localText } from "@/domain/value-objects/LocalText"
+import type { SystemKind } from "@/domain/entities/Client"
 import { CLIENTS } from "@/infrastructure/data/clients.data"
 
-const containerVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
-}
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+const KIND_ICONS: Record<SystemKind, Icon> = {
+  learning: GraduationCapIcon,
+  tickets: TicketIcon,
+  checklist: ListChecksIcon,
+  requests: StethoscopeIcon,
+  crm: ChatsCircleIcon,
+  landing: MegaphoneIcon,
 }
 
 export function ClientsPage() {
   useSeo({
     title: "Clients",
     description:
-      "Clientes e empresas com quem Lucas Pedro da Hora já trabalhou: Vedacit, NSK, Maxion Wheels, Ajinomoto, Siemens Healthineers, Hub Brasil, Nubank e C6 Bank.",
+      "Systems Lucas Pedro da Hora helped deliver for Vedacit, NSK, Maxion Wheels, Ajinomoto, Siemens Healthineers, HUB Brasil, Nubank and C6 Bank.",
     path: "/clients",
+    image: "clients",
   })
 
   const { t, language } = useLanguage()
@@ -29,31 +37,48 @@ export function ClientsPage() {
   return (
     <div className="px-4 py-16 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <SectionTitle title={t.clients.title} subtitle={t.clients.subtitle} />
+        <SectionTitle
+          as="h1"
+          title={t.clients.title}
+          subtitle={t.clients.subtitle}
+        />
 
-        <p className="mb-8 max-w-2xl text-[11px] leading-relaxed text-(--muted)">
+        <p className="mb-8 max-w-2xl text-[15px] leading-relaxed text-(--muted)">
           {t.clients.note}
         </p>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {CLIENTS.map((client) => (
-            <motion.div key={client.id} variants={itemVariants}>
-              <Card hover accentTop className="flex h-full flex-col p-5">
-                <h3 className="mb-2 text-[13px] leading-snug font-semibold text-(--fg)">
-                  {client.name}
-                </h3>
-                <p className="text-[11px] leading-relaxed text-(--muted)">
-                  {localText(client.project, language)}
-                </p>
-              </Card>
-            </motion.div>
-          ))}
-        </motion.div>
+        <div className="overflow-hidden rounded-sm border border-(--border) bg-(--surface)">
+          <div className="flex items-center gap-1.5 border-b border-(--border) bg-(--surface-2) px-4 py-2.5">
+            <span className="size-2.5 rounded-full bg-[#ff5f57]" />
+            <span className="size-2.5 rounded-full bg-[#febc2e]" />
+            <span className="size-2.5 rounded-full bg-[#28c840]" />
+            <span className="ml-2 text-[12px] text-(--muted)">~/clients</span>
+          </div>
+          {/* The 1px gaps over the border colour draw the grid lines. */}
+          <ul className="grid gap-px bg-(--border) md:grid-cols-2">
+            {CLIENTS.map((client) => {
+              const KindIcon = KIND_ICONS[client.kind]
+              return (
+                <li
+                  key={client.id}
+                  className="group flex items-start gap-4 bg-(--surface) p-5 transition-colors hover:bg-(--surface-2) sm:p-6"
+                >
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-sm border border-(--border) bg-(--bg) text-(--accent) transition-colors group-hover:border-(--accent)">
+                    <KindIcon size={22} aria-hidden />
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="text-[16px] leading-snug font-semibold text-(--fg)">
+                      {client.name}
+                    </h2>
+                    <p className="mt-1 text-[14px] leading-relaxed text-(--muted)">
+                      {localText(client.project, language)}
+                    </p>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       </div>
     </div>
   )

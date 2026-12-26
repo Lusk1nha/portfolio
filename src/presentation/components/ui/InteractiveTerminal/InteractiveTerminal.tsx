@@ -1,10 +1,9 @@
 import { useState, useRef, useEffect, useCallback } from "react"
 import { useNavigate, type NavigateFunction } from "react-router-dom"
-import { motion, AnimatePresence } from "framer-motion"
 import { getYearsLabel } from "@/domain/value-objects/YearsOfExperience"
 
 // ============================================================================
-// 1. TIPOS E UTILITÁRIOS (Domain)
+// 1. TYPES AND HELPERS
 // ============================================================================
 
 export type LineType = "command" | "output" | "accent" | "error" | "blank"
@@ -15,7 +14,7 @@ export interface TermLine {
   content: string
 }
 
-// Usar crypto.randomUUID() previne bugs de id em re-renders ou StrictMode
+// crypto.randomUUID() avoids id clashes across re-renders and StrictMode
 const uid = () => crypto.randomUUID()
 
 const INITIAL_LINES: TermLine[] = [
@@ -29,10 +28,10 @@ const INITIAL_LINES: TermLine[] = [
 ]
 
 // ============================================================================
-// 2. PADRÃO STRATEGY: LÓGICA DE COMANDOS (Open/Closed Principle)
+// 2. STRATEGY PATTERN: COMMAND LOGIC (Open/Closed Principle)
 // ============================================================================
 
-// Contexto injetado nos comandos para que eles possam interagir com o sistema
+// Context injected into each command so it can act on the terminal
 interface CommandContext {
   push: (...lines: Omit<TermLine, "id">[]) => void
   clear: () => void
@@ -40,7 +39,7 @@ interface CommandContext {
   years: string
 }
 
-// Helper para evitar repetição de código na navegação (DRY)
+// Shared navigation helper
 const navigateTo = (
   ctx: CommandContext,
   path: string,
@@ -50,7 +49,7 @@ const navigateTo = (
   setTimeout(() => ctx.navigate(path), 600)
 }
 
-// Dicionário de comandos. Adicionar um novo comando é tão simples quanto adicionar uma nova chave aqui.
+// Command registry. Add a key here to add a command.
 const COMMAND_REGISTRY: Record<
   string,
   (ctx: CommandContext, args?: string[]) => void
@@ -76,10 +75,13 @@ const COMMAND_REGISTRY: Record<
     push(
       { type: "blank", content: "" },
       { type: "accent", content: "  Lucas Pedro da Hora" },
-      { type: "output", content: "  Full Stack Developer" },
+      { type: "output", content: "  Senior Full Stack Developer" },
       { type: "output", content: `  ${years} of experience` },
-      { type: "output", content: "  São Paulo, SP · Hybrid / Remote" },
-      { type: "output", content: "  React · Node.js · Rust · TypeScript" },
+      { type: "output", content: "  São Paulo, Brazil (UTC-3)" },
+      {
+        type: "output",
+        content: "  React · Next.js · TypeScript · Node.js · NestJS",
+      },
       { type: "blank", content: "" }
     )
   },
@@ -92,7 +94,7 @@ const COMMAND_REGISTRY: Record<
       },
       {
         type: "output",
-        content: "  backend     Nest.js · Node.js · FastAPI · Rust",
+        content: "  backend     NestJS · Node.js · FastAPI · Rust",
       },
       {
         type: "output",
@@ -123,7 +125,8 @@ const COMMAND_REGISTRY: Record<
       { type: "blank", content: "" },
       {
         type: "accent",
-        content: "  home/  projects/  experience/  stack/  contact/  cv/",
+        content:
+          "  home/  projects/  experience/  stack/  clients/  contact/  cv/",
       },
       { type: "blank", content: "" }
     )
@@ -212,7 +215,7 @@ const COMMAND_REGISTRY: Record<
     )
   },
 
-  // Navegações
+  // Navigation
   projects: (ctx) => navigateTo(ctx, "/projects"),
   experience: (ctx) => navigateTo(ctx, "/experience"),
   stack: (ctx) => navigateTo(ctx, "/stack"),
@@ -220,7 +223,7 @@ const COMMAND_REGISTRY: Record<
   home: (ctx) => navigateTo(ctx, "/", "home"),
 }
 
-// Aliases para comandos existentes
+// Aliases for existing commands
 const ALIASES: Record<string, string> = {
   "?": "help",
   "ls -la": "ls",
@@ -243,7 +246,7 @@ const ALIASES: Record<string, string> = {
 const ALL_COMMANDS = Object.keys(COMMAND_REGISTRY)
 
 // ============================================================================
-// 3. HOOK CUSTOMIZADO (Single Responsibility Principle)
+// 3. CUSTOM HOOK (Single Responsibility Principle)
 // ============================================================================
 
 function useTerminal() {
@@ -274,7 +277,7 @@ function useTerminal() {
       setCmdHistory((h) => [raw, ...h])
       setHistoryIdx(-1)
 
-      // Resolve aliases (ex: "?" vira "help")
+      // Resolve aliases (e.g. "?" becomes "help")
       const resolvedCmd = ALIASES[cmd] || cmd
       const action = COMMAND_REGISTRY[resolvedCmd]
 
@@ -348,7 +351,7 @@ function useTerminal() {
 }
 
 // ============================================================================
-// 4. COMPONENTE VISUAL (Focado apenas em renderizar UI)
+// 4. VIEW (rendering only)
 // ============================================================================
 
 const LINE_STYLES: Record<LineType, string> = {
@@ -373,7 +376,7 @@ export function InteractiveTerminal() {
 
   return (
     <div
-      className="flex h-95 cursor-text flex-col overflow-hidden rounded-sm border border-(--border) bg-(--surface) font-mono text-[12px]"
+      className="flex h-95 cursor-text flex-col overflow-hidden rounded-sm border border-(--border) bg-(--surface) font-mono text-[13px]"
       onClick={() => inputRef.current?.focus()}
     >
       {/* Header / Chrome */}
@@ -381,7 +384,7 @@ export function InteractiveTerminal() {
         <span className="size-2.5 rounded-full bg-red-500/70" />
         <span className="size-2.5 rounded-full bg-yellow-500/70" />
         <span className="size-2.5 rounded-full bg-green-500/70" />
-        <span className="ml-2 text-[10px] text-(--muted)">
+        <span className="ml-2 text-[12px] text-(--muted)">
           lucas@portfolio:~
         </span>
       </div>
@@ -390,21 +393,16 @@ export function InteractiveTerminal() {
       <div
         ref={outputRef}
         data-testid="terminal-output"
+        role="log"
+        aria-label="Terminal output"
+        tabIndex={0}
         className="flex-1 space-y-0.5 overflow-y-auto p-3"
       >
-        <AnimatePresence initial={false}>
-          {lines.map((line) => (
-            <motion.div
-              key={line.id}
-              initial={{ opacity: 0, y: 2 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.12 }}
-              className={`leading-5 ${LINE_STYLES[line.type]}`}
-            >
-              {line.content}
-            </motion.div>
-          ))}
-        </AnimatePresence>
+        {lines.map((line) => (
+          <div key={line.id} className={`leading-5 ${LINE_STYLES[line.type]}`}>
+            {line.content}
+          </div>
+        ))}
       </div>
 
       {/* Input */}
@@ -419,7 +417,8 @@ export function InteractiveTerminal() {
             setTabState(null)
           }}
           onKeyDown={handleKeyDown}
-          className="flex-1 bg-transparent text-(--fg) caret-(--accent) outline-none placeholder:text-(--muted)/40"
+          className="min-w-0 flex-1 bg-transparent text-[16px] text-(--fg) caret-(--accent) placeholder:text-(--muted) sm:text-[13px]"
+          aria-label="Terminal command"
           placeholder="type a command..."
           autoComplete="off"
           spellCheck={false}

@@ -5,13 +5,38 @@ import {
   createStaticRouter,
   StaticRouterProvider,
 } from "react-router-dom"
-import { ThemeProvider } from "@/presentation/contexts/ThemeContext"
-import { LanguageProvider } from "@/presentation/contexts/LanguageContext"
-import { routes } from "@/presentation/router/routes"
+import App from "@/App"
+import { routes as appRoutes } from "@/presentation/router/routes"
+import { PROJECTS } from "@/infrastructure/data/projects.data"
 import { lastRenderedSeo } from "@/presentation/hooks/useSeo"
 
+export { resolveSeo } from "@/presentation/hooks/useSeo"
+
+/** Page component behind each indexable URL. */
+const PAGES: Record<string, string> = {
+  "/": "HomePage",
+  "/projects": "ProjectsPage",
+  ...Object.fromEntries(
+    PROJECTS.map(({ slug }) => [`/projects/${slug}`, "ProjectPage"])
+  ),
+  "/experience": "ExperiencePage",
+  "/stack": "StackPage",
+  "/clients": "ClientsPage",
+  "/contact": "ContactPage",
+  "/cv": "CvPage",
+}
+
+/** Drives both prerendering and the sitemap. */
+export const routes = Object.keys(PAGES)
+
+/** Source module of a page, as keyed in the Vite manifest. */
+export function pageModule(url: string) {
+  const name = PAGES[url]
+  return `src/presentation/pages/${name}/${name}.tsx`
+}
+
 export async function render(url: string) {
-  const handler = createStaticHandler(routes)
+  const handler = createStaticHandler(appRoutes)
   const context = await handler.query(new Request(`http://localhost${url}`))
 
   if (context instanceof Response) {
@@ -22,12 +47,16 @@ export async function render(url: string) {
 
   const { prelude } = await prerenderToNodeStream(
     <StrictMode>
-      <ThemeProvider>
-        <LanguageProvider>
-          <StaticRouterProvider router={router} context={context} />
-        </LanguageProvider>
-      </ThemeProvider>
-    </StrictMode>
+      <App>
+        <StaticRouterProvider
+          router={router}
+          context={context}
+          hydrate={false}
+        />
+      </App>
+    </StrictMode>,
+    // Never outline large boundaries: that needs an inline script the CSP blocks.
+    { progressiveChunkSize: Number.POSITIVE_INFINITY }
   )
 
   const chunks: Buffer[] = []

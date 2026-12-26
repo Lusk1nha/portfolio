@@ -30,7 +30,7 @@ function makeCTX() {
     navigate: (path) => {
       navigated.to = path
     },
-    years: "4+ years",
+    years: "5+ years",
   }
   return { ctx, lines, cleared, navigated }
 }
@@ -42,7 +42,7 @@ describe("terminal command: whoami", () => {
       c.push(
         { type: "blank", content: "" },
         { type: "accent", content: "  Lucas Pedro da Hora" },
-        { type: "output", content: "  Full Stack Developer" },
+        { type: "output", content: "  Senior Full Stack Developer" },
         { type: "output", content: `  ${c.years} of experience` }
       )
     }
@@ -50,7 +50,7 @@ describe("terminal command: whoami", () => {
     expect(lines.some((l) => l.content.includes("Lucas Pedro da Hora"))).toBe(
       true
     )
-    expect(lines.some((l) => l.content.includes("4+ years"))).toBe(true)
+    expect(lines.some((l) => l.content.includes("5+ years"))).toBe(true)
   })
 })
 

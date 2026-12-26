@@ -1,10 +1,23 @@
 @import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
 @import "./themes.css";
+@import "./boot.css";
+
+/* Same 0.6em advance as JetBrains Mono and matching vertical metrics, so the
+   swap to the web font does not move the layout. */
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src:
+    local("Courier New"), local("CourierNewPSMT"), local("Cousine"),
+    local("Liberation Mono");
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
 
 @theme {
-  --font-sans: "JetBrains Mono Variable", "JetBrains Mono", monospace;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", monospace;
+  --font-sans: "JetBrains Mono Variable", "JetBrains Mono Fallback", monospace;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono Fallback", monospace;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -22,16 +35,15 @@
 }
 
 html {
-  font-size: 14px;
+  font-size: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--bg);
   color: var(--fg);
-  font-family: "JetBrains Mono Variable", "JetBrains Mono", monospace;
+  font-family: "JetBrains Mono Variable", "JetBrains Mono Fallback", monospace;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
@@ -42,6 +54,17 @@ body {
   transition-duration: 0.2s;
   transition-timing-function: ease;
   box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Anchor targets stop below the sticky header. */
+[id] {
+  scroll-margin-top: 3.8125rem;
 }
 
 *:focus-visible {
@@ -70,4 +93,119 @@ body {
 ::selection {
   background-color: color-mix(in srgb, var(--accent) 30%, transparent);
   color: var(--fg);
+}
+
+/* Scroll-driven entrance. Pure CSS and progressive: content is never hidden,
+   so it stays readable without JavaScript or timeline support. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+/* Above-the-fold entrance: runs on load, never hides the text. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: reveal-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .blink {
+    animation: blink 1s steps(1) infinite;
+  }
+}
+
+/* Link between two architecture layers, with a pulse travelling down it. */
+.signal {
+  position: relative;
+  display: block;
+  width: 1px;
+  margin-inline: auto;
+  background: var(--border);
+}
+
+.signal::after {
+  position: absolute;
+  inset: 0 -1px auto;
+  height: 40%;
+  border-radius: 2px;
+  background: var(--accent);
+  content: "";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signal::after {
+    animation: signal 2.4s ease-in-out calc(var(--i) * 0.35s) infinite both;
+  }
+}
+
+@keyframes signal {
+  from {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  35%,
+  to {
+    opacity: 0;
+    transform: translateY(150%);
+  }
+}
+
+/* Accent line on top of the header. It fills as the page scrolls. */
+.scroll-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0.04);
+  }
+}
+
+.drawer {
+  transition: grid-template-rows 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lift {
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lift:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    transform: translateY(18px);
+  }
 }

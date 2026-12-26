@@ -2,43 +2,37 @@ import type { Translations } from "./pt"
 
 export const fr: Translations = {
   nav: {
-    home: "~/accueil",
-    projects: "~/projets",
-    experience: "~/experience",
-    stack: "~/stack",
-    clients: "~/clients",
-    contact: "~/contact",
-    cv: "~/cv",
+    home: "accueil",
+    projects: "projets",
+    experience: "expérience",
+    stack: "stack",
+    clients: "clients",
+    contact: "contact",
+    cv: "cv",
   },
   hero: {
-    badge: "● passionné par l'architecture & le code",
+    badge: "passionné par l'architecture & le code",
     greeting: "Bonjour, je suis",
     name: "Lucas Pedro da Hora",
-    title: "Développeur Full Stack",
-    subtitle: "Spécialiste en React, Node.js & Rust",
+    title: "Développeur Full Stack Senior",
+    subtitle: "React · Next.js · TypeScript · Node.js · NestJS · PostgreSQL",
     description:
-      "Développeur avec {years} ans d'expérience dans la création de systèmes web haute performance. Axé sur une architecture évolutive, un code propre et l'intégration de l'IA.",
+      "Je conçois et livre des plateformes web de bout en bout, avec {years} d'expérience, Clean Architecture et DDD comme socle, et l'automatisation par IA là où elle apporte de la valeur.",
     cta_projects: "Voir les projets",
     cta_contact: "Me contacter",
     cta_cv: "Voir le CV",
     location: "São Paulo, SP",
-    available: "Disponible",
     languages: "PT Maternel · EN Intermédiaire",
-    terminal: {
-      line1: "$ whoami",
-      line2: "> lucas-pedro-da-hora",
-      line3: "$ cat competences.txt",
-      line4: "> React · Node.js · Rust · TypeScript",
-      line5: "> DDD · Clean Architecture · Microservices",
-      line6: "$ cat localisation.txt",
-      line7: "> São Paulo, SP · Hybride / Télétravail",
-      line8: "$ status --check",
-      line9: "> ● toujours en train de créer de nouvelles choses",
-    },
   },
   about: {
     title: "À propos de moi",
     subtitle: "$ cat a_propos.md",
+    outcomes: {
+      throughput: "de débit de livraison en plus sur la plateforme Workflow",
+      response:
+        "de temps de réponse en moins après la refonte d'un package central",
+      years: "ans d'expérience professionnelle",
+    },
     pillars: {
       quality: {
         title: "Code de Qualité",
@@ -48,7 +42,7 @@ export const fr: Translations = {
       performance: {
         title: "Performance & Impact",
         description:
-          "Je recherche des optimisations qui génèrent une véritable valeur — comme la refonte d'un paquet central qui a réduit le temps de réponse de 70 %.",
+          "Je cherche des résultats mesurables : environ 5x plus de débit de livraison sur la plateforme Workflow et environ 70 % de temps de réponse en moins après la refonte d'un package central.",
       },
       leadership: {
         title: "Leadership Technique",
@@ -76,6 +70,7 @@ export const fr: Translations = {
     },
     stack_label: "Stack :",
     timeline_chart: "$ git log --graph --carriere",
+    view_all: "Voir le parcours complet",
   },
   projects: {
     title: "Projets",
@@ -85,17 +80,31 @@ export const fr: Translations = {
     view_demo: "Voir la démo",
     status: {
       active: "actif",
-      wip: "en développement",
-      archived: "archivé",
+      delivered: "livré",
+      released: "publié",
+      wip: "en cours",
     },
-    source: {
-      local: "local",
-      github: "github",
-    },
-    no_projects: "Aucun projet trouvé.",
     featured_title: "Projets Phares",
     language_chart: "$ du -h --by-language",
-    stars_chart: "$ top --sort=stars",
+    context: {
+      professional: "Projet interne",
+      personal: "Projet personnel",
+    },
+    problem: "Problème",
+    built: "Ce qui a été construit",
+    result: "Résultat",
+    architecture: "Architecture",
+    private_note:
+      "Vue simplifiée. C'est un système interne : son code et ses écrans ne sont pas publics.",
+    read_case: "Voir le cas",
+    view_release: "Télécharger",
+    next: "Projet suivant",
+    origin: "Origine",
+    previous: "Projet précédent",
+    group: {
+      professional: "Au travail",
+      personal: "Projets personnels",
+    },
   },
   stack: {
     title: "Stack",
@@ -114,7 +123,7 @@ export const fr: Translations = {
   clients: {
     title: "Clients",
     subtitle: "$ ls -la ~/clients",
-    note: "Je n'ai jamais signé d'accord de confidentialité pour ces projets, mais par respect pour mes anciens employeurs, je partage uniquement le nom du client et le type de projet, sans détails internes.",
+    note: "Entreprises dont j'ai aidé à livrer les systèmes. Seuls le nom et le type de système sont indiqués : les détails internes restent dans chaque entreprise.",
   },
   contact: {
     title: "Contact",
@@ -130,7 +139,6 @@ export const fr: Translations = {
     opportunities: [
       "Architecture logicielle",
       "Intégration de l'IA",
-      "Consulting technique",
       "Open source",
     ],
     form: {
@@ -160,7 +168,7 @@ export const fr: Translations = {
     download_loading: "Génération du PDF...",
     summary: {
       title: "Résumé Professionnel",
-      text: "Développeur Full Stack avec {years} ans d'expérience dans la création de systèmes web haute performance. Spécialiste en React, Node.js, Nest.js et Rust, avec une solide expertise en architecture de microservices, DDD, Clean Architecture et intégration de l'IA. A travaillé en tant que Tech Lead, guidant les équipes et définissant les normes de gouvernance technique.",
+      text: "Développeur Full Stack Senior avec {years} d'expérience dans la création de systèmes web haute performance. Spécialiste en React, Next.js, TypeScript, Node.js, NestJS et PostgreSQL, avec une solide expertise en architecture de microservices, DDD, Clean Architecture et intégration de l'IA. A travaillé en tant que Tech Lead, guidant les équipes et définissant les normes de gouvernance technique.",
     },
     education: {
       title: "Formation",
@@ -188,6 +196,8 @@ export const fr: Translations = {
   theme: {
     label: "Thème",
     toggle: "Changer de thème",
+    shuffle: "Alterner les thèmes",
+    shuffle_stop: "Arrêter l'alternance",
   },
   language: {
     toggle: "PT",

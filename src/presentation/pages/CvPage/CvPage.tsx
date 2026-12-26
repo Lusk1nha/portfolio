@@ -1,5 +1,4 @@
-import { lazy, Suspense, useMemo, useRef } from "react"
-import { motion } from "framer-motion"
+import { useMemo, useRef } from "react"
 import {
   PrinterIcon,
   EnvelopeSimpleIcon,
@@ -16,18 +15,18 @@ import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { useSeo } from "@/presentation/hooks/useSeo"
 import { getYearsLabel } from "@/domain/value-objects/YearsOfExperience"
 import { localText, localTextArray } from "@/domain/value-objects/LocalText"
-import { EXPERIENCES } from "@/infrastructure/data/experiences.data"
+import {
+  CAREER_INTERLUDES,
+  EXPERIENCES,
+} from "@/infrastructure/data/experiences.data"
 import { STACK_ITEMS } from "@/infrastructure/data/stack.data"
+import { CvDownloadButton } from "@/presentation/pdf/CvDownloadButton"
+import type { Experience } from "@/domain/entities/Experience"
+import type { Language } from "@/domain/value-objects/Language"
 import type { StackGroup } from "@/domain/entities/StackItem"
 
-const CvDownloadButton = lazy(() =>
-  import("@/presentation/pdf/CvDownloadButton").then((m) => ({
-    default: m.CvDownloadButton,
-  }))
-)
-
 // ============================================================================
-// 1. CONSTANTES E UTILITÁRIOS
+// 1. CONSTANTS AND HELPERS
 // ============================================================================
 
 const STACK_GROUP_ORDER: StackGroup[] = [
@@ -64,7 +63,7 @@ function useGroupedStack() {
 }
 
 // ============================================================================
-// 2. SUB-COMPONENTES
+// 2. SUB-COMPONENTS
 // ============================================================================
 
 function CvSection({
@@ -80,7 +79,7 @@ function CvSection({
     <div className="mb-8 print:mb-6 print:break-inside-avoid-page">
       <div className="mb-4 flex items-center gap-2 border-b border-(--border) pb-2 print:mb-3">
         <Icon size={14} style={{ color: "var(--accent)" }} />
-        <h2 className="text-[11px] font-semibold tracking-widest text-(--muted) uppercase">
+        <h2 className="text-[13px] font-semibold tracking-widest text-(--muted) uppercase">
           {title}
         </h2>
       </div>
@@ -89,7 +88,15 @@ function CvSection({
   )
 }
 
-function ExperienceItem({ exp, language, presentLabel }: any) {
+function ExperienceItem({
+  exp,
+  language,
+  presentLabel,
+}: {
+  exp: Experience
+  language: Language
+  presentLabel: string
+}) {
   return (
     <div className="group print:break-inside-avoid">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-0.5">
@@ -98,7 +105,7 @@ function ExperienceItem({ exp, language, presentLabel }: any) {
             {localText(exp.role, language)}
           </h3>
           <p
-            className="text-[12px] font-medium"
+            className="text-[13px] font-medium"
             style={{ color: "var(--accent)" }}
           >
             {exp.company}
@@ -108,19 +115,19 @@ function ExperienceItem({ exp, language, presentLabel }: any) {
             </span>
           </p>
         </div>
-        <span className="shrink-0 text-[11px] text-(--muted)">
+        <span className="shrink-0 text-[13px] text-(--muted)">
           {formatPeriod(exp.startDate, exp.endDate, presentLabel)}
         </span>
       </div>
 
-      <p className="mt-2 text-[12px] leading-relaxed text-(--muted)">
+      <p className="mt-2 text-[13px] leading-relaxed text-(--muted)">
         {localText(exp.description, language)}
       </p>
 
       <ul className="mt-2 space-y-1">
         {localTextArray(exp.highlights, language).map(
           (highlight: string, index: number) => (
-            <li key={index} className="flex gap-2 text-[11px] text-(--muted)">
+            <li key={index} className="flex gap-2 text-[13px] text-(--muted)">
               <span
                 className="mt-0.5 shrink-0"
                 style={{ color: "var(--accent)" }}
@@ -137,7 +144,7 @@ function ExperienceItem({ exp, language, presentLabel }: any) {
         {exp.stack.map((tech: string) => (
           <span
             key={tech}
-            className="rounded-sm border border-(--accent)/20 bg-(--accent)/5 px-1.5 py-0.5 text-[10px] print:border-(--muted) print:bg-transparent"
+            className="rounded-sm border border-(--accent)/20 bg-(--accent)/5 px-1.5 py-0.5 text-[12px] print:border-(--muted) print:bg-transparent"
             style={{ color: "var(--accent)" }}
           >
             {tech}
@@ -149,15 +156,16 @@ function ExperienceItem({ exp, language, presentLabel }: any) {
 }
 
 // ============================================================================
-// 3. COMPONENTE PRINCIPAL
+// 3. MAIN COMPONENT
 // ============================================================================
 
 export function CvPage() {
   useSeo({
     title: "Resume / CV",
     description:
-      "Currículo de Lucas Pedro da Hora — Full Stack Developer. Experiência profissional, formação, stack técnica e projetos. Disponível para download em PDF.",
+      "Resume of Lucas Pedro da Hora, Senior Full Stack Developer: professional experience, education and technical skills. Available as a PDF.",
     path: "/cv",
+    image: "cv",
   })
 
   const { t, language } = useLanguage()
@@ -176,25 +184,14 @@ export function CvPage() {
 
   return (
     <div className="min-h-screen px-4 py-12 sm:px-6">
-      {/* Botão de impressão */}
+      {/* Print button */}
       <div className="mx-auto mb-6 flex max-w-3xl items-center justify-between print:hidden">
-        <p className="text-[11px] text-(--muted)">{t.cv.subtitle}</p>
+        <p className="text-[13px] text-(--muted)">{t.cv.subtitle}</p>
         <div className="flex items-center gap-2">
-          <Suspense
-            fallback={
-              <button
-                disabled
-                className="flex items-center gap-1.5 rounded-sm border border-(--accent)/30 bg-(--accent)/5 px-3 py-1.5 text-[11px] text-(--accent) opacity-60"
-              >
-                {t.cv.download_loading}
-              </button>
-            }
-          >
-            <CvDownloadButton language={language} t={t} />
-          </Suspense>
+          <CvDownloadButton language={language} t={t} />
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 rounded-sm border border-(--border) bg-(--surface) px-3 py-1.5 text-[11px] text-(--muted) transition-all hover:border-(--accent)/50 hover:text-(--fg)"
+            className="flex items-center gap-1.5 rounded-sm border border-(--border) bg-(--surface) px-3 py-1.5 text-[13px] text-(--muted) transition-all hover:border-(--accent)/50 hover:text-(--fg)"
           >
             <PrinterIcon size={13} />
             {t.cv.print}
@@ -202,15 +199,12 @@ export function CvPage() {
         </div>
       </div>
 
-      {/* Corpo do CV */}
-      <motion.div
+      {/* Resume body */}
+      <div
         ref={printRef}
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
         className="mx-auto max-w-3xl rounded-sm border border-(--border) bg-(--surface) p-8 shadow-lg print:border-none print:p-0 print:shadow-none"
       >
-        {/* Cabeçalho */}
+        {/* Header */}
         <div className="mb-8 border-b border-(--border) pb-6 print:mb-6">
           <div
             className="mb-4 h-0.5 w-12"
@@ -223,10 +217,10 @@ export function CvPage() {
             className="mt-1 text-base font-medium"
             style={{ color: "var(--accent)" }}
           >
-            Full Stack Developer
+            {t.hero.title}
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-4 text-[11px] text-(--muted)">
+          <div className="mt-4 flex flex-wrap gap-4 text-[13px] text-(--muted)">
             <a
               href="mailto:lucaspedro517@gmail.com"
               className="flex items-center gap-1.5 hover:text-(--fg)"
@@ -255,14 +249,14 @@ export function CvPage() {
           </div>
         </div>
 
-        {/* Resumo */}
+        {/* Summary */}
         <CvSection icon={UserIcon} title={t.cv.summary.title}>
           <p className="text-sm leading-relaxed text-(--muted)">
             {t.cv.summary.text.replace("{years}", yearsLabel)}
           </p>
         </CvSection>
 
-        {/* Experiências */}
+        {/* Experience */}
         <CvSection icon={BriefcaseIcon} title={t.cv.experience.title}>
           <div className="space-y-6 print:space-y-4">
             {EXPERIENCES.map((exp) => (
@@ -273,21 +267,36 @@ export function CvPage() {
                 presentLabel={t.experience.present}
               />
             ))}
+            {CAREER_INTERLUDES.map((item) => (
+              <p
+                key={item.id}
+                className="flex flex-wrap justify-between gap-x-4 text-[13px] text-(--muted)"
+              >
+                <span>{localText(item.title, language)}</span>
+                <span>
+                  {formatPeriod(
+                    item.startDate,
+                    item.endDate,
+                    t.experience.present
+                  )}
+                </span>
+              </p>
+            ))}
           </div>
         </CvSection>
 
-        {/* Educação */}
+        {/* Education */}
         <CvSection icon={GraduationCapIcon} title={t.cv.education.title}>
           <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-0.5 print:break-inside-avoid">
             <div>
               <h3 className="text-sm font-semibold text-(--fg)">
                 {t.cv.education.degree}
               </h3>
-              <p className="text-[12px] text-(--muted)">
+              <p className="text-[13px] text-(--muted)">
                 {t.cv.education.institution}
               </p>
             </div>
-            <span className="shrink-0 text-[11px] text-(--muted)">
+            <span className="shrink-0 text-[13px] text-(--muted)">
               {t.cv.education.period}
             </span>
           </div>
@@ -298,14 +307,14 @@ export function CvPage() {
           <div className="space-y-3">
             {STACK_GROUP_ORDER.filter((g) => groupedStack[g]).map((group) => (
               <div key={group} className="flex gap-3 print:break-inside-avoid">
-                <span className="w-28 shrink-0 text-[11px] font-medium text-(--muted)">
+                <span className="w-28 shrink-0 text-[13px] font-medium text-(--muted)">
                   {groupLabels[group]}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {groupedStack[group].map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-sm border border-(--border) bg-(--surface-2) px-1.5 py-0.5 text-[10px] text-(--fg) print:bg-transparent"
+                      className="rounded-sm border border-(--border) bg-(--surface-2) px-1.5 py-0.5 text-[12px] text-(--fg) print:bg-transparent"
                     >
                       {tech}
                     </span>
@@ -316,16 +325,16 @@ export function CvPage() {
           </div>
         </CvSection>
 
-        {/* Idiomas */}
+        {/* Languages */}
         <CvSection icon={TranslateIcon} title={t.cv.languages.title}>
           <div className="space-y-1.5 print:break-inside-avoid">
-            <p className="text-[12px] text-(--muted)">
+            <p className="text-[13px] text-(--muted)">
               <span className="font-medium text-(--fg)">
                 {t.cv.languages.portuguese.split(" — ")[0]}
               </span>{" "}
               — {t.cv.languages.portuguese.split(" — ")[1]}
             </p>
-            <p className="text-[12px] text-(--muted)">
+            <p className="text-[13px] text-(--muted)">
               <span className="font-medium text-(--fg)">
                 {t.cv.languages.english.split(" — ")[0]}
               </span>{" "}
@@ -333,9 +342,9 @@ export function CvPage() {
             </p>
           </div>
         </CvSection>
-      </motion.div>
+      </div>
 
-      {/* Estilos de Impressão (Exatamente como os seus originais + garantias de cor) */}
+      {/* Print styles */}
       <style>{`
         @media print {
           body { 
@@ -343,12 +352,12 @@ export function CvPage() {
             color: #111 !important; 
           }
           
-          /* Esconde tudo o que tem a classe print:hidden E os componentes do layout global */
+          /* Hide print:hidden elements and the global layout */
           header, footer, .print\\:hidden { 
             display: none !important; 
           }
           
-          /* Força a impressora a imprimir a cor dos ícones e blocos de destaque */
+          /* Keep icon and accent colours when printing */
           * {
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;

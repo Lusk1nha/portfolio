@@ -1,8 +1,52 @@
-import type { Experience } from "@/domain/entities/Experience"
+import type { CareerInterlude, Experience } from "@/domain/entities/Experience"
 
 export const EXPERIENCES: Experience[] = [
   {
     id: "hub-brasil-senior",
+    company: "HUB Brasil",
+    companyUrl: "https://www.hubbrasil.com.br",
+    role: {
+      pt: "Desenvolvedor Full Stack Sênior",
+      en: "Senior Full Stack Developer",
+    },
+    level: "senior",
+    startDate: "2026-08",
+    endDate: null,
+    location: { pt: "São Paulo, Brasil", en: "São Paulo, Brazil" },
+    modality: { pt: "Híbrido", en: "Hybrid" },
+    description: {
+      pt: "Promovido a Sênior em agosto de 2026. Responde pela plataforma Workflow, da arquitetura à sustentação, e participa da construção do sistema interno da agência.",
+      en: "Promoted to Senior in August 2026. Owns the Workflow platform from architecture to operation and helps build the agency's internal system.",
+    },
+    highlights: {
+      pt: [
+        "Vazão de entrega da plataforma Workflow aumentada em cerca de 5x",
+        "Fluxo completo de trabalho da agência sendo mapeado em um único sistema interno, em construção com o time",
+      ],
+      en: [
+        "Delivery throughput on the Workflow platform raised by about 5x",
+        "The agency's complete flow of work being mapped into a single internal system, built together with the team",
+      ],
+    },
+    outcome: {
+      value: "~5x",
+      label: {
+        pt: "mais vazão de entrega na plataforma Workflow",
+        en: "delivery throughput on the Workflow platform",
+      },
+    },
+    stack: [
+      "NestJS",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "RabbitMQ",
+      "FastAPI",
+      "DDD",
+    ],
+  },
+  {
+    id: "hub-brasil-mid",
     company: "HUB Brasil",
     companyUrl: "https://www.hubbrasil.com.br",
     role: {
@@ -11,23 +55,23 @@ export const EXPERIENCES: Experience[] = [
     },
     level: "mid",
     startDate: "2025-08",
-    endDate: null,
+    endDate: "2026-08",
     location: { pt: "São Paulo, Brasil", en: "São Paulo, Brazil" },
     modality: { pt: "Híbrido", en: "Hybrid" },
     description: {
-      pt: "Atuação estratégica no desenvolvimento e evolução contínua da plataforma Workflow, sendo responsável desde a definição da arquitetura até a implementação e sustentação do ecossistema Frontend (React) e Backend (Nest.js).",
-      en: "Strategic role in the development and continuous evolution of the Workflow platform, responsible from architecture definition to implementation and sustainment of the Frontend (React) and Backend (Nest.js) ecosystem.",
+      pt: "Atuação estratégica no desenvolvimento e evolução contínua da plataforma Workflow, sendo responsável desde a definição da arquitetura até a implementação e sustentação do ecossistema Frontend (React) e Backend (NestJS).",
+      en: "Strategic role in the development and continuous evolution of the Workflow platform, responsible from architecture definition to implementation and sustainment of the Frontend (React) and Backend (NestJS) ecosystem.",
     },
     highlights: {
       pt: [
-        "Implementação de microsserviços com Nest.js e FastAPI aplicando DDD para sistemas desacoplados",
+        "Implementação de microsserviços com NestJS e FastAPI aplicando DDD para sistemas desacoplados",
         "Estruturação de fluxos assíncronos com RabbitMQ e otimização de queries em PostgreSQL",
         "Desenvolvimento de interfaces complexas com React e TypeScript focando em componentização",
         "Desenvolvimento de sistemas para gestão de custos e automação com orquestradores de IA",
         "Criação integral de sistemas de reserva de tickets e projetos de padronização técnica",
       ],
       en: [
-        "Microservices implementation with Nest.js and FastAPI applying DDD for decoupled systems",
+        "Microservices implementation with NestJS and FastAPI applying DDD for decoupled systems",
         "Asynchronous flow structuring with RabbitMQ and PostgreSQL query optimization",
         "Complex interface development with React and TypeScript focusing on componentization",
         "Development of cost management systems and automation with AI orchestrators",
@@ -35,7 +79,7 @@ export const EXPERIENCES: Experience[] = [
       ],
     },
     stack: [
-      "Nest.js",
+      "NestJS",
       "FastAPI",
       "React",
       "TypeScript",
@@ -114,6 +158,13 @@ export const EXPERIENCES: Experience[] = [
         "Delivery of solutions for Logistics, Agribusiness, Legal, and Cybersecurity sectors",
       ],
     },
+    outcome: {
+      value: "~70%",
+      label: {
+        pt: "menos tempo de resposta após refatorar um pacote core",
+        en: "less response time after refactoring a core package",
+      },
+    },
     stack: [
       "React.js",
       "SPFx",
@@ -159,5 +210,17 @@ export const EXPERIENCES: Experience[] = [
       "JavaScript",
       "RESTful Services",
     ],
+  },
+]
+
+export const CAREER_INTERLUDES: CareerInterlude[] = [
+  {
+    id: "study-2025",
+    startDate: "2025-02",
+    endDate: "2025-07",
+    title: {
+      pt: "Estudo e projetos pessoais",
+      en: "Study and personal projects",
+    },
   },
 ]

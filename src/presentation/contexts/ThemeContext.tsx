@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react"
+import { createStore } from "./createStore"
 import type { ThemeName } from "@/domain/value-objects/ThemeName"
 import { DEFAULT_THEME, THEME_NAMES } from "@/domain/value-objects/ThemeName"
 import { THEMES } from "@/infrastructure/data/themes.data"
@@ -19,8 +20,6 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null)
 
 function resolveStoredTheme(): ThemeName {
-  if (typeof window === "undefined") return DEFAULT_THEME
-
   const fromUrl = new URLSearchParams(window.location.search).get("theme")
   if (fromUrl && THEME_NAMES.includes(fromUrl as ThemeName)) {
     return fromUrl as ThemeName
@@ -32,32 +31,38 @@ function resolveStoredTheme(): ThemeName {
   return DEFAULT_THEME
 }
 
+const themeStore = createStore(resolveStoredTheme, DEFAULT_THEME)
+
+/**
+ * The inline script in index.html applies the stored theme before first paint;
+ * this handles every later change.
+ */
+function applyTheme(name: ThemeName) {
+  document.documentElement.setAttribute("data-theme", name)
+  localStorage.setItem(STORAGE_KEY, name)
+  themeStore.set(name)
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeName>(resolveStoredTheme)
+  const theme = themeStore.use()
   const [autoCycle, setAutoCycle] = useState(false)
-
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme)
-    localStorage.setItem(STORAGE_KEY, theme)
-
-    const url = new URL(window.location.href)
-    url.searchParams.set("theme", theme)
-    window.history.replaceState(null, "", url)
-  }, [theme])
 
   useEffect(() => {
     if (!autoCycle) return
     const id = setInterval(() => {
-      setThemeState((current) => {
-        const options = THEME_NAMES.filter((n) => n !== current)
-        return options[Math.floor(Math.random() * options.length)]
-      })
+      const options = THEME_NAMES.filter((n) => n !== themeStore.get())
+      applyTheme(options[Math.floor(Math.random() * options.length)])
     }, AUTO_CYCLE_INTERVAL_MS)
     return () => clearInterval(id)
   }, [autoCycle])
 
   function setTheme(name: ThemeName) {
-    setThemeState(name)
+    applyTheme(name)
+
+    // Only a deliberate pick goes into the URL, so it can be shared.
+    const url = new URL(window.location.href)
+    url.searchParams.set("theme", name)
+    window.history.replaceState(window.history.state, "", url)
   }
 
   function toggleAutoCycle() {

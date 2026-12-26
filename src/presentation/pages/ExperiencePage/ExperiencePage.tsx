@@ -5,8 +5,9 @@ export function ExperiencePage() {
   useSeo({
     title: "Experience",
     description:
-      "Trajetória profissional de Lucas Pedro da Hora — Full Stack Developer com 4+ anos de experiência em empresas de tecnologia, construindo sistemas escaláveis com React, Node.js e arquitetura de microsserviços.",
+      "Career path of Lucas Pedro da Hora, Senior Full Stack Developer: from intern to senior at Class Solutions and HUB Brasil, with React, NestJS, PostgreSQL and DDD.",
     path: "/experience",
+    image: "experience",
   })
 
   return <ExperienceTimeline />

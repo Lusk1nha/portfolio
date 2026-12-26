@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { Hero } from "@/presentation/sections/Hero/Hero"
 import { About } from "@/presentation/sections/About/About"
 import { FeaturedProjects } from "@/presentation/sections/FeaturedProjects/FeaturedProjects"
@@ -6,26 +7,36 @@ import { StackGrid } from "@/presentation/sections/StackGrid/StackGrid"
 import { ContactSection } from "@/presentation/sections/ContactSection/ContactSection"
 import { useSeo } from "@/presentation/hooks/useSeo"
 
+/** The id doubles as the anchor and as the header item to highlight. */
+function HomeSection({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <div id={id} data-nav-section className="border-t border-(--border)">
+      {children}
+    </div>
+  )
+}
+
 export function HomePage() {
   useSeo({ path: "/" })
+
   return (
     <>
       <Hero />
-      <div className="border-t border-(--border)">
+      <div id="about" className="border-t border-(--border)">
         <About />
       </div>
-      <div className="border-t border-(--border)">
+      <HomeSection id="projects">
         <FeaturedProjects />
-      </div>
-      <div className="border-t border-(--border)">
+      </HomeSection>
+      <HomeSection id="experience">
         <ExperienceTimeline compact />
-      </div>
-      <div className="border-t border-(--border)">
+      </HomeSection>
+      <HomeSection id="stack">
         <StackGrid compact />
-      </div>
-      <div className="border-t border-(--border)">
+      </HomeSection>
+      <HomeSection id="contact">
         <ContactSection />
-      </div>
+      </HomeSection>
     </>
   )
 }

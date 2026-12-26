@@ -1,5 +1,4 @@
 import { useState, useRef } from "react"
-import { motion, AnimatePresence } from "framer-motion"
 import {
   GithubLogoIcon,
   LinkedinLogoIcon,
@@ -10,12 +9,20 @@ import {
 } from "@phosphor-icons/react"
 import { Link } from "react-router-dom"
 import { Badge } from "@/presentation/components/ui/Badge/Badge"
-import { Button } from "@/presentation/components/ui/Button/Button"
+import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { Tag } from "@/presentation/components/ui/Tag/Tag"
 import { InteractiveTerminal } from "@/presentation/components/ui/InteractiveTerminal/InteractiveTerminal"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { getYearsLabel } from "@/domain/value-objects/YearsOfExperience"
-import avatarSrc from "@/assets/lucas-pedro.jpg"
+import avatar96Avif from "@/assets/avatar-96.avif"
+import avatar192Avif from "@/assets/avatar-192.avif"
+import avatar288Avif from "@/assets/avatar-288.avif"
+import avatar96Webp from "@/assets/avatar-96.webp"
+import avatar192Webp from "@/assets/avatar-192.webp"
+import avatar288Webp from "@/assets/avatar-288.webp"
+
+const AVATAR_AVIF = `${avatar96Avif} 1x, ${avatar192Avif} 2x, ${avatar288Avif} 3x`
+const AVATAR_WEBP = `${avatar96Webp} 1x, ${avatar192Webp} 2x, ${avatar288Webp} 3x`
 
 const SOCIAL_LINKS = [
   {
@@ -36,19 +43,6 @@ const SOCIAL_LINKS = [
 ]
 
 const AVATAR_CLICKS_TO_TRIGGER = 5
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.1 },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-}
 
 export function Hero() {
   const { t, language } = useLanguage()
@@ -97,14 +91,9 @@ export function Hero() {
       <div className="relative mx-auto max-w-6xl">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           {/* Left: copy */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="space-y-5"
-          >
+          <div className="rise space-y-5">
             {/* Avatar with easter egg */}
-            <motion.div variants={itemVariants}>
+            <div>
               <div
                 className="relative inline-block cursor-pointer select-none"
                 onClick={handleAvatarClick}
@@ -114,40 +103,34 @@ export function Hero() {
                   className="absolute -inset-0.5 rounded-full opacity-60 blur-sm"
                   style={{ background: "var(--accent)" }}
                 />
-                <img
-                  src={avatarSrc}
-                  alt="Lucas Pedro da Hora"
-                  className="relative size-20 rounded-full object-cover ring-2 ring-(--accent) ring-offset-2 ring-offset-(--bg)"
-                  draggable={false}
-                />
-                <span
-                  className="absolute right-0.5 bottom-0.5 size-3.5 rounded-full border-2 border-(--bg)"
-                  style={{ background: "var(--success)" }}
-                  title="Online"
-                />
-                <AnimatePresence>
-                  {showEgg && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 4, scale: 0.9 }}
-                      animate={{ opacity: 1, y: -8, scale: 1 }}
-                      exit={{ opacity: 0, y: -16, scale: 0.9 }}
-                      transition={{ duration: 0.2 }}
-                      className="absolute -top-9 left-1/2 -translate-x-1/2 rounded-sm border border-(--accent)/40 bg-(--surface) px-2.5 py-1 text-[10px] whitespace-nowrap text-(--accent) shadow-lg"
-                    >
-                      try 'secret' in the terminal
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </motion.div>
+                <picture>
+                  <source type="image/avif" srcSet={AVATAR_AVIF} />
+                  <img
+                    src={avatar192Webp}
+                    srcSet={AVATAR_WEBP}
+                    width={96}
+                    height={96}
+                    alt="Portrait of Lucas Pedro da Hora, Senior Full Stack Developer"
+                    className="relative size-24 rounded-full object-cover ring-2 ring-(--accent) ring-offset-2 ring-offset-(--bg)"
+                    draggable={false}
+                  />
+                </picture>
 
-            <motion.div variants={itemVariants}>
+                {showEgg && (
+                  <div className="absolute -top-9 left-1/2 -translate-x-1/2 rounded-sm border border-(--accent)/40 bg-(--surface) px-2.5 py-1 text-[12px] whitespace-nowrap text-(--accent) shadow-lg">
+                    try 'secret' in the terminal
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div>
               <Badge variant="accent" pulse>
                 {t.hero.badge}
               </Badge>
-            </motion.div>
+            </div>
 
-            <motion.div variants={itemVariants} className="space-y-1">
+            <div className="space-y-1">
               <p className="text-sm text-(--muted)">{t.hero.greeting}</p>
               <h1 className="text-3xl leading-tight font-bold text-(--fg) sm:text-4xl">
                 {t.hero.name}
@@ -159,48 +142,39 @@ export function Hero() {
                 {t.hero.title}
               </p>
               <p className="text-sm text-(--muted)">{t.hero.subtitle}</p>
-            </motion.div>
+            </div>
 
-            <motion.p
-              variants={itemVariants}
-              className="max-w-md text-sm leading-relaxed text-(--muted)"
-            >
+            <p className="max-w-md text-sm leading-relaxed text-(--muted)">
               {t.hero.description.replace("{years}", yearsLabel)}
-            </motion.p>
+            </p>
 
-            <motion.div
-              variants={itemVariants}
-              className="flex items-center gap-1.5 text-[11px] text-(--muted)"
-            >
+            <div className="flex items-center gap-1.5 text-[13px] text-(--muted)">
               <MapPinIcon size={12} />
               {t.hero.location}
-            </motion.div>
+            </div>
 
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-wrap gap-2.5"
-            >
-              <Link to="/projects">
-                <Button variant="default" size="md">
-                  {t.hero.cta_projects}
-                </Button>
+            <div className="flex flex-wrap gap-2.5">
+              <Link
+                to="/projects"
+                className={buttonClass({ variant: "default", size: "md" })}
+              >
+                {t.hero.cta_projects}
               </Link>
-              <Link to="/contact">
-                <Button variant="outline" size="md">
-                  {t.hero.cta_contact}
-                </Button>
+              <Link
+                to="/contact"
+                className={buttonClass({ variant: "outline", size: "md" })}
+              >
+                {t.hero.cta_contact}
               </Link>
-              <Link to="/cv">
-                <Button variant="ghost" size="md">
-                  {t.hero.cta_cv}
-                </Button>
+              <Link
+                to="/cv"
+                className={buttonClass({ variant: "ghost", size: "md" })}
+              >
+                {t.hero.cta_cv}
               </Link>
-            </motion.div>
+            </div>
 
-            <motion.div
-              variants={itemVariants}
-              className="flex items-center gap-2"
-            >
+            <div className="flex items-center gap-2">
               {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
                 <a
                   key={label}
@@ -213,42 +187,35 @@ export function Hero() {
                   <Icon size={15} />
                 </a>
               ))}
-            </motion.div>
+            </div>
 
             {/* Extra info: education, languages, interests */}
-            <motion.div
-              variants={itemVariants}
-              className="space-y-2 border-t border-(--border) pt-3"
-            >
-              <div className="flex items-center gap-1.5 text-[11px] text-(--muted)">
-                <GraduationCapIcon size={11} />
+            <div className="space-y-2 border-t border-(--border) pt-3">
+              <div className="flex items-center gap-1.5 text-[13px] text-(--muted)">
+                <GraduationCapIcon size={14} aria-hidden className="shrink-0" />
                 <span>
-                  ADS · FAM – Centro Universitário das Américas · 2021–2023
+                  {t.cv.education.degree} · FAM · {t.cv.education.period}
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 text-[11px] text-(--muted)">
+              <div className="flex items-center gap-1.5 text-[13px] text-(--muted)">
                 <TranslateIcon size={11} />
                 <span>{t.hero.languages}</span>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[10px] text-(--muted)">
+                <span className="text-[12px] text-(--muted)">
                   {t.about.beyond.title}:
                 </span>
                 {interests.map((item) => (
                   <Tag key={item}>{item}</Tag>
                 ))}
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Right: interactive terminal */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
+          <div>
             <InteractiveTerminal />
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
