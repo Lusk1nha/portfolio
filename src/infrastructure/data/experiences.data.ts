@@ -10,6 +10,7 @@ export const EXPERIENCES: Experience[] = [
       en: "Senior Full Stack Developer",
       es: "Desarrollador Full Stack Senior",
       fr: "Développeur Full Stack Senior",
+      zh: "高级全栈开发工程师",
     },
     level: "senior",
     startDate: "2026-08",
@@ -19,13 +20,21 @@ export const EXPERIENCES: Experience[] = [
       en: "São Paulo, Brazil",
       es: "São Paulo, Brasil",
       fr: "São Paulo, Brésil",
+      zh: "巴西圣保罗",
     },
-    modality: { pt: "Híbrido", en: "Hybrid", es: "Híbrido", fr: "Hybride" },
+    modality: {
+      pt: "Híbrido",
+      en: "Hybrid",
+      es: "Híbrido",
+      fr: "Hybride",
+      zh: "混合办公",
+    },
     description: {
       pt: "Promovido a Sênior em agosto de 2026. Responde pela plataforma Workflow, da arquitetura à sustentação, e participa da construção do sistema interno da agência.",
       en: "Promoted to Senior in August 2026. Owns the Workflow platform from architecture to operation and helps build the agency's internal system.",
       es: "Ascendido a Senior en agosto de 2026. Responde por la plataforma Workflow, de la arquitectura a la operación, y participa en la construcción del sistema interno de la agencia.",
       fr: "Promu Senior en août 2026. Responsable de la plateforme Workflow, de l'architecture à l'exploitation, il participe à la construction du système interne de l'agence.",
+      zh: "2026 年 8 月晋升为高级工程师。负责 Workflow 平台从架构到运维的全过程，并参与构建公司的内部系统。",
     },
     highlights: {
       pt: [
@@ -44,6 +53,10 @@ export const EXPERIENCES: Experience[] = [
         "Débit de livraison de la plateforme Workflow multiplié par environ 5",
         "Flux de travail complet de l'agence en cours de cartographie dans un système interne unique, construit avec l'équipe",
       ],
+      zh: [
+        "Workflow 平台的交付吞吐量提升至约 5 倍",
+        "与团队共同构建单一内部系统，正在将公司的完整工作流程梳理并纳入其中",
+      ],
     },
     outcome: {
       value: "~5x",
@@ -52,6 +65,7 @@ export const EXPERIENCES: Experience[] = [
         en: "delivery throughput on the Workflow platform",
         es: "más capacidad de entrega en la plataforma Workflow",
         fr: "de débit de livraison en plus sur la plateforme Workflow",
+        zh: "Workflow 平台的交付吞吐量",
       },
     },
     stack: [
@@ -73,6 +87,7 @@ export const EXPERIENCES: Experience[] = [
       en: "Mid-Level Full Stack Developer",
       es: "Desarrollador Full Stack Semi-Senior",
       fr: "Développeur Full Stack confirmé",
+      zh: "中级全栈开发工程师",
     },
     level: "mid",
     startDate: "2025-08",
@@ -82,13 +97,21 @@ export const EXPERIENCES: Experience[] = [
       en: "São Paulo, Brazil",
       es: "São Paulo, Brasil",
       fr: "São Paulo, Brésil",
+      zh: "巴西圣保罗",
     },
-    modality: { pt: "Híbrido", en: "Hybrid", es: "Híbrido", fr: "Hybride" },
+    modality: {
+      pt: "Híbrido",
+      en: "Hybrid",
+      es: "Híbrido",
+      fr: "Hybride",
+      zh: "混合办公",
+    },
     description: {
       pt: "Atuação estratégica no desenvolvimento e evolução contínua da plataforma Workflow, sendo responsável desde a definição da arquitetura até a implementação e sustentação do ecossistema Frontend (React) e Backend (NestJS).",
       en: "Strategic role in the development and continuous evolution of the Workflow platform, responsible from architecture definition to implementation and sustainment of the Frontend (React) and Backend (NestJS) ecosystem.",
       es: "Rol estratégico en el desarrollo y la evolución continua de la plataforma Workflow, responsable desde la definición de la arquitectura hasta la implementación y el mantenimiento del ecosistema Frontend (React) y Backend (NestJS).",
       fr: "Rôle stratégique dans le développement et l'évolution continue de la plateforme Workflow, de la définition de l'architecture à la mise en œuvre et à la maintenance de l'écosystème Frontend (React) et Backend (NestJS).",
+      zh: "在 Workflow 平台的开发和持续演进中承担战略性角色，负责从架构定义到前端 (React) 与后端 (NestJS) 生态的实现和维护。",
     },
     highlights: {
       pt: [
@@ -119,6 +142,13 @@ export const EXPERIENCES: Experience[] = [
         "Développement de systèmes de gestion des coûts et d'automatisation avec des orchestrateurs d'IA",
         "Création complète de systèmes de réservation de tickets et de projets de standardisation technique",
       ],
+      zh: [
+        "使用 NestJS 和 FastAPI 实现微服务，运用 DDD 构建解耦系统",
+        "使用 RabbitMQ 构建异步流程，并优化 PostgreSQL 查询",
+        "使用 React 和 TypeScript 开发复杂界面，注重组件化",
+        "开发成本管理系统，并借助 AI 编排器实现自动化",
+        "完整开发工单预订系统和技术标准化项目",
+      ],
     },
     stack: [
       "NestJS",
@@ -138,6 +168,7 @@ export const EXPERIENCES: Experience[] = [
       en: "Mid-Level Web Developer",
       es: "Desarrollador Web Semi-Senior",
       fr: "Développeur Web confirmé",
+      zh: "中级 Web 开发工程师",
     },
     level: "mid",
     startDate: "2024-06",
@@ -147,13 +178,21 @@ export const EXPERIENCES: Experience[] = [
       en: "São Paulo, Brazil",
       es: "São Paulo, Brasil",
       fr: "São Paulo, Brésil",
+      zh: "巴西圣保罗",
     },
-    modality: { pt: "Híbrido", en: "Hybrid", es: "Híbrido", fr: "Hybride" },
+    modality: {
+      pt: "Híbrido",
+      en: "Hybrid",
+      es: "Híbrido",
+      fr: "Hybride",
+      zh: "混合办公",
+    },
     description: {
       pt: "Desenvolvimento de soluções empresariais de alta complexidade com foco no ecossistema SharePoint Framework (SPFx), atendendo clientes de grande porte nos setores de Logística, Agronegócio, Advocacia e Cibersegurança.",
       en: "Development of high-complexity enterprise solutions focused on the SharePoint Framework (SPFx) ecosystem, serving large clients in Logistics, Agribusiness, Legal, and Cybersecurity sectors.",
       es: "Desarrollo de soluciones empresariales de alta complejidad centradas en el ecosistema SharePoint Framework (SPFx), para grandes clientes de los sectores de Logística, Agronegocios, Legal y Ciberseguridad.",
       fr: "Développement de solutions d'entreprise très complexes centrées sur l'écosystème SharePoint Framework (SPFx), pour de grands clients de la logistique, de l'agro-industrie, du droit et de la cybersécurité.",
+      zh: "开发以 SharePoint Framework (SPFx) 生态为核心的高复杂度企业解决方案，服务于物流、农业、法律和网络安全行业的大型客户。",
     },
     highlights: {
       pt: [
@@ -180,6 +219,12 @@ export const EXPERIENCES: Experience[] = [
         "Création d'une application intégrée à l'API de Power Platform pour l'analyse et le suivi en temps réel",
         "Collaboration à des chatbots et applications avec Azure OpenAI pour optimiser la productivité",
       ],
+      zh: [
+        "担任 Power Automate 方向的 Tech Lead，指导团队并制定治理标准",
+        "通过创建和优化可扩展的工作流，战略性地降低成本",
+        "开发与 Power Platform API 集成的应用，用于实时分析和监控",
+        "参与开发基于 Azure OpenAI 的聊天机器人和应用，以提升工作效率",
+      ],
     },
     stack: [
       "React.js",
@@ -199,6 +244,7 @@ export const EXPERIENCES: Experience[] = [
       en: "Junior Web Developer",
       es: "Desarrollador Web Junior",
       fr: "Développeur Web Junior",
+      zh: "初级 Web 开发工程师",
     },
     level: "junior",
     startDate: "2023-01",
@@ -208,13 +254,21 @@ export const EXPERIENCES: Experience[] = [
       en: "São Paulo, Brazil",
       es: "São Paulo, Brasil",
       fr: "São Paulo, Brésil",
+      zh: "巴西圣保罗",
     },
-    modality: { pt: "Híbrido", en: "Hybrid", es: "Híbrido", fr: "Hybride" },
+    modality: {
+      pt: "Híbrido",
+      en: "Hybrid",
+      es: "Híbrido",
+      fr: "Hybride",
+      zh: "混合办公",
+    },
     description: {
       pt: "Atuação focada no desenvolvimento de soluções corporativas dinâmicas e escaláveis dentro do ecossistema SharePoint Framework (SPFx), com forte ênfase em performance e experiência do usuário.",
       en: "Focused on developing dynamic and scalable corporate solutions within the SharePoint Framework (SPFx) ecosystem, with strong emphasis on performance and user experience.",
       es: "Enfocado en el desarrollo de soluciones corporativas dinámicas y escalables dentro del ecosistema SharePoint Framework (SPFx), con fuerte énfasis en el rendimiento y la experiencia de usuario.",
       fr: "Développement de solutions d'entreprise dynamiques et évolutives dans l'écosystème SharePoint Framework (SPFx), avec un fort accent sur la performance et l'expérience utilisateur.",
+      zh: "专注于在 SharePoint Framework (SPFx) 生态中开发动态、可扩展的企业解决方案，高度重视性能和用户体验。",
     },
     highlights: {
       pt: [
@@ -241,6 +295,12 @@ export const EXPERIENCES: Experience[] = [
         "Collaboration à des projets avec Azure OpenAI et Azure Cognitive Search pour l'automatisation de processus",
         "Livraison de solutions pour la logistique, l'agro-industrie, le droit et la cybersécurité",
       ],
+      zh: [
+        "重构核心包，使响应时间减少约 70%",
+        "使用 React.js 和 TypeScript 构建并维护复杂的 SPA",
+        "参与使用 Azure OpenAI 和 Azure Cognitive Search 的流程自动化项目",
+        "为物流、农业、法律和网络安全行业交付解决方案",
+      ],
     },
     outcome: {
       value: "~70%",
@@ -249,6 +309,7 @@ export const EXPERIENCES: Experience[] = [
         en: "less response time after refactoring a core package",
         es: "menos tiempo de respuesta tras refactorizar un paquete central",
         fr: "de temps de réponse en moins après la refactorisation d'un package central",
+        zh: "重构核心包后减少的响应时间",
       },
     },
     stack: [
@@ -267,6 +328,7 @@ export const EXPERIENCES: Experience[] = [
       en: "Web Developer (Intern)",
       es: "Desarrollador Web (Prácticas)",
       fr: "Développeur Web (Stage)",
+      zh: "Web 开发（实习）",
     },
     level: "intern",
     startDate: "2021-09",
@@ -276,18 +338,21 @@ export const EXPERIENCES: Experience[] = [
       en: "São Paulo, Brazil",
       es: "São Paulo, Brasil",
       fr: "São Paulo, Brésil",
+      zh: "巴西圣保罗",
     },
     modality: {
       pt: "Presencial",
       en: "On-site",
       es: "Presencial",
       fr: "Sur site",
+      zh: "现场办公",
     },
     description: {
       pt: "Suporte ao desenvolvimento de soluções corporativas e componentes customizados no ecossistema Microsoft 365 e interfaces modernas em React.js.",
       en: "Support in developing corporate solutions and custom components in the Microsoft 365 ecosystem and modern React.js interfaces.",
       es: "Apoyo en el desarrollo de soluciones corporativas y componentes personalizados en el ecosistema Microsoft 365 e interfaces modernas en React.js.",
       fr: "Soutien au développement de solutions d'entreprise et de composants personnalisés dans l'écosystème Microsoft 365, et d'interfaces modernes en React.js.",
+      zh: "协助开发 Microsoft 365 生态中的企业解决方案和定制组件，以及基于 React.js 的现代界面。",
     },
     highlights: {
       pt: [
@@ -314,6 +379,12 @@ export const EXPERIENCES: Experience[] = [
         "Configuration d'endpoints et maintenance préventive de services intégrés",
         "Étude et application de Clean Code, Clean Architecture et Refactoring",
       ],
+      zh: [
+        "使用 SPFx 和 React.js 创建响应式界面组件",
+        "通过 Microsoft Graph 和 SharePoint API 使用并集成 RESTful API",
+        "配置 endpoint，并对集成服务进行预防性维护",
+        "学习并应用 Clean Code、Clean Architecture 和 Refactoring",
+      ],
     },
     stack: [
       "React.js",
@@ -335,6 +406,7 @@ export const CAREER_INTERLUDES: CareerInterlude[] = [
       en: "Study and personal projects",
       es: "Estudio y proyectos personales",
       fr: "Études et projets personnels",
+      zh: "学习与个人项目",
     },
   },
 ]

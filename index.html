@@ -18,8 +18,8 @@
           var language = localStorage.getItem("portfolio:language")
           var path = location.pathname
           if (
-            /^(pt|es|fr)$/.test(language) &&
-            !/^\/(pt|es|fr)(\/|$)/.test(path)
+            /^(pt|es|fr|zh)$/.test(language) &&
+            !/^\/(pt|es|fr|zh)(\/|$)/.test(path)
           )
             return location.replace(
               "/" +

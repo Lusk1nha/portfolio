@@ -34,6 +34,18 @@
   --color-destructive: var(--destructive);
 }
 
+/* Chinese uses the fonts already on the device: a web font would weigh
+   megabytes. Latin text keeps JetBrains Mono. In order: Apple, Windows,
+   Android and Linux. Also covers Chinese labels inside other pages. */
+:lang(zh) {
+  --font-mono:
+    "JetBrains Mono Variable", "JetBrains Mono Fallback", "PingFang SC",
+    "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC",
+    sans-serif;
+  --font-sans: var(--font-mono);
+  font-family: var(--font-mono);
+}
+
 html {
   font-size: 100%;
   -webkit-font-smoothing: antialiased;
@@ -43,7 +55,7 @@ html {
 body {
   background-color: var(--bg);
   color: var(--fg);
-  font-family: "JetBrains Mono Variable", "JetBrains Mono Fallback", monospace;
+  font-family: var(--font-mono);
   transition:
     background-color 0.2s ease,
     color 0.2s ease;

@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react"
 import { useLocation } from "react-router-dom"
 import { CaretDownIcon } from "@phosphor-icons/react"
+import { Flag } from "@/presentation/components/ui/Flag/Flag"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import {
   HTML_LANG,
@@ -13,6 +14,7 @@ const LANG_OPTIONS: { code: Language; label: string; native: string }[] = [
   { code: "en", label: "English", native: "EN" },
   { code: "es", label: "Español", native: "ES" },
   { code: "fr", label: "Français", native: "FR" },
+  { code: "zh", label: "简体中文", native: "中文" },
 ]
 
 /** Read by the inline script in index.html, which sends returning visitors on. */
@@ -51,11 +53,13 @@ export function LanguageToggle() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        aria-label={`${language.toUpperCase()}, language: ${current.label}`}
+        aria-label={`${current.native}, language: ${current.label}`}
         aria-expanded={open}
         className="flex h-full min-w-11 items-center justify-center gap-1.5 px-3 text-[13px] font-medium text-(--muted) hover:text-(--fg)"
       >
-        {current.native}
+        {/* No room for it next to the logo on the narrowest phones */}
+        <Flag language={language} className="max-[359px]:hidden" />
+        <span lang={HTML_LANG[language]}>{current.native}</span>
         <CaretDownIcon
           size={10}
           className="transition-transform"
@@ -81,7 +85,10 @@ export function LanguageToggle() {
                   color: active ? "var(--accent)" : "var(--muted)",
                 }}
               >
-                <span className="font-medium">{lang.native}</span>
+                <span className="flex items-center gap-2.5 font-medium">
+                  <Flag language={lang.code} />
+                  {lang.native}
+                </span>
                 <span>{lang.label}</span>
               </a>
             )

@@ -22,7 +22,7 @@ export const fr: Translations = {
     cta_contact: "Me contacter",
     cta_cv: "Voir le CV",
     location: "São Paulo, SP",
-    languages: "PT Maternel · EN Intermédiaire",
+    languages: "PT Maternel · EN Intermédiaire (lu et écrit)",
   },
   about: {
     title: "À propos de moi",
@@ -183,7 +183,8 @@ export const fr: Translations = {
     languages: {
       title: "Langues",
       portuguese: "Portugais — Maternel",
-      english: "Anglais — Intermédiaire (lu, écrit et parlé)",
+      english:
+        "Anglais — Lecture et écriture intermédiaires, conversation en cours d'apprentissage",
     },
     experience: {
       title: "Expérience Professionnelle",

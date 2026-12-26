@@ -17,6 +17,8 @@ export interface Translations {
     badge: string
     greeting: string
     name: string
+    /** Transliteration, decorative only: the name itself is never translated. */
+    name_note?: string
     title: string
     subtitle: string
     description: string
@@ -272,7 +274,7 @@ export const pt: Translations = {
     cta_contact: "Entrar em contato",
     cta_cv: "Ver currículo",
     location: "São Paulo, SP",
-    languages: "PT Nativo · EN Intermediário",
+    languages: "PT Nativo · EN Intermediário (leitura e escrita)",
   },
   about: {
     title: "Sobre mim",
@@ -432,7 +434,8 @@ export const pt: Translations = {
     languages: {
       title: "Idiomas",
       portuguese: "Português — Nativo",
-      english: "Inglês — Intermediário (leitura, escrita e conversação)",
+      english:
+        "Inglês — Leitura e escrita intermediárias, conversação em desenvolvimento",
     },
     experience: {
       title: "Experiência Profissional",

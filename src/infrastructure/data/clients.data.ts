@@ -10,6 +10,7 @@ export const CLIENTS: Client[] = [
       en: "E-learning platform",
       es: "Plataforma de e-learning",
       fr: "Plateforme d'e-learning",
+      zh: "E-learning 平台",
     },
   },
   {
@@ -21,6 +22,7 @@ export const CLIENTS: Client[] = [
       en: "Support ticket management system",
       es: "Sistema de gestión de tickets de soporte",
       fr: "Système de gestion de tickets de support",
+      zh: "客服工单管理系统",
     },
   },
   {
@@ -32,6 +34,7 @@ export const CLIENTS: Client[] = [
       en: "Incident ticket system",
       es: "Sistema de tickets de incidentes",
       fr: "Système de tickets d'incidents",
+      zh: "事件工单系统",
     },
   },
   {
@@ -43,6 +46,7 @@ export const CLIENTS: Client[] = [
       en: "Checklist system",
       es: "Sistema de checklist",
       fr: "Système de checklist",
+      zh: "Checklist 系统",
     },
   },
   {
@@ -54,6 +58,7 @@ export const CLIENTS: Client[] = [
       en: "Request process for building medical systems (e.g. MRI machines)",
       es: "Proceso de solicitud para la construcción de sistemas médicos (p. ej., máquinas de resonancia magnética)",
       fr: "Processus de demande pour la construction de systèmes médicaux (p. ex. appareils d'IRM)",
+      zh: "医疗系统（如 MRI 设备）制造申请流程",
     },
   },
   {
@@ -65,6 +70,7 @@ export const CLIENTS: Client[] = [
       en: "CRM, Workflow and Inbox system",
       es: "Sistema de CRM, Workflow e Inbox",
       fr: "Système de CRM, Workflow et Inbox",
+      zh: "CRM、Workflow 与 Inbox 系统",
     },
   },
   {
@@ -76,6 +82,7 @@ export const CLIENTS: Client[] = [
       en: "Ticket system for bikes",
       es: "Sistema de tickets para bicicletas",
       fr: "Système de tickets pour vélos",
+      zh: "自行车工单系统",
     },
   },
   {
@@ -87,6 +94,7 @@ export const CLIENTS: Client[] = [
       en: "Landing page for broker promotion",
       es: "Landing page de promoción de corredores",
       fr: "Landing page de promotion de courtiers",
+      zh: "面向经纪人推广的落地页",
     },
   },
 ]

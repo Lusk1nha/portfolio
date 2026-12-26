@@ -17,6 +17,7 @@ describe("localized URLs", () => {
     expect(languageFromPath("/")).toBe("en")
     expect(languageFromPath("/es")).toBe("es")
     expect(languageFromPath("/pt/cv")).toBe("pt")
+    expect(languageFromPath("/zh/cv")).toBe("zh")
     expect(languageFromPath("/en/cv")).toBe("en")
     expect(languageFromPath("/ptx")).toBe("en")
   })

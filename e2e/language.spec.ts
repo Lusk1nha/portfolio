@@ -28,6 +28,7 @@ for (const { code, lang, contact } of [
   { code: "pt", lang: "pt-BR", contact: "Contato" },
   { code: "es", lang: "es", contact: "Contacto" },
   { code: "fr", lang: "fr", contact: "Contact" },
+  { code: "zh", lang: "zh-Hans", contact: "联系" },
 ]) {
   test(`/${code} pages are complete, indexable and fit a phone`, async ({
     page,
@@ -42,7 +43,7 @@ for (const { code, lang, contact } of [
       expect(html).toContain(
         `rel="canonical" href="https://lucaspedro.dev${url}"`
       )
-      expect(html.match(/rel="alternate"/g)).toHaveLength(5)
+      expect(html.match(/rel="alternate"/g)).toHaveLength(6)
 
       await page.goto(url)
       await expect(page.locator("html")).toHaveAttribute("lang", lang)
@@ -89,6 +90,28 @@ test("the switcher opens the same page and is remembered", async ({ page }) => {
   await expect(page).toHaveURL("/")
 })
 
+test("flags decorate the switcher and never name a language", async ({
+  page,
+}) => {
+  await page.goto("/zh")
+  const button = page.getByRole("button", {
+    name: "中文, language: 简体中文",
+  })
+  await expect(button.locator("[data-flag=zh]")).toBeVisible()
+  await button.click()
+
+  for (const [code, name] of [
+    ["pt", "PT Português"],
+    ["en", "EN English"],
+    ["es", "ES Español"],
+    ["fr", "FR Français"],
+    ["zh", "中文 简体中文"],
+  ]) {
+    const link = page.getByRole("link", { name, exact: true })
+    await expect(link.locator(`[data-flag=${code}][aria-hidden]`)).toBeVisible()
+  }
+})
+
 test("unknown pages answer 404 in the visitor's language", async ({ page }) => {
   const response = await page.goto("/pt/nope")
   expect(response?.status()).toBe(404)
@@ -97,6 +120,17 @@ test("unknown pages answer 404 in the visitor's language", async ({ page }) => {
   )
   await page.getByRole("link", { name: /voltar ao início/ }).click()
   await expect(page).toHaveURL("/pt")
+})
+
+test("Chinese pages keep the name and have their own 404", async ({ page }) => {
+  await page.goto("/zh")
+  await expect(page).toHaveTitle("Lucas Pedro da Hora — 高级全栈开发工程师")
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Lucas Pedro da Hora"
+  )
+  const response = await page.goto("/zh/nope")
+  expect(response?.status()).toBe(404)
+  await expect(page).toHaveTitle("页面未找到 · Lucas Pedro da Hora")
 })
 
 test("the terminal speaks the page's language", async ({ page }) => {
@@ -112,12 +146,10 @@ test("the terminal speaks the page's language", async ({ page }) => {
   await expect(page).toHaveURL("/pt/cv")
 })
 
-test("the sitemap lists every page in the four languages", async ({
-  request,
-}) => {
+test("the sitemap lists every page in every language", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text()
-  expect(xml.match(/<loc>/g)).toHaveLength(60)
-  expect(xml.match(/<xhtml:link/g)).toHaveLength(300)
+  expect(xml.match(/<loc>/g)).toHaveLength(75)
+  expect(xml.match(/<xhtml:link/g)).toHaveLength(450)
 })
 
 test("the email is never cut off on the contact page", async ({ page }) => {

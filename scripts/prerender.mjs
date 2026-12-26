@@ -49,7 +49,13 @@ const escape = (value) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
 
-const OG_LOCALE = { en: "en_US", pt: "pt_BR", es: "es_ES", fr: "fr_FR" }
+const OG_LOCALE = {
+  en: "en_US",
+  pt: "pt_BR",
+  es: "es_ES",
+  fr: "fr_FR",
+  zh: "zh_CN",
+}
 
 function seoTags(seo) {
   const meta = (attr, key, value) =>

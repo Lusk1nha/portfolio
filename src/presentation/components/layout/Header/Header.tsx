@@ -54,7 +54,7 @@ export function Header() {
           <Logo className="h-7 w-auto text-(--fg)" />
           <span>
             <span className="text-(--fg)">lucaspedro</span>
-            <span className="text-(--accent) max-[359px]:hidden">.dev</span>
+            <span className="text-(--accent) max-[389px]:hidden">.dev</span>
           </span>
         </Link>
 

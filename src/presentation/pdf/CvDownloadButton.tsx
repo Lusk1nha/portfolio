@@ -8,6 +8,7 @@ const FILENAME: Record<Language, string> = {
   en: "lucas-pedro-da-hora-resume.pdf",
   es: "lucas-pedro-da-hora-curriculum.pdf",
   fr: "lucas-pedro-da-hora-cv.pdf",
+  zh: "lucas-pedro-da-hora-resume-zh.pdf",
 }
 
 interface CvDownloadButtonProps {
