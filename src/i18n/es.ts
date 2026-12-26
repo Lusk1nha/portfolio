@@ -14,10 +14,10 @@ export const es: Translations = {
     badge: "● apasionado por la arquitectura y el código",
     greeting: "Hola, soy",
     name: "Lucas Pedro da Hora",
-    title: "Desarrollador Full Stack",
-    subtitle: "Especialista en React, Node.js y Rust",
+    title: "Desarrollador Full Stack Senior",
+    subtitle: "React · Next.js · TypeScript · Node.js · NestJS · PostgreSQL",
     description:
-      "Desarrollador con {years} años de experiencia construyendo sistemas web de alto rendimiento. Enfocado en arquitectura escalable, código limpio e integración de IA.",
+      "Diseño y entrego plataformas web de principio a fin, con {years} de experiencia, Clean Architecture y DDD como base y automatización con IA donde aporta valor.",
     cta_projects: "Ver proyectos",
     cta_contact: "Contactar",
     cta_cv: "Ver currículum",
@@ -147,7 +147,7 @@ export const es: Translations = {
     download_loading: "Generando PDF...",
     summary: {
       title: "Resumen Profesional",
-      text: "Desarrollador Full Stack con {years} años de experiencia construyendo sistemas web de alto rendimiento. Especialista en React, Node.js, Nest.js y Rust, con sólida experiencia en arquitectura de microservicios, DDD, Clean Architecture e integración de IA. Trabajé como Tech Lead, guiando equipos y definiendo estándares de gobernanza técnica.",
+      text: "Desarrollador Full Stack Senior con {years} de experiencia construyendo sistemas web de alto rendimiento. Especialista en React, Next.js, TypeScript, Node.js, NestJS y PostgreSQL, con sólida experiencia en arquitectura de microservicios, DDD, Clean Architecture e integración de IA. Trabajé como Tech Lead, guiando equipos y definiendo estándares de gobernanza técnica.",
     },
     education: {
       title: "Educación",

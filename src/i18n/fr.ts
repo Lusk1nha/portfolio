@@ -14,10 +14,10 @@ export const fr: Translations = {
     badge: "● passionné par l'architecture & le code",
     greeting: "Bonjour, je suis",
     name: "Lucas Pedro da Hora",
-    title: "Développeur Full Stack",
-    subtitle: "Spécialiste en React, Node.js & Rust",
+    title: "Développeur Full Stack Senior",
+    subtitle: "React · Next.js · TypeScript · Node.js · NestJS · PostgreSQL",
     description:
-      "Développeur avec {years} ans d'expérience dans la création de systèmes web haute performance. Axé sur une architecture évolutive, un code propre et l'intégration de l'IA.",
+      "Je conçois et livre des plateformes web de bout en bout, avec {years} d'expérience, Clean Architecture et DDD comme socle, et l'automatisation par IA là où elle apporte de la valeur.",
     cta_projects: "Voir les projets",
     cta_contact: "Me contacter",
     cta_cv: "Voir le CV",
@@ -147,7 +147,7 @@ export const fr: Translations = {
     download_loading: "Génération du PDF...",
     summary: {
       title: "Résumé Professionnel",
-      text: "Développeur Full Stack avec {years} ans d'expérience dans la création de systèmes web haute performance. Spécialiste en React, Node.js, Nest.js et Rust, avec une solide expertise en architecture de microservices, DDD, Clean Architecture et intégration de l'IA. A travaillé en tant que Tech Lead, guidant les équipes et définissant les normes de gouvernance technique.",
+      text: "Développeur Full Stack Senior avec {years} d'expérience dans la création de systèmes web haute performance. Spécialiste en React, Next.js, TypeScript, Node.js, NestJS et PostgreSQL, avec une solide expertise en architecture de microservices, DDD, Clean Architecture et intégration de l'IA. A travaillé en tant que Tech Lead, guidant les équipes et définissant les normes de gouvernance technique.",
     },
     education: {
       title: "Formation",

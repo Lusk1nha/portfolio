@@ -1,4 +1,9 @@
 import { useEffect } from "react"
+import {
+  SITE,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+} from "@/infrastructure/data/site.data"
 
 interface SeoOptions {
   title?: string
@@ -6,10 +11,6 @@ interface SeoOptions {
   path?: string
 }
 
-const BASE_TITLE = "Lucas Pedro da Hora"
-const BASE_DESCRIPTION =
-  "Full Stack Developer specializing in React, Node.js and Rust. 4+ years building high-performance web systems with a focus on scalable architecture, DDD and AI integration."
-const BASE_URL = "https://lucaspedro.dev"
 
 export interface ResolvedSeo {
   title: string
@@ -20,18 +21,18 @@ export interface ResolvedSeo {
 // Captured during render so build-time SSG can read the last page's SEO
 // values after prerenderToNodeStream resolves (effects never run in SSR).
 export let lastRenderedSeo: ResolvedSeo = {
-  title: `${BASE_TITLE} — Full Stack Developer`,
-  description: BASE_DESCRIPTION,
-  canonical: BASE_URL,
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  canonical: SITE.url,
 }
 
 export function useSeo({ title, description, path = "" }: SeoOptions = {}) {
   const resolved: ResolvedSeo = {
     title: title
-      ? `${title} · ${BASE_TITLE}`
-      : `${BASE_TITLE} — Full Stack Developer`,
-    description: description ?? BASE_DESCRIPTION,
-    canonical: `${BASE_URL}${path}`,
+      ? `${title} · ${SITE.name}`
+      : SITE_TITLE,
+    description: description ?? SITE_DESCRIPTION,
+    canonical: `${SITE.url}${path}`,
   }
 
   lastRenderedSeo = resolved
@@ -47,7 +48,7 @@ export function useSeo({ title, description, path = "" }: SeoOptions = {}) {
     setLink("canonical", resolved.canonical)
 
     return () => {
-      document.title = `${BASE_TITLE} — Full Stack Developer`
+      document.title = SITE_TITLE
     }
   }, [resolved.title, resolved.description, resolved.canonical])
 }

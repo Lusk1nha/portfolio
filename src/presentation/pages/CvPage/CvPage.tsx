@@ -223,7 +223,7 @@ export function CvPage() {
             className="mt-1 text-base font-medium"
             style={{ color: "var(--accent)" }}
           >
-            Full Stack Developer
+            {t.hero.title}
           </p>
 
           <div className="mt-4 flex flex-wrap gap-4 text-[11px] text-(--muted)">

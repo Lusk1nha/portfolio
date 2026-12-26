@@ -76,10 +76,10 @@ const COMMAND_REGISTRY: Record<
     push(
       { type: "blank", content: "" },
       { type: "accent", content: "  Lucas Pedro da Hora" },
-      { type: "output", content: "  Full Stack Developer" },
+      { type: "output", content: "  Senior Full Stack Developer" },
       { type: "output", content: `  ${years} of experience` },
       { type: "output", content: "  São Paulo, Brazil (UTC-3)" },
-      { type: "output", content: "  React · Node.js · Rust · TypeScript" },
+      { type: "output", content: "  React · Next.js · TypeScript · Node.js · NestJS" },
       { type: "blank", content: "" }
     )
   },

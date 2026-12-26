@@ -22,7 +22,7 @@ const LINES_PT: BootLine[] = [
   { text: "", type: "blank", delay: 180 },
   { text: "Verificando hardware...", type: "info", delay: 360 },
   {
-    text: "[  OK  ]  CPU: Motor Full Stack  ·  4+ anos de uptime",
+    text: "[  OK  ]  CPU: Motor Full Stack  ·  5+ anos de uptime",
     type: "ok",
     delay: 530,
   },
@@ -70,7 +70,7 @@ const LINES_EN: BootLine[] = [
   { text: "", type: "blank", delay: 180 },
   { text: "Checking hardware...", type: "info", delay: 360 },
   {
-    text: "[  OK  ]  CPU: Full Stack Engine  ·  4+ years uptime",
+    text: "[  OK  ]  CPU: Full Stack Engine  ·  5+ years uptime",
     type: "ok",
     delay: 530,
   },
@@ -166,7 +166,7 @@ const LINES_FR: BootLine[] = [
   { text: "", type: "blank", delay: 180 },
   { text: "Vérification du matériel...", type: "info", delay: 360 },
   {
-    text: "[  OK  ]  CPU: Moteur Full Stack  ·  4+ ans d'uptime",
+    text: "[  OK  ]  CPU: Moteur Full Stack  ·  5+ ans d'uptime",
     type: "ok",
     delay: 530,
   },

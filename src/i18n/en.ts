@@ -14,10 +14,10 @@ export const en: Translations = {
     badge: "● passionate about architecture & code",
     greeting: "Hey, I am",
     name: "Lucas Pedro da Hora",
-    title: "Full Stack Developer",
-    subtitle: "Specialist in React, Node.js & Rust",
+    title: "Senior Full Stack Developer",
+    subtitle: "React · Next.js · TypeScript · Node.js · NestJS · PostgreSQL",
     description:
-      "Developer with {years} of experience building high-performance web systems. Focused on scalable architecture, clean code, and AI integration.",
+      "I design and ship web platforms end to end, with {years} of experience, Clean Architecture and DDD at the core, and AI automation where it earns its place.",
     cta_projects: "View projects",
     cta_contact: "Get in touch",
     cta_cv: "View resume",
@@ -147,7 +147,7 @@ export const en: Translations = {
     download_loading: "Generating PDF...",
     summary: {
       title: "Professional Summary",
-      text: "Full Stack Developer with {years} of experience building high-performance web systems. Specialist in React, Node.js, Nest.js, and Rust, with solid expertise in microservices architecture, DDD, Clean Architecture, and AI integration. Worked as Tech Lead, guiding teams and defining technical governance standards.",
+      text: "Senior Full Stack Developer with {years} of experience building high-performance web systems. Specialist in React, Next.js, TypeScript, Node.js, NestJS, and PostgreSQL, with solid expertise in microservices architecture, DDD, Clean Architecture, and AI integration. Worked as Tech Lead, guiding teams and defining technical governance standards.",
     },
     education: {
       title: "Education",

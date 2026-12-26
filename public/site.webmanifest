@@ -1,7 +1,7 @@
 {
-  "name": "Lucas Pedro da Hora — Full Stack Developer",
+  "name": "Lucas Pedro da Hora — Senior Full Stack Developer",
   "short_name": "Lucas Pedro",
-  "description": "Portfolio de Lucas Pedro da Hora, Full Stack Developer especialista em React, Node.js e Rust.",
+  "description": "Portfolio of Lucas Pedro da Hora, Senior Full Stack Developer working with React, Next.js, TypeScript, Node.js, NestJS and PostgreSQL.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0d1117",

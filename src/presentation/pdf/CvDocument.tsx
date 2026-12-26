@@ -345,8 +345,8 @@ export function CvDocument({ language, t }: CvDocumentProps) {
     <Document
       title={`${t.cv.title} — Lucas Pedro da Hora`}
       author="Lucas Pedro da Hora"
-      subject="Full Stack Developer"
-      keywords="React, Node.js, Rust, TypeScript, Full Stack, Developer"
+      subject={t.hero.title}
+      keywords="Senior Full Stack Developer, React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL"
       creator="lucaspedro.dev"
     >
       <Page size="A4" style={s.page}>
@@ -354,7 +354,7 @@ export function CvDocument({ language, t }: CvDocumentProps) {
         <View style={s.header}>
           <View style={s.accentBar} />
           <Text style={s.name}>Lucas Pedro da Hora</Text>
-          <Text style={s.role}>Full Stack Developer</Text>
+          <Text style={s.role}>{t.hero.title}</Text>
 
           <View style={s.contactRow}>
             <View style={s.contactItem}>
@@ -475,7 +475,7 @@ export function CvDocument({ language, t }: CvDocumentProps) {
         {/* ── Footer ──────────────────────────────────────────── */}
         <View style={s.footer} fixed>
           <Text style={s.footerText}>
-            Lucas Pedro da Hora · Full Stack Developer
+            Lucas Pedro da Hora · {t.hero.title}
           </Text>
           <Link src="https://lucaspedro.dev" style={s.footerAccent}>
             lucaspedro.dev
