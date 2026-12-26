@@ -8,7 +8,8 @@ import {
 } from "@phosphor-icons/react"
 import { Link } from "react-router-dom"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
-import { Button, buttonClass } from "@/presentation/components/ui/Button/Button"
+import { Button } from "@/presentation/components/ui/Button/Button"
+import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { Card } from "@/presentation/components/ui/Card/Card"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 

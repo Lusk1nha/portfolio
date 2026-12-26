@@ -9,7 +9,7 @@ import {
 } from "@phosphor-icons/react"
 import { Link } from "react-router-dom"
 import { Badge } from "@/presentation/components/ui/Badge/Badge"
-import { buttonClass } from "@/presentation/components/ui/Button/Button"
+import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { Tag } from "@/presentation/components/ui/Tag/Tag"
 import { InteractiveTerminal } from "@/presentation/components/ui/InteractiveTerminal/InteractiveTerminal"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
@@ -115,11 +115,6 @@ export function Hero() {
                     draggable={false}
                   />
                 </picture>
-                <span
-                  className="absolute right-0.5 bottom-0.5 size-3.5 rounded-full border-2 border-(--bg)"
-                  style={{ background: "var(--success)" }}
-                  title="Online"
-                />
 
                 {showEgg && (
                   <div className="absolute -top-9 left-1/2 -translate-x-1/2 rounded-sm border border-(--accent)/40 bg-(--surface) px-2.5 py-1 text-[12px] whitespace-nowrap text-(--accent) shadow-lg">
@@ -197,7 +192,7 @@ export function Hero() {
             {/* Extra info: education, languages, interests */}
             <div className="space-y-2 border-t border-(--border) pt-3">
               <div className="flex items-center gap-1.5 text-[13px] text-(--muted)">
-                <GraduationCapIcon size={11} />
+                <GraduationCapIcon size={14} aria-hidden className="shrink-0" />
                 <span>
                   {t.cv.education.degree} · FAM · {t.cv.education.period}
                 </span>

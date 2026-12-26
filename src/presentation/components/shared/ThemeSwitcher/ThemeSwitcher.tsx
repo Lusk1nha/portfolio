@@ -59,6 +59,7 @@ export function ThemeSwitcher() {
     useTheme()
   const { t } = useLanguage()
   const [open, setOpen] = useState(false)
+  const [toast, setToast] = useState<string | null>(null)
   const ref = useRef<HTMLDivElement>(null)
 
   const darkThemes = themes.filter((t) => t.mode === "dark")
@@ -82,8 +83,6 @@ export function ThemeSwitcher() {
     return () => clearTimeout(id)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [theme, autoCycle])
-
-  const [toast, setToast] = useState<string | null>(null)
 
   const ModeIcon = themeData.mode === "dark" ? MoonIcon : SunIcon
 

@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom"
 import { useHydrated } from "@/presentation/hooks/useHydrated"
 import { useSeo } from "@/presentation/hooks/useSeo"
-import { buttonClass } from "@/presentation/components/ui/Button/Button"
+import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 
 export function NotFoundPage() {
   const location = useLocation()

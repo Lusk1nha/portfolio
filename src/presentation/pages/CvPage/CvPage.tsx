@@ -21,6 +21,8 @@ import {
 } from "@/infrastructure/data/experiences.data"
 import { STACK_ITEMS } from "@/infrastructure/data/stack.data"
 import { CvDownloadButton } from "@/presentation/pdf/CvDownloadButton"
+import type { Experience } from "@/domain/entities/Experience"
+import type { Language } from "@/domain/value-objects/Language"
 import type { StackGroup } from "@/domain/entities/StackItem"
 
 // ============================================================================
@@ -86,7 +88,15 @@ function CvSection({
   )
 }
 
-function ExperienceItem({ exp, language, presentLabel }: any) {
+function ExperienceItem({
+  exp,
+  language,
+  presentLabel,
+}: {
+  exp: Experience
+  language: Language
+  presentLabel: string
+}) {
   return (
     <div className="group print:break-inside-avoid">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-0.5">

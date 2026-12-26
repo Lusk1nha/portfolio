@@ -11,7 +11,7 @@ import { ArchitectureDiagram } from "@/presentation/components/ui/ArchitectureDi
 import { ProjectShot } from "@/presentation/components/ui/ProjectShot/ProjectShot"
 import { Badge } from "@/presentation/components/ui/Badge/Badge"
 import { Tag } from "@/presentation/components/ui/Tag/Tag"
-import { buttonClass } from "@/presentation/components/ui/Button/Button"
+import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { NotFoundPage } from "@/presentation/pages/NotFoundPage/NotFoundPage"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { PERSON_REF, useSeo } from "@/presentation/hooks/useSeo"
