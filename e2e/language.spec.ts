@@ -90,6 +90,28 @@ test("the switcher opens the same page and is remembered", async ({ page }) => {
   await expect(page).toHaveURL("/")
 })
 
+test("flags decorate the switcher and never name a language", async ({
+  page,
+}) => {
+  await page.goto("/zh")
+  const button = page.getByRole("button", {
+    name: "中文, language: 简体中文",
+  })
+  await expect(button.locator("[data-flag=zh]")).toBeVisible()
+  await button.click()
+
+  for (const [code, name] of [
+    ["pt", "PT Português"],
+    ["en", "EN English"],
+    ["es", "ES Español"],
+    ["fr", "FR Français"],
+    ["zh", "中文 简体中文"],
+  ]) {
+    const link = page.getByRole("link", { name, exact: true })
+    await expect(link.locator(`[data-flag=${code}][aria-hidden]`)).toBeVisible()
+  }
+})
+
 test("unknown pages answer 404 in the visitor's language", async ({ page }) => {
   const response = await page.goto("/pt/nope")
   expect(response?.status()).toBe(404)

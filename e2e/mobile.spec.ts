@@ -38,10 +38,17 @@ test("the menu opens, navigates and closes", async ({ page }) => {
   expect(await page.evaluate(() => window.scrollY)).toBe(0)
 })
 
-test("the top bar fits the smallest phones", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 640 })
-  await page.goto("/")
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth)
-  ).toBeLessThanOrEqual(320)
+test("the top bar fits every phone, with the widest label", async ({
+  page,
+}) => {
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 640 })
+    for (const path of ["/", "/zh"]) {
+      await page.goto(path)
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        `${path} at ${width}px`
+      ).toBeLessThanOrEqual(width)
+    }
+  }
 })
