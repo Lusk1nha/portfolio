@@ -17,6 +17,8 @@ export interface Translations {
     badge: string
     greeting: string
     name: string
+    /** Transliteration, decorative only: the name itself is never translated. */
+    name_note?: string
     title: string
     subtitle: string
     description: string

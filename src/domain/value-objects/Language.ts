@@ -1,4 +1,4 @@
-export type Language = "pt" | "en" | "es" | "fr"
+export type Language = "pt" | "en" | "es" | "fr" | "zh"
 
 export const LANGUAGES: Language[] = ["pt", "en", "es", "fr"]
 
@@ -10,6 +10,7 @@ export const HTML_LANG: Record<Language, string> = {
   en: "en",
   es: "es",
   fr: "fr",
+  zh: "zh-Hans",
 }
 
 /** Router basename of a language: "/" or "/pt". */

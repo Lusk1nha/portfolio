@@ -27,6 +27,7 @@ export const PROJECT_SHOTS: Record<string, readonly Shot[]> = {
         en: "Baixou's watchlist with eight demo products, their current price, 7-day change and goal status (interface in Portuguese)",
         es: "Lista de Baixou con ocho productos de demostración, precio actual, variación en 7 días y estado de la meta (interfaz en portugués)",
         fr: "Liste de Baixou avec huit produits de démonstration, prix actuel, variation sur 7 jours et état de l'objectif (interface en portugais)",
+        zh: "Baixou 的监控列表，包含八个演示商品及其当前价格、7 天变化和目标状态（界面为葡萄牙语）",
       },
     },
     {
@@ -39,6 +40,7 @@ export const PROJECT_SHOTS: Record<string, readonly Shot[]> = {
         en: "Baixou's alerts screen with demo data (interface in Portuguese)",
         es: "Pantalla de alertas de Baixou con datos de demostración (interfaz en portugués)",
         fr: "Écran d'alertes de Baixou avec des données de démonstration (interface en portugais)",
+        zh: "Baixou 的提醒页面，使用演示数据（界面为葡萄牙语）",
       },
     },
   ],

@@ -17,6 +17,7 @@ const YEARS_LABELS: Record<Language, (n: number) => string> = {
   en: (n) => `${n}+ years`,
   es: (n) => `${n}+ años`,
   fr: (n) => `${n}+ ans`,
+  zh: (n) => `${n}+ 年`,
 }
 
 export function getYearsLabel(lang: Language): string {

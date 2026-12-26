@@ -5,6 +5,7 @@ const LOCALES: Record<Language, string> = {
   en: "en-US",
   es: "es-ES",
   fr: "fr-FR",
+  zh: "zh-CN",
 }
 
 /** Formats a "YYYY-MM" date as a short month and year. */

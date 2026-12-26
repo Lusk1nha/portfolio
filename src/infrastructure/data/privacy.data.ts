@@ -185,4 +185,44 @@ export const PRIVACY: Record<Language, PrivacyText> = {
     ],
     links: "Politiques de confidentialité des services",
   },
+  zh: {
+    title: "隐私",
+    intro:
+      "这是一个个人作品集网站，没有账号，也没有广告。以下说明网站会记录访问中的哪些信息，以及原因。",
+    updated: "最后更新",
+    sections: [
+      {
+        title: "网站的使用情况",
+        items: [
+          "Microsoft Clarity 会记录点击、滚动、浏览的页面和会话回放，以及浏览器、设备和大致位置等技术数据。我用它来发现哪些地方令人困惑或出了问题。",
+          "Clarity 会存储 _clck（一年）和 _clsk（一天）这两个 cookie，用于在不同页面和多次访问之间识别同一浏览器。Microsoft 还会在 clarity.ms 上设置自己的标识符，例如 CLID 和 MUID，有效期可能略超过一年。这些数据由 Microsoft 处理。",
+          "你在联系表单中输入的内容在到达 Clarity 之前会被遮盖。",
+          "托管本站的 Vercel 会在不使用 cookie 的情况下统计页面浏览量和加载速度。",
+        ],
+      },
+      {
+        title: "当你发送留言时",
+        items: [
+          "你的姓名、邮箱和留言会通过 Resend 发送到我的收件箱，我只会用它们来回复你。",
+          "你的 IP 地址可能会被短时间保留，以限制重复提交。",
+        ],
+      },
+      {
+        title: "保存在你浏览器中的内容",
+        items: [
+          "你选择的主题和语言，这样网站会以你上次离开时的样子打开。",
+          "一个名为 booted 的会话 cookie，使开场动画只播放一次。",
+        ],
+      },
+      {
+        title: "你的选择",
+        items: [
+          "如果不想被记录，可以在浏览器或内容拦截器中屏蔽 clarity.ms。网站功能不受影响。",
+          "你可以随时在浏览器中清除 cookie 和已保存的偏好设置。",
+          "如果想了解我持有你的哪些信息，或希望将其删除，请写信给我。",
+        ],
+      },
+    ],
+    links: "相关服务的隐私政策",
+  },
 }

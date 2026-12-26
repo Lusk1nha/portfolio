@@ -135,6 +135,11 @@ export function Hero() {
               <h1 className="text-3xl leading-tight font-bold text-(--fg) sm:text-4xl">
                 {t.hero.name}
               </h1>
+              {t.hero.name_note && (
+                <p aria-hidden className="text-[13px] text-(--muted)">
+                  {t.hero.name_note}
+                </p>
+              )}
               <p
                 className="text-lg font-semibold"
                 style={{ color: "var(--accent)" }}

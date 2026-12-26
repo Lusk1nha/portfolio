@@ -5,6 +5,7 @@ import { pt } from "@/i18n/pt"
 import { en } from "@/i18n/en"
 import { es } from "@/i18n/es"
 import { fr } from "@/i18n/fr"
+import { zh } from "@/i18n/zh"
 import type { Translations } from "@/i18n/pt"
 
 interface LanguageContextValue {
@@ -14,7 +15,7 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
-const TRANSLATIONS: Record<Language, Translations> = { pt, en, es, fr }
+const TRANSLATIONS: Record<Language, Translations> = { pt, en, es, fr, zh }
 
 /** The URL decides the language, so it never changes within a page load. */
 export function LanguageProvider({

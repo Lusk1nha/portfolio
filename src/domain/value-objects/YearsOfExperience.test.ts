@@ -47,4 +47,9 @@ describe("getYearsLabel", () => {
     vi.setSystemTime(new Date("2024-09-01"))
     expect(getYearsLabel("fr")).toBe("3+ ans")
   })
+
+  it("formats label in Chinese", () => {
+    vi.setSystemTime(new Date("2024-09-01"))
+    expect(getYearsLabel("zh")).toBe("3+ 年")
+  })
 })
