@@ -20,7 +20,7 @@ export function ClientsPage() {
   useSeo({
     title: "Clients",
     description:
-      "Clientes e empresas com quem Lucas Pedro da Hora já trabalhou: Vedacit, NSK, Maxion Wheels, Ajinomoto, Siemens Healthineers, Hub Brasil, Nubank e C6 Bank.",
+      "Systems Lucas Pedro da Hora helped deliver for Vedacit, NSK, Maxion Wheels, Ajinomoto, Siemens Healthineers, HUB Brasil, Nubank and C6 Bank.",
     path: "/clients",
   })
 

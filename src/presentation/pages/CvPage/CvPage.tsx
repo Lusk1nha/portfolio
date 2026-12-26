@@ -30,7 +30,7 @@ const CvDownloadButton = lazy(() =>
 )
 
 // ============================================================================
-// 1. CONSTANTES E UTILITÁRIOS
+// 1. CONSTANTS AND HELPERS
 // ============================================================================
 
 const STACK_GROUP_ORDER: StackGroup[] = [
@@ -67,7 +67,7 @@ function useGroupedStack() {
 }
 
 // ============================================================================
-// 2. SUB-COMPONENTES
+// 2. SUB-COMPONENTS
 // ============================================================================
 
 function CvSection({
@@ -152,14 +152,14 @@ function ExperienceItem({ exp, language, presentLabel }: any) {
 }
 
 // ============================================================================
-// 3. COMPONENTE PRINCIPAL
+// 3. MAIN COMPONENT
 // ============================================================================
 
 export function CvPage() {
   useSeo({
     title: "Resume / CV",
     description:
-      "Currículo de Lucas Pedro da Hora — Full Stack Developer. Experiência profissional, formação, stack técnica e projetos. Disponível para download em PDF.",
+      "Resume of Lucas Pedro da Hora, Senior Full Stack Developer: professional experience, education and technical skills. Available as a PDF.",
     path: "/cv",
   })
 
@@ -179,7 +179,7 @@ export function CvPage() {
 
   return (
     <div className="min-h-screen px-4 py-12 sm:px-6">
-      {/* Botão de impressão */}
+      {/* Print button */}
       <div className="mx-auto mb-6 flex max-w-3xl items-center justify-between print:hidden">
         <p className="text-[11px] text-(--muted)">{t.cv.subtitle}</p>
         <div className="flex items-center gap-2">
@@ -205,7 +205,7 @@ export function CvPage() {
         </div>
       </div>
 
-      {/* Corpo do CV */}
+      {/* Resume body */}
       <motion.div
         ref={printRef}
         initial={{ opacity: 0, y: 16 }}
@@ -213,7 +213,7 @@ export function CvPage() {
         transition={{ duration: 0.4 }}
         className="mx-auto max-w-3xl rounded-sm border border-(--border) bg-(--surface) p-8 shadow-lg print:border-none print:p-0 print:shadow-none"
       >
-        {/* Cabeçalho */}
+        {/* Header */}
         <div className="mb-8 border-b border-(--border) pb-6 print:mb-6">
           <div
             className="mb-4 h-0.5 w-12"
@@ -258,14 +258,14 @@ export function CvPage() {
           </div>
         </div>
 
-        {/* Resumo */}
+        {/* Summary */}
         <CvSection icon={UserIcon} title={t.cv.summary.title}>
           <p className="text-sm leading-relaxed text-(--muted)">
             {t.cv.summary.text.replace("{years}", yearsLabel)}
           </p>
         </CvSection>
 
-        {/* Experiências */}
+        {/* Experience */}
         <CvSection icon={BriefcaseIcon} title={t.cv.experience.title}>
           <div className="space-y-6 print:space-y-4">
             {EXPERIENCES.map((exp) => (
@@ -294,7 +294,7 @@ export function CvPage() {
           </div>
         </CvSection>
 
-        {/* Educação */}
+        {/* Education */}
         <CvSection icon={GraduationCapIcon} title={t.cv.education.title}>
           <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-0.5 print:break-inside-avoid">
             <div>
@@ -334,7 +334,7 @@ export function CvPage() {
           </div>
         </CvSection>
 
-        {/* Idiomas */}
+        {/* Languages */}
         <CvSection icon={TranslateIcon} title={t.cv.languages.title}>
           <div className="space-y-1.5 print:break-inside-avoid">
             <p className="text-[12px] text-(--muted)">
@@ -353,7 +353,7 @@ export function CvPage() {
         </CvSection>
       </motion.div>
 
-      {/* Estilos de Impressão (Exatamente como os seus originais + garantias de cor) */}
+      {/* Print styles */}
       <style>{`
         @media print {
           body { 
@@ -361,12 +361,12 @@ export function CvPage() {
             color: #111 !important; 
           }
           
-          /* Esconde tudo o que tem a classe print:hidden E os componentes do layout global */
+          /* Hide print:hidden elements and the global layout */
           header, footer, .print\\:hidden { 
             display: none !important; 
           }
           
-          /* Força a impressora a imprimir a cor dos ícones e blocos de destaque */
+          /* Keep icon and accent colours when printing */
           * {
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;

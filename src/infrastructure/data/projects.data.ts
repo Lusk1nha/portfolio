@@ -21,7 +21,7 @@ export const LOCAL_PROJECTS: Project[] = [
   {
     id: "component-libraries",
     slug: "component-libraries",
-    name: "Component Libraries (NPM Privado)",
+    name: "Component Libraries (private npm)",
     description: {
       pt: "Bibliotecas de componentes reutilizáveis publicadas em registro privado NPM para otimização de fluxos internos em projetos corporativos.",
       en: "Reusable component libraries published to private NPM registry to optimize internal workflows in corporate projects.",
@@ -35,15 +35,15 @@ export const LOCAL_PROJECTS: Project[] = [
   {
     id: "workflow-platform",
     slug: "workflow-platform",
-    name: "Plataforma Workflow (HUB Brasil)",
+    name: "Workflow Platform (HUB Brasil)",
     description: {
-      pt: "Plataforma corporativa de automação de workflows com microsserviços, orquestração de IA e gestão de tickets. Arquitetura DDD com Nest.js e React.",
-      en: "Corporate workflow automation platform with microservices, AI orchestration, and ticket management. DDD architecture with Nest.js and React.",
+      pt: "Plataforma corporativa de automação de workflows com microsserviços, orquestração de IA e gestão de tickets. Arquitetura DDD com NestJS e React.",
+      en: "Corporate workflow automation platform with microservices, AI orchestration, and ticket management. DDD architecture with NestJS and React.",
     },
     source: "local",
     featured: true,
     stack: [
-      "Nest.js",
+      "NestJS",
       "React",
       "TypeScript",
       "PostgreSQL",
@@ -57,7 +57,7 @@ export const LOCAL_PROJECTS: Project[] = [
   {
     id: "ai-chatbot-platform",
     slug: "ai-chatbot-platform",
-    name: "Plataforma de Chatbots com IA",
+    name: "AI Chatbot Platform",
     description: {
       pt: "Sistema de chatbots com Azure OpenAI integrado ao SharePoint. Automação de respostas e busca avançada com MongoDB Atlas Search.",
       en: "Chatbot system with Azure OpenAI integrated with SharePoint. Response automation and advanced search with MongoDB Atlas Search.",
@@ -102,7 +102,7 @@ export const LOCAL_PROJECTS: Project[] = [
     stack: [
       "React",
       "TypeScript",
-      "Nest.js",
+      "NestJS",
       "Rust",
       "PostgreSQL",
       "Tailwind CSS",

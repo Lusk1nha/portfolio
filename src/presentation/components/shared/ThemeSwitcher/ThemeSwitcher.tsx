@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react"
 import { createPortal } from "react-dom"
 import { SunIcon, MoonIcon, ShuffleIcon } from "@phosphor-icons/react"
+import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { useTheme } from "@/presentation/contexts/ThemeContext"
 import { motion, AnimatePresence } from "framer-motion"
 import type { Theme } from "@/domain/entities/Theme"
@@ -55,6 +56,7 @@ function ThemeSwatch({
 
 export function ThemeSwitcher() {
   const { theme, themeData, themes, setTheme, autoCycle, toggleAutoCycle } = useTheme()
+  const { t } = useLanguage()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -134,7 +136,7 @@ export function ThemeSwitcher() {
                 className="size-2.5 shrink-0 animate-pulse rounded-full"
                 style={{ background: "var(--accent)" }}
               />
-              <span className="text-(--muted)">Tema:</span>
+              <span className="text-(--muted)">{t.theme.label}:</span>
               <span className="font-semibold text-(--accent)">{toast}</span>
             </motion.div>
           )}

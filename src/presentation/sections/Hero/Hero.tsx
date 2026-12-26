@@ -223,7 +223,7 @@ export function Hero() {
               <div className="flex items-center gap-1.5 text-[11px] text-(--muted)">
                 <GraduationCapIcon size={11} />
                 <span>
-                  ADS · FAM – Centro Universitário das Américas · 2021–2023
+                  {t.cv.education.degree} · FAM · {t.cv.education.period}
                 </span>
               </div>
               <div className="flex items-center gap-1.5 text-[11px] text-(--muted)">

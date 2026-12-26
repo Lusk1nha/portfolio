@@ -5,7 +5,7 @@ export function StackPage() {
   useSeo({
     title: "Stack",
     description:
-      "Stack técnica de Lucas Pedro da Hora: React, Next.js, TypeScript, Node.js, NestJS, Rust, FastAPI, PostgreSQL, Docker, GCP, RabbitMQ e integração com IA (GPT-4, Azure OpenAI).",
+      "The stack Lucas Pedro da Hora works with: React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, FastAPI, Rust, Docker, GCP, RabbitMQ and AI integrations.",
     path: "/stack",
   })
 

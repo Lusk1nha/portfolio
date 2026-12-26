@@ -11,7 +11,7 @@ export const STACK_ITEMS: StackItem[] = [
   { id: "framer", name: "Framer Motion", group: "frontend", featured: false },
 
   // Backend
-  { id: "nestjs", name: "Nest.js", group: "backend", featured: true, level: 90 },
+  { id: "nestjs", name: "NestJS", group: "backend", featured: true, level: 90 },
   { id: "fastify", name: "Fastify", group: "backend", featured: false },
   { id: "nodejs", name: "Node.js", group: "backend", featured: true, level: 90 },
   { id: "rust", name: "Rust", group: "backend", featured: true, level: 60 },
@@ -40,11 +40,11 @@ export const STACK_ITEMS: StackItem[] = [
     featured: false,
   },
 
-  // Arquitetura
+  // Architecture
   { id: "ddd", name: "DDD", group: "architecture", featured: true },
   {
     id: "microservices",
-    name: "Microsserviços",
+    name: "Microservices",
     group: "architecture",
     featured: true,
   },

@@ -37,7 +37,7 @@ export function ProjectsPage() {
   useSeo({
     title: "Projects",
     description:
-      "Projetos open source e trabalhos de Lucas Pedro da Hora — aplicações web com React, Node.js, Rust e TypeScript. Veja repositórios no GitHub com stars, forks e demos ao vivo.",
+      "Projects by Lucas Pedro da Hora: the problem, what was built, the stack and the result, from the Workflow platform to open source tools in React, Rust and Tauri.",
     path: "/projects",
   })
 

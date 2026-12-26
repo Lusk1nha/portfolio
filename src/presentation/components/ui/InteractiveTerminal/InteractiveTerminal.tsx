@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { getYearsLabel } from "@/domain/value-objects/YearsOfExperience"
 
 // ============================================================================
-// 1. TIPOS E UTILITÁRIOS (Domain)
+// 1. TYPES AND HELPERS
 // ============================================================================
 
 export type LineType = "command" | "output" | "accent" | "error" | "blank"
@@ -15,7 +15,7 @@ export interface TermLine {
   content: string
 }
 
-// Usar crypto.randomUUID() previne bugs de id em re-renders ou StrictMode
+// crypto.randomUUID() avoids id clashes across re-renders and StrictMode
 const uid = () => crypto.randomUUID()
 
 const INITIAL_LINES: TermLine[] = [
@@ -29,10 +29,10 @@ const INITIAL_LINES: TermLine[] = [
 ]
 
 // ============================================================================
-// 2. PADRÃO STRATEGY: LÓGICA DE COMANDOS (Open/Closed Principle)
+// 2. STRATEGY PATTERN: COMMAND LOGIC (Open/Closed Principle)
 // ============================================================================
 
-// Contexto injetado nos comandos para que eles possam interagir com o sistema
+// Context injected into each command so it can act on the terminal
 interface CommandContext {
   push: (...lines: Omit<TermLine, "id">[]) => void
   clear: () => void
@@ -40,7 +40,7 @@ interface CommandContext {
   years: string
 }
 
-// Helper para evitar repetição de código na navegação (DRY)
+// Shared navigation helper
 const navigateTo = (
   ctx: CommandContext,
   path: string,
@@ -50,7 +50,7 @@ const navigateTo = (
   setTimeout(() => ctx.navigate(path), 600)
 }
 
-// Dicionário de comandos. Adicionar um novo comando é tão simples quanto adicionar uma nova chave aqui.
+// Command registry. Add a key here to add a command.
 const COMMAND_REGISTRY: Record<
   string,
   (ctx: CommandContext, args?: string[]) => void
@@ -92,7 +92,7 @@ const COMMAND_REGISTRY: Record<
       },
       {
         type: "output",
-        content: "  backend     Nest.js · Node.js · FastAPI · Rust",
+        content: "  backend     NestJS · Node.js · FastAPI · Rust",
       },
       {
         type: "output",
@@ -212,7 +212,7 @@ const COMMAND_REGISTRY: Record<
     )
   },
 
-  // Navegações
+  // Navigation
   projects: (ctx) => navigateTo(ctx, "/projects"),
   experience: (ctx) => navigateTo(ctx, "/experience"),
   stack: (ctx) => navigateTo(ctx, "/stack"),
@@ -220,7 +220,7 @@ const COMMAND_REGISTRY: Record<
   home: (ctx) => navigateTo(ctx, "/", "home"),
 }
 
-// Aliases para comandos existentes
+// Aliases for existing commands
 const ALIASES: Record<string, string> = {
   "?": "help",
   "ls -la": "ls",
@@ -243,7 +243,7 @@ const ALIASES: Record<string, string> = {
 const ALL_COMMANDS = Object.keys(COMMAND_REGISTRY)
 
 // ============================================================================
-// 3. HOOK CUSTOMIZADO (Single Responsibility Principle)
+// 3. CUSTOM HOOK (Single Responsibility Principle)
 // ============================================================================
 
 function useTerminal() {
@@ -274,7 +274,7 @@ function useTerminal() {
       setCmdHistory((h) => [raw, ...h])
       setHistoryIdx(-1)
 
-      // Resolve aliases (ex: "?" vira "help")
+      // Resolve aliases (e.g. "?" becomes "help")
       const resolvedCmd = ALIASES[cmd] || cmd
       const action = COMMAND_REGISTRY[resolvedCmd]
 
@@ -348,7 +348,7 @@ function useTerminal() {
 }
 
 // ============================================================================
-// 4. COMPONENTE VISUAL (Focado apenas em renderizar UI)
+// 4. VIEW (rendering only)
 // ============================================================================
 
 const LINE_STYLES: Record<LineType, string> = {
