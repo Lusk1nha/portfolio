@@ -10,5 +10,5 @@ export function ContactPage() {
     image: "contact",
   })
 
-  return <ContactSection />
+  return <ContactSection titleAs="h1" />
 }

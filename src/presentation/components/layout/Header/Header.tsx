@@ -46,7 +46,7 @@ export function Header() {
         </NavLink>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV_ROUTES.map(({ key, path }) => (
             <NavLink
               key={key}
@@ -81,6 +81,7 @@ export function Header() {
       {/* Mobile nav: animates its grid row, `inert` keeps it out of tab order */}
       <nav
         id="mobile-nav"
+        aria-label="Main"
         inert={!mobileOpen}
         className={`grid lg:hidden ${mobileOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"} drawer`}
       >

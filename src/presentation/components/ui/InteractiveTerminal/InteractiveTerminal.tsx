@@ -375,7 +375,7 @@ export function InteractiveTerminal() {
 
   return (
     <div
-      className="flex h-95 cursor-text flex-col overflow-hidden rounded-sm border border-(--border) bg-(--surface) font-mono text-[12px]"
+      className="flex h-95 cursor-text flex-col overflow-hidden rounded-sm border border-(--border) bg-(--surface) font-mono text-[13px]"
       onClick={() => inputRef.current?.focus()}
     >
       {/* Header / Chrome */}
@@ -383,7 +383,7 @@ export function InteractiveTerminal() {
         <span className="size-2.5 rounded-full bg-red-500/70" />
         <span className="size-2.5 rounded-full bg-yellow-500/70" />
         <span className="size-2.5 rounded-full bg-green-500/70" />
-        <span className="ml-2 text-[10px] text-(--muted)">
+        <span className="ml-2 text-[12px] text-(--muted)">
           lucas@portfolio:~
         </span>
       </div>
@@ -392,6 +392,9 @@ export function InteractiveTerminal() {
       <div
         ref={outputRef}
         data-testid="terminal-output"
+        role="log"
+        aria-label="Terminal output"
+        tabIndex={0}
         className="flex-1 space-y-0.5 overflow-y-auto p-3"
       >
         {lines.map((line) => (
@@ -413,7 +416,8 @@ export function InteractiveTerminal() {
             setTabState(null)
           }}
           onKeyDown={handleKeyDown}
-          className="flex-1 bg-transparent text-(--fg) caret-(--accent) outline-none placeholder:text-(--muted)/40"
+          className="min-w-0 flex-1 bg-transparent text-[16px] text-(--fg) caret-(--accent) placeholder:text-(--muted) sm:text-[13px]"
+          aria-label="Terminal command"
           placeholder="type a command..."
           autoComplete="off"
           spellCheck={false}

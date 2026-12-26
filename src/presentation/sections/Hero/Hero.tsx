@@ -9,7 +9,7 @@ import {
 } from "@phosphor-icons/react"
 import { Link } from "react-router-dom"
 import { Badge } from "@/presentation/components/ui/Badge/Badge"
-import { Button } from "@/presentation/components/ui/Button/Button"
+import { buttonClass } from "@/presentation/components/ui/Button/Button"
 import { Tag } from "@/presentation/components/ui/Tag/Tag"
 import { InteractiveTerminal } from "@/presentation/components/ui/InteractiveTerminal/InteractiveTerminal"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
@@ -122,7 +122,7 @@ export function Hero() {
                 />
 
                 {showEgg && (
-                  <div className="absolute -top-9 left-1/2 -translate-x-1/2 rounded-sm border border-(--accent)/40 bg-(--surface) px-2.5 py-1 text-[10px] whitespace-nowrap text-(--accent) shadow-lg">
+                  <div className="absolute -top-9 left-1/2 -translate-x-1/2 rounded-sm border border-(--accent)/40 bg-(--surface) px-2.5 py-1 text-[12px] whitespace-nowrap text-(--accent) shadow-lg">
                     try 'secret' in the terminal
                   </div>
                 )}
@@ -153,26 +153,29 @@ export function Hero() {
               {t.hero.description.replace("{years}", yearsLabel)}
             </p>
 
-            <div className="flex items-center gap-1.5 text-[11px] text-(--muted)">
+            <div className="flex items-center gap-1.5 text-[13px] text-(--muted)">
               <MapPinIcon size={12} />
               {t.hero.location}
             </div>
 
             <div className="flex flex-wrap gap-2.5">
-              <Link to="/projects">
-                <Button variant="default" size="md">
-                  {t.hero.cta_projects}
-                </Button>
+              <Link
+                to="/projects"
+                className={buttonClass({ variant: "default", size: "md" })}
+              >
+                {t.hero.cta_projects}
               </Link>
-              <Link to="/contact">
-                <Button variant="outline" size="md">
-                  {t.hero.cta_contact}
-                </Button>
+              <Link
+                to="/contact"
+                className={buttonClass({ variant: "outline", size: "md" })}
+              >
+                {t.hero.cta_contact}
               </Link>
-              <Link to="/cv">
-                <Button variant="ghost" size="md">
-                  {t.hero.cta_cv}
-                </Button>
+              <Link
+                to="/cv"
+                className={buttonClass({ variant: "ghost", size: "md" })}
+              >
+                {t.hero.cta_cv}
               </Link>
             </div>
 
@@ -193,18 +196,18 @@ export function Hero() {
 
             {/* Extra info: education, languages, interests */}
             <div className="space-y-2 border-t border-(--border) pt-3">
-              <div className="flex items-center gap-1.5 text-[11px] text-(--muted)">
+              <div className="flex items-center gap-1.5 text-[13px] text-(--muted)">
                 <GraduationCapIcon size={11} />
                 <span>
                   {t.cv.education.degree} · FAM · {t.cv.education.period}
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 text-[11px] text-(--muted)">
+              <div className="flex items-center gap-1.5 text-[13px] text-(--muted)">
                 <TranslateIcon size={11} />
                 <span>{t.hero.languages}</span>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[10px] text-(--muted)">
+                <span className="text-[12px] text-(--muted)">
                   {t.about.beyond.title}:
                 </span>
                 {interests.map((item) => (

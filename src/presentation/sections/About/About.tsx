@@ -22,9 +22,13 @@ export function About() {
   ]
 
   return (
-    <section className="px-4 py-16 sm:px-6">
+    <section aria-labelledby="about-title" className="px-4 py-16 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <SectionTitle title={t.about.title} subtitle={t.about.subtitle} />
+        <SectionTitle
+          id="about-title"
+          title={t.about.title}
+          subtitle={t.about.subtitle}
+        />
 
         <dl className="reveal mb-6 grid divide-y divide-(--border) rounded-sm border border-(--border) bg-(--surface) sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {outcomes.map(({ value, label }) => (

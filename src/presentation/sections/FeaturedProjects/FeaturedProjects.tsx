@@ -11,7 +11,7 @@ import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionT
 import { Card } from "@/presentation/components/ui/Card/Card"
 import { Tag } from "@/presentation/components/ui/Tag/Tag"
 import { Badge } from "@/presentation/components/ui/Badge/Badge"
-import { Button } from "@/presentation/components/ui/Button/Button"
+import { buttonClass } from "@/presentation/components/ui/Button/Button"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { localText } from "@/domain/value-objects/LocalText"
 import { LOCAL_PROJECTS } from "@/infrastructure/data/projects.data"
@@ -44,7 +44,7 @@ export function FeaturedProjects() {
           />
           <Link
             to="/projects"
-            className="mb-10 hidden items-center gap-1 text-[11px] text-(--muted) transition-colors hover:text-(--accent) sm:flex"
+            className="mb-10 hidden items-center gap-1 text-[13px] text-(--muted) transition-colors hover:text-(--accent) sm:flex"
           >
             {t.projects.view_all}
             <ArrowRightIcon size={11} />
@@ -56,17 +56,17 @@ export function FeaturedProjects() {
             <div key={project.id}>
               <Card hover className="flex h-full flex-col p-5">
                 <div className="mb-3 flex items-start justify-between gap-2">
-                  <h3 className="text-[13px] leading-snug font-semibold text-(--fg)">
+                  <h3 className="text-[15px] leading-snug font-semibold text-(--fg)">
                     {project.name}
                   </h3>
                   <div className="flex shrink-0 items-center gap-1">
-                    <Badge variant="muted" className="text-[10px]">
+                    <Badge variant="muted" className="text-[12px]">
                       {t.projects.status[project.status]}
                     </Badge>
                   </div>
                 </div>
 
-                <p className="mb-4 flex-1 text-[11px] leading-relaxed text-(--muted)">
+                <p className="mb-4 flex-1 text-[13px] leading-relaxed text-(--muted)">
                   {localText(project.description, language)}
                 </p>
 
@@ -81,7 +81,7 @@ export function FeaturedProjects() {
                 <div className="flex items-center justify-between border-t border-(--border) pt-3">
                   {project.stars !== undefined ||
                   project.forks !== undefined ? (
-                    <div className="flex items-center gap-3 text-[10px] text-(--muted)">
+                    <div className="flex items-center gap-3 text-[12px] text-(--muted)">
                       {project.stars !== undefined && (
                         <span className="flex items-center gap-1">
                           <StarIcon size={10} />
@@ -96,7 +96,7 @@ export function FeaturedProjects() {
                       )}
                     </div>
                   ) : (
-                    <span className="text-[10px] text-(--muted)">
+                    <span className="text-[12px] text-(--muted)">
                       {t.projects.source[project.source]}
                     </span>
                   )}
@@ -132,11 +132,12 @@ export function FeaturedProjects() {
         </div>
 
         <div className="mt-6 flex justify-center sm:hidden">
-          <Link to="/projects">
-            <Button variant="ghost" size="sm">
-              {t.projects.view_all}
-              <ArrowRightIcon size={12} />
-            </Button>
+          <Link
+            to="/projects"
+            className={buttonClass({ variant: "ghost", size: "sm" })}
+          >
+            {t.projects.view_all}
+            <ArrowRightIcon size={12} />
           </Link>
         </div>
       </div>

@@ -93,13 +93,13 @@ function ErrorFallback({
             <span className="size-2.5 rounded-full bg-red-500/70" />
             <span className="size-2.5 rounded-full bg-yellow-500/70" />
             <span className="size-2.5 rounded-full bg-green-500/70" />
-            <span className="ml-2 text-[10px] text-(--muted)">
+            <span className="ml-2 text-[12px] text-(--muted)">
               bash — KERNEL PANIC
             </span>
           </div>
 
           {/* Output */}
-          <div className="space-y-1 p-5 text-[12px]">
+          <div className="space-y-1 p-5 text-[13px]">
             <p style={{ color: "var(--destructive)" }}>
               [CRITICAL] Unhandled exception in lucas-portfolio.service
             </p>
@@ -154,13 +154,13 @@ function ErrorFallback({
           <div className="flex flex-wrap gap-2 border-t border-(--border) px-5 py-4">
             <button
               onClick={onRetry}
-              className="rounded-sm border border-(--accent)/40 bg-(--accent)/10 px-4 py-1.5 text-[12px] text-(--accent) transition-colors hover:bg-(--accent)/20"
+              className="rounded-sm border border-(--accent)/40 bg-(--accent)/10 px-4 py-1.5 text-[13px] text-(--accent) transition-colors hover:bg-(--accent)/20"
             >
               ↺ retry
             </button>
             <button
               onClick={onReset}
-              className="rounded-sm border border-(--border) px-4 py-1.5 text-[12px] text-(--muted) transition-colors hover:border-(--accent)/40 hover:text-(--accent)"
+              className="rounded-sm border border-(--border) px-4 py-1.5 text-[13px] text-(--muted) transition-colors hover:border-(--accent)/40 hover:text-(--accent)"
             >
               ← back to home
             </button>

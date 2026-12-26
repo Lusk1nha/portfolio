@@ -62,7 +62,7 @@ function GanttTooltip({
   if (!active || !payload?.length) return null
   const row = payload[0].payload
   return (
-    <div className="rounded-sm border border-(--border) bg-(--surface) px-3 py-2 font-mono text-[11px] shadow-lg">
+    <div className="rounded-sm border border-(--border) bg-(--surface) px-3 py-2 font-mono text-[13px] shadow-lg">
       <div className="text-(--fg)">{row.label}</div>
       <div className="text-(--muted)">
         {formatMonth(monthIndex(row.startDate), language)} —{" "}

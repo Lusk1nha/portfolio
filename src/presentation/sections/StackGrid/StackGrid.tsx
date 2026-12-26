@@ -19,6 +19,7 @@ const getStackGroups = new GetStackGroups(repository)
 
 export function StackGrid({ compact = false }: { compact?: boolean }) {
   const { t } = useLanguage()
+  const Heading = compact ? "h3" : "h2"
   const groups = getStackGroups.execute()
   const displayed = compact
     ? groups.filter((g) =>
@@ -44,9 +45,14 @@ export function StackGrid({ compact = false }: { compact?: boolean }) {
     })
     .filter((entry) => entry !== null)
   return (
-    <section className="px-4 py-16 sm:px-6">
+    <section aria-labelledby="stack-title" className="px-4 py-16 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <SectionTitle title={t.stack.title} subtitle={t.stack.subtitle} />
+        <SectionTitle
+          id="stack-title"
+          as={compact ? "h2" : "h1"}
+          title={t.stack.title}
+          subtitle={t.stack.subtitle}
+        />
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {displayed.map(({ group, items }) => (
@@ -56,9 +62,9 @@ export function StackGrid({ compact = false }: { compact?: boolean }) {
             >
               <div className="h-0.5" style={{ background: "var(--accent)" }} />
               <div className="p-4">
-                <h3 className="mb-3 text-[11px] font-semibold tracking-widest text-(--muted) uppercase">
+                <Heading className="mb-3 text-[13px] font-semibold tracking-widest text-(--muted) uppercase">
                   {t.stack.groups[group as StackGroup]}
-                </h3>
+                </Heading>
                 <div className="flex flex-wrap gap-1.5">
                   {items.map((item) => (
                     <Tag
@@ -81,7 +87,7 @@ export function StackGrid({ compact = false }: { compact?: boolean }) {
                 <span className="size-2.5 rounded-full bg-[#ff5f57]" />
                 <span className="size-2.5 rounded-full bg-[#febc2e]" />
                 <span className="size-2.5 rounded-full bg-[#28c840]" />
-                <span className="ml-3 text-[11px] text-(--muted)">
+                <span className="ml-3 text-[13px] text-(--muted)">
                   {t.stack.proficiency}
                 </span>
               </div>
@@ -98,7 +104,7 @@ export function StackGrid({ compact = false }: { compact?: boolean }) {
                   <span className="size-2.5 rounded-full bg-[#ff5f57]" />
                   <span className="size-2.5 rounded-full bg-[#febc2e]" />
                   <span className="size-2.5 rounded-full bg-[#28c840]" />
-                  <span className="ml-3 text-[11px] text-(--muted)">
+                  <span className="ml-3 text-[13px] text-(--muted)">
                     {t.stack.radar}
                   </span>
                 </div>

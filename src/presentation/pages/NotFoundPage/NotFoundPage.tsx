@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom"
 import { useHydrated } from "@/presentation/hooks/useHydrated"
 import { useSeo } from "@/presentation/hooks/useSeo"
-import { Button } from "@/presentation/components/ui/Button/Button"
+import { buttonClass } from "@/presentation/components/ui/Button/Button"
 
 export function NotFoundPage() {
   const location = useLocation()
@@ -19,17 +19,17 @@ export function NotFoundPage() {
             <span className="size-2.5 rounded-full bg-red-500/70" />
             <span className="size-2.5 rounded-full bg-yellow-500/70" />
             <span className="size-2.5 rounded-full bg-green-500/70" />
-            <span className="ml-2 text-[10px] text-(--muted)">bash — 404</span>
+            <span className="ml-2 text-[12px] text-(--muted)">bash — 404</span>
           </div>
 
           {/* Terminal output */}
-          <div className="space-y-1.5 text-[12px]">
+          <div className="space-y-1.5 text-[13px]">
             <p className="text-(--muted)">
               <span style={{ color: "var(--accent)" }}>$</span> cd {pathname}
             </p>
-            <p style={{ color: "var(--destructive)" }}>
+            <h1 className="text-(--destructive)">
               bash: cd: {pathname}: No such file or directory
-            </p>
+            </h1>
             <p className="text-(--muted)">
               <span style={{ color: "var(--accent)" }}>$</span> ls ~/pages
             </p>
@@ -47,15 +47,17 @@ export function NotFoundPage() {
 
           {/* Actions */}
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/">
-              <Button variant="default" size="md">
-                ← back to home
-              </Button>
+            <Link
+              to="/"
+              className={buttonClass({ variant: "default", size: "md" })}
+            >
+              ← back to home
             </Link>
-            <Link to="/projects">
-              <Button variant="outline" size="md">
-                ls ~/projects
-              </Button>
+            <Link
+              to="/projects"
+              className={buttonClass({ variant: "outline", size: "md" })}
+            >
+              ls ~/projects
             </Link>
           </div>
         </div>

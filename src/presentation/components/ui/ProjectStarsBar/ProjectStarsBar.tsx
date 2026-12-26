@@ -21,7 +21,7 @@ function StarsTooltip({
   if (!active || !payload?.length) return null
   const { name, stars, forks } = payload[0].payload
   return (
-    <div className="rounded-sm border border-(--border) bg-(--surface) px-2.5 py-1.5 font-mono text-[11px] shadow-lg">
+    <div className="rounded-sm border border-(--border) bg-(--surface) px-2.5 py-1.5 font-mono text-[13px] shadow-lg">
       <div className="text-(--fg)">{name}</div>
       <div className="text-(--muted)">
         ★ {stars} · ⑂ {forks}

@@ -18,6 +18,7 @@ function ThemeSwatch({
     <button
       onClick={onClick}
       title={theme.label}
+      aria-pressed={active}
       className={`group relative flex flex-col gap-1.5 rounded-sm border p-2.5 text-left transition-all ${
         active
           ? "border-(--accent) bg-(--accent)/8"
@@ -35,7 +36,7 @@ function ThemeSwatch({
 
       {/* Label */}
       <span
-        className={`truncate text-[10px] leading-none font-medium ${
+        className={`truncate text-[12px] leading-none font-medium ${
           active ? "text-(--accent)" : "text-(--muted) group-hover:text-(--fg)"
         }`}
       >
@@ -91,8 +92,9 @@ export function ThemeSwitcher() {
       <div className="flex items-center gap-1.5">
         <button
           onClick={() => setOpen((o) => !o)}
-          className="flex h-8 items-center gap-1.5 rounded-sm border border-(--border) bg-(--surface) px-2.5 text-[11px] text-(--muted) transition-all hover:border-(--accent)/50 hover:text-(--fg)"
-          aria-label="Switch theme"
+          className="flex h-9 items-center gap-1.5 rounded-sm border border-(--border) bg-(--surface) px-2.5 text-[13px] text-(--muted) transition-all hover:border-(--accent)/50 hover:text-(--fg)"
+          aria-label={`${t.theme.toggle}: ${themeData.label}`}
+          aria-expanded={open}
         >
           {/* Current accent dot */}
           <span
@@ -108,8 +110,9 @@ export function ThemeSwitcher() {
           title={
             autoCycle ? "Stop random theme cycling" : "Cycle themes randomly"
           }
+          aria-label="Cycle themes randomly"
           aria-pressed={autoCycle}
-          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border transition-all ${
+          className={`flex size-9 shrink-0 items-center justify-center rounded-sm border transition-all ${
             autoCycle
               ? "border-(--accent) bg-(--accent)/10 text-(--accent)"
               : "border-(--border) bg-(--surface) text-(--muted) hover:border-(--accent)/50 hover:text-(--fg)"
@@ -144,7 +147,7 @@ export function ThemeSwitcher() {
         <div className="rise fixed inset-x-4 top-16 z-50 max-h-[75dvh] overflow-y-auto rounded-sm border border-(--border) bg-(--surface-2) p-3 shadow-2xl sm:absolute sm:inset-x-auto sm:top-10 sm:right-0 sm:w-80">
           {/* Dark group */}
           <div className="mb-3">
-            <p className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold tracking-widest text-(--muted) uppercase">
+            <p className="mb-2 flex items-center gap-1.5 text-[12px] font-semibold tracking-widest text-(--muted) uppercase">
               <MoonIcon size={10} />
               Dark
             </p>
@@ -164,7 +167,7 @@ export function ThemeSwitcher() {
 
           {/* Light group */}
           <div className="border-t border-(--border) pt-3">
-            <p className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold tracking-widest text-(--muted) uppercase">
+            <p className="mb-2 flex items-center gap-1.5 text-[12px] font-semibold tracking-widest text-(--muted) uppercase">
               <SunIcon size={10} />
               Light
             </p>

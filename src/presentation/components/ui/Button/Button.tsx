@@ -6,7 +6,6 @@ type ButtonSize = "sm" | "md" | "lg"
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant
   size?: ButtonSize
-  asChild?: boolean
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
@@ -21,24 +20,28 @@ const variantClasses: Record<ButtonVariant, string> = {
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-7 px-3 text-[11px]",
-  md: "h-9 px-4 text-xs",
-  lg: "h-11 px-6 text-sm",
+  sm: "h-9 px-3 text-[13px]",
+  md: "h-11 px-5 text-[14px]",
+  lg: "h-12 px-6 text-[15px]",
 }
 
-export function Button({
+interface ButtonStyle {
+  variant?: ButtonVariant
+  size?: ButtonSize
+  className?: string
+}
+
+/** Class names for a button; also used to style links that look like one. */
+export function buttonClass({
   variant = "default",
   size = "md",
   className = "",
-  children,
-  ...props
-}: ButtonProps) {
+}: ButtonStyle = {}) {
+  return `inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm font-medium transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 ${variantClasses[variant]} ${sizeClasses[size]} ${className}`
+}
+
+export function Button({ variant, size, className, ...props }: ButtonProps) {
   return (
-    <button
-      className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm font-medium transition-all duration-200 focus-visible:border-(--accent) focus-visible:ring-2 focus-visible:ring-(--ring) focus-visible:outline-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 ${variantClasses[variant]} ${sizeClasses[size]} ${className} `}
-      {...props}
-    >
-      {children}
-    </button>
+    <button className={buttonClass({ variant, size, className })} {...props} />
   )
 }

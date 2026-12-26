@@ -77,7 +77,7 @@ function CvSection({
     <div className="mb-8 print:mb-6 print:break-inside-avoid-page">
       <div className="mb-4 flex items-center gap-2 border-b border-(--border) pb-2 print:mb-3">
         <Icon size={14} style={{ color: "var(--accent)" }} />
-        <h2 className="text-[11px] font-semibold tracking-widest text-(--muted) uppercase">
+        <h2 className="text-[13px] font-semibold tracking-widest text-(--muted) uppercase">
           {title}
         </h2>
       </div>
@@ -95,7 +95,7 @@ function ExperienceItem({ exp, language, presentLabel }: any) {
             {localText(exp.role, language)}
           </h3>
           <p
-            className="text-[12px] font-medium"
+            className="text-[13px] font-medium"
             style={{ color: "var(--accent)" }}
           >
             {exp.company}
@@ -105,19 +105,19 @@ function ExperienceItem({ exp, language, presentLabel }: any) {
             </span>
           </p>
         </div>
-        <span className="shrink-0 text-[11px] text-(--muted)">
+        <span className="shrink-0 text-[13px] text-(--muted)">
           {formatPeriod(exp.startDate, exp.endDate, presentLabel)}
         </span>
       </div>
 
-      <p className="mt-2 text-[12px] leading-relaxed text-(--muted)">
+      <p className="mt-2 text-[13px] leading-relaxed text-(--muted)">
         {localText(exp.description, language)}
       </p>
 
       <ul className="mt-2 space-y-1">
         {localTextArray(exp.highlights, language).map(
           (highlight: string, index: number) => (
-            <li key={index} className="flex gap-2 text-[11px] text-(--muted)">
+            <li key={index} className="flex gap-2 text-[13px] text-(--muted)">
               <span
                 className="mt-0.5 shrink-0"
                 style={{ color: "var(--accent)" }}
@@ -134,7 +134,7 @@ function ExperienceItem({ exp, language, presentLabel }: any) {
         {exp.stack.map((tech: string) => (
           <span
             key={tech}
-            className="rounded-sm border border-(--accent)/20 bg-(--accent)/5 px-1.5 py-0.5 text-[10px] print:border-(--muted) print:bg-transparent"
+            className="rounded-sm border border-(--accent)/20 bg-(--accent)/5 px-1.5 py-0.5 text-[12px] print:border-(--muted) print:bg-transparent"
             style={{ color: "var(--accent)" }}
           >
             {tech}
@@ -176,12 +176,12 @@ export function CvPage() {
     <div className="min-h-screen px-4 py-12 sm:px-6">
       {/* Print button */}
       <div className="mx-auto mb-6 flex max-w-3xl items-center justify-between print:hidden">
-        <p className="text-[11px] text-(--muted)">{t.cv.subtitle}</p>
+        <p className="text-[13px] text-(--muted)">{t.cv.subtitle}</p>
         <div className="flex items-center gap-2">
           <CvDownloadButton language={language} t={t} />
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 rounded-sm border border-(--border) bg-(--surface) px-3 py-1.5 text-[11px] text-(--muted) transition-all hover:border-(--accent)/50 hover:text-(--fg)"
+            className="flex items-center gap-1.5 rounded-sm border border-(--border) bg-(--surface) px-3 py-1.5 text-[13px] text-(--muted) transition-all hover:border-(--accent)/50 hover:text-(--fg)"
           >
             <PrinterIcon size={13} />
             {t.cv.print}
@@ -210,7 +210,7 @@ export function CvPage() {
             {t.hero.title}
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-4 text-[11px] text-(--muted)">
+          <div className="mt-4 flex flex-wrap gap-4 text-[13px] text-(--muted)">
             <a
               href="mailto:lucaspedro517@gmail.com"
               className="flex items-center gap-1.5 hover:text-(--fg)"
@@ -260,7 +260,7 @@ export function CvPage() {
             {CAREER_INTERLUDES.map((item) => (
               <p
                 key={item.id}
-                className="flex flex-wrap justify-between gap-x-4 text-[12px] text-(--muted)"
+                className="flex flex-wrap justify-between gap-x-4 text-[13px] text-(--muted)"
               >
                 <span>{localText(item.title, language)}</span>
                 <span>
@@ -282,11 +282,11 @@ export function CvPage() {
               <h3 className="text-sm font-semibold text-(--fg)">
                 {t.cv.education.degree}
               </h3>
-              <p className="text-[12px] text-(--muted)">
+              <p className="text-[13px] text-(--muted)">
                 {t.cv.education.institution}
               </p>
             </div>
-            <span className="shrink-0 text-[11px] text-(--muted)">
+            <span className="shrink-0 text-[13px] text-(--muted)">
               {t.cv.education.period}
             </span>
           </div>
@@ -297,14 +297,14 @@ export function CvPage() {
           <div className="space-y-3">
             {STACK_GROUP_ORDER.filter((g) => groupedStack[g]).map((group) => (
               <div key={group} className="flex gap-3 print:break-inside-avoid">
-                <span className="w-28 shrink-0 text-[11px] font-medium text-(--muted)">
+                <span className="w-28 shrink-0 text-[13px] font-medium text-(--muted)">
                   {groupLabels[group]}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {groupedStack[group].map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-sm border border-(--border) bg-(--surface-2) px-1.5 py-0.5 text-[10px] text-(--fg) print:bg-transparent"
+                      className="rounded-sm border border-(--border) bg-(--surface-2) px-1.5 py-0.5 text-[12px] text-(--fg) print:bg-transparent"
                     >
                       {tech}
                     </span>
@@ -318,13 +318,13 @@ export function CvPage() {
         {/* Languages */}
         <CvSection icon={TranslateIcon} title={t.cv.languages.title}>
           <div className="space-y-1.5 print:break-inside-avoid">
-            <p className="text-[12px] text-(--muted)">
+            <p className="text-[13px] text-(--muted)">
               <span className="font-medium text-(--fg)">
                 {t.cv.languages.portuguese.split(" — ")[0]}
               </span>{" "}
               — {t.cv.languages.portuguese.split(" — ")[1]}
             </p>
-            <p className="text-[12px] text-(--muted)">
+            <p className="text-[13px] text-(--muted)">
               <span className="font-medium text-(--fg)">
                 {t.cv.languages.english.split(" — ")[0]}
               </span>{" "}

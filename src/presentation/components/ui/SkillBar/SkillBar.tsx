@@ -10,7 +10,7 @@ export function SkillBar({ name, level }: SkillBarProps) {
   const bar = "█".repeat(filled) + "░".repeat(BAR_LENGTH - filled)
 
   return (
-    <div className="flex items-center gap-3 text-[11px] leading-none">
+    <div className="flex items-center gap-3 text-[13px] leading-none">
       <span className="w-28 shrink-0 truncate text-(--muted)">{name}</span>
       <div className="relative flex-1 overflow-hidden whitespace-nowrap text-(--border)">
         <span aria-hidden>{bar}</span>

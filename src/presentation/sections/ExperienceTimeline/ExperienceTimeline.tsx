@@ -73,6 +73,7 @@ function InterludeRow({ interlude }: { interlude: CareerInterlude }) {
 function RoleCard({ exp, compact }: { exp: Experience; compact: boolean }) {
   const { t, language } = useLanguage()
   const current = exp.endDate === null
+  const Heading = compact ? "h3" : "h2"
   const detailed = !compact || current
 
   return (
@@ -89,9 +90,9 @@ function RoleCard({ exp, compact }: { exp: Experience; compact: boolean }) {
       >
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <div>
-            <h3 className="text-[15px] font-semibold text-(--fg)">
+            <Heading className="text-[15px] font-semibold text-(--fg)">
               {localText(exp.role, language)}
-            </h3>
+            </Heading>
             <p className="text-[14px] font-medium text-(--accent)">
               {exp.company}
             </p>
@@ -169,9 +170,11 @@ export function ExperienceTimeline({ compact = false }: { compact?: boolean }) {
   const experiences = getExperiences.execute()
 
   return (
-    <section className="px-4 py-16 sm:px-6">
+    <section aria-labelledby="experience-title" className="px-4 py-16 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <SectionTitle
+          id="experience-title"
+          as={compact ? "h2" : "h1"}
           title={t.experience.title}
           subtitle={t.experience.subtitle}
         />

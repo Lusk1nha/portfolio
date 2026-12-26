@@ -35,10 +35,9 @@
 }
 
 html {
-  font-size: 14px;
+  font-size: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
 }
 
 body {
@@ -55,6 +54,12 @@ body {
   transition-duration: 0.2s;
   transition-timing-function: ease;
   box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 *:focus-visible {

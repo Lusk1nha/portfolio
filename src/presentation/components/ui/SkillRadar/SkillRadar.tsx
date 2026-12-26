@@ -21,7 +21,7 @@ function RadarTooltip({
   if (!active || !payload?.length) return null
   const { label, level } = payload[0].payload
   return (
-    <div className="rounded-sm border border-(--border) bg-(--surface) px-2.5 py-1.5 font-mono text-[11px] shadow-lg">
+    <div className="rounded-sm border border-(--border) bg-(--surface) px-2.5 py-1.5 font-mono text-[13px] shadow-lg">
       <span className="text-(--muted)">{label}</span>{" "}
       <span className="text-(--accent)">{level}%</span>
     </div>

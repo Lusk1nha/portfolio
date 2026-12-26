@@ -22,7 +22,7 @@ function DonutTooltip({
   if (!active || !payload?.length) return null
   const { language, count } = payload[0].payload
   return (
-    <div className="rounded-sm border border-(--border) bg-(--surface) px-2.5 py-1.5 font-mono text-[11px] shadow-lg">
+    <div className="rounded-sm border border-(--border) bg-(--surface) px-2.5 py-1.5 font-mono text-[13px] shadow-lg">
       <span className="text-(--fg)">{language}</span>{" "}
       <span className="text-(--muted)">× {count}</span>
     </div>
@@ -52,7 +52,7 @@ export function ProjectLanguageDonut({ data }: ProjectLanguageDonutProps) {
           <Tooltip content={<DonutTooltip />} />
         </PieChart>
       </ResponsiveContainer>
-      <ul className="flex flex-col gap-1.5 font-mono text-[11px]">
+      <ul className="flex flex-col gap-1.5 font-mono text-[13px]">
         {data.map((entry, i) => (
           <li key={entry.language} className="flex items-center gap-2">
             <span

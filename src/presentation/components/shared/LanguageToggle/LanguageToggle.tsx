@@ -33,9 +33,10 @@ export function LanguageToggle() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
+        aria-label={`Language: ${current.label}`}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex h-8 items-center gap-1 rounded-sm border border-(--border) bg-(--surface) px-2.5 text-[11px] font-medium text-(--muted) transition-all hover:border-(--accent)/50 hover:text-(--fg)"
+        className="flex h-9 items-center gap-1 rounded-sm border border-(--border) bg-(--surface) px-2.5 text-[13px] font-medium text-(--muted) transition-all hover:border-(--accent)/50 hover:text-(--fg)"
       >
         {current.native}
         <CaretDownIcon
@@ -61,13 +62,13 @@ export function LanguageToggle() {
                   setLanguage(lang.code)
                   setOpen(false)
                 }}
-                className="flex w-full items-center justify-between gap-4 px-3 py-2 text-left text-[11px] transition-colors hover:bg-(--surface-2)"
+                className="flex w-full items-center justify-between gap-4 px-3 py-2 text-left text-[13px] transition-colors hover:bg-(--surface-2)"
                 style={{
                   color: active ? "var(--accent)" : "var(--muted)",
                 }}
               >
                 <span className="font-medium">{lang.native}</span>
-                <span className="opacity-70">{lang.label}</span>
+                <span>{lang.label}</span>
               </button>
             )
           })}

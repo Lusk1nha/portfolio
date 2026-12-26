@@ -56,7 +56,11 @@ export function ProjectsPage() {
   return (
     <div className="px-4 py-16 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <SectionTitle title={t.projects.title} subtitle={t.projects.subtitle} />
+        <SectionTitle
+          as="h1"
+          title={t.projects.title}
+          subtitle={t.projects.subtitle}
+        />
 
         {(languageData.length > 0 || starsData.length > 0) && (
           <div className="mb-6 grid gap-6 lg:grid-cols-2">
@@ -66,7 +70,7 @@ export function ProjectsPage() {
                   <span className="size-2.5 rounded-full bg-[#ff5f57]" />
                   <span className="size-2.5 rounded-full bg-[#febc2e]" />
                   <span className="size-2.5 rounded-full bg-[#28c840]" />
-                  <span className="ml-3 text-[11px] text-(--muted)">
+                  <span className="ml-3 text-[13px] text-(--muted)">
                     {t.projects.language_chart}
                   </span>
                 </div>
@@ -82,7 +86,7 @@ export function ProjectsPage() {
                   <span className="size-2.5 rounded-full bg-[#ff5f57]" />
                   <span className="size-2.5 rounded-full bg-[#febc2e]" />
                   <span className="size-2.5 rounded-full bg-[#28c840]" />
-                  <span className="ml-3 text-[11px] text-(--muted)">
+                  <span className="ml-3 text-[13px] text-(--muted)">
                     {t.projects.stars_chart}
                   </span>
                 </div>
@@ -99,15 +103,15 @@ export function ProjectsPage() {
             <div key={project.id}>
               <Card hover className="flex h-full flex-col p-5">
                 <div className="mb-3 flex items-start justify-between gap-2">
-                  <h3 className="text-[13px] leading-snug font-semibold text-(--fg)">
+                  <h2 className="text-[15px] leading-snug font-semibold text-(--fg)">
                     {project.name}
-                  </h3>
-                  <Badge variant="muted" className="shrink-0 text-[10px]">
+                  </h2>
+                  <Badge variant="muted" className="shrink-0 text-[12px]">
                     {t.projects.status[project.status]}
                   </Badge>
                 </div>
 
-                <p className="mb-4 flex-1 text-[11px] leading-relaxed text-(--muted)">
+                <p className="mb-4 flex-1 text-[13px] leading-relaxed text-(--muted)">
                   {localText(project.description, language)}
                 </p>
 
@@ -121,7 +125,7 @@ export function ProjectsPage() {
 
                 <div className="flex items-center justify-between border-t border-(--border) pt-3">
                   {project.stars !== undefined ? (
-                    <div className="flex items-center gap-3 text-[10px] text-(--muted)">
+                    <div className="flex items-center gap-3 text-[12px] text-(--muted)">
                       <span className="flex items-center gap-1">
                         <StarIcon size={10} />
                         {project.stars}
@@ -132,7 +136,7 @@ export function ProjectsPage() {
                       </span>
                     </div>
                   ) : (
-                    <span className="text-[10px] text-(--muted)">
+                    <span className="text-[12px] text-(--muted)">
                       {t.projects.source[project.source]}
                     </span>
                   )}

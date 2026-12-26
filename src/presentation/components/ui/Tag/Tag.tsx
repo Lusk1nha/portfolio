@@ -17,7 +17,7 @@ export function Tag({
 }: TagProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-sm border px-2 py-0.5 text-[11px] font-medium ${variantClasses[variant]} ${className}`}
+      className={`inline-flex items-center rounded-sm border px-2 py-0.5 text-[13px] font-medium ${variantClasses[variant]} ${className}`}
       {...props}
     >
       {children}

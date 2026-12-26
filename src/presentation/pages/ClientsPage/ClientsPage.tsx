@@ -19,9 +19,13 @@ export function ClientsPage() {
   return (
     <div className="px-4 py-16 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <SectionTitle title={t.clients.title} subtitle={t.clients.subtitle} />
+        <SectionTitle
+          as="h1"
+          title={t.clients.title}
+          subtitle={t.clients.subtitle}
+        />
 
-        <p className="mb-8 max-w-2xl text-[11px] leading-relaxed text-(--muted)">
+        <p className="mb-8 max-w-2xl text-[13px] leading-relaxed text-(--muted)">
           {t.clients.note}
         </p>
 
@@ -29,10 +33,10 @@ export function ClientsPage() {
           {CLIENTS.map((client) => (
             <div key={client.id}>
               <Card hover accentTop className="flex h-full flex-col p-5">
-                <h3 className="mb-2 text-[13px] leading-snug font-semibold text-(--fg)">
+                <h2 className="mb-2 text-[15px] leading-snug font-semibold text-(--fg)">
                   {client.name}
-                </h3>
-                <p className="text-[11px] leading-relaxed text-(--muted)">
+                </h2>
+                <p className="text-[13px] leading-relaxed text-(--muted)">
                   {localText(client.project, language)}
                 </p>
               </Card>

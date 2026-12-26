@@ -6,8 +6,9 @@ import {
   CheckCircleIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react"
+import { Link } from "react-router-dom"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
-import { Button } from "@/presentation/components/ui/Button/Button"
+import { Button, buttonClass } from "@/presentation/components/ui/Button/Button"
 import { Card } from "@/presentation/components/ui/Card/Card"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 
@@ -37,7 +38,7 @@ const CONTACT_LINKS = [
 
 type FormState = "idle" | "submitting" | "success" | "error" | "ratelimited"
 
-export function ContactSection() {
+export function ContactSection({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
   const { t } = useLanguage()
   const [formState, setFormState] = useState<FormState>("idle")
   const [fields, setFields] = useState({ name: "", email: "", message: "" })
@@ -73,15 +74,20 @@ export function ContactSection() {
   }
 
   const inputClass =
-    "w-full rounded-sm border border-(--border) bg-(--surface-2) px-3 py-2 text-[12px] text-(--fg) placeholder:text-(--muted) outline-none transition-colors focus:border-(--accent)/60 focus:ring-1 focus:ring-(--accent)/20"
+    "w-full rounded-sm border border-(--border) bg-(--surface-2) px-3 py-2.5 text-[16px] text-(--fg) sm:text-[14px] placeholder:text-(--muted) transition-colors focus:border-(--accent)/60 focus:ring-1 focus:ring-(--accent)/20"
 
   const labelClass =
-    "block mb-1 text-[10px] font-medium tracking-widest text-(--muted) uppercase"
+    "block mb-1 text-[12px] font-medium tracking-widest text-(--muted) uppercase"
 
   return (
-    <section className="px-4 py-16 sm:px-6">
+    <section aria-labelledby="contact-title" className="px-4 py-16 sm:px-6">
       <div className="mx-auto max-w-3xl">
-        <SectionTitle title={t.contact.title} subtitle={t.contact.subtitle} />
+        <SectionTitle
+          id="contact-title"
+          as={titleAs}
+          title={t.contact.title}
+          subtitle={t.contact.subtitle}
+        />
 
         <div className="space-y-8">
           <Card accentTop className="p-6">
@@ -105,10 +111,10 @@ export function ContactSection() {
                       style={{ color: undefined }}
                     />
                     <div className="min-w-0">
-                      <p className="text-[10px] text-(--muted)">
+                      <p className="text-[12px] text-(--muted)">
                         {t.contact[labelKey]}
                       </p>
-                      <p className="truncate text-[11px] font-medium text-(--fg)">
+                      <p className="truncate text-[13px] font-medium text-(--fg)">
                         {handle}
                       </p>
                     </div>
@@ -118,32 +124,37 @@ export function ContactSection() {
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href="mailto:lucaspedro517@gmail.com">
-                <Button
-                  variant="default"
-                  size="lg"
-                  className="w-full sm:w-auto"
-                >
-                  <EnvelopeSimpleIcon size={14} />
-                  {t.contact.cta}
-                </Button>
+              <a
+                href="mailto:lucaspedro517@gmail.com"
+                className={buttonClass({
+                  variant: "default",
+                  size: "lg",
+                  className: "w-full sm:w-auto",
+                })}
+              >
+                <EnvelopeSimpleIcon size={14} />
+                {t.contact.cta}
               </a>
-              <a href="/cv">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="w-full sm:w-auto"
-                >
-                  {t.contact.cta_cv}
-                </Button>
-              </a>
+              <Link
+                to="/cv"
+                className={buttonClass({
+                  variant: "outline",
+                  size: "lg",
+                  className: "w-full sm:w-auto",
+                })}
+              >
+                {t.contact.cta_cv}
+              </Link>
             </div>
           </Card>
 
           {/* Contact form */}
           <Card className="p-6">
             {formState === "success" ? (
-              <div className="flex flex-col items-center gap-3 py-6 text-center">
+              <div
+                role="status"
+                className="flex flex-col items-center gap-3 py-6 text-center"
+              >
                 <CheckCircleIcon
                   size={36}
                   className="text-(--accent)"
@@ -152,7 +163,7 @@ export function ContactSection() {
                 <p className="text-sm font-semibold text-(--fg)">
                   {t.contact.form.success_title}
                 </p>
-                <p className="text-[12px] text-(--muted)">
+                <p className="text-[13px] text-(--muted)">
                   {t.contact.form.success_message}
                 </p>
               </div>
@@ -220,12 +231,15 @@ export function ContactSection() {
                 </div>
 
                 {(formState === "error" || formState === "ratelimited") && (
-                  <div className="mt-3 flex items-center gap-2 rounded-sm border border-red-500/30 bg-red-500/8 px-3 py-2">
+                  <div
+                    className="mt-3 flex items-center gap-2 rounded-sm border border-(--destructive)/40 px-3 py-2"
+                    role="alert"
+                  >
                     <WarningCircleIcon
                       size={14}
-                      className="shrink-0 text-red-400"
+                      className="shrink-0 text-(--destructive)"
                     />
-                    <p className="text-[11px] text-red-400">
+                    <p className="text-[13px] text-(--destructive)">
                       {formState === "ratelimited"
                         ? t.contact.form.rate_limited_message
                         : t.contact.form.error_message}
@@ -251,7 +265,7 @@ export function ContactSection() {
                     <button
                       type="button"
                       onClick={() => setFormState("idle")}
-                      className="text-[11px] text-(--muted) underline underline-offset-2 hover:text-(--fg)"
+                      className="text-[13px] text-(--muted) underline underline-offset-2 hover:text-(--fg)"
                     >
                       {t.contact.form.retry}
                     </button>
@@ -262,14 +276,14 @@ export function ContactSection() {
           </Card>
 
           <div className="rounded-sm border border-(--border) bg-(--surface) p-5">
-            <p className="mb-3 text-[11px] font-semibold tracking-widest text-(--muted) uppercase">
+            <p className="mb-3 text-[13px] font-semibold tracking-widest text-(--muted) uppercase">
               {t.contact.open_to}
             </p>
             <div className="flex flex-wrap gap-2">
               {t.contact.opportunities.map((op) => (
                 <span
                   key={op}
-                  className="rounded-sm border border-(--accent)/30 bg-(--accent)/8 px-2.5 py-1 text-[11px] text-(--accent)"
+                  className="rounded-sm border border-(--accent)/30 bg-(--accent)/8 px-2.5 py-1 text-[13px] text-(--accent)"
                 >
                   {op}
                 </span>
