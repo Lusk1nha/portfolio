@@ -24,6 +24,11 @@ export interface Translations {
   about: {
     title: string
     subtitle: string
+    outcomes: {
+      throughput: string
+      response: string
+      years: string
+    }
     pillars: {
       quality: { title: string; description: string }
       performance: { title: string; description: string }
@@ -49,6 +54,7 @@ export interface Translations {
     }
     stack_label: string
     timeline_chart: string
+    view_all: string
   }
   projects: {
     title: string
@@ -193,6 +199,11 @@ export const pt: Translations = {
   about: {
     title: "Sobre mim",
     subtitle: "$ cat about.md",
+    outcomes: {
+      throughput: "mais vazão de entrega na plataforma Workflow",
+      response: "menos tempo de resposta após refatorar um pacote core",
+      years: "anos de experiência profissional",
+    },
     pillars: {
       quality: {
         title: "Código de Qualidade",
@@ -202,7 +213,7 @@ export const pt: Translations = {
       performance: {
         title: "Performance e Impacto",
         description:
-          "Busco otimizações que geram valor real — como a refatoração de um core package que reduziu o tempo de resposta em 70%.",
+          "Busco resultados que dá para medir: cerca de 5x mais vazão de entrega na plataforma Workflow e cerca de 70% menos tempo de resposta após refatorar um pacote core.",
       },
       leadership: {
         title: "Liderança Técnica",
@@ -230,6 +241,7 @@ export const pt: Translations = {
     },
     stack_label: "Stack:",
     timeline_chart: "$ git log --graph --career",
+    view_all: "Ver trajetória completa",
   },
   projects: {
     title: "Projetos",

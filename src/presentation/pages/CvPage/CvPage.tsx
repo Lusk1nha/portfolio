@@ -16,7 +16,10 @@ import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { useSeo } from "@/presentation/hooks/useSeo"
 import { getYearsLabel } from "@/domain/value-objects/YearsOfExperience"
 import { localText, localTextArray } from "@/domain/value-objects/LocalText"
-import { EXPERIENCES } from "@/infrastructure/data/experiences.data"
+import {
+  CAREER_INTERLUDES,
+  EXPERIENCES,
+} from "@/infrastructure/data/experiences.data"
 import { STACK_ITEMS } from "@/infrastructure/data/stack.data"
 import type { StackGroup } from "@/domain/entities/StackItem"
 
@@ -272,6 +275,21 @@ export function CvPage() {
                 language={language}
                 presentLabel={t.experience.present}
               />
+            ))}
+            {CAREER_INTERLUDES.map((item) => (
+              <p
+                key={item.id}
+                className="flex flex-wrap justify-between gap-x-4 text-[12px] text-(--muted)"
+              >
+                <span>{localText(item.title, language)}</span>
+                <span>
+                  {formatPeriod(
+                    item.startDate,
+                    item.endDate,
+                    t.experience.present
+                  )}
+                </span>
+              </p>
             ))}
           </div>
         </CvSection>

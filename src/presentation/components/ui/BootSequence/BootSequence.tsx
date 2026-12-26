@@ -118,7 +118,7 @@ const LINES_ES: BootLine[] = [
   { text: "", type: "blank", delay: 180 },
   { text: "Verificando hardware...", type: "info", delay: 360 },
   {
-    text: "[  OK  ]  CPU: Motor Full Stack  ·  4+ años de uptime",
+    text: "[  OK  ]  CPU: Motor Full Stack  ·  5+ años de uptime",
     type: "ok",
     delay: 530,
   },

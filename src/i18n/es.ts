@@ -27,6 +27,11 @@ export const es: Translations = {
   about: {
     title: "Sobre mí",
     subtitle: "$ cat sobre_mi.md",
+    outcomes: {
+      throughput: "más capacidad de entrega en la plataforma Workflow",
+      response: "menos tiempo de respuesta tras refactorizar un paquete central",
+      years: "años de experiencia profesional",
+    },
     pillars: {
       quality: {
         title: "Código de Calidad",
@@ -36,7 +41,7 @@ export const es: Translations = {
       performance: {
         title: "Rendimiento e Impacto",
         description:
-          "Busco optimizaciones que generen valor real — como la refactorización de un paquete central que redujo el tiempo de respuesta en un 70%.",
+          "Busco resultados medibles: cerca de 5x más capacidad de entrega en la plataforma Workflow y cerca de un 70% menos de tiempo de respuesta tras refactorizar un paquete central.",
       },
       leadership: {
         title: "Liderazgo Técnico",
@@ -64,6 +69,7 @@ export const es: Translations = {
     },
     stack_label: "Stack:",
     timeline_chart: "$ git log --graph --carrera",
+    view_all: "Ver trayectoria completa",
   },
   projects: {
     title: "Proyectos",

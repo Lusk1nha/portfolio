@@ -27,6 +27,11 @@ export const en: Translations = {
   about: {
     title: "About me",
     subtitle: "$ cat about.md",
+    outcomes: {
+      throughput: "delivery throughput on the Workflow platform",
+      response: "less response time after a core package refactor",
+      years: "years of professional experience",
+    },
     pillars: {
       quality: {
         title: "Quality Code",
@@ -36,7 +41,7 @@ export const en: Translations = {
       performance: {
         title: "Performance & Impact",
         description:
-          "I seek optimizations that generate real value — like refactoring a core package that reduced response time by 70%.",
+          "I look for results that can be measured: about 5x more delivery throughput on the Workflow platform, and about 70% less response time after refactoring a core package.",
       },
       leadership: {
         title: "Technical Leadership",
@@ -64,6 +69,7 @@ export const en: Translations = {
     },
     stack_label: "Stack:",
     timeline_chart: "$ git log --graph --career",
+    view_all: "View full timeline",
   },
   projects: {
     title: "Projects",

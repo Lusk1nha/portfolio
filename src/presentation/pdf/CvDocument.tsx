@@ -6,7 +6,10 @@ import {
   Link,
   StyleSheet,
 } from "@react-pdf/renderer"
-import { EXPERIENCES } from "@/infrastructure/data/experiences.data"
+import {
+  CAREER_INTERLUDES,
+  EXPERIENCES,
+} from "@/infrastructure/data/experiences.data"
 import { STACK_ITEMS } from "@/infrastructure/data/stack.data"
 import { localText, localTextArray } from "@/domain/value-objects/LocalText"
 import {
@@ -434,6 +437,20 @@ export function CvDocument({ language, t }: CvDocumentProps) {
                   ))}
                 </View>
               )}
+            </View>
+          ))}
+          {CAREER_INTERLUDES.map((item) => (
+            <View key={item.id} style={s.expTopRow} wrap={false}>
+              <Text style={s.expDescription}>
+                {localText(item.title, language)}
+              </Text>
+              <Text style={s.expPeriod}>
+                {formatPeriod(
+                  item.startDate,
+                  item.endDate,
+                  t.experience.present
+                )}
+              </Text>
             </View>
           ))}
         </Section>
