@@ -135,7 +135,7 @@ export const PROJECTS: Project[] = [
       pt: [
         "Backend em Rust com Axum e SQLx, dividido em contextos de domínio, com Unit of Work compartilhado",
         "Worker de IA assíncrono: abrir um ticket não bloqueia a API, e uma falha da IA reverte a transação",
-        "RAG local com Ollama e Qdrant sobre a base de conhecimento de cada empresa",
+        "RAG local com Ollama e Qdrant sobre a base de conhecimento",
         "Monorepo com Turborepo, pnpm e Cargo, incluindo design system e multi-tema",
       ],
       en: [
