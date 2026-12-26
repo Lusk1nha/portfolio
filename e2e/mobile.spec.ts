@@ -37,3 +37,11 @@ test("the menu opens, navigates and closes", async ({ page }) => {
   )
   expect(await page.evaluate(() => window.scrollY)).toBe(0)
 })
+
+test("the top bar fits the smallest phones", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto("/")
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth)
+  ).toBeLessThanOrEqual(320)
+})

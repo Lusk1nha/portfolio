@@ -78,7 +78,7 @@ export function ContactSection({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
     "w-full rounded-sm border border-(--border) bg-(--surface-2) px-3 py-2.5 text-[16px] text-(--fg) sm:text-[14px] placeholder:text-(--muted) transition-colors focus:border-(--accent)/60 focus:ring-1 focus:ring-(--accent)/20"
 
   const labelClass =
-    "block mb-1 text-[12px] font-medium tracking-widest text-(--muted) uppercase"
+    "block mb-1 text-[13px] font-medium tracking-widest text-(--muted) uppercase"
 
   return (
     <section aria-labelledby="contact-title" className="px-4 py-16 sm:px-6">
@@ -96,7 +96,7 @@ export function ContactSection({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
               {t.contact.description}
             </p>
 
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 md:grid-cols-[1fr_1fr_auto]">
               {CONTACT_LINKS.map(
                 ({ key, icon: Icon, href, handle, labelKey }) => (
                   <a
@@ -112,7 +112,7 @@ export function ContactSection({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
                       style={{ color: undefined }}
                     />
                     <div className="min-w-0">
-                      <p className="text-[12px] text-(--muted)">
+                      <p className="text-[13px] text-(--muted)">
                         {t.contact[labelKey]}
                       </p>
                       <p className="truncate text-[13px] font-medium text-(--fg)">
