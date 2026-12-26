@@ -116,7 +116,7 @@ export const es: Translations = {
   clients: {
     title: "Clientes",
     subtitle: "$ ls -la ~/clients",
-    note: "Nunca firmé un acuerdo de confidencialidad sobre estos proyectos, pero por respeto a mis antiguos empleadores solo comparto el nombre del cliente y el tipo de proyecto, sin detalles internos.",
+    note: "Empresas cuyos sistemas ayudé a entregar. Solo indico el nombre y el tipo de sistema: los detalles internos quedan en cada empresa.",
   },
   contact: {
     title: "Contacto",

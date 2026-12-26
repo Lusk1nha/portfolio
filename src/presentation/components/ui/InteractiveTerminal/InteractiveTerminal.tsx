@@ -125,7 +125,8 @@ const COMMAND_REGISTRY: Record<
       { type: "blank", content: "" },
       {
         type: "accent",
-        content: "  home/  projects/  experience/  stack/  contact/  cv/",
+        content:
+          "  home/  projects/  experience/  stack/  clients/  contact/  cv/",
       },
       { type: "blank", content: "" }
     )

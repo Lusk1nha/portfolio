@@ -115,7 +115,7 @@ export const en: Translations = {
   clients: {
     title: "Clients",
     subtitle: "$ ls -la ~/clients",
-    note: "I never signed an NDA covering these projects, but out of respect for former employers I only share the client's name and the type of project, without internal details.",
+    note: "Companies whose systems I helped deliver. Only the name and the type of system are listed: internal details stay with each company.",
   },
   contact: {
     title: "Contact",
