@@ -11,6 +11,7 @@ export function ClientsPage() {
     description:
       "Systems Lucas Pedro da Hora helped deliver for Vedacit, NSK, Maxion Wheels, Ajinomoto, Siemens Healthineers, HUB Brasil, Nubank and C6 Bank.",
     path: "/clients",
+    image: "clients",
   })
 
   const { t, language } = useLanguage()

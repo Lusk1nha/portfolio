@@ -7,6 +7,7 @@ export function ContactPage() {
     description:
       "Get in touch with Lucas Pedro da Hora about software architecture, React and Node.js platforms, AI automation and open source.",
     path: "/contact",
+    image: "contact",
   })
 
   return <ContactSection />

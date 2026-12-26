@@ -6,11 +6,24 @@ import {
   StaticRouterProvider,
 } from "react-router-dom"
 import App from "@/App"
-import { routes } from "@/presentation/router/routes"
+import { routes as appRoutes } from "@/presentation/router/routes"
 import { lastRenderedSeo } from "@/presentation/hooks/useSeo"
 
+export { resolveSeo } from "@/presentation/hooks/useSeo"
+
+/** Every indexable URL. Drives both prerendering and the sitemap. */
+export const routes = [
+  "/",
+  "/projects",
+  "/experience",
+  "/stack",
+  "/clients",
+  "/contact",
+  "/cv",
+]
+
 export async function render(url: string) {
-  const handler = createStaticHandler(routes)
+  const handler = createStaticHandler(appRoutes)
   const context = await handler.query(new Request(`http://localhost${url}`))
 
   if (context instanceof Response) {

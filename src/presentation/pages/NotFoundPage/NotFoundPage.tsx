@@ -1,8 +1,14 @@
 import { Link, useLocation } from "react-router-dom"
+import { useHydrated } from "@/presentation/hooks/useHydrated"
+import { useSeo } from "@/presentation/hooks/useSeo"
 import { Button } from "@/presentation/components/ui/Button/Button"
 
 export function NotFoundPage() {
-  const { pathname } = useLocation()
+  const location = useLocation()
+  // One 404.html answers every unknown path, so the real one is only known here.
+  const pathname = useHydrated() ? location.pathname : "?"
+
+  useSeo({ title: "Page not found", path: "/404", noindex: true })
 
   return (
     <div className="flex min-h-[70vh] items-center justify-center px-4">
@@ -28,7 +34,7 @@ export function NotFoundPage() {
               <span style={{ color: "var(--accent)" }}>$</span> ls ~/pages
             </p>
             <p style={{ color: "var(--accent)" }}>
-              home/&nbsp;&nbsp;projects/&nbsp;&nbsp;experience/&nbsp;&nbsp;stack/&nbsp;&nbsp;contact/&nbsp;&nbsp;cv/
+              home/&nbsp;&nbsp;projects/&nbsp;&nbsp;experience/&nbsp;&nbsp;stack/&nbsp;&nbsp;clients/&nbsp;&nbsp;contact/&nbsp;&nbsp;cv/
             </p>
             <p className="flex items-center gap-1.5 text-(--muted)">
               <span style={{ color: "var(--accent)" }}>$</span>

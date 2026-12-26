@@ -7,6 +7,7 @@ export function StackPage() {
     description:
       "The stack Lucas Pedro da Hora works with: React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, FastAPI, Rust, Docker, GCP, RabbitMQ and AI integrations.",
     path: "/stack",
+    image: "stack",
   })
 
   return <StackGrid />

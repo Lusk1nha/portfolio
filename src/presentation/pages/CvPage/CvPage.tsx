@@ -160,6 +160,7 @@ export function CvPage() {
     description:
       "Resume of Lucas Pedro da Hora, Senior Full Stack Developer: professional experience, education and technical skills. Available as a PDF.",
     path: "/cv",
+    image: "cv",
   })
 
   const { t, language } = useLanguage()
