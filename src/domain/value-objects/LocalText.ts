@@ -13,9 +13,9 @@ export function localText(
 }
 
 export function localTextArray(
-  obj: { pt: string[]; en: string[] },
+  obj: { readonly pt: readonly string[]; readonly en: readonly string[] },
   lang: Language
-): string[] {
+): readonly string[] {
   if (lang === "pt") return obj.pt
   return obj.en
 }

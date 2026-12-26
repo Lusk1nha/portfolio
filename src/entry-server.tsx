@@ -7,6 +7,7 @@ import {
 } from "react-router-dom"
 import App from "@/App"
 import { routes as appRoutes } from "@/presentation/router/routes"
+import { PROJECTS } from "@/infrastructure/data/projects.data"
 import { lastRenderedSeo } from "@/presentation/hooks/useSeo"
 
 export { resolveSeo } from "@/presentation/hooks/useSeo"
@@ -15,6 +16,9 @@ export { resolveSeo } from "@/presentation/hooks/useSeo"
 const PAGES: Record<string, string> = {
   "/": "HomePage",
   "/projects": "ProjectsPage",
+  ...Object.fromEntries(
+    PROJECTS.map(({ slug }) => [`/projects/${slug}`, "ProjectPage"])
+  ),
   "/experience": "ExperiencePage",
   "/stack": "StackPage",
   "/clients": "ClientsPage",

@@ -80,17 +80,24 @@ export const es: Translations = {
     view_demo: "Ver demo",
     status: {
       active: "activo",
-      wip: "en desarrollo",
-      archived: "archivado",
+      released: "publicado",
+      wip: "en curso",
     },
-    source: {
-      local: "local",
-      github: "github",
-    },
-    no_projects: "No se encontraron proyectos.",
     featured_title: "Proyectos Destacados",
     language_chart: "$ du -h --by-language",
-    stars_chart: "$ top --sort=stars",
+    context: {
+      professional: "Proyecto interno",
+      personal: "Proyecto personal",
+    },
+    problem: "Problema",
+    built: "Qué se construyó",
+    result: "Resultado",
+    architecture: "Arquitectura",
+    private_note:
+      "Vista simplificada. Es un sistema interno: su código y sus pantallas no son públicos.",
+    read_case: "Ver el caso",
+    view_release: "Descargar",
+    next: "Siguiente proyecto",
   },
   stack: {
     title: "Stack",

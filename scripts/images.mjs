@@ -119,7 +119,7 @@ function cardHtml(card, assets) {
       <ul>${chips}</ul></div></div>`
 }
 
-function pageCards({ SITE, SITE_TITLE }) {
+function pageCards({ SITE, SITE_TITLE }, { PROJECTS }) {
   const by = SITE_TITLE
   const stack = SITE.stack
   return [
@@ -174,6 +174,13 @@ function pageCards({ SITE, SITE_TITLE }) {
       chips: stack,
       photo: true,
     },
+    ...PROJECTS.map((project) => ({
+      file: project.slug,
+      command: `cd ~/projects/${project.slug}`,
+      title: project.name,
+      subtitle: project.tagline.en,
+      chips: project.stack.slice(0, 5),
+    })),
   ]
 }
 
@@ -185,7 +192,8 @@ async function buildCards() {
     optimizeDeps: { noDiscovery: true },
   })
   const cards = pageCards(
-    await vite.ssrLoadModule("/src/infrastructure/data/site.data.ts")
+    await vite.ssrLoadModule("/src/infrastructure/data/site.data.ts"),
+    await vite.ssrLoadModule("/src/infrastructure/data/projects.data.ts")
   )
   await vite.close()
 

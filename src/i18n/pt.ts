@@ -64,17 +64,23 @@ export interface Translations {
     view_demo: string
     status: {
       active: string
+      released: string
       wip: string
-      archived: string
     }
-    source: {
-      local: string
-      github: string
-    }
-    no_projects: string
     featured_title: string
     language_chart: string
-    stars_chart: string
+    context: {
+      professional: string
+      personal: string
+    }
+    problem: string
+    built: string
+    result: string
+    architecture: string
+    private_note: string
+    read_case: string
+    view_release: string
+    next: string
   }
   stack: {
     title: string
@@ -251,17 +257,24 @@ export const pt: Translations = {
     view_demo: "Ver demo",
     status: {
       active: "ativo",
-      wip: "em desenvolvimento",
-      archived: "arquivado",
+      released: "publicado",
+      wip: "em andamento",
     },
-    source: {
-      local: "local",
-      github: "github",
-    },
-    no_projects: "Nenhum projeto encontrado.",
     featured_title: "Projetos em Destaque",
     language_chart: "$ du -h --by-language",
-    stars_chart: "$ top --sort=stars",
+    context: {
+      professional: "Projeto interno",
+      personal: "Projeto pessoal",
+    },
+    problem: "Problema",
+    built: "O que foi construído",
+    result: "Resultado",
+    architecture: "Arquitetura",
+    private_note:
+      "Visão simplificada. É um sistema interno, então código e telas não são públicos.",
+    read_case: "Ver o caso",
+    view_release: "Baixar",
+    next: "Próximo projeto",
   },
   stack: {
     title: "Stack",

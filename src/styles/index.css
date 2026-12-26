@@ -143,6 +143,6 @@ body {
 
 @keyframes reveal-rise {
   from {
-    transform: translateY(28px);
+    transform: translateY(18px);
   }
 }

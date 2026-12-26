@@ -32,6 +32,15 @@ export const routes: RouteObject[] = [
         }),
       },
       {
+        path: "projects/:slug",
+        errorElement,
+        lazy: async () => ({
+          Component: (
+            await import("@/presentation/pages/ProjectPage/ProjectPage")
+          ).ProjectPage,
+        }),
+      },
+      {
         path: "experience",
         errorElement,
         lazy: async () => ({

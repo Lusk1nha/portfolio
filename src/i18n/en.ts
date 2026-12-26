@@ -79,17 +79,24 @@ export const en: Translations = {
     view_demo: "View demo",
     status: {
       active: "active",
-      wip: "in development",
-      archived: "archived",
+      released: "released",
+      wip: "in progress",
     },
-    source: {
-      local: "local",
-      github: "github",
-    },
-    no_projects: "No projects found.",
     featured_title: "Featured Projects",
     language_chart: "$ du -h --by-language",
-    stars_chart: "$ top --sort=stars",
+    context: {
+      professional: "Internal project",
+      personal: "Personal project",
+    },
+    problem: "Problem",
+    built: "What was built",
+    result: "Result",
+    architecture: "Architecture",
+    private_note:
+      "Simplified view. This is an internal system, so its code and screens are not public.",
+    read_case: "Read the case",
+    view_release: "Download",
+    next: "Next project",
   },
   stack: {
     title: "Stack",
