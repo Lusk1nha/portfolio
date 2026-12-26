@@ -59,10 +59,10 @@ test.describe("navigation", () => {
     await page.goto("/")
     const current = page
       .getByRole("banner")
-      .getByRole("link", { name: "~/projects" })
-    await expect(current).not.toHaveClass(/(^|\s)text-\(--accent\)/)
+      .getByRole("link", { name: "projects" })
+    await expect(current).not.toHaveAttribute("aria-current")
     await page.locator("#projects").evaluate((el) => el.scrollIntoView())
-    await expect(current).toHaveClass(/(^|\s)text-\(--accent\)/)
+    await expect(current).toHaveAttribute("aria-current", "true")
   })
 
   test("can navigate back to home from any page", async ({ page }) => {

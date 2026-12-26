@@ -81,6 +81,12 @@ export interface Translations {
     read_case: string
     view_release: string
     next: string
+    origin: string
+    previous: string
+    group: {
+      professional: string
+      personal: string
+    }
   }
   stack: {
     title: string
@@ -165,6 +171,8 @@ export interface Translations {
   theme: {
     label: string
     toggle: string
+    shuffle: string
+    shuffle_stop: string
   }
   language: {
     toggle: string
@@ -180,16 +188,16 @@ export interface Translations {
 
 export const pt: Translations = {
   nav: {
-    home: "~/inicio",
-    projects: "~/projetos",
-    experience: "~/experiencia",
-    stack: "~/stack",
-    clients: "~/clientes",
-    contact: "~/contato",
-    cv: "~/curriculo",
+    home: "início",
+    projects: "projetos",
+    experience: "experiência",
+    stack: "stack",
+    clients: "clientes",
+    contact: "contato",
+    cv: "currículo",
   },
   hero: {
-    badge: "● apaixonado por arquitetura e código",
+    badge: "apaixonado por arquitetura e código",
     greeting: "Olá, eu sou",
     name: "Lucas Pedro da Hora",
     title: "Desenvolvedor Full Stack Sênior",
@@ -275,6 +283,12 @@ export const pt: Translations = {
     read_case: "Ver o caso",
     view_release: "Baixar",
     next: "Próximo projeto",
+    origin: "Origem",
+    previous: "Projeto anterior",
+    group: {
+      professional: "No trabalho",
+      personal: "Projetos pessoais",
+    },
   },
   stack: {
     title: "Stack",
@@ -366,6 +380,8 @@ export const pt: Translations = {
   theme: {
     label: "Tema",
     toggle: "Trocar tema",
+    shuffle: "Alternar temas sozinho",
+    shuffle_stop: "Parar de alternar",
   },
   language: {
     toggle: "EN",

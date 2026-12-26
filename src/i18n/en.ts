@@ -2,16 +2,16 @@ import type { Translations } from "./pt"
 
 export const en: Translations = {
   nav: {
-    home: "~/home",
-    projects: "~/projects",
-    experience: "~/experience",
-    stack: "~/stack",
-    clients: "~/clients",
-    contact: "~/contact",
-    cv: "~/resume",
+    home: "home",
+    projects: "projects",
+    experience: "experience",
+    stack: "stack",
+    clients: "clients",
+    contact: "contact",
+    cv: "resume",
   },
   hero: {
-    badge: "● passionate about architecture & code",
+    badge: "passionate about architecture & code",
     greeting: "Hey, I am",
     name: "Lucas Pedro da Hora",
     title: "Senior Full Stack Developer",
@@ -97,6 +97,12 @@ export const en: Translations = {
     read_case: "Read the case",
     view_release: "Download",
     next: "Next project",
+    origin: "Origin",
+    previous: "Previous project",
+    group: {
+      professional: "At work",
+      personal: "Personal projects",
+    },
   },
   stack: {
     title: "Stack",
@@ -184,6 +190,8 @@ export const en: Translations = {
   theme: {
     label: "Theme",
     toggle: "Switch theme",
+    shuffle: "Shuffle themes",
+    shuffle_stop: "Stop shuffling",
   },
   language: {
     toggle: "PT",

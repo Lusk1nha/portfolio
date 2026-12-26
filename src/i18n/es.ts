@@ -2,16 +2,16 @@ import type { Translations } from "./pt"
 
 export const es: Translations = {
   nav: {
-    home: "~/inicio",
-    projects: "~/proyectos",
-    experience: "~/experiencia",
-    stack: "~/stack",
-    clients: "~/clientes",
-    contact: "~/contacto",
-    cv: "~/cv",
+    home: "inicio",
+    projects: "proyectos",
+    experience: "experiencia",
+    stack: "stack",
+    clients: "clientes",
+    contact: "contacto",
+    cv: "cv",
   },
   hero: {
-    badge: "● apasionado por la arquitectura y el código",
+    badge: "apasionado por la arquitectura y el código",
     greeting: "Hola, soy",
     name: "Lucas Pedro da Hora",
     title: "Desarrollador Full Stack Senior",
@@ -98,6 +98,12 @@ export const es: Translations = {
     read_case: "Ver el caso",
     view_release: "Descargar",
     next: "Siguiente proyecto",
+    origin: "Origen",
+    previous: "Proyecto anterior",
+    group: {
+      professional: "En el trabajo",
+      personal: "Proyectos personales",
+    },
   },
   stack: {
     title: "Stack",
@@ -189,6 +195,8 @@ export const es: Translations = {
   theme: {
     label: "Tema",
     toggle: "Cambiar tema",
+    shuffle: "Alternar temas",
+    shuffle_stop: "Dejar de alternar",
   },
   language: {
     toggle: "PT",

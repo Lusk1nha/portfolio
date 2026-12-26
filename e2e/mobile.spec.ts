@@ -29,10 +29,7 @@ for (const route of ROUTES) {
 test("the menu opens, navigates and closes", async ({ page }) => {
   await page.goto("/")
   await page.getByRole("button", { name: /menu/i }).click()
-  await page
-    .getByRole("banner")
-    .getByRole("link", { name: "~/projects" })
-    .click()
+  await page.getByRole("banner").getByRole("link", { name: "projects" }).click()
   await expect(page).toHaveURL("/projects")
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Projects"

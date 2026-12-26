@@ -71,8 +71,15 @@ export function ThemeSwitcher() {
         setOpen(false)
       }
     }
+    function handleEscape(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false)
+    }
     document.addEventListener("mousedown", handleClickOutside)
-    return () => document.removeEventListener("mousedown", handleClickOutside)
+    document.addEventListener("keydown", handleEscape)
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside)
+      document.removeEventListener("keydown", handleEscape)
+    }
   }, [])
 
   // Toast whenever the theme changes while auto-cycling
@@ -88,38 +95,17 @@ export function ThemeSwitcher() {
 
   return (
     <div ref={ref} className="relative">
-      <div className="flex items-center gap-1.5">
-        <button
-          onClick={() => setOpen((o) => !o)}
-          className="flex h-9 items-center gap-1.5 rounded-sm border border-(--border) bg-(--surface) px-2.5 text-[13px] text-(--muted) transition-all hover:border-(--accent)/50 hover:text-(--fg)"
-          aria-label={`${t.theme.toggle}: ${themeData.label}`}
-          aria-expanded={open}
-        >
-          {/* Current accent dot */}
-          <span
-            className="size-2 shrink-0 rounded-full"
-            style={{ background: themeData.accent }}
-          />
-          <span className="hidden max-w-18 truncate sm:inline">{theme}</span>
-          <ModeIcon size={11} className="ml-0.5 shrink-0" />
-        </button>
-
-        <button
-          onClick={toggleAutoCycle}
-          title={
-            autoCycle ? "Stop random theme cycling" : "Cycle themes randomly"
-          }
-          aria-label="Cycle themes randomly"
-          aria-pressed={autoCycle}
-          className={`flex size-9 shrink-0 items-center justify-center rounded-sm border transition-all ${
-            autoCycle
-              ? "border-(--accent) bg-(--accent)/10 text-(--accent)"
-              : "border-(--border) bg-(--surface) text-(--muted) hover:border-(--accent)/50 hover:text-(--fg)"
-          }`}
-        >
-          <ShuffleIcon size={13} />
-        </button>
-      </div>
+      <button
+        onClick={() => setOpen((o) => !o)}
+        className="flex h-full min-w-11 items-center justify-center gap-2 px-3 text-[13px] text-(--muted) hover:text-(--fg)"
+        aria-label={`${t.theme.toggle}: ${themeData.label}`}
+        aria-expanded={open}
+      >
+        <ModeIcon size={16} className="shrink-0 text-(--accent)" />
+        <span className="hidden max-w-28 truncate xl:inline">
+          {themeData.label}
+        </span>
+      </button>
 
       {typeof document !== "undefined" &&
         createPortal(
@@ -143,7 +129,20 @@ export function ThemeSwitcher() {
         )}
 
       {open && (
-        <div className="rise fixed inset-x-4 top-16 z-50 max-h-[75dvh] overflow-y-auto rounded-sm border border-(--border) bg-(--surface-2) p-3 shadow-2xl sm:absolute sm:inset-x-auto sm:top-10 sm:right-0 sm:w-80">
+        <div className="rise fixed inset-x-4 top-16 z-50 max-h-[75dvh] overflow-y-auto rounded-sm border border-(--border) bg-(--surface-2) p-3 shadow-2xl sm:absolute sm:inset-x-auto sm:top-12 sm:right-0 sm:w-80">
+          <button
+            onClick={toggleAutoCycle}
+            aria-pressed={autoCycle}
+            className={`mb-3 flex h-10 w-full items-center justify-center gap-2 rounded-sm border text-[13px] ${
+              autoCycle
+                ? "border-(--accent) bg-(--accent)/10 text-(--accent)"
+                : "border-(--border) text-(--fg) hover:border-(--accent)"
+            }`}
+          >
+            <ShuffleIcon size={15} aria-hidden />
+            {autoCycle ? t.theme.shuffle_stop : t.theme.shuffle}
+          </button>
+
           {/* Dark group */}
           <div className="mb-3">
             <p className="mb-2 flex items-center gap-1.5 text-[12px] font-semibold tracking-widest text-(--muted) uppercase">

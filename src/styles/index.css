@@ -64,7 +64,7 @@ body {
 
 /* Anchor targets stop below the sticky header. */
 [id] {
-  scroll-margin-top: 3.75rem;
+  scroll-margin-top: 3.8125rem;
 }
 
 *:focus-visible {
@@ -115,6 +115,69 @@ body {
 
   .blink {
     animation: blink 1s steps(1) infinite;
+  }
+}
+
+/* Link between two architecture layers, with a pulse travelling down it. */
+.signal {
+  position: relative;
+  display: block;
+  width: 1px;
+  margin-inline: auto;
+  background: var(--border);
+}
+
+.signal::after {
+  position: absolute;
+  inset: 0 -1px auto;
+  height: 40%;
+  border-radius: 2px;
+  background: var(--accent);
+  content: "";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signal::after {
+    animation: signal 2.4s ease-in-out calc(var(--i) * 0.35s) infinite both;
+  }
+}
+
+@keyframes signal {
+  from {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  35%,
+  to {
+    opacity: 0;
+    transform: translateY(150%);
+  }
+}
+
+/* Accent line on top of the header. It fills as the page scrolls. */
+.scroll-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0.04);
   }
 }
 
