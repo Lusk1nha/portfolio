@@ -33,7 +33,7 @@ export function LanguageToggle() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        aria-label={`Language: ${current.label}`}
+        aria-label={`${language.toUpperCase()}, language: ${current.label}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         className="flex h-9 items-center gap-1 rounded-sm border border-(--border) bg-(--surface) px-2.5 text-[13px] font-medium text-(--muted) transition-all hover:border-(--accent)/50 hover:text-(--fg)"

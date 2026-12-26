@@ -185,6 +185,7 @@ function CaseStudy({ project }: { project: Project }) {
           <figure className="mt-10 overflow-hidden rounded-md border border-(--border)">
             <ProjectShot
               shot={shots[0]}
+              priority
               sizes="(min-width: 896px) 848px, 100vw"
               className="h-auto w-full"
             />
