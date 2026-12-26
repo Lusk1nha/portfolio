@@ -1,21 +1,16 @@
 import type { Language } from "./Language"
 
-/**
- * Retrieves the localised string from a bilingual content object.
- * Falls back to English for languages not yet translated in content data (es, fr).
- */
-export function localText(
-  obj: { pt: string; en: string },
-  lang: Language
-): string {
-  if (lang === "pt") return obj.pt
-  return obj.en
+/** Content written in every language of the site. */
+export type LocalText = Readonly<Record<Language, string>>
+export type LocalList = Readonly<Record<Language, readonly string[]>>
+
+export function localText(text: LocalText, language: Language): string {
+  return text[language]
 }
 
 export function localTextArray(
-  obj: { readonly pt: readonly string[]; readonly en: readonly string[] },
-  lang: Language
+  list: LocalList,
+  language: Language
 ): readonly string[] {
-  if (lang === "pt") return obj.pt
-  return obj.en
+  return list[language]
 }

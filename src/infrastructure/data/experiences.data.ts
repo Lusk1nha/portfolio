@@ -8,15 +8,24 @@ export const EXPERIENCES: Experience[] = [
     role: {
       pt: "Desenvolvedor Full Stack Sênior",
       en: "Senior Full Stack Developer",
+      es: "Desarrollador Full Stack Senior",
+      fr: "Développeur Full Stack Senior",
     },
     level: "senior",
     startDate: "2026-08",
     endDate: null,
-    location: { pt: "São Paulo, Brasil", en: "São Paulo, Brazil" },
-    modality: { pt: "Híbrido", en: "Hybrid" },
+    location: {
+      pt: "São Paulo, Brasil",
+      en: "São Paulo, Brazil",
+      es: "São Paulo, Brasil",
+      fr: "São Paulo, Brésil",
+    },
+    modality: { pt: "Híbrido", en: "Hybrid", es: "Híbrido", fr: "Hybride" },
     description: {
       pt: "Promovido a Sênior em agosto de 2026. Responde pela plataforma Workflow, da arquitetura à sustentação, e participa da construção do sistema interno da agência.",
       en: "Promoted to Senior in August 2026. Owns the Workflow platform from architecture to operation and helps build the agency's internal system.",
+      es: "Ascendido a Senior en agosto de 2026. Responde por la plataforma Workflow, de la arquitectura a la operación, y participa en la construcción del sistema interno de la agencia.",
+      fr: "Promu Senior en août 2026. Responsable de la plateforme Workflow, de l'architecture à l'exploitation, il participe à la construction du système interne de l'agence.",
     },
     highlights: {
       pt: [
@@ -27,12 +36,22 @@ export const EXPERIENCES: Experience[] = [
         "Delivery throughput on the Workflow platform raised by about 5x",
         "The agency's complete flow of work being mapped into a single internal system, built together with the team",
       ],
+      es: [
+        "Capacidad de entrega de la plataforma Workflow aumentada cerca de 5 veces",
+        "Flujo de trabajo completo de la agencia en proceso de mapeo hacia un único sistema interno, construido junto con el equipo",
+      ],
+      fr: [
+        "Débit de livraison de la plateforme Workflow multiplié par environ 5",
+        "Flux de travail complet de l'agence en cours de cartographie dans un système interne unique, construit avec l'équipe",
+      ],
     },
     outcome: {
       value: "~5x",
       label: {
         pt: "mais vazão de entrega na plataforma Workflow",
         en: "delivery throughput on the Workflow platform",
+        es: "más capacidad de entrega en la plataforma Workflow",
+        fr: "de débit de livraison en plus sur la plateforme Workflow",
       },
     },
     stack: [
@@ -52,15 +71,24 @@ export const EXPERIENCES: Experience[] = [
     role: {
       pt: "Desenvolvedor Full Stack Pleno",
       en: "Mid-Level Full Stack Developer",
+      es: "Desarrollador Full Stack Semi-Senior",
+      fr: "Développeur Full Stack confirmé",
     },
     level: "mid",
     startDate: "2025-08",
     endDate: "2026-08",
-    location: { pt: "São Paulo, Brasil", en: "São Paulo, Brazil" },
-    modality: { pt: "Híbrido", en: "Hybrid" },
+    location: {
+      pt: "São Paulo, Brasil",
+      en: "São Paulo, Brazil",
+      es: "São Paulo, Brasil",
+      fr: "São Paulo, Brésil",
+    },
+    modality: { pt: "Híbrido", en: "Hybrid", es: "Híbrido", fr: "Hybride" },
     description: {
       pt: "Atuação estratégica no desenvolvimento e evolução contínua da plataforma Workflow, sendo responsável desde a definição da arquitetura até a implementação e sustentação do ecossistema Frontend (React) e Backend (NestJS).",
       en: "Strategic role in the development and continuous evolution of the Workflow platform, responsible from architecture definition to implementation and sustainment of the Frontend (React) and Backend (NestJS) ecosystem.",
+      es: "Rol estratégico en el desarrollo y la evolución continua de la plataforma Workflow, responsable desde la definición de la arquitectura hasta la implementación y el mantenimiento del ecosistema Frontend (React) y Backend (NestJS).",
+      fr: "Rôle stratégique dans le développement et l'évolution continue de la plateforme Workflow, de la définition de l'architecture à la mise en œuvre et à la maintenance de l'écosystème Frontend (React) et Backend (NestJS).",
     },
     highlights: {
       pt: [
@@ -76,6 +104,20 @@ export const EXPERIENCES: Experience[] = [
         "Complex interface development with React and TypeScript focusing on componentization",
         "Development of cost management systems and automation with AI orchestrators",
         "Full creation of ticket booking systems and technical standardization projects",
+      ],
+      es: [
+        "Implementación de microservicios con NestJS y FastAPI aplicando DDD para sistemas desacoplados",
+        "Estructuración de flujos asíncronos con RabbitMQ y optimización de consultas en PostgreSQL",
+        "Desarrollo de interfaces complejas con React y TypeScript con foco en la componentización",
+        "Desarrollo de sistemas de gestión de costos y automatización con orquestadores de IA",
+        "Creación integral de sistemas de reserva de tickets y proyectos de estandarización técnica",
+      ],
+      fr: [
+        "Mise en œuvre de microservices avec NestJS et FastAPI en appliquant DDD pour des systèmes découplés",
+        "Structuration de flux asynchrones avec RabbitMQ et optimisation de requêtes PostgreSQL",
+        "Développement d'interfaces complexes avec React et TypeScript, axé sur la réutilisation de composants",
+        "Développement de systèmes de gestion des coûts et d'automatisation avec des orchestrateurs d'IA",
+        "Création complète de systèmes de réservation de tickets et de projets de standardisation technique",
       ],
     },
     stack: [
@@ -94,15 +136,24 @@ export const EXPERIENCES: Experience[] = [
     role: {
       pt: "Desenvolvedor Web Pleno",
       en: "Mid-Level Web Developer",
+      es: "Desarrollador Web Semi-Senior",
+      fr: "Développeur Web confirmé",
     },
     level: "mid",
     startDate: "2024-06",
     endDate: "2025-01",
-    location: { pt: "São Paulo, Brasil", en: "São Paulo, Brazil" },
-    modality: { pt: "Híbrido", en: "Hybrid" },
+    location: {
+      pt: "São Paulo, Brasil",
+      en: "São Paulo, Brazil",
+      es: "São Paulo, Brasil",
+      fr: "São Paulo, Brésil",
+    },
+    modality: { pt: "Híbrido", en: "Hybrid", es: "Híbrido", fr: "Hybride" },
     description: {
       pt: "Desenvolvimento de soluções empresariais de alta complexidade com foco no ecossistema SharePoint Framework (SPFx), atendendo clientes de grande porte nos setores de Logística, Agronegócio, Advocacia e Cibersegurança.",
       en: "Development of high-complexity enterprise solutions focused on the SharePoint Framework (SPFx) ecosystem, serving large clients in Logistics, Agribusiness, Legal, and Cybersecurity sectors.",
+      es: "Desarrollo de soluciones empresariales de alta complejidad centradas en el ecosistema SharePoint Framework (SPFx), para grandes clientes de los sectores de Logística, Agronegocios, Legal y Ciberseguridad.",
+      fr: "Développement de solutions d'entreprise très complexes centrées sur l'écosystème SharePoint Framework (SPFx), pour de grands clients de la logistique, de l'agro-industrie, du droit et de la cybersécurité.",
     },
     highlights: {
       pt: [
@@ -116,6 +167,18 @@ export const EXPERIENCES: Experience[] = [
         "Strategic focus on cost reduction through creation and optimization of scalable workflows",
         "Created application integrated with Power Platform API for real-time analysis and monitoring",
         "Collaborated on chatbots and apps using Azure OpenAI to optimize productivity",
+      ],
+      es: [
+        "Tech Lead en el frente de Power Automate, orientando al equipo y definiendo estándares de gobernanza",
+        "Foco estratégico en la reducción de costos mediante la creación y optimización de workflows escalables",
+        "Creación de una aplicación integrada con la API de Power Platform para análisis y monitoreo en tiempo real",
+        "Colaboración en chatbots y aplicaciones con Azure OpenAI para optimizar la productividad",
+      ],
+      fr: [
+        "Tech Lead sur le volet Power Automate, en guidant l'équipe et en définissant les standards de gouvernance",
+        "Accent stratégique sur la réduction des coûts par la création et l'optimisation de workflows évolutifs",
+        "Création d'une application intégrée à l'API de Power Platform pour l'analyse et le suivi en temps réel",
+        "Collaboration à des chatbots et applications avec Azure OpenAI pour optimiser la productivité",
       ],
     },
     stack: [
@@ -134,15 +197,24 @@ export const EXPERIENCES: Experience[] = [
     role: {
       pt: "Desenvolvedor Web Júnior",
       en: "Junior Web Developer",
+      es: "Desarrollador Web Junior",
+      fr: "Développeur Web Junior",
     },
     level: "junior",
     startDate: "2023-01",
     endDate: "2024-06",
-    location: { pt: "São Paulo, Brasil", en: "São Paulo, Brazil" },
-    modality: { pt: "Híbrido", en: "Hybrid" },
+    location: {
+      pt: "São Paulo, Brasil",
+      en: "São Paulo, Brazil",
+      es: "São Paulo, Brasil",
+      fr: "São Paulo, Brésil",
+    },
+    modality: { pt: "Híbrido", en: "Hybrid", es: "Híbrido", fr: "Hybride" },
     description: {
       pt: "Atuação focada no desenvolvimento de soluções corporativas dinâmicas e escaláveis dentro do ecossistema SharePoint Framework (SPFx), com forte ênfase em performance e experiência do usuário.",
       en: "Focused on developing dynamic and scalable corporate solutions within the SharePoint Framework (SPFx) ecosystem, with strong emphasis on performance and user experience.",
+      es: "Enfocado en el desarrollo de soluciones corporativas dinámicas y escalables dentro del ecosistema SharePoint Framework (SPFx), con fuerte énfasis en el rendimiento y la experiencia de usuario.",
+      fr: "Développement de solutions d'entreprise dynamiques et évolutives dans l'écosystème SharePoint Framework (SPFx), avec un fort accent sur la performance et l'expérience utilisateur.",
     },
     highlights: {
       pt: [
@@ -157,12 +229,26 @@ export const EXPERIENCES: Experience[] = [
         "Collaboration on projects with Azure OpenAI and Azure Cognitive Search for process automation",
         "Delivery of solutions for Logistics, Agribusiness, Legal, and Cybersecurity sectors",
       ],
+      es: [
+        "Refactorización de un paquete central que redujo el tiempo de respuesta en aproximadamente un 70%",
+        "Construcción y mantenimiento de SPAs complejas con React.js y TypeScript",
+        "Colaboración en proyectos con Azure OpenAI y Azure Cognitive Search para la automatización de procesos",
+        "Entrega de soluciones para los sectores de Logística, Agronegocios, Legal y Ciberseguridad",
+      ],
+      fr: [
+        "Refactorisation d'un package central qui a réduit le temps de réponse d'environ 70 %",
+        "Construction et maintenance de SPA complexes avec React.js et TypeScript",
+        "Collaboration à des projets avec Azure OpenAI et Azure Cognitive Search pour l'automatisation de processus",
+        "Livraison de solutions pour la logistique, l'agro-industrie, le droit et la cybersécurité",
+      ],
     },
     outcome: {
       value: "~70%",
       label: {
         pt: "menos tempo de resposta após refatorar um pacote core",
         en: "less response time after refactoring a core package",
+        es: "menos tiempo de respuesta tras refactorizar un paquete central",
+        fr: "de temps de réponse en moins après la refactorisation d'un package central",
       },
     },
     stack: [
@@ -179,15 +265,29 @@ export const EXPERIENCES: Experience[] = [
     role: {
       pt: "Desenvolvedor Web (Estágio)",
       en: "Web Developer (Intern)",
+      es: "Desarrollador Web (Prácticas)",
+      fr: "Développeur Web (Stage)",
     },
     level: "intern",
     startDate: "2021-09",
     endDate: "2023-01",
-    location: { pt: "São Paulo, Brasil", en: "São Paulo, Brazil" },
-    modality: { pt: "Presencial", en: "On-site" },
+    location: {
+      pt: "São Paulo, Brasil",
+      en: "São Paulo, Brazil",
+      es: "São Paulo, Brasil",
+      fr: "São Paulo, Brésil",
+    },
+    modality: {
+      pt: "Presencial",
+      en: "On-site",
+      es: "Presencial",
+      fr: "Sur site",
+    },
     description: {
       pt: "Suporte ao desenvolvimento de soluções corporativas e componentes customizados no ecossistema Microsoft 365 e interfaces modernas em React.js.",
       en: "Support in developing corporate solutions and custom components in the Microsoft 365 ecosystem and modern React.js interfaces.",
+      es: "Apoyo en el desarrollo de soluciones corporativas y componentes personalizados en el ecosistema Microsoft 365 e interfaces modernas en React.js.",
+      fr: "Soutien au développement de solutions d'entreprise et de composants personnalisés dans l'écosystème Microsoft 365, et d'interfaces modernes en React.js.",
     },
     highlights: {
       pt: [
@@ -201,6 +301,18 @@ export const EXPERIENCES: Experience[] = [
         "Consumption and integration of RESTful APIs with Microsoft Graph and SharePoint API",
         "Endpoint configuration and preventive maintenance of integrated services",
         "Study and application of Clean Code, Clean Architecture, and Refactoring",
+      ],
+      es: [
+        "Creación de componentes de interfaz con SPFx y React.js garantizando la adaptabilidad a cada pantalla",
+        "Consumo e integración de APIs RESTful con Microsoft Graph y SharePoint API",
+        "Configuración de endpoints y mantenimiento preventivo de servicios integrados",
+        "Estudio y aplicación de Clean Code, Clean Architecture y Refactoring",
+      ],
+      fr: [
+        "Création de composants d'interface responsives avec SPFx et React.js",
+        "Consommation et intégration d'API RESTful avec Microsoft Graph et SharePoint API",
+        "Configuration d'endpoints et maintenance préventive de services intégrés",
+        "Étude et application de Clean Code, Clean Architecture et Refactoring",
       ],
     },
     stack: [
@@ -221,6 +333,8 @@ export const CAREER_INTERLUDES: CareerInterlude[] = [
     title: {
       pt: "Estudo e projetos pessoais",
       en: "Study and personal projects",
+      es: "Estudio y proyectos personales",
+      fr: "Études et projets personnels",
     },
   },
 ]

@@ -1,15 +1,11 @@
+import type { LocalList, LocalText } from "@/domain/value-objects/LocalText"
 import type { Outcome } from "./Experience"
-
-interface Text {
-  readonly pt: string
-  readonly en: string
-}
 
 export type ProjectStatus = "active" | "delivered" | "released" | "wip"
 
 /** One row of the simplified architecture view. */
 export interface ArchitectureLayer {
-  readonly label: Text
+  readonly label: LocalText
   readonly parts: readonly string[]
 }
 
@@ -22,13 +18,10 @@ export interface ProjectLinks {
 export interface Project {
   readonly slug: string
   readonly name: string
-  readonly tagline: Text
-  readonly problem: Text
-  readonly built: {
-    readonly pt: readonly string[]
-    readonly en: readonly string[]
-  }
-  readonly result: Text
+  readonly tagline: LocalText
+  readonly problem: LocalText
+  readonly built: LocalList
+  readonly result: LocalText
   readonly outcome?: Outcome
   readonly context: "professional" | "personal"
   /** Named only when the project belongs to a single employer. */
