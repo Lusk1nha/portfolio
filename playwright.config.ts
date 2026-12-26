@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: "html",
   use: {
-    baseURL: "http://localhost:5173",
+    baseURL: "http://localhost:4319",
     trace: "on-first-retry",
   },
   projects: [
@@ -18,8 +18,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm dev",
-    url: "http://localhost:5173",
+    // The production build, served with the redirects, headers and 404 of Vercel.
+    command: "pnpm build && node scripts/serve.mjs 4319",
+    url: "http://localhost:4319",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
