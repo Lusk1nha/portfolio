@@ -1,6 +1,7 @@
 @import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
 @import "./themes.css";
+@import "./boot.css";
 
 @theme {
   --font-sans: "JetBrains Mono Variable", "JetBrains Mono", monospace;
