@@ -1,5 +1,4 @@
 import { lazy, Suspense, useMemo, useRef } from "react"
-import { motion } from "framer-motion"
 import {
   PrinterIcon,
   EnvelopeSimpleIcon,
@@ -206,11 +205,8 @@ export function CvPage() {
       </div>
 
       {/* Resume body */}
-      <motion.div
+      <div
         ref={printRef}
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
         className="mx-auto max-w-3xl rounded-sm border border-(--border) bg-(--surface) p-8 shadow-lg print:border-none print:p-0 print:shadow-none"
       >
         {/* Header */}
@@ -351,7 +347,7 @@ export function CvPage() {
             </p>
           </div>
         </CvSection>
-      </motion.div>
+      </div>
 
       {/* Print styles */}
       <style>{`

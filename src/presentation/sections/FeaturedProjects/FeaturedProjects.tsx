@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
-import { motion } from "framer-motion"
 import {
   ArrowRightIcon,
   GithubLogoIcon,
@@ -22,16 +21,6 @@ import type { Project } from "@/domain/entities/Project"
 
 const repository = new StaticProjectRepository()
 const getFeaturedProjects = new GetFeaturedProjects(repository)
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-}
 
 export function FeaturedProjects() {
   const { t, language } = useLanguage()
@@ -62,15 +51,9 @@ export function FeaturedProjects() {
           </Link>
         </div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
-          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-        >
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
-            <motion.div key={project.id} variants={itemVariants}>
+            <div key={project.id}>
               <Card hover className="flex h-full flex-col p-5">
                 <div className="mb-3 flex items-start justify-between gap-2">
                   <h3 className="text-[13px] leading-snug font-semibold text-(--fg)">
@@ -144,9 +127,9 @@ export function FeaturedProjects() {
                   </div>
                 </div>
               </Card>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
         <div className="mt-6 flex justify-center sm:hidden">
           <Link to="/projects">

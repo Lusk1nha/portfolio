@@ -1,4 +1,3 @@
-import { motion } from "framer-motion"
 import { Link, useLocation } from "react-router-dom"
 import { Button } from "@/presentation/components/ui/Button/Button"
 
@@ -7,12 +6,7 @@ export function NotFoundPage() {
 
   return (
     <div className="flex min-h-[70vh] items-center justify-center px-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="w-full max-w-lg"
-      >
+      <div className="w-full max-w-lg">
         <div className="rounded-sm border border-(--border) bg-(--surface) p-6 font-mono">
           {/* Chrome */}
           <div className="mb-5 flex items-center gap-1.5">
@@ -38,10 +32,8 @@ export function NotFoundPage() {
             </p>
             <p className="flex items-center gap-1.5 text-(--muted)">
               <span style={{ color: "var(--accent)" }}>$</span>
-              <motion.span
-                animate={{ opacity: [1, 0, 1] }}
-                transition={{ duration: 0.8, repeat: Infinity }}
-                className="inline-block h-3.5 w-1.5 rounded-sm"
+              <span
+                className="blink inline-block h-3.5 w-1.5 rounded-sm"
                 style={{ background: "var(--accent)" }}
               />
             </p>
@@ -61,7 +53,7 @@ export function NotFoundPage() {
             </Link>
           </div>
         </div>
-      </motion.div>
+      </div>
     </div>
   )
 }

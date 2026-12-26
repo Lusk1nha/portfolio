@@ -1,5 +1,4 @@
 import { Outlet } from "react-router-dom"
-import { AnimatePresence } from "framer-motion"
 import { Header } from "../Header/Header"
 import { Footer } from "../Footer/Footer"
 
@@ -11,9 +10,7 @@ export function AppLayout() {
     >
       <Header />
       <main className="flex-1">
-        <AnimatePresence mode="wait">
-          <Outlet />
-        </AnimatePresence>
+        <Outlet />
       </main>
       <Footer />
     </div>

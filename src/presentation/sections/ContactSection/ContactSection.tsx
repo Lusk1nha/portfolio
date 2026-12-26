@@ -1,5 +1,4 @@
 import { useState } from "react"
-import { motion } from "framer-motion"
 import {
   GithubLogoIcon,
   LinkedinLogoIcon,
@@ -84,13 +83,7 @@ export function ContactSection() {
       <div className="mx-auto max-w-3xl">
         <SectionTitle title={t.contact.title} subtitle={t.contact.subtitle} />
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="space-y-8"
-        >
+        <div className="space-y-8">
           <Card accentTop className="p-6">
             <p className="mb-6 text-sm leading-relaxed text-(--muted)">
               {t.contact.description}
@@ -150,11 +143,7 @@ export function ContactSection() {
           {/* Contact form */}
           <Card className="p-6">
             {formState === "success" ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="flex flex-col items-center gap-3 py-6 text-center"
-              >
+              <div className="flex flex-col items-center gap-3 py-6 text-center">
                 <CheckCircleIcon
                   size={36}
                   className="text-(--accent)"
@@ -166,7 +155,7 @@ export function ContactSection() {
                 <p className="text-[12px] text-(--muted)">
                   {t.contact.form.success_message}
                 </p>
-              </motion.div>
+              </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate>
                 {/* Honeypot — hidden from real users, bots fill it */}
@@ -287,7 +276,7 @@ export function ContactSection() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

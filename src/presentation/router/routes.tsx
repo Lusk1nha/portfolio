@@ -1,87 +1,87 @@
-import { lazy, Suspense } from "react"
+import type { RouteObject } from "react-router-dom"
 import { AppLayout } from "@/presentation/components/layout/AppLayout/AppLayout"
-import { PageLoader } from "@/presentation/components/ui/PageLoader/PageLoader"
 import { ErrorPage } from "@/presentation/pages/ErrorPage/ErrorPage"
 
-const HomePage = lazy(() =>
-  import("@/presentation/pages/HomePage/HomePage").then((m) => ({
-    default: m.HomePage,
-  }))
-)
-const ProjectsPage = lazy(() =>
-  import("@/presentation/pages/ProjectsPage/ProjectsPage").then((m) => ({
-    default: m.ProjectsPage,
-  }))
-)
-const ExperiencePage = lazy(() =>
-  import("@/presentation/pages/ExperiencePage/ExperiencePage").then((m) => ({
-    default: m.ExperiencePage,
-  }))
-)
-const StackPage = lazy(() =>
-  import("@/presentation/pages/StackPage/StackPage").then((m) => ({
-    default: m.StackPage,
-  }))
-)
-const ClientsPage = lazy(() =>
-  import("@/presentation/pages/ClientsPage/ClientsPage").then((m) => ({
-    default: m.ClientsPage,
-  }))
-)
-const ContactPage = lazy(() =>
-  import("@/presentation/pages/ContactPage/ContactPage").then((m) => ({
-    default: m.ContactPage,
-  }))
-)
-const CvPage = lazy(() =>
-  import("@/presentation/pages/CvPage/CvPage").then((m) => ({
-    default: m.CvPage,
-  }))
-)
-const NotFoundPage = lazy(() =>
-  import("@/presentation/pages/NotFoundPage/NotFoundPage").then((m) => ({
-    default: m.NotFoundPage,
-  }))
-)
+const errorElement = <ErrorPage />
 
-function page(Component: React.LazyExoticComponent<() => React.ReactElement>) {
-  return (
-    <Suspense fallback={<PageLoader />}>
-      <Component />
-    </Suspense>
-  )
-}
-
-export const routes = [
+/**
+ * Pages are split with route-level `lazy` instead of React.lazy + Suspense, so
+ * the prerendered HTML holds the real page and never a loading fallback.
+ */
+export const routes: RouteObject[] = [
   {
     path: "/",
     element: <AppLayout />,
-    errorElement: <ErrorPage />,
+    errorElement,
     children: [
-      { index: true, element: page(HomePage), errorElement: <ErrorPage /> },
+      {
+        index: true,
+        errorElement,
+        lazy: async () => ({
+          Component: (await import("@/presentation/pages/HomePage/HomePage"))
+            .HomePage,
+        }),
+      },
       {
         path: "projects",
-        element: page(ProjectsPage),
-        errorElement: <ErrorPage />,
+        errorElement,
+        lazy: async () => ({
+          Component: (
+            await import("@/presentation/pages/ProjectsPage/ProjectsPage")
+          ).ProjectsPage,
+        }),
       },
       {
         path: "experience",
-        element: page(ExperiencePage),
-        errorElement: <ErrorPage />,
+        errorElement,
+        lazy: async () => ({
+          Component: (
+            await import("@/presentation/pages/ExperiencePage/ExperiencePage")
+          ).ExperiencePage,
+        }),
       },
-      { path: "stack", element: page(StackPage), errorElement: <ErrorPage /> },
+      {
+        path: "stack",
+        errorElement,
+        lazy: async () => ({
+          Component: (await import("@/presentation/pages/StackPage/StackPage"))
+            .StackPage,
+        }),
+      },
       {
         path: "clients",
-        element: page(ClientsPage),
-        errorElement: <ErrorPage />,
+        errorElement,
+        lazy: async () => ({
+          Component: (
+            await import("@/presentation/pages/ClientsPage/ClientsPage")
+          ).ClientsPage,
+        }),
       },
       {
         path: "contact",
-        element: page(ContactPage),
-        errorElement: <ErrorPage />,
+        errorElement,
+        lazy: async () => ({
+          Component: (
+            await import("@/presentation/pages/ContactPage/ContactPage")
+          ).ContactPage,
+        }),
       },
-      { path: "cv", element: page(CvPage), errorElement: <ErrorPage /> },
-      { path: "*", element: page(NotFoundPage) },
+      {
+        path: "cv",
+        errorElement,
+        lazy: async () => ({
+          Component: (await import("@/presentation/pages/CvPage/CvPage"))
+            .CvPage,
+        }),
+      },
+      {
+        path: "*",
+        lazy: async () => ({
+          Component: (
+            await import("@/presentation/pages/NotFoundPage/NotFoundPage")
+          ).NotFoundPage,
+        }),
+      },
     ],
   },
 ]

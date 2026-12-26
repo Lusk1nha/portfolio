@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Applies the stored theme before first paint. Its hash is in vercel.json. -->
+    <script>
+      try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("portfolio:theme");if(t&&/^[\w-]+$/.test(t))document.documentElement.setAttribute("data-theme",t)}catch(e){}
+    </script>
+
     <title>Lucas Pedro da Hora — Senior Full Stack Developer</title>
     <meta
       name="description"
@@ -120,13 +125,6 @@
     <meta name="color-scheme" content="dark" />
   </head>
   <body>
-    <noscript>
-      <div style="padding: 2rem; text-align: center; font-family: sans-serif">
-        To view Lucas Pedro's portfolio, please enable JavaScript in your
-        browser.
-      </div>
-    </noscript>
-
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

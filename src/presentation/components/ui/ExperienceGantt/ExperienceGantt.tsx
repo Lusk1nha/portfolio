@@ -66,7 +66,9 @@ function GanttTooltip({
       <div className="text-(--fg)">{row.label}</div>
       <div className="text-(--muted)">
         {formatMonth(monthIndex(row.startDate), language)} —{" "}
-        {row.endDate ? formatMonth(monthIndex(row.endDate), language) : presentLabel}
+        {row.endDate
+          ? formatMonth(monthIndex(row.endDate), language)
+          : presentLabel}
       </div>
       <div style={{ color: LEVEL_COLOR[row.level] }}>
         {levelLabels[row.level]}
@@ -141,7 +143,12 @@ export function ExperienceGantt({
             />
           }
         />
-        <Bar dataKey="offset" stackId="a" fill="transparent" isAnimationActive={false} />
+        <Bar
+          dataKey="offset"
+          stackId="a"
+          fill="transparent"
+          isAnimationActive={false}
+        />
         <Bar dataKey="duration" stackId="a" radius={2}>
           {rows.map((row) => (
             <Cell key={row.id} fill={LEVEL_COLOR[row.level]} />

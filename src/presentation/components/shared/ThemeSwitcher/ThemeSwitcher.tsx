@@ -55,7 +55,8 @@ function ThemeSwatch({
 }
 
 export function ThemeSwitcher() {
-  const { theme, themeData, themes, setTheme, autoCycle, toggleAutoCycle } = useTheme()
+  const { theme, themeData, themes, setTheme, autoCycle, toggleAutoCycle } =
+    useTheme()
   const { t } = useLanguage()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -105,7 +106,9 @@ export function ThemeSwitcher() {
 
         <button
           onClick={toggleAutoCycle}
-          title={autoCycle ? "Stop random theme cycling" : "Cycle themes randomly"}
+          title={
+            autoCycle ? "Stop random theme cycling" : "Cycle themes randomly"
+          }
           aria-pressed={autoCycle}
           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border transition-all ${
             autoCycle
@@ -121,28 +124,28 @@ export function ThemeSwitcher() {
         createPortal(
           <AnimatePresence>
             {toast && (
-            <motion.div
-              initial={{ opacity: 0, y: 16, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.9 }}
-              transition={{ duration: 0.2 }}
-              className="fixed right-6 bottom-6 z-[100] flex items-center gap-2.5 rounded-md border-2 bg-(--surface-2) px-4 py-3 text-sm whitespace-nowrap text-(--fg) shadow-2xl"
-              style={{
-                borderColor: "var(--accent)",
-                boxShadow: "0 0 24px -4px var(--accent)",
-              }}
-            >
-              <span
-                className="size-2.5 shrink-0 animate-pulse rounded-full"
-                style={{ background: "var(--accent)" }}
-              />
-              <span className="text-(--muted)">{t.theme.label}:</span>
-              <span className="font-semibold text-(--accent)">{toast}</span>
-            </motion.div>
-          )}
-        </AnimatePresence>,
-        document.body,
-      )}
+              <motion.div
+                initial={{ opacity: 0, y: 16, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 16, scale: 0.9 }}
+                transition={{ duration: 0.2 }}
+                className="fixed right-6 bottom-6 z-[100] flex items-center gap-2.5 rounded-md border-2 bg-(--surface-2) px-4 py-3 text-sm whitespace-nowrap text-(--fg) shadow-2xl"
+                style={{
+                  borderColor: "var(--accent)",
+                  boxShadow: "0 0 24px -4px var(--accent)",
+                }}
+              >
+                <span
+                  className="size-2.5 shrink-0 animate-pulse rounded-full"
+                  style={{ background: "var(--accent)" }}
+                />
+                <span className="text-(--muted)">{t.theme.label}:</span>
+                <span className="font-semibold text-(--accent)">{toast}</span>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
 
       <AnimatePresence>
         {open && (

@@ -84,6 +84,36 @@ body {
   }
 }
 
+/* Above-the-fold entrance: runs on load, never hides the text. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: reveal-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .blink {
+    animation: blink 1s steps(1) infinite;
+  }
+}
+
+.lift {
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lift:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 @keyframes reveal-rise {
   from {
     transform: translateY(28px);

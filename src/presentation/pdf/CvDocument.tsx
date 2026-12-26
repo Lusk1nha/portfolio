@@ -491,9 +491,7 @@ export function CvDocument({ language, t }: CvDocumentProps) {
 
         {/* ── Footer ──────────────────────────────────────────── */}
         <View style={s.footer} fixed>
-          <Text style={s.footerText}>
-            Lucas Pedro da Hora · {t.hero.title}
-          </Text>
+          <Text style={s.footerText}>Lucas Pedro da Hora · {t.hero.title}</Text>
           <Link src="https://lucaspedro.dev" style={s.footerAccent}>
             lucaspedro.dev
           </Link>

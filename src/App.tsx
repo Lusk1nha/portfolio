@@ -1,34 +1,28 @@
-import { useState } from "react"
-import { RouterProvider } from "react-router-dom"
+import { useState, type ReactNode } from "react"
 import { ThemeProvider } from "@/presentation/contexts/ThemeContext"
 import { LanguageProvider } from "@/presentation/contexts/LanguageContext"
-import { router } from "@/presentation/router"
 import {
   BootSequence,
   shouldShowBoot,
 } from "@/presentation/components/ui/BootSequence/BootSequence"
 import { ErrorBoundary } from "@/presentation/components/ui/ErrorBoundary/ErrorBoundary"
-import { TerminalCursor } from "@/presentation/components/ui/TerminalCursor/TerminalCursor"
+import { useHydrated } from "@/presentation/hooks/useHydrated"
 
-import { Analytics } from "@vercel/analytics/react"
-import { SpeedInsights } from "@vercel/speed-insights/react"
-
-export default function App() {
-  const [showBoot, setShowBoot] = useState(shouldShowBoot)
+/** Shared by the browser entry and the prerenderer, which only swap the router. */
+export default function App({ children }: { children: ReactNode }) {
+  const hydrated = useHydrated()
+  const [bootDone, setBootDone] = useState(false)
 
   return (
-    <>
-      <TerminalCursor />
-      <ErrorBoundary>
-        <ThemeProvider>
-          <LanguageProvider>
-            {showBoot && <BootSequence onDone={() => setShowBoot(false)} />}
-            <RouterProvider router={router} />
-          </LanguageProvider>
-        </ThemeProvider>
-      </ErrorBoundary>
-      <Analytics />
-      <SpeedInsights />
-    </>
+    <ErrorBoundary>
+      <ThemeProvider>
+        <LanguageProvider>
+          {hydrated && !bootDone && shouldShowBoot() && (
+            <BootSequence onDone={() => setBootDone(true)} />
+          )}
+          {children}
+        </LanguageProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
   )
 }

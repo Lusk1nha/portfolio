@@ -5,8 +5,7 @@ import {
   createStaticRouter,
   StaticRouterProvider,
 } from "react-router-dom"
-import { ThemeProvider } from "@/presentation/contexts/ThemeContext"
-import { LanguageProvider } from "@/presentation/contexts/LanguageContext"
+import App from "@/App"
 import { routes } from "@/presentation/router/routes"
 import { lastRenderedSeo } from "@/presentation/hooks/useSeo"
 
@@ -22,12 +21,16 @@ export async function render(url: string) {
 
   const { prelude } = await prerenderToNodeStream(
     <StrictMode>
-      <ThemeProvider>
-        <LanguageProvider>
-          <StaticRouterProvider router={router} context={context} />
-        </LanguageProvider>
-      </ThemeProvider>
-    </StrictMode>
+      <App>
+        <StaticRouterProvider
+          router={router}
+          context={context}
+          hydrate={false}
+        />
+      </App>
+    </StrictMode>,
+    // Never outline large boundaries: that needs an inline script the CSP blocks.
+    { progressiveChunkSize: Number.POSITIVE_INFINITY }
   )
 
   const chunks: Buffer[] = []

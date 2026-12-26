@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react"
-import { motion, type Variants } from "framer-motion"
 import {
   GithubLogoIcon,
   StarIcon,
@@ -22,16 +21,6 @@ import type { Project } from "@/domain/entities/Project"
 
 const repository = new StaticProjectRepository()
 const getAllProjects = new GetAllProjects(repository)
-
-const containerVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
-}
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
-}
 
 export function ProjectsPage() {
   useSeo({
@@ -104,14 +93,9 @@ export function ProjectsPage() {
           </div>
         )}
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-        >
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
-            <motion.div key={project.id} variants={itemVariants}>
+            <div key={project.id}>
               <Card hover className="flex h-full flex-col p-5">
                 <div className="mb-3 flex items-start justify-between gap-2">
                   <h3 className="text-[13px] leading-snug font-semibold text-(--fg)">
@@ -176,9 +160,9 @@ export function ProjectsPage() {
                   </div>
                 </div>
               </Card>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </div>
   )

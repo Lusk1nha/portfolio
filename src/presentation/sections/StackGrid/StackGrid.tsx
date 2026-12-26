@@ -1,4 +1,3 @@
-import { motion } from "framer-motion"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
 import { Tag } from "@/presentation/components/ui/Tag/Tag"
 import { SkillBar } from "@/presentation/components/ui/SkillBar/SkillBar"
@@ -21,8 +20,9 @@ export function StackGrid({ compact = false }: { compact?: boolean }) {
     : groups
   const topSkills = groups
     .flatMap((g) => g.items)
-    .filter((item): item is typeof item & { level: number } =>
-      item.level !== undefined
+    .filter(
+      (item): item is typeof item & { level: number } =>
+        item.level !== undefined
     )
     .sort((a, b) => b.level - a.level)
     .slice(0, 8)
@@ -42,14 +42,10 @@ export function StackGrid({ compact = false }: { compact?: boolean }) {
         <SectionTitle title={t.stack.title} subtitle={t.stack.subtitle} />
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {displayed.map(({ group, items }, i) => (
-            <motion.div
+          {displayed.map(({ group, items }) => (
+            <div
               key={group}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.4, delay: i * 0.07 }}
-              className="overflow-hidden rounded-sm border border-(--border) bg-(--surface)"
+              className="reveal overflow-hidden rounded-sm border border-(--border) bg-(--surface)"
             >
               <div className="h-0.5" style={{ background: "var(--accent)" }} />
               <div className="p-4">
@@ -67,19 +63,13 @@ export function StackGrid({ compact = false }: { compact?: boolean }) {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {!compact && topSkills.length > 0 && (
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.4 }}
-              className="overflow-hidden rounded-sm border border-(--border) bg-(--surface) font-mono"
-            >
+            <div className="reveal overflow-hidden rounded-sm border border-(--border) bg-(--surface) font-mono">
               <div className="flex items-center gap-2 border-b border-(--border) px-4 py-2.5">
                 <span className="size-2.5 rounded-full bg-[#ff5f57]" />
                 <span className="size-2.5 rounded-full bg-[#febc2e]" />
@@ -90,23 +80,13 @@ export function StackGrid({ compact = false }: { compact?: boolean }) {
               </div>
               <div className="flex flex-col gap-2.5 p-4">
                 {topSkills.map((item) => (
-                  <SkillBar
-                    key={item.id}
-                    name={item.name}
-                    level={item.level}
-                  />
+                  <SkillBar key={item.id} name={item.name} level={item.level} />
                 ))}
               </div>
-            </motion.div>
+            </div>
 
             {radarData.length >= 3 && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.4, delay: 0.1 }}
-                className="overflow-hidden rounded-sm border border-(--border) bg-(--surface) font-mono"
-              >
+              <div className="reveal overflow-hidden rounded-sm border border-(--border) bg-(--surface) font-mono">
                 <div className="flex items-center gap-2 border-b border-(--border) px-4 py-2.5">
                   <span className="size-2.5 rounded-full bg-[#ff5f57]" />
                   <span className="size-2.5 rounded-full bg-[#febc2e]" />
@@ -118,7 +98,7 @@ export function StackGrid({ compact = false }: { compact?: boolean }) {
                 <div className="p-2">
                   <SkillRadar data={radarData} />
                 </div>
-              </motion.div>
+              </div>
             )}
           </div>
         )}

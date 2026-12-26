@@ -1,5 +1,4 @@
 import { useState, useRef } from "react"
-import { motion, AnimatePresence } from "framer-motion"
 import {
   GithubLogoIcon,
   LinkedinLogoIcon,
@@ -36,19 +35,6 @@ const SOCIAL_LINKS = [
 ]
 
 const AVATAR_CLICKS_TO_TRIGGER = 5
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.1 },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-}
 
 export function Hero() {
   const { t, language } = useLanguage()
@@ -97,14 +83,9 @@ export function Hero() {
       <div className="relative mx-auto max-w-6xl">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           {/* Left: copy */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="space-y-5"
-          >
+          <div className="rise space-y-5">
             {/* Avatar with easter egg */}
-            <motion.div variants={itemVariants}>
+            <div>
               <div
                 className="relative inline-block cursor-pointer select-none"
                 onClick={handleAvatarClick}
@@ -125,29 +106,22 @@ export function Hero() {
                   style={{ background: "var(--success)" }}
                   title="Online"
                 />
-                <AnimatePresence>
-                  {showEgg && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 4, scale: 0.9 }}
-                      animate={{ opacity: 1, y: -8, scale: 1 }}
-                      exit={{ opacity: 0, y: -16, scale: 0.9 }}
-                      transition={{ duration: 0.2 }}
-                      className="absolute -top-9 left-1/2 -translate-x-1/2 rounded-sm border border-(--accent)/40 bg-(--surface) px-2.5 py-1 text-[10px] whitespace-nowrap text-(--accent) shadow-lg"
-                    >
-                      try 'secret' in the terminal
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </motion.div>
 
-            <motion.div variants={itemVariants}>
+                {showEgg && (
+                  <div className="absolute -top-9 left-1/2 -translate-x-1/2 rounded-sm border border-(--accent)/40 bg-(--surface) px-2.5 py-1 text-[10px] whitespace-nowrap text-(--accent) shadow-lg">
+                    try 'secret' in the terminal
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div>
               <Badge variant="accent" pulse>
                 {t.hero.badge}
               </Badge>
-            </motion.div>
+            </div>
 
-            <motion.div variants={itemVariants} className="space-y-1">
+            <div className="space-y-1">
               <p className="text-sm text-(--muted)">{t.hero.greeting}</p>
               <h1 className="text-3xl leading-tight font-bold text-(--fg) sm:text-4xl">
                 {t.hero.name}
@@ -159,27 +133,18 @@ export function Hero() {
                 {t.hero.title}
               </p>
               <p className="text-sm text-(--muted)">{t.hero.subtitle}</p>
-            </motion.div>
+            </div>
 
-            <motion.p
-              variants={itemVariants}
-              className="max-w-md text-sm leading-relaxed text-(--muted)"
-            >
+            <p className="max-w-md text-sm leading-relaxed text-(--muted)">
               {t.hero.description.replace("{years}", yearsLabel)}
-            </motion.p>
+            </p>
 
-            <motion.div
-              variants={itemVariants}
-              className="flex items-center gap-1.5 text-[11px] text-(--muted)"
-            >
+            <div className="flex items-center gap-1.5 text-[11px] text-(--muted)">
               <MapPinIcon size={12} />
               {t.hero.location}
-            </motion.div>
+            </div>
 
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-wrap gap-2.5"
-            >
+            <div className="flex flex-wrap gap-2.5">
               <Link to="/projects">
                 <Button variant="default" size="md">
                   {t.hero.cta_projects}
@@ -195,12 +160,9 @@ export function Hero() {
                   {t.hero.cta_cv}
                 </Button>
               </Link>
-            </motion.div>
+            </div>
 
-            <motion.div
-              variants={itemVariants}
-              className="flex items-center gap-2"
-            >
+            <div className="flex items-center gap-2">
               {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
                 <a
                   key={label}
@@ -213,13 +175,10 @@ export function Hero() {
                   <Icon size={15} />
                 </a>
               ))}
-            </motion.div>
+            </div>
 
             {/* Extra info: education, languages, interests */}
-            <motion.div
-              variants={itemVariants}
-              className="space-y-2 border-t border-(--border) pt-3"
-            >
+            <div className="space-y-2 border-t border-(--border) pt-3">
               <div className="flex items-center gap-1.5 text-[11px] text-(--muted)">
                 <GraduationCapIcon size={11} />
                 <span>
@@ -238,17 +197,13 @@ export function Hero() {
                   <Tag key={item}>{item}</Tag>
                 ))}
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Right: interactive terminal */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
+          <div>
             <InteractiveTerminal />
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

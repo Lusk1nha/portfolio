@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react"
 import { useNavigate, type NavigateFunction } from "react-router-dom"
-import { motion, AnimatePresence } from "framer-motion"
 import { getYearsLabel } from "@/domain/value-objects/YearsOfExperience"
 
 // ============================================================================
@@ -79,7 +78,10 @@ const COMMAND_REGISTRY: Record<
       { type: "output", content: "  Senior Full Stack Developer" },
       { type: "output", content: `  ${years} of experience` },
       { type: "output", content: "  São Paulo, Brazil (UTC-3)" },
-      { type: "output", content: "  React · Next.js · TypeScript · Node.js · NestJS" },
+      {
+        type: "output",
+        content: "  React · Next.js · TypeScript · Node.js · NestJS",
+      },
       { type: "blank", content: "" }
     )
   },
@@ -392,19 +394,11 @@ export function InteractiveTerminal() {
         data-testid="terminal-output"
         className="flex-1 space-y-0.5 overflow-y-auto p-3"
       >
-        <AnimatePresence initial={false}>
-          {lines.map((line) => (
-            <motion.div
-              key={line.id}
-              initial={{ opacity: 0, y: 2 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.12 }}
-              className={`leading-5 ${LINE_STYLES[line.type]}`}
-            >
-              {line.content}
-            </motion.div>
-          ))}
-        </AnimatePresence>
+        {lines.map((line) => (
+          <div key={line.id} className={`leading-5 ${LINE_STYLES[line.type]}`}>
+            {line.content}
+          </div>
+        ))}
       </div>
 
       {/* Input */}

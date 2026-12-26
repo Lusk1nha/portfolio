@@ -1,20 +1,9 @@
-import { motion, type Variants } from "framer-motion"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
 import { Card } from "@/presentation/components/ui/Card/Card"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { useSeo } from "@/presentation/hooks/useSeo"
 import { localText } from "@/domain/value-objects/LocalText"
 import { CLIENTS } from "@/infrastructure/data/clients.data"
-
-const containerVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
-}
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
-}
 
 export function ClientsPage() {
   useSeo({
@@ -35,14 +24,9 @@ export function ClientsPage() {
           {t.clients.note}
         </p>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-        >
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CLIENTS.map((client) => (
-            <motion.div key={client.id} variants={itemVariants}>
+            <div key={client.id}>
               <Card hover accentTop className="flex h-full flex-col p-5">
                 <h3 className="mb-2 text-[13px] leading-snug font-semibold text-(--fg)">
                   {client.name}
@@ -51,9 +35,9 @@ export function ClientsPage() {
                   {localText(client.project, language)}
                 </p>
               </Card>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </div>
   )

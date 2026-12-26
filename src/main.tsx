@@ -1,7 +1,11 @@
 import { StrictMode } from "react"
-import { createRoot } from "react-dom/client"
+import { createRoot, hydrateRoot } from "react-dom/client"
+import { RouterProvider } from "react-router-dom"
+import { Analytics } from "@vercel/analytics/react"
+import { SpeedInsights } from "@vercel/speed-insights/react"
 import "@/styles/index.css"
 import App from "./App"
+import { createRouter } from "@/presentation/router"
 
 // Dev console easter egg — visible to anyone who opens DevTools
 console.log(
@@ -9,7 +13,7 @@ console.log(
   "background:#3b82f6;color:#fff;font-weight:bold;padding:4px 10px;border-radius:2px;font-family:monospace"
 )
 console.log(
-  "%c Built with React · TypeScript · Framer Motion\n Source: github.com/Lusk1nha/portfolio",
+  "%c Built with React · TypeScript\n Source: github.com/Lusk1nha/portfolio",
   "color:#64748b;font-size:12px;font-family:monospace"
 )
 console.log(
@@ -17,8 +21,27 @@ console.log(
   "color:#3b82f6;font-size:11px;font-family:monospace"
 )
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
+const container = document.getElementById("root")!
+
+createRouter().then((router) => {
+  const app = (
+    <StrictMode>
+      <App>
+        <RouterProvider router={router} />
+      </App>
+    </StrictMode>
+  )
+
+  // Production pages are prerendered; the dev server ships an empty root.
+  if (container.hasChildNodes()) hydrateRoot(container, app)
+  else createRoot(container).render(app)
+})
+
+// Kept out of the hydrated tree: the prerenderer does not output these.
+const insights = document.body.appendChild(document.createElement("div"))
+createRoot(insights).render(
+  <>
+    <Analytics />
+    <SpeedInsights />
+  </>
 )
