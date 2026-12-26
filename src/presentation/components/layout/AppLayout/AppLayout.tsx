@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom"
+import { Outlet, ScrollRestoration } from "react-router-dom"
 import { Header } from "../Header/Header"
 import { Footer } from "../Footer/Footer"
 
@@ -19,6 +19,10 @@ export function AppLayout() {
         <Outlet />
       </main>
       <Footer />
+      {/* First loads all share the key "default": tell them apart by path. */}
+      <ScrollRestoration
+        getKey={({ key, pathname }) => (key === "default" ? pathname : key)}
+      />
     </div>
   )
 }

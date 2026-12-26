@@ -1,9 +1,10 @@
 import { useState } from "react"
-import { NavLink } from "react-router-dom"
+import { NavLink, useLocation } from "react-router-dom"
 import { ListIcon, XIcon } from "@phosphor-icons/react"
 import { ThemeSwitcher } from "../../shared/ThemeSwitcher/ThemeSwitcher"
 import { LanguageToggle } from "../../shared/LanguageToggle/LanguageToggle"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useActiveSection } from "@/presentation/hooks/useActiveSection"
 
 const NAV_ROUTES = [
   { key: "home", path: "/" },
@@ -17,11 +18,19 @@ const NAV_ROUTES = [
 
 export function Header() {
   const { t } = useLanguage()
+  const { pathname } = useLocation()
+  const section = useActiveSection(pathname === "/")
   const [mobileOpen, setMobileOpen] = useState(false)
 
-  const linkClass = (isActive: boolean) =>
+  /** On the home page the visible section wins; elsewhere, the current route. */
+  function isActive({ key, path }: (typeof NAV_ROUTES)[number]) {
+    if (pathname === "/") return key === (section ?? "home")
+    return path !== "/" && pathname.startsWith(path)
+  }
+
+  const linkClass = (active: boolean) =>
     `rounded-sm transition-colors ${
-      isActive
+      active
         ? "bg-(--accent)/10 text-(--accent)"
         : "text-(--muted) hover:bg-(--surface) hover:text-(--fg)"
     }`
@@ -47,16 +56,14 @@ export function Header() {
 
         {/* Desktop nav */}
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-          {NAV_ROUTES.map(({ key, path }) => (
+          {NAV_ROUTES.map((route) => (
             <NavLink
-              key={key}
-              to={path}
-              end={path === "/"}
-              className={({ isActive }) =>
-                `px-2.5 py-1.5 text-[13px] ${linkClass(isActive)}`
-              }
+              key={route.key}
+              to={route.path}
+              end={route.path === "/"}
+              className={`px-2.5 py-1.5 text-[13px] ${linkClass(isActive(route))}`}
             >
-              {t.nav[key]}
+              {t.nav[route.key]}
             </NavLink>
           ))}
         </nav>
@@ -87,17 +94,15 @@ export function Header() {
       >
         <div className="overflow-hidden">
           <div className="flex flex-col gap-1 border-t border-(--border) px-4 py-3">
-            {NAV_ROUTES.map(({ key, path }) => (
+            {NAV_ROUTES.map((route) => (
               <NavLink
-                key={key}
-                to={path}
-                end={path === "/"}
+                key={route.key}
+                to={route.path}
+                end={route.path === "/"}
                 onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `px-3 py-3 text-[14px] ${linkClass(isActive)}`
-                }
+                className={`px-3 py-3 text-[14px] ${linkClass(isActive(route))}`}
               >
-                {t.nav[key]}
+                {t.nav[route.key]}
               </NavLink>
             ))}
           </div>
