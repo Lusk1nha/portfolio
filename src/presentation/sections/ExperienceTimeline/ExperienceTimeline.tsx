@@ -1,4 +1,4 @@
-import { Fragment, lazy } from "react"
+import { Fragment } from "react"
 import { Link } from "react-router-dom"
 import {
   ArrowRightIcon,
@@ -9,7 +9,7 @@ import {
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
 import { Tag } from "@/presentation/components/ui/Tag/Tag"
 import { Badge } from "@/presentation/components/ui/Badge/Badge"
-import { WhenVisible } from "@/presentation/components/ui/WhenVisible/WhenVisible"
+import { ExperienceGantt } from "@/presentation/components/ui/ExperienceGantt/ExperienceGantt"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { formatMonth } from "@/presentation/utils/formatMonth"
 import { localText, localTextArray } from "@/domain/value-objects/LocalText"
@@ -17,12 +17,6 @@ import { CAREER_INTERLUDES } from "@/infrastructure/data/experiences.data"
 import { StaticExperienceRepository } from "@/infrastructure/repositories/StaticExperienceRepository"
 import { GetExperiences } from "@/application/use-cases/GetExperiences"
 import type { CareerInterlude, Experience } from "@/domain/entities/Experience"
-
-const ExperienceGantt = lazy(() =>
-  import("@/presentation/components/ui/ExperienceGantt/ExperienceGantt").then(
-    (m) => ({ default: m.ExperienceGantt })
-  )
-)
 
 const repository = new StaticExperienceRepository()
 const getExperiences = new GetExperiences(repository)
@@ -185,19 +179,17 @@ export function ExperienceTimeline({ compact = false }: { compact?: boolean }) {
               <span className="size-2.5 rounded-full bg-[#ff5f57]" />
               <span className="size-2.5 rounded-full bg-[#febc2e]" />
               <span className="size-2.5 rounded-full bg-[#28c840]" />
-              <span className="ml-3 text-[12px] text-(--muted)">
+              <span className="ml-3 text-[13px] text-(--muted)">
                 {t.experience.timeline_chart}
               </span>
             </div>
-            <div className="p-4 pl-1">
-              <WhenVisible height={experiences.length * 40}>
-                <ExperienceGantt
-                  experiences={experiences}
-                  levelLabels={t.experience.level}
-                  presentLabel={t.experience.present}
-                  language={language}
-                />
-              </WhenVisible>
+            <div className="p-4 sm:p-6">
+              <ExperienceGantt
+                experiences={experiences}
+                levelLabels={t.experience.level}
+                presentLabel={t.experience.present}
+                language={language}
+              />
             </div>
           </div>
         )}
