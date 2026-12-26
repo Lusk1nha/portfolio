@@ -24,6 +24,7 @@ const PAGES: Record<string, string> = {
   "/clients": "ClientsPage",
   "/contact": "ContactPage",
   "/cv": "CvPage",
+  "/privacy": "PrivacyPage",
 }
 
 /** Drives both prerendering and the sitemap. */

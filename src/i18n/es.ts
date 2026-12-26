@@ -189,6 +189,9 @@ export const es: Translations = {
     },
   },
   footer: {
+    recording:
+      "Este sitio graba las visitas con Microsoft Clarity para mejorar.",
+    privacy: "Privacidad",
     built_with: "Desarrollado con",
     and: "y",
     source: "Código fuente en GitHub",

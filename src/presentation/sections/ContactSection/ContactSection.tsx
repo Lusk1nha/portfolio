@@ -169,7 +169,7 @@ export function ContactSection({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate>
+              <form onSubmit={handleSubmit} noValidate data-clarity-mask="True">
                 {/* Honeypot — hidden from real users, bots fill it */}
                 <input
                   name="_gotcha"

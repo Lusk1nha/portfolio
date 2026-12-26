@@ -165,6 +165,8 @@ export interface Translations {
     }
   }
   footer: {
+    recording: string
+    privacy: string
     built_with: string
     and: string
     source: string
@@ -375,6 +377,9 @@ export const pt: Translations = {
     },
   },
   footer: {
+    recording:
+      "Este site grava as visitas com o Microsoft Clarity para melhorar.",
+    privacy: "Privacidade",
     built_with: "Feito com",
     and: "e",
     source: "Código fonte no GitHub",

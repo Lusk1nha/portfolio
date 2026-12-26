@@ -12,6 +12,7 @@ const ROUTES = [
   "/clients",
   "/contact",
   "/cv",
+  "/privacy",
   "/does-not-exist",
 ]
 

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 import { HeartIcon } from "@phosphor-icons/react"
 import { Logo } from "@/presentation/components/ui/Logo/Logo"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
@@ -23,6 +24,15 @@ export function Footer() {
           React {t.footer.and} TypeScript
         </p>
       </div>
+      <p className="mx-auto mt-4 max-w-6xl text-center text-[13px] leading-relaxed text-(--muted) sm:text-left">
+        {t.footer.recording}{" "}
+        <Link
+          to="/privacy"
+          className="inline-block py-1 text-(--accent) underline underline-offset-4"
+        >
+          {t.footer.privacy}
+        </Link>
+      </p>
     </footer>
   )
 }

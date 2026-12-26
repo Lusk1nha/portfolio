@@ -92,6 +92,10 @@ pnpm images
 pnpm format
 ```
 
+## ✦ Privacidade
+
+`/privacy` descreve o que o site registra (Microsoft Clarity, Vercel, formulário de contato). Ao adicionar ou remover um serviço, atualize `src/infrastructure/data/privacy.data.ts`.
+
 ## ✦ Novo projeto
 
 Adicione a entrada em `src/infrastructure/data/projects.data.ts` e rode `pnpm images`. A página, os metadados, o JSON-LD e o sitemap saem do build.
