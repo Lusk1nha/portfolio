@@ -11,16 +11,25 @@ import { lastRenderedSeo } from "@/presentation/hooks/useSeo"
 
 export { resolveSeo } from "@/presentation/hooks/useSeo"
 
-/** Every indexable URL. Drives both prerendering and the sitemap. */
-export const routes = [
-  "/",
-  "/projects",
-  "/experience",
-  "/stack",
-  "/clients",
-  "/contact",
-  "/cv",
-]
+/** Page component behind each indexable URL. */
+const PAGES: Record<string, string> = {
+  "/": "HomePage",
+  "/projects": "ProjectsPage",
+  "/experience": "ExperiencePage",
+  "/stack": "StackPage",
+  "/clients": "ClientsPage",
+  "/contact": "ContactPage",
+  "/cv": "CvPage",
+}
+
+/** Drives both prerendering and the sitemap. */
+export const routes = Object.keys(PAGES)
+
+/** Source module of a page, as keyed in the Vite manifest. */
+export function pageModule(url: string) {
+  const name = PAGES[url]
+  return `src/presentation/pages/${name}/${name}.tsx`
+}
 
 export async function render(url: string) {
   const handler = createStaticHandler(appRoutes)

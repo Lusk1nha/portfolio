@@ -1,11 +1,18 @@
+import { lazy } from "react"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
 import { Tag } from "@/presentation/components/ui/Tag/Tag"
 import { SkillBar } from "@/presentation/components/ui/SkillBar/SkillBar"
-import { SkillRadar } from "@/presentation/components/ui/SkillRadar/SkillRadar"
+import { WhenVisible } from "@/presentation/components/ui/WhenVisible/WhenVisible"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { StaticStackRepository } from "@/infrastructure/repositories/StaticStackRepository"
 import { GetStackGroups } from "@/application/use-cases/GetStackGroups"
 import type { StackGroup } from "@/domain/entities/StackItem"
+
+const SkillRadar = lazy(() =>
+  import("@/presentation/components/ui/SkillRadar/SkillRadar").then((m) => ({
+    default: m.SkillRadar,
+  }))
+)
 
 const repository = new StaticStackRepository()
 const getStackGroups = new GetStackGroups(repository)
@@ -96,7 +103,9 @@ export function StackGrid({ compact = false }: { compact?: boolean }) {
                   </span>
                 </div>
                 <div className="p-2">
-                  <SkillRadar data={radarData} />
+                  <WhenVisible height={260}>
+                    <SkillRadar data={radarData} />
+                  </WhenVisible>
                 </div>
               </div>
             )}

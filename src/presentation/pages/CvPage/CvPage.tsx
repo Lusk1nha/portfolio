@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useRef } from "react"
+import { useMemo, useRef } from "react"
 import {
   PrinterIcon,
   EnvelopeSimpleIcon,
@@ -20,13 +20,8 @@ import {
   EXPERIENCES,
 } from "@/infrastructure/data/experiences.data"
 import { STACK_ITEMS } from "@/infrastructure/data/stack.data"
+import { CvDownloadButton } from "@/presentation/pdf/CvDownloadButton"
 import type { StackGroup } from "@/domain/entities/StackItem"
-
-const CvDownloadButton = lazy(() =>
-  import("@/presentation/pdf/CvDownloadButton").then((m) => ({
-    default: m.CvDownloadButton,
-  }))
-)
 
 // ============================================================================
 // 1. CONSTANTS AND HELPERS
@@ -183,18 +178,7 @@ export function CvPage() {
       <div className="mx-auto mb-6 flex max-w-3xl items-center justify-between print:hidden">
         <p className="text-[11px] text-(--muted)">{t.cv.subtitle}</p>
         <div className="flex items-center gap-2">
-          <Suspense
-            fallback={
-              <button
-                disabled
-                className="flex items-center gap-1.5 rounded-sm border border-(--accent)/30 bg-(--accent)/5 px-3 py-1.5 text-[11px] text-(--accent) opacity-60"
-              >
-                {t.cv.download_loading}
-              </button>
-            }
-          >
-            <CvDownloadButton language={language} t={t} />
-          </Suspense>
+          <CvDownloadButton language={language} t={t} />
           <button
             onClick={() => window.print()}
             className="flex items-center gap-1.5 rounded-sm border border-(--border) bg-(--surface) px-3 py-1.5 text-[11px] text-(--muted) transition-all hover:border-(--accent)/50 hover:text-(--fg)"

@@ -29,7 +29,8 @@ export const fr: Translations = {
     subtitle: "$ cat a_propos.md",
     outcomes: {
       throughput: "de débit de livraison en plus sur la plateforme Workflow",
-      response: "de temps de réponse en moins après la refonte d'un package central",
+      response:
+        "de temps de réponse en moins après la refonte d'un package central",
       years: "ans d'expérience professionnelle",
     },
     pillars: {

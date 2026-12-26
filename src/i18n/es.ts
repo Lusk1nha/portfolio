@@ -29,7 +29,8 @@ export const es: Translations = {
     subtitle: "$ cat sobre_mi.md",
     outcomes: {
       throughput: "más capacidad de entrega en la plataforma Workflow",
-      response: "menos tiempo de respuesta tras refactorizar un paquete central",
+      response:
+        "menos tiempo de respuesta tras refactorizar un paquete central",
       years: "años de experiencia profesional",
     },
     pillars: {

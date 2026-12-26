@@ -1,12 +1,46 @@
 import { createHash } from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
-import { render, routes, resolveSeo } from "../dist-server/entry-server.js"
+import {
+  pageModule,
+  render,
+  resolveSeo,
+  routes,
+} from "../dist-server/entry-server.js"
 
 const SEO_BLOCK = /<!-- seo:start -->[\s\S]*<!-- seo:end -->/
 const template = fs.readFileSync("dist/index.html", "utf-8")
 
 if (!SEO_BLOCK.test(template)) throw new Error("index.html lost its seo block")
+
+const manifest = JSON.parse(
+  fs.readFileSync("dist/.vite/manifest.json", "utf-8")
+)
+
+const fontFile = fs
+  .readdirSync("dist/assets")
+  .find((f) => /^jetbrains-mono-latin-wght-normal.*\.woff2$/.test(f))
+
+/** Preloads the text font and the page's chunks, found before any JS runs. */
+function preloadTags(url) {
+  const files = new Set()
+  const collect = (key) => {
+    const chunk = manifest[key]
+    if (!chunk || chunk.isEntry || files.has(chunk.file)) return
+    files.add(chunk.file)
+    chunk.imports?.forEach(collect)
+  }
+  if (url) collect(pageModule(url))
+  // Vite already preloads the entry's own imports.
+  for (const file of files) if (template.includes(file)) files.delete(file)
+
+  return [
+    `<link rel="preload" href="/assets/${fontFile}" as="font" type="font/woff2" crossorigin />`,
+    ...[...files].map(
+      (file) => `<link rel="modulepreload" crossorigin href="/${file}" />`
+    ),
+  ].join("\n    ")
+}
 
 const escape = (value) =>
   value
@@ -44,9 +78,13 @@ function seoTags(seo) {
 }
 
 /** Replacer functions keep `$` sequences in the content literal. */
-function buildPage(appHtml, seo) {
+function buildPage(appHtml, seo, url) {
   return template
-    .replace(SEO_BLOCK, () => seoTags(seo))
+    .replace(
+      SEO_BLOCK,
+      () => `${seoTags(seo)}
+    ${preloadTags(url)}`
+    )
     .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`)
 }
 
@@ -73,7 +111,7 @@ function assertOgImageExists(seo) {
 
 for (const url of routes) {
   const { html: appHtml, seo } = await render(url)
-  const html = buildPage(appHtml, seo)
+  const html = buildPage(appHtml, seo, url)
   assertInlineScriptsAllowed(html)
   assertOgImageExists(seo)
 
@@ -99,4 +137,5 @@ fs.writeFileSync(
 )
 console.log(`sitemap.xml: ${routes.length} urls`)
 
+fs.rmSync("dist/.vite", { recursive: true, force: true })
 fs.rmSync("dist-server", { recursive: true, force: true })

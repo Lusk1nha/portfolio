@@ -1,7 +1,4 @@
-import type {
-  CareerInterlude,
-  Experience,
-} from "@/domain/entities/Experience"
+import type { CareerInterlude, Experience } from "@/domain/entities/Experience"
 
 export const EXPERIENCES: Experience[] = [
   {

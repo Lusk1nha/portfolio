@@ -14,7 +14,15 @@ import { Tag } from "@/presentation/components/ui/Tag/Tag"
 import { InteractiveTerminal } from "@/presentation/components/ui/InteractiveTerminal/InteractiveTerminal"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { getYearsLabel } from "@/domain/value-objects/YearsOfExperience"
-import avatarSrc from "@/assets/lucas-pedro.jpg"
+import avatar96Avif from "@/assets/avatar-96.avif"
+import avatar192Avif from "@/assets/avatar-192.avif"
+import avatar288Avif from "@/assets/avatar-288.avif"
+import avatar96Webp from "@/assets/avatar-96.webp"
+import avatar192Webp from "@/assets/avatar-192.webp"
+import avatar288Webp from "@/assets/avatar-288.webp"
+
+const AVATAR_AVIF = `${avatar96Avif} 1x, ${avatar192Avif} 2x, ${avatar288Avif} 3x`
+const AVATAR_WEBP = `${avatar96Webp} 1x, ${avatar192Webp} 2x, ${avatar288Webp} 3x`
 
 const SOCIAL_LINKS = [
   {
@@ -95,12 +103,18 @@ export function Hero() {
                   className="absolute -inset-0.5 rounded-full opacity-60 blur-sm"
                   style={{ background: "var(--accent)" }}
                 />
-                <img
-                  src={avatarSrc}
-                  alt="Lucas Pedro da Hora"
-                  className="relative size-20 rounded-full object-cover ring-2 ring-(--accent) ring-offset-2 ring-offset-(--bg)"
-                  draggable={false}
-                />
+                <picture>
+                  <source type="image/avif" srcSet={AVATAR_AVIF} />
+                  <img
+                    src={avatar192Webp}
+                    srcSet={AVATAR_WEBP}
+                    width={96}
+                    height={96}
+                    alt="Portrait of Lucas Pedro da Hora, Senior Full Stack Developer"
+                    className="relative size-24 rounded-full object-cover ring-2 ring-(--accent) ring-offset-2 ring-offset-(--bg)"
+                    draggable={false}
+                  />
+                </picture>
                 <span
                   className="absolute right-0.5 bottom-0.5 size-3.5 rounded-full border-2 border-(--bg)"
                   style={{ background: "var(--success)" }}

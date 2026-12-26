@@ -34,7 +34,7 @@ export function NotFoundPage() {
               <span style={{ color: "var(--accent)" }}>$</span> ls ~/pages
             </p>
             <p style={{ color: "var(--accent)" }}>
-              home/&nbsp;&nbsp;projects/&nbsp;&nbsp;experience/&nbsp;&nbsp;stack/&nbsp;&nbsp;clients/&nbsp;&nbsp;contact/&nbsp;&nbsp;cv/
+              home/ projects/ experience/ stack/ clients/ contact/ cv/
             </p>
             <p className="flex items-center gap-1.5 text-(--muted)">
               <span style={{ color: "var(--accent)" }}>$</span>

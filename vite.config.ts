@@ -16,8 +16,10 @@ export default defineConfig({
       webp: { quality: 80 },
       svg: { multipass: true },
     }),
-    compression({ algorithms: ['gzip'] }),
-    compression({ algorithms: ['brotliCompress'] }),
+    // Pages are prerendered after this step, so compressing HTML here would
+    // leave stale copies behind.
+    compression({ algorithms: ['gzip'], exclude: /\.html$/ }),
+    compression({ algorithms: ['brotliCompress'], exclude: /\.html$/ }),
   ],
   resolve: {
     alias: {
@@ -31,23 +33,13 @@ export default defineConfig({
     include: ['src/**/*.test.{ts,tsx}'],
   },
   build: {
+    // Read by scripts/prerender.mjs to preload each page's chunk.
+    manifest: true,
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom') || id.includes('node_modules/react-router')) {
+          if (/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(id)) {
             return 'react-vendor'
-          }
-          if (id.includes('node_modules/framer-motion')) {
-            return 'motion'
-          }
-          if (id.includes('node_modules/@phosphor-icons')) {
-            return 'icons'
-          }
-          if (id.includes('node_modules/@octokit')) {
-            return 'octokit'
-          }
-          if (id.includes('node_modules/@react-pdf') || id.includes('node_modules/pdfkit') || id.includes('node_modules/fontkit') || id.includes('node_modules/linebreak')) {
-            return 'pdf'
           }
         },
       },

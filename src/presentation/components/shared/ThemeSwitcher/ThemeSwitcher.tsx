@@ -3,7 +3,6 @@ import { createPortal } from "react-dom"
 import { SunIcon, MoonIcon, ShuffleIcon } from "@phosphor-icons/react"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { useTheme } from "@/presentation/contexts/ThemeContext"
-import { motion, AnimatePresence } from "framer-motion"
 import type { Theme } from "@/domain/entities/Theme"
 
 function ThemeSwatch({
@@ -122,82 +121,68 @@ export function ThemeSwitcher() {
 
       {typeof document !== "undefined" &&
         createPortal(
-          <AnimatePresence>
-            {toast && (
-              <motion.div
-                initial={{ opacity: 0, y: 16, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 16, scale: 0.9 }}
-                transition={{ duration: 0.2 }}
-                className="fixed right-6 bottom-6 z-[100] flex items-center gap-2.5 rounded-md border-2 bg-(--surface-2) px-4 py-3 text-sm whitespace-nowrap text-(--fg) shadow-2xl"
-                style={{
-                  borderColor: "var(--accent)",
-                  boxShadow: "0 0 24px -4px var(--accent)",
-                }}
-              >
-                <span
-                  className="size-2.5 shrink-0 animate-pulse rounded-full"
-                  style={{ background: "var(--accent)" }}
-                />
-                <span className="text-(--muted)">{t.theme.label}:</span>
-                <span className="font-semibold text-(--accent)">{toast}</span>
-              </motion.div>
-            )}
-          </AnimatePresence>,
+          toast && (
+            <div
+              className="rise fixed right-6 bottom-6 z-[100] flex items-center gap-2.5 rounded-md border-2 bg-(--surface-2) px-4 py-3 text-sm whitespace-nowrap text-(--fg) shadow-2xl"
+              style={{
+                borderColor: "var(--accent)",
+                boxShadow: "0 0 24px -4px var(--accent)",
+              }}
+            >
+              <span
+                className="size-2.5 shrink-0 animate-pulse rounded-full"
+                style={{ background: "var(--accent)" }}
+              />
+              <span className="text-(--muted)">{t.theme.label}:</span>
+              <span className="font-semibold text-(--accent)">{toast}</span>
+            </div>
+          ),
           document.body
         )}
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -6, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.97 }}
-            transition={{ duration: 0.15 }}
-            className="absolute top-10 right-0 z-50 w-72 rounded-sm border border-(--border) bg-(--surface-2) p-3 shadow-2xl"
-          >
-            {/* Dark group */}
-            <div className="mb-3">
-              <p className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold tracking-widest text-(--muted) uppercase">
-                <MoonIcon size={10} />
-                Dark
-              </p>
-              <div className="grid grid-cols-4 gap-1.5">
-                {darkThemes.map((t) => (
-                  <ThemeSwatch
-                    key={t.name}
-                    theme={t}
-                    active={theme === t.name}
-                    onClick={() => {
-                      setTheme(t.name)
-                    }}
-                  />
-                ))}
-              </div>
+      {open && (
+        <div className="rise fixed inset-x-4 top-16 z-50 max-h-[75dvh] overflow-y-auto rounded-sm border border-(--border) bg-(--surface-2) p-3 shadow-2xl sm:absolute sm:inset-x-auto sm:top-10 sm:right-0 sm:w-80">
+          {/* Dark group */}
+          <div className="mb-3">
+            <p className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold tracking-widest text-(--muted) uppercase">
+              <MoonIcon size={10} />
+              Dark
+            </p>
+            <div className="grid grid-cols-4 gap-1.5">
+              {darkThemes.map((t) => (
+                <ThemeSwatch
+                  key={t.name}
+                  theme={t}
+                  active={theme === t.name}
+                  onClick={() => {
+                    setTheme(t.name)
+                  }}
+                />
+              ))}
             </div>
+          </div>
 
-            {/* Light group */}
-            <div className="border-t border-(--border) pt-3">
-              <p className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold tracking-widest text-(--muted) uppercase">
-                <SunIcon size={10} />
-                Light
-              </p>
-              <div className="grid grid-cols-4 gap-1.5">
-                {lightThemes.map((t) => (
-                  <ThemeSwatch
-                    key={t.name}
-                    theme={t}
-                    active={theme === t.name}
-                    onClick={() => {
-                      setTheme(t.name)
-                    }}
-                  />
-                ))}
-              </div>
+          {/* Light group */}
+          <div className="border-t border-(--border) pt-3">
+            <p className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold tracking-widest text-(--muted) uppercase">
+              <SunIcon size={10} />
+              Light
+            </p>
+            <div className="grid grid-cols-4 gap-1.5">
+              {lightThemes.map((t) => (
+                <ThemeSwatch
+                  key={t.name}
+                  theme={t}
+                  active={theme === t.name}
+                  onClick={() => {
+                    setTheme(t.name)
+                  }}
+                />
+              ))}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

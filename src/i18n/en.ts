@@ -121,11 +121,7 @@ export const en: Translations = {
     cta: "Send email",
     cta_cv: "View resume",
     open_to: "Interested in",
-    opportunities: [
-      "Software architecture",
-      "AI integration",
-      "Open source",
-    ],
+    opportunities: ["Software architecture", "AI integration", "Open source"],
     form: {
       name_label: "Name",
       name_placeholder: "Your name",
