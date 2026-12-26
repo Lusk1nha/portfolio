@@ -163,10 +163,7 @@ export function CvPage() {
   const { t, language } = useLanguage()
 
   useSeo({
-    title: "Resume / CV",
-    localTitle: t.cv.title,
-    description:
-      "Resume of Lucas Pedro da Hora, Senior Full Stack Developer: professional experience, education and technical skills. Available as a PDF.",
+    ...t.seo.cv,
     path: "/cv",
     image: "cv",
   })

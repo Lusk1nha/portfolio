@@ -248,6 +248,49 @@ export const es: Translations = {
     error: "No existe el archivo o el directorio",
     home: "← volver al inicio",
   },
+  seo: {
+    home: {
+      description:
+        "{role} en São Paulo con {years} de experiencia en React, Next.js, TypeScript, Node.js, NestJS y PostgreSQL. Clean Architecture, DDD y automatización con IA.",
+    },
+    projects: {
+      title: "Proyectos",
+      description:
+        "Proyectos de Lucas Pedro da Hora: el problema, lo que se construyó, el stack y el resultado, de la plataforma Workflow a herramientas open source en React, Rust y Tauri.",
+    },
+    experience: {
+      title: "Experiencia",
+      description:
+        "Trayectoria de Lucas Pedro da Hora, Desarrollador Full Stack Senior: de pasante a senior en Class Solutions y HUB Brasil, con React, NestJS, PostgreSQL y DDD.",
+    },
+    stack: {
+      title: "Stack",
+      description:
+        "El stack con el que trabaja Lucas Pedro da Hora: React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, FastAPI, Rust, Docker, GCP, RabbitMQ e integraciones con IA.",
+    },
+    clients: {
+      title: "Clientes",
+      description:
+        "Sistemas que Lucas Pedro da Hora ayudó a entregar para Vedacit, NSK, Maxion Wheels, Ajinomoto, Siemens Healthineers, HUB Brasil, Nubank y C6 Bank.",
+    },
+    contact: {
+      title: "Contacto",
+      description:
+        "Contacta con Lucas Pedro da Hora sobre arquitectura de software, plataformas en React y Node.js, automatización con IA y open source.",
+    },
+    cv: {
+      title: "Currículum",
+      description:
+        "Currículum de Lucas Pedro da Hora, Desarrollador Full Stack Senior: experiencia profesional, formación y competencias técnicas. Disponible en PDF.",
+    },
+    privacy: {
+      title: "Privacidad",
+      description:
+        "Lo que lucaspedro.dev registra sobre una visita y por qué: Microsoft Clarity, métricas de Vercel, formulario de contacto y lo que queda en tu navegador.",
+    },
+    project: "{tagline} Hecho con {stack} por Lucas Pedro da Hora, {role}.",
+    breadcrumb_home: "Inicio",
+  },
   common: {
     skip: "Saltar al contenido",
     loading: "Cargando...",

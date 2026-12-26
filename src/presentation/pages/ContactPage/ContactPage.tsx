@@ -6,10 +6,7 @@ export function ContactPage() {
   const { t } = useLanguage()
 
   useSeo({
-    title: "Contact",
-    localTitle: t.contact.title,
-    description:
-      "Get in touch with Lucas Pedro da Hora about software architecture, React and Node.js platforms, AI automation and open source.",
+    ...t.seo.contact,
     path: "/contact",
     image: "contact",
   })

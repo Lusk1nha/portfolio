@@ -1,33 +1,123 @@
-import { test, expect } from "@playwright/test"
+import { test, expect, type Page } from "@playwright/test"
 
-test.describe("in Portuguese", () => {
-  test.beforeEach(({ page }) =>
-    page.addInitScript(() => localStorage.setItem("portfolio:language", "pt"))
+const PATHS = [
+  "",
+  "/projects",
+  "/projects/baixou",
+  "/experience",
+  "/stack",
+  "/clients",
+  "/contact",
+  "/cv",
+  "/privacy",
+]
+
+/** Hydration mismatches and CSP violations both end up in the console. */
+function collectErrors(page: Page) {
+  const errors: string[] = []
+  page.on("pageerror", (error) => errors.push(error.message))
+  page.on("console", (message) => {
+    // Vercel's own scripts only exist on Vercel.
+    if (message.type() === "error" && !/_vercel|404|MIME/.test(message.text()))
+      errors.push(message.text())
+  })
+  return errors
+}
+
+for (const { code, lang, contact } of [
+  { code: "pt", lang: "pt-BR", contact: "Contato" },
+  { code: "es", lang: "es", contact: "Contacto" },
+  { code: "fr", lang: "fr", contact: "Contact" },
+]) {
+  test(`/${code} pages are complete, indexable and fit a phone`, async ({
+    page,
+    request,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    const errors = collectErrors(page)
+    for (const path of PATHS) {
+      const url = `/${code}${path}`
+      const html = await (await request.get(url)).text()
+      expect(html).toContain(`<html lang="${lang}">`)
+      expect(html).toContain(
+        `rel="canonical" href="https://lucaspedro.dev${url}"`
+      )
+      expect(html.match(/rel="alternate"/g)).toHaveLength(5)
+
+      await page.goto(url)
+      await expect(page.locator("html")).toHaveAttribute("lang", lang)
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth
+      )
+      expect(overflow, url).toBeLessThanOrEqual(0)
+    }
+    await page.goto(`/${code}/contact`)
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(contact)
+    expect(errors).toEqual([])
+  })
+}
+
+test("links and metadata stay in the language", async ({ page }) => {
+  await page.goto("/pt")
+  await page.locator("main a[href='/pt/projects/baixou']").first().click()
+  await expect(page).toHaveURL("/pt/projects/baixou")
+  await expect(page).toHaveTitle("Baixou: estudo de caso · Lucas Pedro da Hora")
+  await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
+    "href",
+    "https://lucaspedro.dev/pt/projects/baixou"
   )
+  await expect(page.locator("link[hreflang=fr]")).toHaveAttribute(
+    "href",
+    "https://lucaspedro.dev/fr/projects/baixou"
+  )
+})
 
-  test("the terminal speaks the visitor's language", async ({ page }) => {
-    await page.goto("/")
-    const output = page.getByTestId("terminal-output")
-    await expect(output).toContainText("digite 'help'")
+test("the switcher opens the same page and is remembered", async ({ page }) => {
+  await page.goto("/cv")
+  await page.getByRole("button", { name: /language: English/ }).click()
+  await page.getByRole("link", { name: "Português" }).click()
+  await expect(page).toHaveURL("/pt/cv")
 
-    const input = page.getByPlaceholder("digite um comando...")
-    await input.fill("whoami")
-    await input.press("Enter")
-    await expect(output).toContainText("de experiência")
-    await input.fill("nope")
-    await input.press("Enter")
-    await expect(output).toContainText("comando não encontrado")
-  })
+  // A returning visitor opening an English URL
+  await page.goto("/contact")
+  await expect(page).toHaveURL("/pt/contact")
 
-  test("tab titles and the skip link are translated", async ({ page }) => {
-    await page.goto("/cv")
-    await expect(page).toHaveTitle("Currículo · Lucas Pedro da Hora")
-    await expect(page.locator('a[href="#main"]')).toHaveText(
-      "Pular para o conteúdo"
-    )
-    await page.goto("/projects/baixou")
-    await expect(page).toHaveTitle(/estudo de caso/)
-  })
+  await page.getByRole("button", { name: /language: Português/ }).click()
+  await page.getByRole("link", { name: "English" }).click()
+  await expect(page).toHaveURL("/contact")
+  await page.goto("/")
+  await expect(page).toHaveURL("/")
+})
+
+test("unknown pages answer 404 in the visitor's language", async ({ page }) => {
+  const response = await page.goto("/pt/nope")
+  expect(response?.status()).toBe(404)
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Arquivo ou diretório inexistente"
+  )
+  await page.getByRole("link", { name: /voltar ao início/ }).click()
+  await expect(page).toHaveURL("/pt")
+})
+
+test("the terminal speaks the page's language", async ({ page }) => {
+  await page.goto("/pt")
+  const output = page.getByTestId("terminal-output")
+  await expect(output).toContainText("digite 'help'")
+  const input = page.getByPlaceholder("digite um comando...")
+  await input.fill("whoami")
+  await input.press("Enter")
+  await expect(output).toContainText("de experiência")
+  await input.fill("cv")
+  await input.press("Enter")
+  await expect(page).toHaveURL("/pt/cv")
+})
+
+test("the sitemap lists every page in the four languages", async ({
+  request,
+}) => {
+  const xml = await (await request.get("/sitemap.xml")).text()
+  expect(xml.match(/<loc>/g)).toHaveLength(60)
+  expect(xml.match(/<xhtml:link/g)).toHaveLength(300)
 })
 
 test("the email is never cut off on the contact page", async ({ page }) => {
@@ -46,7 +136,7 @@ test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false })
 
   test("the career chart is already painted", async ({ page }) => {
-    await page.goto("/experience")
-    await expect(page.getByText("Class Solutions · Intern")).toBeVisible()
+    await page.goto("/pt/experience")
+    await expect(page.getByText("Class Solutions · Estágio")).toBeVisible()
   })
 })

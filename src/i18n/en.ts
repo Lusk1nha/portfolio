@@ -242,6 +242,49 @@ export const en: Translations = {
     error: "No such file or directory",
     home: "← back to home",
   },
+  seo: {
+    home: {
+      description:
+        "{role} in São Paulo with {years} of experience in React, Next.js, TypeScript, Node.js, NestJS and PostgreSQL. Clean Architecture, DDD and AI automation.",
+    },
+    projects: {
+      title: "Projects",
+      description:
+        "Projects by Lucas Pedro da Hora: the problem, what was built, the stack and the result, from the Workflow platform to open source tools in React, Rust and Tauri.",
+    },
+    experience: {
+      title: "Experience",
+      description:
+        "Career path of Lucas Pedro da Hora, Senior Full Stack Developer: from intern to senior at Class Solutions and HUB Brasil, with React, NestJS, PostgreSQL and DDD.",
+    },
+    stack: {
+      title: "Stack",
+      description:
+        "The stack Lucas Pedro da Hora works with: React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, FastAPI, Rust, Docker, GCP, RabbitMQ and AI integrations.",
+    },
+    clients: {
+      title: "Clients",
+      description:
+        "Systems Lucas Pedro da Hora helped deliver for Vedacit, NSK, Maxion Wheels, Ajinomoto, Siemens Healthineers, HUB Brasil, Nubank and C6 Bank.",
+    },
+    contact: {
+      title: "Contact",
+      description:
+        "Get in touch with Lucas Pedro da Hora about software architecture, React and Node.js platforms, AI automation and open source.",
+    },
+    cv: {
+      title: "Resume / CV",
+      description:
+        "Resume of Lucas Pedro da Hora, Senior Full Stack Developer: professional experience, education and technical skills. Available as a PDF.",
+    },
+    privacy: {
+      title: "Privacy",
+      description:
+        "What lucaspedro.dev records about a visit and why: Microsoft Clarity, Vercel analytics, the contact form and what stays in your browser.",
+    },
+    project: "{tagline} Built with {stack} by Lucas Pedro da Hora, {role}.",
+    breadcrumb_home: "Home",
+  },
   common: {
     skip: "Skip to content",
     loading: "Loading...",

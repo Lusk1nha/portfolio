@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- never hot reloaded */
 import { StrictMode } from "react"
 import { prerenderToNodeStream } from "react-dom/static"
 import {
@@ -6,11 +7,17 @@ import {
   StaticRouterProvider,
 } from "react-router-dom"
 import App from "@/App"
+import {
+  DEFAULT_LANGUAGE,
+  HTML_LANG,
+  LANGUAGES,
+  languageBase,
+  languageFromPath,
+  localizedPath,
+} from "@/domain/value-objects/Language"
 import { routes as appRoutes } from "@/presentation/router/routes"
 import { PROJECTS } from "@/infrastructure/data/projects.data"
 import { lastRenderedSeo } from "@/presentation/hooks/useSeo"
-
-export { resolveSeo } from "@/presentation/hooks/useSeo"
 
 /** Page component behind each indexable URL. */
 const PAGES: Record<string, string> = {
@@ -27,17 +34,31 @@ const PAGES: Record<string, string> = {
   "/privacy": "PrivacyPage",
 }
 
-/** Drives both prerendering and the sitemap. */
-export const routes = Object.keys(PAGES)
+/** Every page in every language. Drives both prerendering and the sitemap. */
+export const routes = [
+  DEFAULT_LANGUAGE,
+  ...LANGUAGES.filter((language) => language !== DEFAULT_LANGUAGE),
+].flatMap((language) =>
+  Object.keys(PAGES).map((path) => ({
+    path,
+    language,
+    url: localizedPath(language, path),
+  }))
+)
+
+export { HTML_LANG }
 
 /** Source module of a page, as keyed in the Vite manifest. */
-export function pageModule(url: string) {
-  const name = PAGES[url]
+export function pageModule(path: string) {
+  const name = PAGES[path]
   return `src/presentation/pages/${name}/${name}.tsx`
 }
 
 export async function render(url: string) {
-  const handler = createStaticHandler(appRoutes)
+  const language = languageFromPath(url)
+  const handler = createStaticHandler(appRoutes, {
+    basename: languageBase(language),
+  })
   const context = await handler.query(new Request(`http://localhost${url}`))
 
   if (context instanceof Response) {
@@ -48,7 +69,7 @@ export async function render(url: string) {
 
   const { prelude } = await prerenderToNodeStream(
     <StrictMode>
-      <App>
+      <App language={language}>
         <StaticRouterProvider
           router={router}
           context={context}
@@ -64,5 +85,6 @@ export async function render(url: string) {
   for await (const chunk of prelude) chunks.push(Buffer.from(chunk))
   const html = Buffer.concat(chunks).toString("utf-8")
 
+  if (!lastRenderedSeo) throw new Error(`${url} declares no metadata`)
   return { html, seo: lastRenderedSeo }
 }

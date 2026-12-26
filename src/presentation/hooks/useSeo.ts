@@ -1,20 +1,23 @@
 import { useEffect } from "react"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
-import { DEFAULT_LANGUAGE } from "@/domain/value-objects/Language"
 import {
-  SITE,
-  SITE_DESCRIPTION,
-  SITE_TITLE,
-} from "@/infrastructure/data/site.data"
+  DEFAULT_LANGUAGE,
+  HTML_LANG,
+  type Language,
+  LANGUAGES,
+  localizedPath,
+} from "@/domain/value-objects/Language"
+import { getYearsLabel } from "@/domain/value-objects/YearsOfExperience"
+import type { Translations } from "@/i18n/pt"
+import { SITE, SITE_DESCRIPTION } from "@/infrastructure/data/site.data"
 
 type JsonLd = Record<string, unknown>
 
 interface SeoOptions {
   /** Page name; the site owner's name is appended to it. */
   title?: string
-  /** Tab title for visitors reading in another language. Never indexed. */
-  localTitle?: string
   description?: string
+  /** Without the language prefix. */
   path: string
   /** File under /public/og, without extension. */
   image?: string
@@ -28,6 +31,9 @@ export interface ResolvedSeo {
   title: string
   description: string
   canonical: string
+  language: Language
+  /** The same page in every language, plus the default for all others. */
+  alternates: { hrefLang: string; href: string }[]
   image: string
   imageAlt: string
   jsonLd: JsonLd
@@ -75,29 +81,49 @@ const WEBSITE: JsonLd = {
   url: `${SITE.url}/`,
   name: SITE.name,
   description: SITE_DESCRIPTION,
-  inLanguage: "en",
+  inLanguage: Object.values(HTML_LANG),
   publisher: { "@id": PERSON_ID },
 }
 
 /** Reference other nodes use to credit the site owner. */
 export const PERSON_REF = { "@id": PERSON_ID }
 
-export function resolveSeo({
-  title,
-  description = SITE_DESCRIPTION,
-  path,
-  image = "home",
-  imageAlt,
-  jsonLd = [],
-  noindex = false,
-}: SeoOptions): ResolvedSeo {
-  const fullTitle = title ? `${title} · ${SITE.name}` : SITE_TITLE
-  const canonical = `${SITE.url}${path}`
+const pageUrl = (language: Language, path: string) =>
+  `${SITE.url}${localizedPath(language, path)}`
+
+function resolveSeo(
+  {
+    title,
+    description,
+    path,
+    image = "home",
+    imageAlt,
+    jsonLd = [],
+    noindex = false,
+  }: SeoOptions,
+  language: Language,
+  t: Translations
+): ResolvedSeo {
+  const role = t.hero.title
+  const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — ${role}`
+  const summary =
+    description ??
+    t.seo.home.description
+      .replace("{role}", role)
+      .replace("{years}", getYearsLabel(language))
+  const canonical = pageUrl(language, path)
 
   return {
     title: fullTitle,
-    description,
+    description: summary,
     canonical,
+    language,
+    alternates: noindex
+      ? []
+      : [
+          ...LANGUAGES.map((l) => ({ hrefLang: l, href: pageUrl(l, path) })),
+          { hrefLang: "x-default", href: pageUrl(DEFAULT_LANGUAGE, path) },
+        ],
     image: `${SITE.url}/og/${image}.png`,
     imageAlt: imageAlt ?? `${fullTitle}. ${SITE.stack.join(", ")}.`,
     noindex,
@@ -111,7 +137,8 @@ export function resolveSeo({
           "@id": `${canonical}#webpage`,
           url: canonical,
           name: fullTitle,
-          description,
+          description: summary,
+          inLanguage: HTML_LANG[language],
           isPartOf: { "@id": WEBSITE_ID },
           ...(path === "/" && { mainEntity: PERSON_REF }),
         },
@@ -123,31 +150,25 @@ export function resolveSeo({
 
 // Captured during render so the prerenderer can read the page's metadata once
 // prerenderToNodeStream resolves (effects never run on the server).
-export let lastRenderedSeo = resolveSeo({ path: "/" })
+export let lastRenderedSeo: ResolvedSeo | undefined
 
 /** Declares a page's metadata: static at build time, live on navigation. */
 export function useSeo(options: SeoOptions) {
-  const seo = resolveSeo(options)
+  const { language, t } = useLanguage()
+  const seo = resolveSeo(options, language, t)
 
   // eslint-disable-next-line react-hooks/globals -- read by the prerenderer
   lastRenderedSeo = seo
-
-  const { language } = useLanguage()
-  const { localTitle } = options
-  const tabTitle =
-    language !== DEFAULT_LANGUAGE && localTitle
-      ? `${localTitle} · ${SITE.name}`
-      : seo.title
 
   const serialized = JSON.stringify(seo)
 
   useEffect(() => {
     applySeo(JSON.parse(serialized) as ResolvedSeo)
-    document.title = tabTitle
-  }, [serialized, tabTitle])
+  }, [serialized])
 }
 
 function applySeo(seo: ResolvedSeo) {
+  document.title = seo.title
   setMeta("name", "description", seo.description)
   setMeta("name", "robots", seo.noindex ? "noindex" : "index, follow")
   setMeta("property", "og:title", seo.title)
@@ -163,6 +184,11 @@ function applySeo(seo: ResolvedSeo) {
   document
     .querySelector('link[rel="canonical"]')
     ?.setAttribute("href", seo.canonical)
+  for (const { hrefLang, href } of seo.alternates) {
+    document
+      .querySelector(`link[hreflang="${hrefLang}"]`)
+      ?.setAttribute("href", href)
+  }
 
   const script = document.querySelector('script[type="application/ld+json"]')
   if (script) script.textContent = JSON.stringify(seo.jsonLd)

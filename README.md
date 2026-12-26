@@ -113,3 +113,8 @@ As traduções vivem em `src/i18n/pt.ts` (PT-BR, define a interface `Translation
 <p align="center">
   Feito com ♥ por <a href="https://github.com/Lusk1nha">Lucas Pedro da Hora</a>
 </p>
+
+Cada idioma tem suas próprias URLs: inglês na raiz (`/cv`), os demais com prefixo (`/pt/cv`, `/es/cv`, `/fr/cv`). O build gera uma página por idioma, com título, descrição, `hreflang` e sitemap. Use sempre `<Link to="/cv">`, sem prefixo: o roteador completa.
+
+- Textos da interface e metadados: `src/i18n/{en,pt,es,fr}.ts`
+- Projetos, experiência e clientes: `src/infrastructure/data/`, sempre nos quatro idiomas

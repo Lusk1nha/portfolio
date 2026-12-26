@@ -6,10 +6,7 @@ export function StackPage() {
   const { t } = useLanguage()
 
   useSeo({
-    title: "Stack",
-    localTitle: t.stack.title,
-    description:
-      "The stack Lucas Pedro da Hora works with: React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, FastAPI, Rust, Docker, GCP, RabbitMQ and AI integrations.",
+    ...t.seo.stack,
     path: "/stack",
     image: "stack",
   })

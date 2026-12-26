@@ -1,3 +1,8 @@
+interface PageSeo {
+  title: string
+  description: string
+}
+
 export interface Translations {
   nav: {
     home: string
@@ -222,6 +227,18 @@ export interface Translations {
     title: string
     error: string
     home: string
+  }
+  seo: {
+    home: { description: string }
+    projects: PageSeo
+    experience: PageSeo
+    stack: PageSeo
+    clients: PageSeo
+    contact: PageSeo
+    cv: PageSeo
+    privacy: PageSeo
+    project: string
+    breadcrumb_home: string
   }
   common: {
     skip: string
@@ -479,6 +496,49 @@ export const pt: Translations = {
     title: "Página não encontrada",
     error: "Arquivo ou diretório inexistente",
     home: "← voltar ao início",
+  },
+  seo: {
+    home: {
+      description:
+        "{role} em São Paulo com {years} de experiência em React, Next.js, TypeScript, Node.js, NestJS e PostgreSQL. Clean Architecture, DDD e automação com IA.",
+    },
+    projects: {
+      title: "Projetos",
+      description:
+        "Projetos de Lucas Pedro da Hora: o problema, o que foi construído, a stack e o resultado, da plataforma Workflow a ferramentas open source em React, Rust e Tauri.",
+    },
+    experience: {
+      title: "Experiência",
+      description:
+        "Trajetória de Lucas Pedro da Hora, Desenvolvedor Full Stack Sênior: de estagiário a sênior na Class Solutions e na HUB Brasil, com React, NestJS, PostgreSQL e DDD.",
+    },
+    stack: {
+      title: "Stack",
+      description:
+        "A stack com que Lucas Pedro da Hora trabalha: React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, FastAPI, Rust, Docker, GCP, RabbitMQ e integrações com IA.",
+    },
+    clients: {
+      title: "Clientes",
+      description:
+        "Sistemas que Lucas Pedro da Hora ajudou a entregar para Vedacit, NSK, Maxion Wheels, Ajinomoto, Siemens Healthineers, HUB Brasil, Nubank e C6 Bank.",
+    },
+    contact: {
+      title: "Contato",
+      description:
+        "Fale com Lucas Pedro da Hora sobre arquitetura de software, plataformas em React e Node.js, automação com IA e open source.",
+    },
+    cv: {
+      title: "Currículo",
+      description:
+        "Currículo de Lucas Pedro da Hora, Desenvolvedor Full Stack Sênior: experiência profissional, formação e competências técnicas. Disponível em PDF.",
+    },
+    privacy: {
+      title: "Privacidade",
+      description:
+        "O que o lucaspedro.dev registra sobre uma visita e por quê: Microsoft Clarity, métricas da Vercel, formulário de contato e o que fica no seu navegador.",
+    },
+    project: "{tagline} Feito com {stack} por Lucas Pedro da Hora, {role}.",
+    breadcrumb_home: "Início",
   },
   common: {
     skip: "Pular para o conteúdo",

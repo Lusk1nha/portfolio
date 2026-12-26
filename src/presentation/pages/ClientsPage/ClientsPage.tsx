@@ -29,10 +29,7 @@ export function ClientsPage() {
   const { t, language } = useLanguage()
 
   useSeo({
-    title: "Clients",
-    localTitle: t.clients.title,
-    description:
-      "Systems Lucas Pedro da Hora helped deliver for Vedacit, NSK, Maxion Wheels, Ajinomoto, Siemens Healthineers, HUB Brasil, Nubank and C6 Bank.",
+    ...t.seo.clients,
     path: "/clients",
     image: "clients",
   })

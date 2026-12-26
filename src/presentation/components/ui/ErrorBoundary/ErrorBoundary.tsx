@@ -1,3 +1,4 @@
+import { languageBase, languageFromPath } from "@/domain/value-objects/Language"
 import { Component, type ReactNode } from "react"
 
 interface Props {
@@ -48,7 +49,9 @@ export class ErrorBoundary extends Component<Props, State> {
 
   reset = () => {
     this.setState({ error: null })
-    window.location.href = "/"
+    window.location.href = languageBase(
+      languageFromPath(window.location.pathname)
+    )
   }
 
   retry = () => {

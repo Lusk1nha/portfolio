@@ -2,9 +2,9 @@ import { createHash } from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 import {
+  HTML_LANG,
   pageModule,
   render,
-  resolveSeo,
   routes,
 } from "../dist-server/entry-server.js"
 
@@ -22,7 +22,7 @@ const fontFile = fs
   .find((f) => /^jetbrains-mono-latin-wght-normal.*\.woff2$/.test(f))
 
 /** Preloads the text font and the page's chunks, found before any JS runs. */
-function preloadTags(url) {
+function preloadTags(page) {
   const files = new Set()
   const collect = (key) => {
     const chunk = manifest[key]
@@ -30,7 +30,7 @@ function preloadTags(url) {
     files.add(chunk.file)
     chunk.imports?.forEach(collect)
   }
-  if (url) collect(pageModule(url))
+  if (page) collect(pageModule(page))
   // Vite already preloads the entry's own imports.
   for (const file of files) if (template.includes(file)) files.delete(file)
 
@@ -49,6 +49,8 @@ const escape = (value) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
 
+const OG_LOCALE = { en: "en_US", pt: "pt_BR", es: "es_ES", fr: "fr_FR" }
+
 function seoTags(seo) {
   const meta = (attr, key, value) =>
     `<meta ${attr}="${key}" content="${escape(value)}" />`
@@ -58,9 +60,16 @@ function seoTags(seo) {
     meta("name", "description", seo.description),
     meta("name", "robots", seo.noindex ? "noindex" : "index, follow"),
     `<link rel="canonical" href="${escape(seo.canonical)}" />`,
+    ...seo.alternates.map(
+      ({ hrefLang, href }) =>
+        `<link rel="alternate" hreflang="${hrefLang}" href="${escape(href)}" />`
+    ),
     meta("property", "og:type", "website"),
     meta("property", "og:site_name", "Lucas Pedro da Hora"),
-    meta("property", "og:locale", "en_US"),
+    meta("property", "og:locale", OG_LOCALE[seo.language]),
+    ...Object.entries(OG_LOCALE)
+      .filter(([language]) => language !== seo.language)
+      .map(([, locale]) => meta("property", "og:locale:alternate", locale)),
     meta("property", "og:url", seo.canonical),
     meta("property", "og:title", seo.title),
     meta("property", "og:description", seo.description),
@@ -77,13 +86,23 @@ function seoTags(seo) {
   ].join("\n    ")
 }
 
+/** Each URL lists every language version, itself included, as Google asks. */
+function sitemapEntry({ canonical, alternates }) {
+  const links = alternates.map(
+    ({ hrefLang, href }) =>
+      `    <xhtml:link rel="alternate" hreflang="${hrefLang}" href="${href}"/>`
+  )
+  return `  <url>\n    <loc>${canonical}</loc>\n${links.join("\n")}\n  </url>`
+}
+
 /** Replacer functions keep `$` sequences in the content literal. */
-function buildPage(appHtml, seo, url) {
+function buildPage(appHtml, seo, page) {
   return template
+    .replace('<html lang="en">', `<html lang="${HTML_LANG[seo.language]}">`)
     .replace(
       SEO_BLOCK,
       () => `${seoTags(seo)}
-    ${preloadTags(url)}`
+    ${preloadTags(page)}`
     )
     .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`)
 }
@@ -109,31 +128,29 @@ function assertOgImageExists(seo) {
   }
 }
 
-for (const url of routes) {
+const entries = []
+for (const { url, path: page } of routes) {
   const { html: appHtml, seo } = await render(url)
-  const html = buildPage(appHtml, seo, url)
+  const html = buildPage(appHtml, seo, page)
   assertInlineScriptsAllowed(html)
   assertOgImageExists(seo)
 
   const outDir = path.join("dist", url)
   fs.mkdirSync(outDir, { recursive: true })
   fs.writeFileSync(path.join(outDir, "index.html"), html)
-  console.log(`prerendered ${url}`)
+  entries.push(sitemapEntry(seo))
 }
+
+console.log(`prerendered ${entries.length} pages`)
 
 // Vercel serves 404.html, with a real 404 status, for any unknown path.
 const notFound = await render("/404")
 fs.writeFileSync("dist/404.html", buildPage(notFound.html, notFound.seo))
 console.log("prerendered 404.html")
 
-const urls = routes
-  .map(
-    (url) => `  <url><loc>${resolveSeo({ path: url }).canonical}</loc></url>`
-  )
-  .join("\n")
 fs.writeFileSync(
   "dist/sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join("\n")}\n</urlset>\n`
 )
 console.log(`sitemap.xml: ${routes.length} urls`)
 

@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/react"
 import "@/styles/index.css"
 import App from "./App"
+import { HTML_LANG, languageFromPath } from "@/domain/value-objects/Language"
 import { createRouter } from "@/presentation/router"
 
 // Dev console easter egg — visible to anyone who opens DevTools
@@ -21,19 +22,25 @@ console.log(
   "color:#3b82f6;font-size:11px;font-family:monospace"
 )
 
+const language = languageFromPath(window.location.pathname)
 const container = document.getElementById("root")!
 
-createRouter().then((router) => {
+createRouter(language).then((router) => {
   const app = (
     <StrictMode>
-      <App>
+      <App language={language}>
         <RouterProvider router={router} />
       </App>
     </StrictMode>
   )
 
-  // Production pages are prerendered; the dev server ships an empty root.
-  if (container.hasChildNodes()) hydrateRoot(container, app)
+  // Production pages are prerendered; the dev server ships an empty root. The
+  // single 404 page is in English, so other languages render it from scratch.
+  const prerendered =
+    container.hasChildNodes() &&
+    document.documentElement.lang === HTML_LANG[language]
+
+  if (prerendered) hydrateRoot(container, app)
   else createRoot(container).render(app)
 })
 

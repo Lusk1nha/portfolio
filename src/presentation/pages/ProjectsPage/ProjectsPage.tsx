@@ -27,10 +27,7 @@ export function ProjectsPage() {
   const { t } = useLanguage()
 
   useSeo({
-    title: "Projects",
-    localTitle: t.projects.title,
-    description:
-      "Projects by Lucas Pedro da Hora: the problem, what was built, the stack and the result, from the Workflow platform to open source tools in React, Rust and Tauri.",
+    ...t.seo.projects,
     path: "/projects",
     image: "projects",
   })

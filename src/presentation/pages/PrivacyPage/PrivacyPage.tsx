@@ -11,14 +11,11 @@ import { SITE } from "@/infrastructure/data/site.data"
 const linkClass = "text-(--accent) underline underline-offset-4"
 
 export function PrivacyPage() {
-  const { language } = useLanguage()
+  const { t, language } = useLanguage()
   const text = PRIVACY[language]
 
   useSeo({
-    title: "Privacy",
-    localTitle: text.title,
-    description:
-      "What lucaspedro.dev records about a visit and why: Microsoft Clarity, Vercel analytics, the contact form and what stays in your browser.",
+    ...t.seo.privacy,
     path: "/privacy",
   })
 

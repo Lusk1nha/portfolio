@@ -1,7 +1,12 @@
 import { useState, useRef, useEffect } from "react"
+import { useLocation } from "react-router-dom"
 import { CaretDownIcon } from "@phosphor-icons/react"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
-import type { Language } from "@/domain/value-objects/Language"
+import {
+  HTML_LANG,
+  type Language,
+  localizedPath,
+} from "@/domain/value-objects/Language"
 
 const LANG_OPTIONS: { code: Language; label: string; native: string }[] = [
   { code: "pt", label: "Português", native: "PT" },
@@ -10,8 +15,14 @@ const LANG_OPTIONS: { code: Language; label: string; native: string }[] = [
   { code: "fr", label: "Français", native: "FR" },
 ]
 
+/** Read by the inline script in index.html, which sends returning visitors on. */
+function rememberLanguage(language: Language) {
+  localStorage.setItem("portfolio:language", language)
+}
+
 export function LanguageToggle() {
-  const { language, setLanguage } = useLanguage()
+  const { language } = useLanguage()
+  const { pathname, search, hash } = useLocation()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -41,7 +52,6 @@ export function LanguageToggle() {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label={`${language.toUpperCase()}, language: ${current.label}`}
-        aria-haspopup="listbox"
         aria-expanded={open}
         className="flex h-full min-w-11 items-center justify-center gap-1.5 px-3 text-[13px] font-medium text-(--muted) hover:text-(--fg)"
       >
@@ -54,21 +64,18 @@ export function LanguageToggle() {
       </button>
 
       {open && (
-        <div
-          role="listbox"
-          className="absolute top-full right-0 z-50 mt-2 min-w-40 overflow-hidden rounded-sm border border-(--border) bg-(--surface) shadow-lg"
-        >
+        <div className="absolute top-full right-0 z-50 mt-2 min-w-40 overflow-hidden rounded-sm border border-(--border) bg-(--surface) shadow-lg">
           {LANG_OPTIONS.map((lang) => {
             const active = lang.code === language
             return (
-              <button
+              // A plain link: each language is its own prerendered page.
+              <a
                 key={lang.code}
-                role="option"
-                aria-selected={active}
-                onClick={() => {
-                  setLanguage(lang.code)
-                  setOpen(false)
-                }}
+                href={localizedPath(lang.code, pathname) + search + hash}
+                hrefLang={HTML_LANG[lang.code]}
+                lang={HTML_LANG[lang.code]}
+                aria-current={active ? "true" : undefined}
+                onClick={() => rememberLanguage(lang.code)}
                 className="flex w-full items-center justify-between gap-4 px-3 py-3 text-left text-[13px] transition-colors hover:bg-(--surface-2)"
                 style={{
                   color: active ? "var(--accent)" : "var(--muted)",
@@ -76,7 +83,7 @@ export function LanguageToggle() {
               >
                 <span className="font-medium">{lang.native}</span>
                 <span>{lang.label}</span>
-              </button>
+              </a>
             )
           })}
         </div>

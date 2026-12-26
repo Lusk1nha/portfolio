@@ -6,10 +6,7 @@ export function ExperiencePage() {
   const { t } = useLanguage()
 
   useSeo({
-    title: "Experience",
-    localTitle: t.experience.title,
-    description:
-      "Career path of Lucas Pedro da Hora, Senior Full Stack Developer: from intern to senior at Class Solutions and HUB Brasil, with React, NestJS, PostgreSQL and DDD.",
+    ...t.seo.experience,
     path: "/experience",
     image: "experience",
   })

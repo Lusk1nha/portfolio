@@ -12,8 +12,7 @@ export function NotFoundPage() {
   const { t } = useLanguage()
 
   useSeo({
-    title: "Page not found",
-    localTitle: t.not_found.title,
+    title: t.not_found.title,
     path: "/404",
     noindex: true,
   })

@@ -15,6 +15,8 @@ import { NotFoundPage } from "@/presentation/pages/NotFoundPage/NotFoundPage"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { PERSON_REF, useSeo } from "@/presentation/hooks/useSeo"
 import { PROJECT_SHOTS } from "@/presentation/data/projectShots"
+import { type Language, localizedPath } from "@/domain/value-objects/Language"
+import type { Translations } from "@/i18n/pt"
 import { localText, localTextArray } from "@/domain/value-objects/LocalText"
 import { SITE } from "@/infrastructure/data/site.data"
 import { StaticProjectRepository } from "@/infrastructure/repositories/StaticProjectRepository"
@@ -32,13 +34,16 @@ export function ProjectPage() {
   return project ? <CaseStudy project={project} /> : <NotFoundPage />
 }
 
-function structuredData(project: Project, url: string) {
+function structuredData(project: Project, language: Language, t: Translations) {
+  const link = (path: string) => `${SITE.url}${localizedPath(language, path)}`
+  const url = link(`/projects/${project.slug}`)
+
   return [
     {
       "@type": project.links.repo ? "SoftwareSourceCode" : "CreativeWork",
       "@id": `${url}#project`,
       name: project.name,
-      description: project.tagline.en,
+      description: localText(project.tagline, language),
       url,
       image: `${SITE.url}/og/${project.slug}.png`,
       [project.context === "professional" ? "contributor" : "author"]:
@@ -52,8 +57,8 @@ function structuredData(project: Project, url: string) {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        ["Home", `${SITE.url}/`],
-        ["Projects", `${SITE.url}/projects`],
+        [t.seo.breadcrumb_home, link("/")],
+        [t.projects.title, link("/projects")],
         [project.name, url],
       ].map(([name, item], i) => ({
         "@type": "ListItem",
@@ -91,15 +96,18 @@ function CaseStudy({ project }: { project: Project }) {
   const { t, language } = useLanguage()
   const { slug, name, links, outcome } = project
   const path = `/projects/${slug}`
+  const tagline = localText(project.tagline, language)
 
   useSeo({
-    title: `${name}: case study`,
-    localTitle: `${name}: ${t.projects.case_study}`,
-    description: `${project.tagline.en} Built with ${project.stack.slice(0, 4).join(", ")} by ${SITE.name}, ${SITE.role}.`,
+    title: `${name}: ${t.projects.case_study}`,
+    description: t.seo.project
+      .replace("{tagline}", tagline)
+      .replace("{stack}", project.stack.slice(0, 4).join(", "))
+      .replace("{role}", t.hero.title),
     path,
     image: slug,
-    imageAlt: `${name}. ${project.tagline.en}`,
-    jsonLd: structuredData(project, `${SITE.url}${path}`),
+    imageAlt: `${name}. ${tagline}`,
+    jsonLd: structuredData(project, language, t),
   })
 
   const all = getAllProjects.execute()
@@ -137,7 +145,7 @@ function CaseStudy({ project }: { project: Project }) {
             {name}
           </h1>
           <p className="mt-5 max-w-3xl text-[17px] leading-relaxed text-(--muted) sm:text-xl sm:leading-relaxed">
-            {localText(project.tagline, language)}
+            {tagline}
           </p>
         </header>
 

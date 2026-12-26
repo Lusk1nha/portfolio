@@ -13,6 +13,21 @@
             new URLSearchParams(location.search).get("theme") ||
             localStorage.getItem("portfolio:theme")
           if (theme && /^[\w-]+$/.test(theme)) root.dataset.theme = theme
+
+          // English URLs send visitors to the language they picked before.
+          var language = localStorage.getItem("portfolio:language")
+          var path = location.pathname
+          if (
+            /^(pt|es|fr)$/.test(language) &&
+            !/^\/(pt|es|fr)(\/|$)/.test(path)
+          )
+            return location.replace(
+              "/" +
+                language +
+                (path === "/" ? "" : path) +
+                location.search +
+                location.hash
+            )
         } catch (e) {}
 
         // Boot splash: once per browser session, across tabs.
