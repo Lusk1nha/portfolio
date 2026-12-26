@@ -22,7 +22,7 @@ export const en: Translations = {
     cta_contact: "Get in touch",
     cta_cv: "View resume",
     location: "São Paulo, SP",
-    languages: "PT Native · EN Intermediate",
+    languages: "PT Native · EN Intermediate (reading and writing)",
   },
   about: {
     title: "About me",
@@ -178,7 +178,8 @@ export const en: Translations = {
     languages: {
       title: "Languages",
       portuguese: "Portuguese — Native",
-      english: "English — Intermediate (reading, writing and conversation)",
+      english:
+        "English — Intermediate reading and writing, conversation in development",
     },
     experience: {
       title: "Professional Experience",
