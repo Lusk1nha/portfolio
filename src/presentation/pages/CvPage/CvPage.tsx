@@ -144,7 +144,7 @@ function ExperienceItem({
         {exp.stack.map((tech: string) => (
           <span
             key={tech}
-            className="rounded-sm border border-(--accent)/20 bg-(--accent)/5 px-1.5 py-0.5 text-[12px] print:border-(--muted) print:bg-transparent"
+            className="rounded-sm border border-(--accent)/20 bg-(--accent)/5 px-1.5 py-0.5 text-[13px] print:border-(--muted) print:bg-transparent"
             style={{ color: "var(--accent)" }}
           >
             {tech}
@@ -160,15 +160,17 @@ function ExperienceItem({
 // ============================================================================
 
 export function CvPage() {
+  const { t, language } = useLanguage()
+
   useSeo({
     title: "Resume / CV",
+    localTitle: t.cv.title,
     description:
       "Resume of Lucas Pedro da Hora, Senior Full Stack Developer: professional experience, education and technical skills. Available as a PDF.",
     path: "/cv",
     image: "cv",
   })
 
-  const { t, language } = useLanguage()
   const yearsLabel = getYearsLabel(language)
   const printRef = useRef<HTMLDivElement>(null)
   const groupedStack = useGroupedStack()
@@ -314,7 +316,7 @@ export function CvPage() {
                   {groupedStack[group].map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-sm border border-(--border) bg-(--surface-2) px-1.5 py-0.5 text-[12px] text-(--fg) print:bg-transparent"
+                      className="rounded-sm border border-(--border) bg-(--surface-2) px-1.5 py-0.5 text-[13px] text-(--fg) print:bg-transparent"
                     >
                       {tech}
                     </span>

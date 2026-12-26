@@ -36,7 +36,7 @@ function ThemeSwatch({
 
       {/* Label */}
       <span
-        className={`truncate text-[12px] leading-none font-medium ${
+        className={`truncate text-[13px] leading-none font-medium ${
           active ? "text-(--accent)" : "text-(--muted) group-hover:text-(--fg)"
         }`}
       >
@@ -145,7 +145,7 @@ export function ThemeSwitcher() {
 
           {/* Dark group */}
           <div className="mb-3">
-            <p className="mb-2 flex items-center gap-1.5 text-[12px] font-semibold tracking-widest text-(--muted) uppercase">
+            <p className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold tracking-widest text-(--muted) uppercase">
               <MoonIcon size={10} />
               Dark
             </p>
@@ -165,7 +165,7 @@ export function ThemeSwitcher() {
 
           {/* Light group */}
           <div className="border-t border-(--border) pt-3">
-            <p className="mb-2 flex items-center gap-1.5 text-[12px] font-semibold tracking-widest text-(--muted) uppercase">
+            <p className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold tracking-widest text-(--muted) uppercase">
               <SunIcon size={10} />
               Light
             </p>

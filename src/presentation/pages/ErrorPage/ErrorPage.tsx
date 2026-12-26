@@ -31,7 +31,7 @@ export function ErrorPage() {
             <span className="size-2.5 rounded-full bg-red-500/70" />
             <span className="size-2.5 rounded-full bg-yellow-500/70" />
             <span className="size-2.5 rounded-full bg-green-500/70" />
-            <span className="ml-2 text-[12px] text-(--muted)">
+            <span className="ml-2 text-[13px] text-(--muted)">
               bash — KERNEL PANIC
             </span>
           </div>

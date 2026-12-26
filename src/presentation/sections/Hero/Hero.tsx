@@ -117,7 +117,7 @@ export function Hero() {
                 </picture>
 
                 {showEgg && (
-                  <div className="absolute -top-9 left-1/2 -translate-x-1/2 rounded-sm border border-(--accent)/40 bg-(--surface) px-2.5 py-1 text-[12px] whitespace-nowrap text-(--accent) shadow-lg">
+                  <div className="absolute -top-9 left-1/2 -translate-x-1/2 rounded-sm border border-(--accent)/40 bg-(--surface) px-2.5 py-1 text-[13px] whitespace-nowrap text-(--accent) shadow-lg">
                     try 'secret' in the terminal
                   </div>
                 )}
@@ -202,7 +202,7 @@ export function Hero() {
                 <span>{t.hero.languages}</span>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[12px] text-(--muted)">
+                <span className="text-[13px] text-(--muted)">
                   {t.about.beyond.title}:
                 </span>
                 {interests.map((item) => (

@@ -4,6 +4,9 @@ import { describe, expect, it } from "vitest"
 /** WCAG 2.2 AA for body text. */
 const AA = 4.5
 
+/** Secondary text is small and monospaced, so it gets more than the minimum. */
+const MUTED = 5.3
+
 const css = fs.readFileSync("src/styles/themes.css", "utf-8")
 const themes = [...css.matchAll(/\[data-theme="([^"]+)"\]\s*\{([^}]*)\}/g)].map(
   ([, name, body]) => ({
@@ -53,7 +56,7 @@ describe("theme contrast", () => {
       expect(
         contrast(color[text], color[background]),
         `${text} on ${background}`
-      ).toBeGreaterThanOrEqual(AA)
+      ).toBeGreaterThanOrEqual(text === "muted" ? MUTED : AA)
     }
   })
 })
