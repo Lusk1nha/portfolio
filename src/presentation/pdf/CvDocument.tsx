@@ -18,6 +18,7 @@ import {
 } from "@/domain/value-objects/YearsOfExperience"
 import type { Language } from "@/domain/value-objects/Language"
 import type { Translations } from "@/i18n/pt"
+import { cvFontFamily } from "./cvFont"
 import type { StackGroup } from "@/domain/entities/StackItem"
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -67,249 +68,252 @@ function groupStack() {
 
 // ─── Styles ───────────────────────────────────────────────────────────────────
 
-const s = StyleSheet.create({
-  page: {
-    fontFamily: "Helvetica",
-    fontSize: 9,
-    color: C.fg,
-    backgroundColor: C.white,
-    paddingHorizontal: 42,
-    paddingVertical: 38,
-  },
+const createStyles = (family: string) =>
+  StyleSheet.create({
+    page: {
+      fontFamily: family,
+      fontSize: 9,
+      color: C.fg,
+      backgroundColor: C.white,
+      paddingHorizontal: 42,
+      paddingVertical: 38,
+    },
 
-  // Header
-  header: {
-    marginBottom: 18,
-    paddingBottom: 14,
-    borderBottomWidth: 1,
-    borderBottomColor: C.border,
-  },
-  accentBar: {
-    width: 36,
-    height: 3,
-    backgroundColor: C.accent,
-    marginBottom: 8,
-    borderRadius: 2,
-  },
-  name: {
-    fontFamily: "Helvetica-Bold",
-    fontSize: 22,
-    color: C.fg,
-    letterSpacing: 0.2,
-    marginBottom: 3,
-  },
-  role: {
-    fontSize: 12,
-    color: C.accent,
-    marginBottom: 12,
-  },
-  contactRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-  },
-  contactItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginRight: 14,
-  },
-  contactDot: {
-    fontSize: 7,
-    color: C.muted2,
-    marginRight: 14,
-  },
-  contactText: {
-    fontSize: 8,
-    color: C.muted,
-    textDecoration: "none",
-  },
+    // Header
+    header: {
+      marginBottom: 18,
+      paddingBottom: 14,
+      borderBottomWidth: 1,
+      borderBottomColor: C.border,
+    },
+    accentBar: {
+      width: 36,
+      height: 3,
+      backgroundColor: C.accent,
+      marginBottom: 8,
+      borderRadius: 2,
+    },
+    name: {
+      fontFamily: `${family}-Bold`,
+      fontSize: 22,
+      color: C.fg,
+      letterSpacing: 0.2,
+      marginBottom: 3,
+    },
+    role: {
+      fontSize: 12,
+      color: C.accent,
+      marginBottom: 12,
+    },
+    contactRow: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      alignItems: "center",
+    },
+    contactItem: {
+      flexDirection: "row",
+      alignItems: "center",
+      marginRight: 14,
+    },
+    contactDot: {
+      fontSize: 7,
+      color: C.muted2,
+      marginRight: 14,
+    },
+    contactText: {
+      fontSize: 8,
+      color: C.muted,
+      textDecoration: "none",
+    },
 
-  // Section
-  section: {
-    marginBottom: 16,
-  },
-  sectionHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 8,
-    paddingBottom: 4,
-    borderBottomWidth: 0.75,
-    borderBottomColor: C.border,
-  },
-  sectionBar: {
-    width: 3,
-    height: 9,
-    backgroundColor: C.accent,
-    borderRadius: 1,
-    marginRight: 6,
-  },
-  sectionTitle: {
-    fontFamily: "Helvetica-Bold",
-    fontSize: 7.5,
-    color: C.muted,
-    letterSpacing: 1.2,
-  },
+    // Section
+    section: {
+      marginBottom: 16,
+    },
+    sectionHeader: {
+      flexDirection: "row",
+      alignItems: "center",
+      marginBottom: 8,
+      paddingBottom: 4,
+      borderBottomWidth: 0.75,
+      borderBottomColor: C.border,
+    },
+    sectionBar: {
+      width: 3,
+      height: 9,
+      backgroundColor: C.accent,
+      borderRadius: 1,
+      marginRight: 6,
+    },
+    sectionTitle: {
+      fontFamily: `${family}-Bold`,
+      fontSize: 7.5,
+      color: C.muted,
+      letterSpacing: 1.2,
+    },
 
-  // Summary
-  summaryText: {
-    fontSize: 9,
-    color: C.muted,
-    lineHeight: 1.6,
-  },
+    // Summary
+    summaryText: {
+      fontSize: 9,
+      color: C.muted,
+      lineHeight: 1.6,
+    },
 
-  // Experience
-  expItem: {
-    marginBottom: 13,
-  },
-  expTopRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
-    marginBottom: 1,
-  },
-  expRole: {
-    fontFamily: "Helvetica-Bold",
-    fontSize: 10.5,
-    color: C.fg,
-  },
-  expPeriod: {
-    fontSize: 7.5,
-    color: C.muted2,
-    paddingTop: 1,
-  },
-  expCompany: {
-    fontSize: 8.5,
-    color: C.accent,
-    marginBottom: 5,
-  },
-  expDescription: {
-    fontSize: 8.5,
-    color: C.muted,
-    lineHeight: 1.55,
-    marginBottom: 5,
-  },
-  highlight: {
-    flexDirection: "row",
-    marginBottom: 2,
-  },
-  bulletSymbol: {
-    fontSize: 8,
-    color: C.accent,
-    width: 10,
-    marginTop: 0.5,
-  },
-  highlightText: {
-    fontSize: 8,
-    color: C.muted,
-    lineHeight: 1.45,
-    flex: 1,
-  },
-  stackRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    marginTop: 5,
-  },
-  stackBadge: {
-    backgroundColor: C.badgeBg,
-    borderRadius: 2,
-    paddingHorizontal: 5,
-    paddingVertical: 2,
-    marginRight: 3,
-    marginBottom: 3,
-  },
-  stackBadgeText: {
-    fontSize: 7,
-    color: C.accentDark,
-  },
+    // Experience
+    expItem: {
+      marginBottom: 13,
+    },
+    expTopRow: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "flex-start",
+      marginBottom: 1,
+    },
+    expRole: {
+      fontFamily: `${family}-Bold`,
+      fontSize: 10.5,
+      color: C.fg,
+    },
+    expPeriod: {
+      fontSize: 7.5,
+      color: C.muted2,
+      paddingTop: 1,
+    },
+    expCompany: {
+      fontSize: 8.5,
+      color: C.accent,
+      marginBottom: 5,
+    },
+    expDescription: {
+      fontSize: 8.5,
+      color: C.muted,
+      lineHeight: 1.55,
+      marginBottom: 5,
+    },
+    highlight: {
+      flexDirection: "row",
+      marginBottom: 2,
+    },
+    bulletSymbol: {
+      fontSize: 8,
+      color: C.accent,
+      width: 10,
+      marginTop: 0.5,
+    },
+    highlightText: {
+      fontSize: 8,
+      color: C.muted,
+      lineHeight: 1.45,
+      flex: 1,
+    },
+    stackRow: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      marginTop: 5,
+    },
+    stackBadge: {
+      backgroundColor: C.badgeBg,
+      borderRadius: 2,
+      paddingHorizontal: 5,
+      paddingVertical: 2,
+      marginRight: 3,
+      marginBottom: 3,
+    },
+    stackBadgeText: {
+      fontSize: 7,
+      color: C.accentDark,
+    },
 
-  // Education
-  eduTopRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
-  },
-  eduDegree: {
-    fontFamily: "Helvetica-Bold",
-    fontSize: 10,
-    color: C.fg,
-    marginBottom: 2,
-  },
-  eduInstitution: {
-    fontSize: 8.5,
-    color: C.muted,
-  },
-  eduPeriod: {
-    fontSize: 7.5,
-    color: C.muted2,
-    paddingTop: 2,
-  },
+    // Education
+    eduTopRow: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "flex-start",
+    },
+    eduDegree: {
+      fontFamily: `${family}-Bold`,
+      fontSize: 10,
+      color: C.fg,
+      marginBottom: 2,
+    },
+    eduInstitution: {
+      fontSize: 8.5,
+      color: C.muted,
+    },
+    eduPeriod: {
+      fontSize: 7.5,
+      color: C.muted2,
+      paddingTop: 2,
+    },
 
-  // Skills
-  skillRow: {
-    flexDirection: "row",
-    marginBottom: 4,
-    alignItems: "flex-start",
-  },
-  skillLabel: {
-    fontFamily: "Helvetica-Bold",
-    fontSize: 8,
-    color: C.muted,
-    width: 78,
-    paddingTop: 1,
-  },
-  skillTechs: {
-    fontSize: 8.5,
-    color: C.fg,
-    flex: 1,
-    lineHeight: 1.5,
-  },
+    // Skills
+    skillRow: {
+      flexDirection: "row",
+      marginBottom: 4,
+      alignItems: "flex-start",
+    },
+    skillLabel: {
+      fontFamily: `${family}-Bold`,
+      fontSize: 8,
+      color: C.muted,
+      width: 78,
+      paddingTop: 1,
+    },
+    skillTechs: {
+      fontSize: 8.5,
+      color: C.fg,
+      flex: 1,
+      lineHeight: 1.5,
+    },
 
-  // Languages
-  langRow: {
-    flexDirection: "row",
-    marginBottom: 3,
-  },
-  langName: {
-    fontFamily: "Helvetica-Bold",
-    fontSize: 9,
-    color: C.fg,
-    marginRight: 4,
-  },
-  langLevel: {
-    fontSize: 9,
-    color: C.muted,
-  },
+    // Languages
+    langRow: {
+      flexDirection: "row",
+      marginBottom: 3,
+    },
+    langName: {
+      fontFamily: `${family}-Bold`,
+      fontSize: 9,
+      color: C.fg,
+      marginRight: 4,
+    },
+    langLevel: {
+      fontSize: 9,
+      color: C.muted,
+    },
 
-  // Footer
-  footer: {
-    position: "absolute",
-    bottom: 22,
-    left: 42,
-    right: 42,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    borderTopWidth: 0.5,
-    borderTopColor: C.border,
-    paddingTop: 6,
-  },
-  footerText: {
-    fontSize: 7,
-    color: C.muted2,
-  },
-  footerAccent: {
-    fontSize: 7,
-    color: C.accent,
-  },
-})
+    // Footer
+    footer: {
+      position: "absolute",
+      bottom: 22,
+      left: 42,
+      right: 42,
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      borderTopWidth: 0.5,
+      borderTopColor: C.border,
+      paddingTop: 6,
+    },
+    footerText: {
+      fontSize: 7,
+      color: C.muted2,
+    },
+    footerAccent: {
+      fontSize: 7,
+      color: C.accent,
+    },
+  })
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
 function Section({
   title,
+  s,
   children,
 }: {
   title: string
+  s: ReturnType<typeof createStyles>
   children: React.ReactNode
 }) {
   return (
@@ -331,6 +335,7 @@ interface CvDocumentProps {
 }
 
 export function CvDocument({ language, t }: CvDocumentProps) {
+  const s = createStyles(cvFontFamily(language))
   const yearsLabel = getYearsLabel(language)
   const years = getYearsOfExperience()
   const grouped = groupStack()
@@ -386,7 +391,7 @@ export function CvDocument({ language, t }: CvDocumentProps) {
         </View>
 
         {/* ── Summary ─────────────────────────────────────────── */}
-        <Section title={t.cv.summary.title}>
+        <Section s={s} title={t.cv.summary.title}>
           <Text style={s.summaryText}>
             {t.cv.summary.text
               .replace("{years}", yearsLabel)
@@ -395,7 +400,7 @@ export function CvDocument({ language, t }: CvDocumentProps) {
         </Section>
 
         {/* ── Experience ──────────────────────────────────────── */}
-        <Section title={t.cv.experience.title}>
+        <Section s={s} title={t.cv.experience.title}>
           {EXPERIENCES.map((exp) => (
             <View key={exp.id} style={s.expItem} wrap={false}>
               <View style={s.expTopRow}>
@@ -423,7 +428,7 @@ export function CvDocument({ language, t }: CvDocumentProps) {
 
               {localTextArray(exp.highlights, language).map((highlight, i) => (
                 <View key={i} style={s.highlight}>
-                  <Text style={s.bulletSymbol}>▸</Text>
+                  <Text style={s.bulletSymbol}>•</Text>
                   <Text style={s.highlightText}>{highlight}</Text>
                 </View>
               ))}
@@ -456,7 +461,7 @@ export function CvDocument({ language, t }: CvDocumentProps) {
         </Section>
 
         {/* ── Education ───────────────────────────────────────── */}
-        <Section title={t.cv.education.title}>
+        <Section s={s} title={t.cv.education.title}>
           <View wrap={false}>
             <View style={s.eduTopRow}>
               <Text style={s.eduDegree}>{t.cv.education.degree}</Text>
@@ -467,7 +472,7 @@ export function CvDocument({ language, t }: CvDocumentProps) {
         </Section>
 
         {/* ── Skills ──────────────────────────────────────────── */}
-        <Section title={t.cv.skills.title}>
+        <Section s={s} title={t.cv.skills.title}>
           {STACK_GROUP_ORDER.filter((g) => grouped[g]).map((group) => (
             <View key={group} style={s.skillRow} wrap={false}>
               <Text style={s.skillLabel}>{groupLabels[group]}</Text>
@@ -477,7 +482,7 @@ export function CvDocument({ language, t }: CvDocumentProps) {
         </Section>
 
         {/* ── Languages ───────────────────────────────────────── */}
-        <Section title={t.cv.languages.title}>
+        <Section s={s} title={t.cv.languages.title}>
           {[t.cv.languages.portuguese, t.cv.languages.english].map((lang) => {
             const [name, level] = lang.split(" — ")
             return (
