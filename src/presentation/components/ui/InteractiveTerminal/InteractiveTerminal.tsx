@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from "react"
 import { useNavigate, type NavigateFunction } from "react-router-dom"
+import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import type { Translations } from "@/i18n/pt"
 import { getYearsLabel } from "@/domain/value-objects/YearsOfExperience"
 
 // ============================================================================
@@ -17,16 +19,6 @@ export interface TermLine {
 // crypto.randomUUID() avoids id clashes across re-renders and StrictMode
 const uid = () => crypto.randomUUID()
 
-const INITIAL_LINES: TermLine[] = [
-  { id: uid(), type: "accent", content: "lucas-portfolio v1.0.0" },
-  {
-    id: uid(),
-    type: "output",
-    content: "type 'help' to see available commands",
-  },
-  { id: uid(), type: "blank", content: "" },
-]
-
 // ============================================================================
 // 2. STRATEGY PATTERN: COMMAND LOGIC (Open/Closed Principle)
 // ============================================================================
@@ -37,6 +29,7 @@ interface CommandContext {
   clear: () => void
   navigate: NavigateFunction
   years: string
+  t: Translations["terminal"]
 }
 
 // Shared navigation helper
@@ -45,7 +38,7 @@ const navigateTo = (
   path: string,
   label: string = path
 ) => {
-  ctx.push({ type: "accent", content: `  → navigating to ${label}...` })
+  ctx.push({ type: "accent", content: `  → ${ctx.t.navigating} ${label}...` })
   setTimeout(() => ctx.navigate(path), 600)
 }
 
@@ -54,30 +47,33 @@ const COMMAND_REGISTRY: Record<
   string,
   (ctx: CommandContext, args?: string[]) => void
 > = {
-  help: ({ push }) => {
+  help: ({ push, t }) => {
     push(
       { type: "blank", content: "" },
-      { type: "output", content: "  help         — show this message" },
-      { type: "output", content: "  whoami       — about this person" },
-      { type: "output", content: "  skills       — technical stack" },
-      { type: "output", content: "  contact      — contact information" },
-      { type: "output", content: "  projects     — go to /projects" },
-      { type: "output", content: "  experience   — go to /experience" },
-      { type: "output", content: "  stack        — go to /stack" },
-      { type: "output", content: "  cv           — go to /cv" },
-      { type: "output", content: "  ls           — list pages" },
-      { type: "output", content: "  clear        — clear terminal" },
-      { type: "output", content: "  ...and a few secrets" },
+      { type: "output", content: `  help         — ${t.help.help}` },
+      { type: "output", content: `  whoami       — ${t.help.whoami}` },
+      { type: "output", content: `  skills       — ${t.help.skills}` },
+      { type: "output", content: `  contact      — ${t.help.contact}` },
+      { type: "output", content: `  projects     — ${t.help.go_to} /projects` },
+      {
+        type: "output",
+        content: `  experience   — ${t.help.go_to} /experience`,
+      },
+      { type: "output", content: `  stack        — ${t.help.go_to} /stack` },
+      { type: "output", content: `  cv           — ${t.help.go_to} /cv` },
+      { type: "output", content: `  ls           — ${t.help.ls}` },
+      { type: "output", content: `  clear        — ${t.help.clear}` },
+      { type: "output", content: `  ${t.help.secrets}` },
       { type: "blank", content: "" }
     )
   },
-  whoami: ({ push, years }) => {
+  whoami: ({ push, years, t }) => {
     push(
       { type: "blank", content: "" },
       { type: "accent", content: "  Lucas Pedro da Hora" },
       { type: "output", content: "  Senior Full Stack Developer" },
-      { type: "output", content: `  ${years} of experience` },
-      { type: "output", content: "  São Paulo, Brazil (UTC-3)" },
+      { type: "output", content: `  ${years} ${t.of_experience}` },
+      { type: "output", content: `  ${t.location}` },
       {
         type: "output",
         content: "  React · Next.js · TypeScript · Node.js · NestJS",
@@ -134,11 +130,11 @@ const COMMAND_REGISTRY: Record<
   clear: ({ clear }) => clear(),
 
   // Easter eggs
-  sudo: ({ push }) => {
+  sudo: ({ push, t }) => {
     push(
       { type: "blank", content: "" },
-      { type: "error", content: "  sudo: Permission denied." },
-      { type: "output", content: "  This incident will be reported." },
+      { type: "error", content: `  sudo: ${t.eggs.denied}` },
+      { type: "output", content: `  ${t.eggs.reported}` },
       { type: "blank", content: "" }
     )
   },
@@ -159,19 +155,19 @@ const COMMAND_REGISTRY: Record<
     )
   },
 
-  hack: ({ push }) => {
+  hack: ({ push, t }) => {
     push(
       { type: "blank", content: "" },
-      { type: "accent", content: "  [CONNECTING] target: mainframe..." },
-      { type: "output", content: "  Bypassing firewall... [##########] 100%" },
-      { type: "output", content: "  Cracking encryption... done" },
-      { type: "accent", content: "  [ACCESS GRANTED]" },
-      { type: "output", content: "  Just kidding. Clean code > hacking." },
+      { type: "accent", content: `  ${t.eggs.connecting}` },
+      { type: "output", content: `  ${t.eggs.firewall} [##########] 100%` },
+      { type: "output", content: `  ${t.eggs.encryption}` },
+      { type: "accent", content: `  ${t.eggs.granted}` },
+      { type: "output", content: `  ${t.eggs.kidding}` },
       { type: "blank", content: "" }
     )
   },
 
-  coffee: ({ push }) => {
+  coffee: ({ push, t }) => {
     push(
       { type: "blank", content: "" },
       { type: "output", content: "       ( (" },
@@ -181,7 +177,7 @@ const COMMAND_REGISTRY: Record<
       { type: "output", content: "     \\        /" },
       { type: "output", content: "      `------'" },
       { type: "blank", content: "" },
-      { type: "accent", content: "  Fuel loaded. Ready to code." },
+      { type: "accent", content: `  ${t.eggs.fuel}` },
       { type: "blank", content: "" }
     )
   },
@@ -202,15 +198,15 @@ const COMMAND_REGISTRY: Record<
     )
   },
 
-  secret: ({ push }) => {
+  secret: ({ push, t }) => {
     push(
       { type: "blank", content: "" },
       { type: "accent", content: "  [ easter eggs ]" },
-      { type: "output", content: "  matrix    — enter the matrix" },
-      { type: "output", content: "  hack      — i'm in" },
-      { type: "output", content: "  coffee    — fuel up" },
-      { type: "output", content: "  fortune   — words of wisdom" },
-      { type: "output", content: "  sudo      — try rm -rf /" },
+      { type: "output", content: `  matrix    — ${t.eggs.matrix}` },
+      { type: "output", content: `  hack      — ${t.eggs.hack}` },
+      { type: "output", content: `  coffee    — ${t.eggs.coffee}` },
+      { type: "output", content: `  fortune   — ${t.eggs.fortune}` },
+      { type: "output", content: `  sudo      — ${t.eggs.sudo}` },
       { type: "blank", content: "" }
     )
   },
@@ -220,7 +216,7 @@ const COMMAND_REGISTRY: Record<
   experience: (ctx) => navigateTo(ctx, "/experience"),
   stack: (ctx) => navigateTo(ctx, "/stack"),
   cv: (ctx) => navigateTo(ctx, "/cv"),
-  home: (ctx) => navigateTo(ctx, "/", "home"),
+  home: (ctx) => navigateTo(ctx, "/", ctx.t.home),
 }
 
 // Aliases for existing commands
@@ -251,9 +247,13 @@ const ALL_COMMANDS = Object.keys(COMMAND_REGISTRY)
 
 function useTerminal() {
   const navigate = useNavigate()
-  const years = getYearsLabel("en")
+  const { t: translations, language } = useLanguage()
+  const t = translations.terminal
+  const years = getYearsLabel(language)
 
-  const [lines, setLines] = useState<TermLine[]>(INITIAL_LINES)
+  const [lines, setLines] = useState<TermLine[]>([])
+  // Kept apart from the lines so it follows a language change.
+  const [showIntro, setShowIntro] = useState(true)
   const [input, setInput] = useState("")
   const [cmdHistory, setCmdHistory] = useState<string[]>([])
   const [historyIdx, setHistoryIdx] = useState(-1)
@@ -266,7 +266,10 @@ function useTerminal() {
     setLines((prev) => [...prev, ...newLines.map((l) => ({ ...l, id: uid() }))])
   }, [])
 
-  const clear = useCallback(() => setLines([]), [])
+  const clear = useCallback(() => {
+    setLines([])
+    setShowIntro(false)
+  }, [])
 
   const handleCommand = useCallback(
     (raw: string) => {
@@ -282,17 +285,17 @@ function useTerminal() {
       const action = COMMAND_REGISTRY[resolvedCmd]
 
       if (action) {
-        const context: CommandContext = { push, clear, navigate, years }
+        const context: CommandContext = { push, clear, navigate, years, t }
         action(context)
       } else {
         push(
-          { type: "error", content: `  bash: ${cmd}: command not found` },
-          { type: "output", content: "  type 'help' for available commands" },
+          { type: "error", content: `  bash: ${cmd}: ${t.not_found}` },
+          { type: "output", content: `  ${t.not_found_hint}` },
           { type: "blank", content: "" }
         )
       }
     },
-    [push, clear, navigate, years]
+    [push, clear, navigate, years, t]
   )
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -341,6 +344,8 @@ function useTerminal() {
   }
 
   return {
+    t,
+    showIntro,
     lines,
     input,
     setInput,
@@ -363,7 +368,8 @@ const LINE_STYLES: Record<LineType, string> = {
 }
 
 export function InteractiveTerminal() {
-  const { lines, input, setInput, setTabState, handleKeyDown } = useTerminal()
+  const { t, showIntro, lines, input, setInput, setTabState, handleKeyDown } =
+    useTerminal()
 
   const outputRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -384,7 +390,7 @@ export function InteractiveTerminal() {
         <span className="size-2.5 rounded-full bg-red-500/70" />
         <span className="size-2.5 rounded-full bg-yellow-500/70" />
         <span className="size-2.5 rounded-full bg-green-500/70" />
-        <span className="ml-2 text-[12px] text-(--muted)">
+        <span className="ml-2 text-[13px] text-(--muted)">
           lucas@portfolio:~
         </span>
       </div>
@@ -394,10 +400,16 @@ export function InteractiveTerminal() {
         ref={outputRef}
         data-testid="terminal-output"
         role="log"
-        aria-label="Terminal output"
+        aria-label={t.output_label}
         tabIndex={0}
         className="flex-1 space-y-0.5 overflow-y-auto p-3"
       >
+        {showIntro && (
+          <div className="pb-5 leading-5">
+            <div className={LINE_STYLES.accent}>lucas-portfolio v1.0.0</div>
+            <div className={LINE_STYLES.output}>{t.hint}</div>
+          </div>
+        )}
         {lines.map((line) => (
           <div key={line.id} className={`leading-5 ${LINE_STYLES[line.type]}`}>
             {line.content}
@@ -418,8 +430,8 @@ export function InteractiveTerminal() {
           }}
           onKeyDown={handleKeyDown}
           className="min-w-0 flex-1 bg-transparent text-[16px] text-(--fg) caret-(--accent) placeholder:text-(--muted) sm:text-[13px]"
-          aria-label="Terminal command"
-          placeholder="type a command..."
+          aria-label={t.input_label}
+          placeholder={t.placeholder}
           autoComplete="off"
           spellCheck={false}
         />

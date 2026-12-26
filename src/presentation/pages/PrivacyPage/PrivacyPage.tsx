@@ -11,15 +11,16 @@ import { SITE } from "@/infrastructure/data/site.data"
 const linkClass = "text-(--accent) underline underline-offset-4"
 
 export function PrivacyPage() {
+  const { language } = useLanguage()
+  const text = PRIVACY[language]
+
   useSeo({
     title: "Privacy",
+    localTitle: text.title,
     description:
       "What lucaspedro.dev records about a visit and why: Microsoft Clarity, Vercel analytics, the contact form and what stays in your browser.",
     path: "/privacy",
   })
-
-  const { language } = useLanguage()
-  const text = PRIVACY[language]
 
   return (
     <article className="px-4 py-16 sm:px-6">

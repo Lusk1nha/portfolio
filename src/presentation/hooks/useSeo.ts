@@ -1,4 +1,6 @@
 import { useEffect } from "react"
+import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { DEFAULT_LANGUAGE } from "@/domain/value-objects/Language"
 import {
   SITE,
   SITE_DESCRIPTION,
@@ -10,6 +12,8 @@ type JsonLd = Record<string, unknown>
 interface SeoOptions {
   /** Page name; the site owner's name is appended to it. */
   title?: string
+  /** Tab title for visitors reading in another language. Never indexed. */
+  localTitle?: string
   description?: string
   path: string
   /** File under /public/og, without extension. */
@@ -128,15 +132,22 @@ export function useSeo(options: SeoOptions) {
   // eslint-disable-next-line react-hooks/globals -- read by the prerenderer
   lastRenderedSeo = seo
 
+  const { language } = useLanguage()
+  const { localTitle } = options
+  const tabTitle =
+    language !== DEFAULT_LANGUAGE && localTitle
+      ? `${localTitle} · ${SITE.name}`
+      : seo.title
+
   const serialized = JSON.stringify(seo)
 
   useEffect(() => {
     applySeo(JSON.parse(serialized) as ResolvedSeo)
-  }, [serialized])
+    document.title = tabTitle
+  }, [serialized, tabTitle])
 }
 
 function applySeo(seo: ResolvedSeo) {
-  document.title = seo.title
   setMeta("name", "description", seo.description)
   setMeta("name", "robots", seo.noindex ? "noindex" : "index, follow")
   setMeta("property", "og:title", seo.title)

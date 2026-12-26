@@ -1,8 +1,11 @@
 import { Outlet, ScrollRestoration } from "react-router-dom"
+import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { Header } from "../Header/Header"
 import { Footer } from "../Footer/Footer"
 
 export function AppLayout() {
+  const { t } = useLanguage()
+
   return (
     <div
       className="flex min-h-screen flex-col"
@@ -12,7 +15,7 @@ export function AppLayout() {
         href="#main"
         className="sr-only z-50 rounded-sm bg-(--accent) px-4 py-2 text-(--accent-fg) focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
-        Skip to content
+        {t.common.skip}
       </a>
       <Header />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">

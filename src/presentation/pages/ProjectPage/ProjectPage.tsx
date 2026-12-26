@@ -94,6 +94,7 @@ function CaseStudy({ project }: { project: Project }) {
 
   useSeo({
     title: `${name}: case study`,
+    localTitle: `${name}: ${t.projects.case_study}`,
     description: `${project.tagline.en} Built with ${project.stack.slice(0, 4).join(", ")} by ${SITE.name}, ${SITE.role}.`,
     path,
     image: slug,

@@ -79,6 +79,7 @@ export interface Translations {
     result: string
     architecture: string
     private_note: string
+    case_study: string
     read_case: string
     view_release: string
     next: string
@@ -180,7 +181,50 @@ export interface Translations {
   language: {
     toggle: string
   }
+  terminal: {
+    hint: string
+    output_label: string
+    input_label: string
+    placeholder: string
+    navigating: string
+    home: string
+    not_found: string
+    not_found_hint: string
+    of_experience: string
+    location: string
+    help: {
+      help: string
+      whoami: string
+      skills: string
+      contact: string
+      go_to: string
+      ls: string
+      clear: string
+      secrets: string
+    }
+    eggs: {
+      denied: string
+      reported: string
+      connecting: string
+      firewall: string
+      encryption: string
+      granted: string
+      kidding: string
+      fuel: string
+      matrix: string
+      hack: string
+      coffee: string
+      fortune: string
+      sudo: string
+    }
+  }
+  not_found: {
+    title: string
+    error: string
+    home: string
+  }
   common: {
+    skip: string
     loading: string
     error: string
     stars: string
@@ -284,6 +328,7 @@ export const pt: Translations = {
     architecture: "Arquitetura",
     private_note:
       "Visão simplificada. É um sistema interno, então código e telas não são públicos.",
+    case_study: "estudo de caso",
     read_case: "Ver o caso",
     view_release: "Baixar",
     next: "Próximo projeto",
@@ -393,7 +438,50 @@ export const pt: Translations = {
   language: {
     toggle: "EN",
   },
+  terminal: {
+    hint: "digite 'help' para ver os comandos",
+    output_label: "Saída do terminal",
+    input_label: "Comando do terminal",
+    placeholder: "digite um comando...",
+    navigating: "indo para",
+    home: "início",
+    not_found: "comando não encontrado",
+    not_found_hint: "digite 'help' para ver os comandos",
+    of_experience: "de experiência",
+    location: "São Paulo, Brasil (UTC-3)",
+    help: {
+      help: "mostra esta mensagem",
+      whoami: "sobre mim",
+      skills: "stack técnica",
+      contact: "informações de contato",
+      go_to: "ir para",
+      ls: "lista as páginas",
+      clear: "limpa o terminal",
+      secrets: "...e alguns segredos",
+    },
+    eggs: {
+      denied: "Permissão negada.",
+      reported: "Este incidente será reportado.",
+      connecting: "[CONECTANDO] alvo: mainframe...",
+      firewall: "Burlando o firewall...",
+      encryption: "Quebrando a criptografia... pronto",
+      granted: "[ACESSO LIBERADO]",
+      kidding: "Brincadeira. Código limpo > hackear.",
+      fuel: "Tanque cheio. Pronto para programar.",
+      matrix: "entre na matrix",
+      hack: "estou dentro",
+      coffee: "reabastecer",
+      fortune: "palavras de sabedoria",
+      sudo: "tente rm -rf /",
+    },
+  },
+  not_found: {
+    title: "Página não encontrada",
+    error: "Arquivo ou diretório inexistente",
+    home: "← voltar ao início",
+  },
   common: {
+    skip: "Pular para o conteúdo",
     loading: "Carregando...",
     error: "Erro ao carregar",
     stars: "estrelas",

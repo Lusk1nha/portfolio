@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom"
 import { useHydrated } from "@/presentation/hooks/useHydrated"
+import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { useSeo } from "@/presentation/hooks/useSeo"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 
@@ -8,7 +9,14 @@ export function NotFoundPage() {
   // One 404.html answers every unknown path, so the real one is only known here.
   const pathname = useHydrated() ? location.pathname : "?"
 
-  useSeo({ title: "Page not found", path: "/404", noindex: true })
+  const { t } = useLanguage()
+
+  useSeo({
+    title: "Page not found",
+    localTitle: t.not_found.title,
+    path: "/404",
+    noindex: true,
+  })
 
   return (
     <div className="flex min-h-[70vh] items-center justify-center px-4">
@@ -19,7 +27,7 @@ export function NotFoundPage() {
             <span className="size-2.5 rounded-full bg-red-500/70" />
             <span className="size-2.5 rounded-full bg-yellow-500/70" />
             <span className="size-2.5 rounded-full bg-green-500/70" />
-            <span className="ml-2 text-[12px] text-(--muted)">bash — 404</span>
+            <span className="ml-2 text-[13px] text-(--muted)">bash — 404</span>
           </div>
 
           {/* Terminal output */}
@@ -28,7 +36,7 @@ export function NotFoundPage() {
               <span style={{ color: "var(--accent)" }}>$</span> cd {pathname}
             </p>
             <h1 className="text-(--destructive)">
-              bash: cd: {pathname}: No such file or directory
+              bash: cd: {pathname}: {t.not_found.error}
             </h1>
             <p className="text-(--muted)">
               <span style={{ color: "var(--accent)" }}>$</span> ls ~/pages
@@ -51,7 +59,7 @@ export function NotFoundPage() {
               to="/"
               className={buttonClass({ variant: "default", size: "md" })}
             >
-              ← back to home
+              {t.not_found.home}
             </Link>
             <Link
               to="/projects"

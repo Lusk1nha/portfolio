@@ -24,15 +24,16 @@ const GROUPS = (["professional", "personal"] as const).map((context) => {
 })
 
 export function ProjectsPage() {
+  const { t } = useLanguage()
+
   useSeo({
     title: "Projects",
+    localTitle: t.projects.title,
     description:
       "Projects by Lucas Pedro da Hora: the problem, what was built, the stack and the result, from the Workflow platform to open source tools in React, Rust and Tauri.",
     path: "/projects",
     image: "projects",
   })
-
-  const { t } = useLanguage()
 
   return (
     <div className="px-4 py-16 sm:px-6">
