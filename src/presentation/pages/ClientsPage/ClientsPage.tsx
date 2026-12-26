@@ -7,6 +7,8 @@ import {
   StethoscopeIcon,
   TicketIcon,
 } from "@phosphor-icons/react"
+import { Link } from "react-router-dom"
+import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
 import { useLanguage } from "@/presentation/contexts/LanguageContext"
 import { useSeo } from "@/presentation/hooks/useSeo"
@@ -24,15 +26,16 @@ const KIND_ICONS: Record<SystemKind, Icon> = {
 }
 
 export function ClientsPage() {
+  const { t, language } = useLanguage()
+
   useSeo({
     title: "Clients",
+    localTitle: t.clients.title,
     description:
       "Systems Lucas Pedro da Hora helped deliver for Vedacit, NSK, Maxion Wheels, Ajinomoto, Siemens Healthineers, HUB Brasil, Nubank and C6 Bank.",
     path: "/clients",
     image: "clients",
   })
-
-  const { t, language } = useLanguage()
 
   return (
     <div className="px-4 py-16 sm:px-6">
@@ -52,7 +55,7 @@ export function ClientsPage() {
             <span className="size-2.5 rounded-full bg-[#ff5f57]" />
             <span className="size-2.5 rounded-full bg-[#febc2e]" />
             <span className="size-2.5 rounded-full bg-[#28c840]" />
-            <span className="ml-2 text-[12px] text-(--muted)">~/clients</span>
+            <span className="ml-2 text-[13px] text-(--muted)">~/clients</span>
           </div>
           {/* The 1px gaps over the border colour draw the grid lines. */}
           <ul className="grid gap-px bg-(--border) md:grid-cols-2">
@@ -78,6 +81,21 @@ export function ClientsPage() {
               )
             })}
           </ul>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link
+            to="/projects"
+            className={buttonClass({ variant: "default", size: "lg" })}
+          >
+            {t.projects.view_all}
+          </Link>
+          <Link
+            to="/contact"
+            className={buttonClass({ variant: "outline", size: "lg" })}
+          >
+            {t.hero.cta_contact}
+          </Link>
         </div>
       </div>
     </div>
