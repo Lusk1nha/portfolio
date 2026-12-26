@@ -17,7 +17,6 @@
 
 /* ── DARK THEMES ─────────────────────────────────────────── */
 
-:root,
 [data-theme="midnight"] {
   --bg: #0d1117;
   --surface: #161b22;
@@ -290,6 +289,8 @@
   --destructive: #e97c7a;
 }
 
+/* Default theme. :where() has no weight, so any data-theme still wins. */
+:where(:root),
 [data-theme="ayu-dark"] {
   --bg: #0b0e14;
   --surface: #0d1017;
