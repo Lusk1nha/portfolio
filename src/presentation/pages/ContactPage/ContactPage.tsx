@@ -5,7 +5,7 @@ export function ContactPage() {
   useSeo({
     title: "Contact",
     description:
-      "Entre em contato com Lucas Pedro da Hora — Full Stack Developer disponível para projetos freelance, consultorias e oportunidades remotas. Email, LinkedIn e GitHub.",
+      "Get in touch with Lucas Pedro da Hora about software architecture, React and Node.js platforms, AI automation and open source.",
     path: "/contact",
   })
 

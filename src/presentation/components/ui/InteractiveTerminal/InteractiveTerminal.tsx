@@ -78,7 +78,7 @@ const COMMAND_REGISTRY: Record<
       { type: "accent", content: "  Lucas Pedro da Hora" },
       { type: "output", content: "  Full Stack Developer" },
       { type: "output", content: `  ${years} of experience` },
-      { type: "output", content: "  São Paulo, SP · Hybrid / Remote" },
+      { type: "output", content: "  São Paulo, Brazil (UTC-3)" },
       { type: "output", content: "  React · Node.js · Rust · TypeScript" },
       { type: "blank", content: "" }
     )

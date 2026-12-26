@@ -19,19 +19,7 @@ export interface Translations {
     cta_contact: string
     cta_cv: string
     location: string
-    available: string
     languages: string
-    terminal: {
-      line1: string
-      line2: string
-      line3: string
-      line4: string
-      line5: string
-      line6: string
-      line7: string
-      line8: string
-      line9: string
-    }
   }
   about: {
     title: string
@@ -200,19 +188,7 @@ export const pt: Translations = {
     cta_contact: "Entrar em contato",
     cta_cv: "Ver currículo",
     location: "São Paulo, SP",
-    available: "Disponível",
     languages: "PT Nativo · EN Intermediário",
-    terminal: {
-      line1: "$ whoami",
-      line2: "> lucas-pedro-da-hora",
-      line3: "$ cat skills.txt",
-      line4: "> React · Node.js · Rust · TypeScript",
-      line5: "> DDD · Clean Architecture · Microsserviços",
-      line6: "$ cat location.txt",
-      line7: "> São Paulo, SP · Híbrido / Remoto",
-      line8: "$ status --check",
-      line9: "> ● sempre construindo algo novo",
-    },
   },
   about: {
     title: "Sobre mim",
@@ -308,7 +284,6 @@ export const pt: Translations = {
     opportunities: [
       "Arquitetura de software",
       "Integração de IA",
-      "Consultorias técnicas",
       "Open source",
     ],
     form: {

@@ -22,19 +22,7 @@ export const es: Translations = {
     cta_contact: "Contactar",
     cta_cv: "Ver currículum",
     location: "São Paulo, SP",
-    available: "Disponible",
     languages: "PT Nativo · EN Intermedio",
-    terminal: {
-      line1: "$ whoami",
-      line2: "> lucas-pedro-da-hora",
-      line3: "$ cat habilidades.txt",
-      line4: "> React · Node.js · Rust · TypeScript",
-      line5: "> DDD · Clean Architecture · Microservicios",
-      line6: "$ cat ubicacion.txt",
-      line7: "> São Paulo, SP · Híbrido / Remoto",
-      line8: "$ status --check",
-      line9: "> ● siempre construyendo algo nuevo",
-    },
   },
   about: {
     title: "Sobre mí",
@@ -130,7 +118,6 @@ export const es: Translations = {
     opportunities: [
       "Arquitectura de software",
       "Integración de IA",
-      "Consultoría técnica",
       "Open source",
     ],
     form: {
