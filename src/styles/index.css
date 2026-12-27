@@ -1,7 +1,6 @@
 @import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
 @import "./themes.css";
-@import "./boot.css";
 
 /* Same 0.6em advance as JetBrains Mono and matching vertical metrics, so the
    swap to the web font does not move the layout. */

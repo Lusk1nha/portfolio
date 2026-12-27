@@ -15,7 +15,7 @@ export const en: Translations = {
     greeting: "Hey, I am",
     name: "Lucas Pedro da Hora",
     title: "Senior Full Stack Developer",
-    subtitle: "React · Next.js · TypeScript · Node.js · NestJS · PostgreSQL",
+    subtitle: "React · TypeScript · Node.js · NestJS · PostgreSQL",
     description:
       "I design and ship web platforms end to end, with {years} of experience, Clean Architecture and DDD at the core, and AI automation where it earns its place.",
     cta_projects: "View projects",
@@ -31,23 +31,6 @@ export const en: Translations = {
       throughput: "delivery throughput on the Workflow platform",
       response: "less response time after a core package refactor",
       years: "years of professional experience",
-    },
-    pillars: {
-      quality: {
-        title: "Quality Code",
-        description:
-          "Clean Code and Clean Architecture enthusiast. I apply SOLID and Design Patterns for scalable, testable, and maintainable software.",
-      },
-      performance: {
-        title: "Performance & Impact",
-        description:
-          "I look for results that can be measured: about 5x more delivery throughput on the Workflow platform, and about 70% less response time after refactoring a core package.",
-      },
-      leadership: {
-        title: "Technical Leadership",
-        description:
-          "As a Tech Lead, I developed skills to guide teams and define governance standards, connecting technology to business needs.",
-      },
     },
     formation: "Graduated in Systems Analysis and Development from FAM.",
     beyond: {
@@ -78,10 +61,10 @@ export const en: Translations = {
     view_github: "View on GitHub",
     view_demo: "View demo",
     status: {
-      active: "active",
+      active: "in production",
       delivered: "delivered",
       released: "released",
-      wip: "in progress",
+      wip: "evolving",
     },
     featured_title: "Featured Projects",
     language_chart: "$ du -h --by-language",
@@ -109,8 +92,6 @@ export const en: Translations = {
   stack: {
     title: "Stack",
     subtitle: "$ cat package.json | jq .dependencies",
-    proficiency: "$ top --sort=level",
-    radar: "$ radar --scan-groups",
     groups: {
       frontend: "Frontend",
       backend: "Backend",
@@ -128,15 +109,14 @@ export const en: Translations = {
   contact: {
     title: "Contact",
     subtitle: "$ send --message",
-    description:
-      "I'm always open to discussing new technologies, software architecture, and AI-based solutions. Let's talk?",
+    description: "You can reach me by email, LinkedIn or GitHub.",
     email_label: "Email",
     linkedin_label: "LinkedIn",
     github_label: "GitHub",
     cta: "Send email",
     cta_cv: "View resume",
-    open_to: "Interested in",
-    opportunities: ["Software architecture", "AI integration", "Open source"],
+    topics_title: "Topics I care about",
+    topics: ["Software architecture", "AI integration", "Open source"],
     form: {
       name_label: "Name",
       name_placeholder: "Your name",
@@ -164,7 +144,7 @@ export const en: Translations = {
     download_loading: "Generating PDF...",
     summary: {
       title: "Professional Summary",
-      text: "Senior Full Stack Developer with {years} of experience building high-performance web systems. Specialist in React, Next.js, TypeScript, Node.js, NestJS, and PostgreSQL, with solid expertise in microservices architecture, DDD, Clean Architecture, and AI integration. Worked as Tech Lead, guiding teams and defining technical governance standards.",
+      text: "Senior Full Stack Developer with {years} of experience building high-performance web systems. Specialist in React, TypeScript, Node.js, NestJS, and PostgreSQL, with solid expertise in microservices architecture, DDD, Clean Architecture, and AI integration. Worked as Tech Lead, guiding teams and defining technical governance standards.",
     },
     education: {
       title: "Education",
@@ -244,7 +224,7 @@ export const en: Translations = {
   seo: {
     home: {
       description:
-        "{role} in São Paulo with {years} of experience in React, Next.js, TypeScript, Node.js, NestJS and PostgreSQL. Clean Architecture, DDD and AI automation.",
+        "{role} in São Paulo with {years} of experience in React, TypeScript, Node.js, NestJS and PostgreSQL. Clean Architecture, DDD and AI automation.",
     },
     projects: {
       title: "Projects",
@@ -259,12 +239,12 @@ export const en: Translations = {
     stack: {
       title: "Stack",
       description:
-        "The stack Lucas Pedro da Hora works with: React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, FastAPI, Rust, Docker, GCP, RabbitMQ and AI integrations.",
+        "The stack Lucas Pedro da Hora works with: React, TypeScript, Node.js, NestJS, PostgreSQL, FastAPI, Rust, RabbitMQ and AI integrations.",
     },
     clients: {
       title: "Clients",
       description:
-        "Systems Lucas Pedro da Hora helped deliver for Vedacit, NSK, Maxion Wheels, Ajinomoto, Siemens Healthineers, HUB Brasil, Nubank and C6 Bank.",
+        "Systems Lucas Pedro da Hora helped deliver for Vedacit, NSK, Maxion Wheels, Ajinomoto, Siemens Healthineers, Nubank and C6 Bank.",
     },
     contact: {
       title: "Contact",

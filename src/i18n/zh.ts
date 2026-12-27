@@ -16,7 +16,7 @@ export const zh: Translations = {
     name: "Lucas Pedro da Hora",
     name_note: "卢卡斯·佩德罗·达奥拉",
     title: "高级全栈开发工程师",
-    subtitle: "React · Next.js · TypeScript · Node.js · NestJS · PostgreSQL",
+    subtitle: "React · TypeScript · Node.js · NestJS · PostgreSQL",
     description:
       "我端到端地设计并交付 Web 平台，拥有 {years}经验，以 Clean Architecture 和 DDD 为核心，并在真正有价值的地方引入 AI 自动化。",
     cta_projects: "查看项目",
@@ -32,23 +32,6 @@ export const zh: Translations = {
       throughput: "Workflow 平台的交付吞吐量",
       response: "重构核心包后减少的响应时间",
       years: "年专业经验",
-    },
-    pillars: {
-      quality: {
-        title: "代码质量",
-        description:
-          "我推崇 Clean Code 和 Clean Architecture，运用 SOLID 原则与设计模式，构建可扩展、可测试、易维护的软件。",
-      },
-      performance: {
-        title: "性能与成效",
-        description:
-          "我追求可以衡量的结果：Workflow 平台的交付吞吐量提升至约 5 倍；重构一个核心包后，响应时间减少约 70%。",
-      },
-      leadership: {
-        title: "技术领导力",
-        description:
-          "担任 Tech Lead 期间，我培养了指导团队和制定治理标准的能力，将技术与业务需求联系起来。",
-      },
     },
     formation: "毕业于 FAM，系统分析与开发专业。",
     beyond: {
@@ -79,10 +62,10 @@ export const zh: Translations = {
     view_github: "在 GitHub 上查看",
     view_demo: "查看演示",
     status: {
-      active: "进行中",
+      active: "运行中",
       delivered: "已交付",
       released: "已发布",
-      wip: "开发中",
+      wip: "持续演进",
     },
     featured_title: "精选项目",
     language_chart: "$ du -h --by-language",
@@ -109,8 +92,6 @@ export const zh: Translations = {
   stack: {
     title: "技术栈",
     subtitle: "$ cat package.json | jq .dependencies",
-    proficiency: "$ top --sort=level",
-    radar: "$ radar --scan-groups",
     groups: {
       frontend: "前端",
       backend: "后端",
@@ -128,14 +109,14 @@ export const zh: Translations = {
   contact: {
     title: "联系",
     subtitle: "$ send --message",
-    description: "我很乐意交流新技术、软件架构和基于 AI 的解决方案。欢迎来信。",
+    description: "可通过邮件、LinkedIn 或 GitHub 与我联系。",
     email_label: "邮箱",
     linkedin_label: "LinkedIn",
     github_label: "GitHub",
     cta: "发送邮件",
     cta_cv: "查看简历",
-    open_to: "感兴趣的话题",
-    opportunities: ["软件架构", "AI 集成", "开源"],
+    topics_title: "我关注的话题",
+    topics: ["软件架构", "AI 集成", "开源"],
     form: {
       name_label: "姓名",
       name_placeholder: "你的姓名",
@@ -161,7 +142,7 @@ export const zh: Translations = {
     download_loading: "正在生成 PDF……",
     summary: {
       title: "个人简介",
-      text: "高级全栈开发工程师，拥有 {years}构建高性能 Web 系统的经验。专精 React、Next.js、TypeScript、Node.js、NestJS 和 PostgreSQL，在微服务架构、DDD、Clean Architecture 和 AI 集成方面具备扎实的专业能力。曾担任 Tech Lead，指导团队并制定技术治理标准。",
+      text: "高级全栈开发工程师，拥有 {years}构建高性能 Web 系统的经验。专精 React、TypeScript、Node.js、NestJS 和 PostgreSQL，在微服务架构、DDD、Clean Architecture 和 AI 集成方面具备扎实的专业能力。曾担任 Tech Lead，指导团队并制定技术治理标准。",
     },
     education: {
       title: "教育背景",
@@ -240,7 +221,7 @@ export const zh: Translations = {
   seo: {
     home: {
       description:
-        "{role}，现居巴西圣保罗，拥有 {years} React、Next.js、TypeScript、Node.js、NestJS 和 PostgreSQL 经验，专注 Clean Architecture、DDD 和 AI 自动化。",
+        "{role}，现居巴西圣保罗，拥有 {years} React、TypeScript、Node.js、NestJS 和 PostgreSQL 经验，专注 Clean Architecture、DDD 和 AI 自动化。",
     },
     projects: {
       title: "项目",
@@ -255,12 +236,12 @@ export const zh: Translations = {
     stack: {
       title: "技术栈",
       description:
-        "Lucas Pedro da Hora 使用的技术栈：React、Next.js、TypeScript、Node.js、NestJS、PostgreSQL、FastAPI、Rust、Docker、GCP、RabbitMQ 以及 AI 集成。",
+        "Lucas Pedro da Hora 使用的技术栈：React、TypeScript、Node.js、NestJS、PostgreSQL、FastAPI、Rust、RabbitMQ 以及 AI 集成。",
     },
     clients: {
       title: "客户",
       description:
-        "Lucas Pedro da Hora 参与交付的系统，客户包括 Vedacit、NSK、Maxion Wheels、Ajinomoto、Siemens Healthineers、HUB Brasil、Nubank 和 C6 Bank。",
+        "Lucas Pedro da Hora 参与交付的系统，客户包括 Vedacit、NSK、Maxion Wheels、Ajinomoto、Siemens Healthineers、Nubank 和 C6 Bank。",
     },
     contact: {
       title: "联系",

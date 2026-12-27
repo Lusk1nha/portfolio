@@ -278,10 +278,10 @@ export function ContactSection({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
 
           <div className="rounded-sm border border-(--border) bg-(--surface) p-5">
             <p className="mb-3 text-[13px] font-semibold tracking-widest text-(--muted) uppercase">
-              {t.contact.open_to}
+              {t.contact.topics_title}
             </p>
             <div className="flex flex-wrap gap-2">
-              {t.contact.opportunities.map((op) => (
+              {t.contact.topics.map((op) => (
                 <span
                   key={op}
                   className="rounded-sm border border-(--accent)/30 bg-(--accent)/8 px-2.5 py-1 text-[13px] text-(--accent)"

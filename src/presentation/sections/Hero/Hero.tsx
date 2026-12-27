@@ -4,13 +4,10 @@ import {
   LinkedinLogoIcon,
   EnvelopeIcon,
   MapPinIcon,
-  GraduationCapIcon,
-  TranslateIcon,
 } from "@phosphor-icons/react"
 import { Link } from "react-router-dom"
 import { Badge } from "@/presentation/components/ui/Badge/Badge"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
-import { Tag } from "@/presentation/components/ui/Tag/Tag"
 import { InteractiveTerminal } from "@/presentation/components/ui/InteractiveTerminal/InteractiveTerminal"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { getYearsLabel } from "@/domain/value-objects/YearsOfExperience"
@@ -58,12 +55,6 @@ export function Hero() {
       setTimeout(() => setShowEgg(false), 3500)
     }
   }
-
-  const interests = [
-    t.about.beyond.running.split("—")[0].trim(),
-    t.about.beyond.coffee,
-    t.about.beyond.gaming,
-  ]
 
   return (
     <section className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-28">
@@ -192,28 +183,6 @@ export function Hero() {
                   <Icon size={15} />
                 </a>
               ))}
-            </div>
-
-            {/* Extra info: education, languages, interests */}
-            <div className="space-y-2 border-t border-(--border) pt-3">
-              <div className="flex items-center gap-1.5 text-[13px] text-(--muted)">
-                <GraduationCapIcon size={14} aria-hidden className="shrink-0" />
-                <span>
-                  {t.cv.education.degree} · FAM · {t.cv.education.period}
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5 text-[13px] text-(--muted)">
-                <TranslateIcon size={11} />
-                <span>{t.hero.languages}</span>
-              </div>
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[13px] text-(--muted)">
-                  {t.about.beyond.title}:
-                </span>
-                {interests.map((item) => (
-                  <Tag key={item}>{item}</Tag>
-                ))}
-              </div>
             </div>
           </div>
 

@@ -76,7 +76,7 @@ const COMMAND_REGISTRY: Record<
       { type: "output", content: `  ${t.location}` },
       {
         type: "output",
-        content: "  React · Next.js · TypeScript · Node.js · NestJS",
+        content: "  React · TypeScript · Node.js · NestJS",
       },
       { type: "blank", content: "" }
     )
@@ -86,7 +86,7 @@ const COMMAND_REGISTRY: Record<
       { type: "blank", content: "" },
       {
         type: "output",
-        content: "  frontend    React · Next.js · TypeScript · Tailwind",
+        content: "  frontend    React · TypeScript · Tailwind",
       },
       {
         type: "output",
@@ -94,11 +94,11 @@ const COMMAND_REGISTRY: Record<
       },
       {
         type: "output",
-        content: "  cloud       GCP · Docker · RabbitMQ · PostgreSQL",
+        content: "  cloud       RabbitMQ · PostgreSQL",
       },
       {
         type: "output",
-        content: "  ai          GPT-4 · Azure OpenAI · Embeddings",
+        content: "  ai          Azure OpenAI · Azure Cognitive Search",
       },
       {
         type: "output",

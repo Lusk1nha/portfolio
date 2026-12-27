@@ -355,7 +355,7 @@ export function CvDocument({ language, t, content }: CvDocumentProps) {
       title={`${t.cv.title} — Lucas Pedro da Hora`}
       author="Lucas Pedro da Hora"
       subject={t.hero.title}
-      keywords="Senior Full Stack Developer, React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL"
+      keywords="Senior Full Stack Developer, React, TypeScript, Node.js, NestJS, PostgreSQL"
       creator="lucaspedro.dev"
     >
       <Page size="A4" style={s.page}>
