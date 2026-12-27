@@ -2,6 +2,7 @@ import { useState } from "react"
 import { DownloadSimpleIcon } from "@phosphor-icons/react"
 import type { Language } from "@/domain/value-objects/Language"
 import type { Translations } from "@/i18n/pt"
+import type { Content } from "@/infrastructure/content/types"
 
 const FILENAME: Record<Language, string> = {
   pt: "lucas-pedro-da-hora-curriculo.pdf",
@@ -14,15 +15,18 @@ const FILENAME: Record<Language, string> = {
 interface CvDownloadButtonProps {
   language: Language
   t: Translations
+  content: Content
 }
 
 /** The PDF renderer weighs over 1 MB, so it only loads when asked for. */
-async function downloadPdf(language: Language, t: Translations) {
+async function downloadPdf({ language, t, content }: CvDownloadButtonProps) {
   const [{ pdf }, { CvDocument }] = await Promise.all([
     import("@react-pdf/renderer"),
     import("./CvDocument"),
   ])
-  const blob = await pdf(<CvDocument language={language} t={t} />).toBlob()
+  const blob = await pdf(
+    <CvDocument language={language} t={t} content={content} />
+  ).toBlob()
   const url = URL.createObjectURL(blob)
   const link = document.createElement("a")
   link.href = url
@@ -31,13 +35,14 @@ async function downloadPdf(language: Language, t: Translations) {
   setTimeout(() => URL.revokeObjectURL(url), 10_000)
 }
 
-export function CvDownloadButton({ language, t }: CvDownloadButtonProps) {
+export function CvDownloadButton(props: CvDownloadButtonProps) {
+  const { t } = props
   const [loading, setLoading] = useState(false)
 
   async function handleClick() {
     setLoading(true)
     try {
-      await downloadPdf(language, t)
+      await downloadPdf(props)
     } finally {
       setLoading(false)
     }

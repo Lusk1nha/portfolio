@@ -1,3 +1,4 @@
+import { useCatalog } from "@/presentation/hooks/useCatalog"
 import { useMemo, useRef } from "react"
 import {
   PrinterIcon,
@@ -14,15 +15,9 @@ import {
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useSeo } from "@/presentation/hooks/useSeo"
 import { getYearsLabel } from "@/domain/value-objects/YearsOfExperience"
-import { localText, localTextArray } from "@/domain/value-objects/LocalText"
-import {
-  CAREER_INTERLUDES,
-  EXPERIENCES,
-} from "@/infrastructure/data/experiences.data"
 import { STACK_ITEMS } from "@/infrastructure/data/stack.data"
 import { CvDownloadButton } from "@/presentation/pdf/CvDownloadButton"
 import type { Experience } from "@/domain/entities/Experience"
-import type { Language } from "@/domain/value-objects/Language"
 import type { StackGroup } from "@/domain/entities/StackItem"
 
 // ============================================================================
@@ -90,28 +85,23 @@ function CvSection({
 
 function ExperienceItem({
   exp,
-  language,
   presentLabel,
 }: {
   exp: Experience
-  language: Language
   presentLabel: string
 }) {
   return (
     <div className="group print:break-inside-avoid">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-0.5">
         <div>
-          <h3 className="text-sm font-semibold text-(--fg)">
-            {localText(exp.role, language)}
-          </h3>
+          <h3 className="text-sm font-semibold text-(--fg)">{exp.role}</h3>
           <p
             className="text-[13px] font-medium"
             style={{ color: "var(--accent)" }}
           >
             {exp.company}
             <span className="ml-2 font-normal text-(--muted)">
-              · {localText(exp.location, language)} ·{" "}
-              {localText(exp.modality, language)}
+              · {exp.location} · {exp.modality}
             </span>
           </p>
         </div>
@@ -121,23 +111,21 @@ function ExperienceItem({
       </div>
 
       <p className="mt-2 text-[13px] leading-relaxed text-(--muted)">
-        {localText(exp.description, language)}
+        {exp.description}
       </p>
 
       <ul className="mt-2 space-y-1">
-        {localTextArray(exp.highlights, language).map(
-          (highlight: string, index: number) => (
-            <li key={index} className="flex gap-2 text-[13px] text-(--muted)">
-              <span
-                className="mt-0.5 shrink-0"
-                style={{ color: "var(--accent)" }}
-              >
-                ▸
-              </span>
-              {highlight}
-            </li>
-          )
-        )}
+        {exp.highlights.map((highlight: string, index: number) => (
+          <li key={index} className="flex gap-2 text-[13px] text-(--muted)">
+            <span
+              className="mt-0.5 shrink-0"
+              style={{ color: "var(--accent)" }}
+            >
+              ▸
+            </span>
+            {highlight}
+          </li>
+        ))}
       </ul>
 
       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -160,7 +148,8 @@ function ExperienceItem({
 // ============================================================================
 
 export function CvPage() {
-  const { t, language } = useLanguage()
+  const { t, language, content } = useLanguage()
+  const { experiences, interludes } = useCatalog()
 
   useSeo({
     ...t.seo.cv,
@@ -187,7 +176,7 @@ export function CvPage() {
       <div className="mx-auto mb-6 flex max-w-3xl items-center justify-between print:hidden">
         <p className="text-[13px] text-(--muted)">{t.cv.subtitle}</p>
         <div className="flex items-center gap-2">
-          <CvDownloadButton language={language} t={t} />
+          <CvDownloadButton language={language} t={t} content={content} />
           <button
             onClick={() => window.print()}
             className="flex items-center gap-1.5 rounded-sm border border-(--border) bg-(--surface) px-3 py-1.5 text-[13px] text-(--muted) transition-all hover:border-(--accent)/50 hover:text-(--fg)"
@@ -258,20 +247,19 @@ export function CvPage() {
         {/* Experience */}
         <CvSection icon={BriefcaseIcon} title={t.cv.experience.title}>
           <div className="space-y-6 print:space-y-4">
-            {EXPERIENCES.map((exp) => (
+            {experiences.map((exp) => (
               <ExperienceItem
                 key={exp.id}
                 exp={exp}
-                language={language}
                 presentLabel={t.experience.present}
               />
             ))}
-            {CAREER_INTERLUDES.map((item) => (
+            {interludes.map((item) => (
               <p
                 key={item.id}
                 className="flex flex-wrap justify-between gap-x-4 text-[13px] text-(--muted)"
               >
-                <span>{localText(item.title, language)}</span>
+                <span>{item.title}</span>
                 <span>
                   {formatPeriod(
                     item.startDate,

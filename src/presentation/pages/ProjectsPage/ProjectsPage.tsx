@@ -1,30 +1,31 @@
+import { useCatalog } from "@/presentation/hooks/useCatalog"
+import type { Project } from "@/domain/entities/Project"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
 import { ProjectCard } from "@/presentation/components/ui/ProjectCard/ProjectCard"
 import { ProjectFeature } from "@/presentation/components/ui/ProjectFeature/ProjectFeature"
 import { ProjectLanguageBar } from "@/presentation/components/ui/ProjectLanguageBar/ProjectLanguageBar"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useSeo } from "@/presentation/hooks/useSeo"
-import { StaticProjectRepository } from "@/infrastructure/repositories/StaticProjectRepository"
-import { GetAllProjects } from "@/application/use-cases/GetAllProjects"
 
-const projects = new GetAllProjects(new StaticProjectRepository()).execute()
+const byLanguage = (projects: readonly Project[]) =>
+  Object.entries(
+    projects.reduce<Record<string, number>>((acc, { language }) => {
+      acc[language] = (acc[language] ?? 0) + 1
+      return acc
+    }, {})
+  )
+    .map(([language, count]) => ({ language, count }))
+    .sort((a, b) => b.count - a.count)
 
-const languageData = Object.entries(
-  projects.reduce<Record<string, number>>((acc, { language }) => {
-    acc[language] = (acc[language] ?? 0) + 1
-    return acc
-  }, {})
-)
-  .map(([language, count]) => ({ language, count }))
-  .sort((a, b) => b.count - a.count)
-
-const GROUPS = (["professional", "personal"] as const).map((context) => {
-  const [lead, ...rest] = projects.filter((p) => p.context === context)
-  return { context, lead, rest }
-})
+const byContext = (projects: readonly Project[]) =>
+  (["professional", "personal"] as const).map((context) => {
+    const [lead, ...rest] = projects.filter((p) => p.context === context)
+    return { context, lead, rest }
+  })
 
 export function ProjectsPage() {
   const { t } = useLanguage()
+  const { projects } = useCatalog()
 
   useSeo({
     ...t.seo.projects,
@@ -42,7 +43,7 @@ export function ProjectsPage() {
         />
 
         <div className="space-y-16">
-          {GROUPS.map(({ context, lead, rest }, i) => (
+          {byContext(projects).map(({ context, lead, rest }, i) => (
             <section key={context} aria-labelledby={context}>
               <h2
                 id={context}
@@ -74,7 +75,7 @@ export function ProjectsPage() {
         <div className="mt-16">
           <ProjectLanguageBar
             title={t.projects.language_chart}
-            data={languageData}
+            data={byLanguage(projects)}
           />
         </div>
       </div>

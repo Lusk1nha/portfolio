@@ -1,3 +1,4 @@
+import { useCatalog } from "@/presentation/hooks/useCatalog"
 import type { ReactNode } from "react"
 import { Link, useParams } from "react-router-dom"
 import {
@@ -17,20 +18,12 @@ import { PERSON_REF, useSeo } from "@/presentation/hooks/useSeo"
 import { PROJECT_SHOTS } from "@/presentation/data/projectShots"
 import { type Language, localizedPath } from "@/domain/value-objects/Language"
 import type { Translations } from "@/i18n/pt"
-import { localText, localTextArray } from "@/domain/value-objects/LocalText"
 import { SITE } from "@/infrastructure/data/site.data"
-import { StaticProjectRepository } from "@/infrastructure/repositories/StaticProjectRepository"
-import { GetAllProjects } from "@/application/use-cases/GetAllProjects"
-import { GetProjectBySlug } from "@/application/use-cases/GetProjectBySlug"
 import type { Project } from "@/domain/entities/Project"
-
-const repository = new StaticProjectRepository()
-const getAllProjects = new GetAllProjects(repository)
-const getProjectBySlug = new GetProjectBySlug(repository)
 
 export function ProjectPage() {
   const { slug = "" } = useParams()
-  const project = getProjectBySlug.execute(slug)
+  const project = useCatalog().projects.find((p) => p.slug === slug)
   return project ? <CaseStudy project={project} /> : <NotFoundPage />
 }
 
@@ -43,7 +36,7 @@ function structuredData(project: Project, language: Language, t: Translations) {
       "@type": project.links.repo ? "SoftwareSourceCode" : "CreativeWork",
       "@id": `${url}#project`,
       name: project.name,
-      description: localText(project.tagline, language),
+      description: project.tagline,
       url,
       image: `${SITE.url}/og/${project.slug}.png`,
       [project.context === "professional" ? "contributor" : "author"]:
@@ -93,10 +86,10 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
 }
 
 function CaseStudy({ project }: { project: Project }) {
-  const { t, language } = useLanguage()
+  const { t, language, content } = useLanguage()
   const { slug, name, links, outcome } = project
   const path = `/projects/${slug}`
-  const tagline = localText(project.tagline, language)
+  const { tagline } = project
 
   useSeo({
     title: `${name}: ${t.projects.case_study}`,
@@ -110,7 +103,7 @@ function CaseStudy({ project }: { project: Project }) {
     jsonLd: structuredData(project, language, t),
   })
 
-  const all = getAllProjects.execute()
+  const { projects: all } = useCatalog()
   const index = all.indexOf(project)
   const siblings = [
     {
@@ -209,6 +202,7 @@ function CaseStudy({ project }: { project: Project }) {
               <figure className="overflow-hidden rounded-lg border border-(--border) shadow-2xl">
                 <ProjectShot
                   shot={cover}
+                  alt={content.projects[slug].shots![0]}
                   priority
                   sizes="(min-width: 1024px) 800px, 100vw"
                   className="h-auto w-full"
@@ -218,7 +212,7 @@ function CaseStudy({ project }: { project: Project }) {
 
             <Block title={t.projects.problem}>
               <p className="max-w-2xl text-[17px] leading-relaxed text-(--fg)">
-                {localText(project.problem, language)}
+                {project.problem}
               </p>
             </Block>
 
@@ -230,14 +224,14 @@ function CaseStudy({ project }: { project: Project }) {
                   </p>
                 )}
                 <p className="text-[17px] leading-relaxed text-(--fg)">
-                  {localText(project.result, language)}
+                  {project.result}
                 </p>
               </div>
             </Block>
 
             <Block title={t.projects.built}>
               <ul className="border-t border-(--border)">
-                {localTextArray(project.built, language).map((item) => (
+                {project.built.map((item) => (
                   <li
                     key={item}
                     className="flex gap-4 border-b border-(--border) py-4 text-[15px] leading-relaxed text-(--fg)"
@@ -263,13 +257,14 @@ function CaseStudy({ project }: { project: Project }) {
               )}
             </Block>
 
-            {shots.map((shot) => (
+            {shots.map((shot, i) => (
               <figure
                 key={shot.fallback}
                 className="overflow-hidden rounded-lg border border-(--border)"
               >
                 <ProjectShot
                   shot={shot}
+                  alt={content.projects[slug].shots![i + 1]}
                   sizes="(min-width: 1024px) 800px, 100vw"
                   className="h-auto w-full"
                 />

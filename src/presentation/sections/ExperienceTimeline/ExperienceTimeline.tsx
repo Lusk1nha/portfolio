@@ -1,3 +1,4 @@
+import { useCatalog } from "@/presentation/hooks/useCatalog"
 import { Fragment } from "react"
 import { Link } from "react-router-dom"
 import {
@@ -12,18 +13,15 @@ import { Badge } from "@/presentation/components/ui/Badge/Badge"
 import { ExperienceGantt } from "@/presentation/components/ui/ExperienceGantt/ExperienceGantt"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { formatMonth } from "@/presentation/utils/formatMonth"
-import { localText, localTextArray } from "@/domain/value-objects/LocalText"
-import { CAREER_INTERLUDES } from "@/infrastructure/data/experiences.data"
-import { StaticExperienceRepository } from "@/infrastructure/repositories/StaticExperienceRepository"
-import { GetExperiences } from "@/application/use-cases/GetExperiences"
 import type { CareerInterlude, Experience } from "@/domain/entities/Experience"
 
-const repository = new StaticExperienceRepository()
-const getExperiences = new GetExperiences(repository)
-
 /** The interlude that sits between a role and the older one listed after it. */
-function interludeBefore(role: Experience, older?: Experience) {
-  return CAREER_INTERLUDES.find(
+function interludeBefore(
+  interludes: readonly CareerInterlude[],
+  role: Experience,
+  older?: Experience
+) {
+  return interludes.find(
     (i) =>
       older?.endDate &&
       i.startDate >= older.endDate &&
@@ -47,14 +45,13 @@ function Period({ start, end }: { start: string; end: string | null }) {
 }
 
 function InterludeRow({ interlude }: { interlude: CareerInterlude }) {
-  const { language } = useLanguage()
   return (
     <li className="relative pb-6 pl-7">
       <span className="absolute top-1 left-0 size-3 rounded-full border border-dashed border-(--muted) bg-(--bg)" />
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-(--muted)">
         <span className="flex items-center gap-1.5">
           <BookOpenTextIcon size={14} aria-hidden />
-          {localText(interlude.title, language)}
+          {interlude.title}
         </span>
         <span>
           <Period start={interlude.startDate} end={interlude.endDate} />
@@ -65,7 +62,7 @@ function InterludeRow({ interlude }: { interlude: CareerInterlude }) {
 }
 
 function RoleCard({ exp, compact }: { exp: Experience; compact: boolean }) {
-  const { t, language } = useLanguage()
+  const { t } = useLanguage()
   const current = exp.endDate === null
   const Heading = compact ? "h3" : "h2"
   const detailed = !compact || current
@@ -85,7 +82,7 @@ function RoleCard({ exp, compact }: { exp: Experience; compact: boolean }) {
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <div>
             <Heading className="text-[15px] font-semibold text-(--fg)">
-              {localText(exp.role, language)}
+              {exp.role}
             </Heading>
             <p className="text-[14px] font-medium text-(--accent)">
               {exp.company}
@@ -108,8 +105,7 @@ function RoleCard({ exp, compact }: { exp: Experience; compact: boolean }) {
           {detailed && (
             <span className="flex items-center gap-1.5">
               <MapPinIcon size={13} aria-hidden />
-              {localText(exp.location, language)} ·{" "}
-              {localText(exp.modality, language)}
+              {exp.location} · {exp.modality}
             </span>
           )}
         </div>
@@ -120,7 +116,7 @@ function RoleCard({ exp, compact }: { exp: Experience; compact: boolean }) {
               {exp.outcome.value}
             </span>
             <span className="text-[13px] leading-relaxed text-(--fg)">
-              {localText(exp.outcome.label, language)}
+              {exp.outcome.label}
             </span>
           </p>
         )}
@@ -128,10 +124,10 @@ function RoleCard({ exp, compact }: { exp: Experience; compact: boolean }) {
         {detailed && (
           <>
             <p className="mt-4 max-w-3xl text-[14px] leading-relaxed text-(--muted)">
-              {localText(exp.description, language)}
+              {exp.description}
             </p>
             <ul className="mt-3 max-w-3xl space-y-2">
-              {localTextArray(exp.highlights, language).map((highlight) => (
+              {exp.highlights.map((highlight) => (
                 <li
                   key={highlight}
                   className="flex items-start gap-2.5 text-[14px] leading-relaxed text-(--muted)"
@@ -161,7 +157,7 @@ function RoleCard({ exp, compact }: { exp: Experience; compact: boolean }) {
  */
 export function ExperienceTimeline({ compact = false }: { compact?: boolean }) {
   const { t, language } = useLanguage()
-  const experiences = getExperiences.execute()
+  const { experiences, interludes } = useCatalog()
 
   return (
     <section aria-labelledby="experience-title" className="px-4 py-16 sm:px-6">
@@ -196,7 +192,11 @@ export function ExperienceTimeline({ compact = false }: { compact?: boolean }) {
 
         <ol className="relative before:absolute before:top-6 before:bottom-10 before:left-[5.5px] before:w-px before:bg-linear-to-b before:from-(--accent) before:to-(--border)">
           {experiences.map((exp, i) => {
-            const interlude = interludeBefore(exp, experiences[i + 1])
+            const interlude = interludeBefore(
+              interludes,
+              exp,
+              experiences[i + 1]
+            )
             return (
               <Fragment key={exp.id}>
                 <RoleCard exp={exp} compact={compact} />

@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event"
 import { createMemoryRouter, RouterProvider } from "react-router-dom"
 import { describe, expect, it } from "vitest"
 import { LanguageProvider } from "@/presentation/contexts/LanguageContext"
+import { locale } from "@/infrastructure/content/en"
 import { InteractiveTerminal } from "./InteractiveTerminal"
 
 function setup() {
@@ -10,14 +11,13 @@ function setup() {
     { path: "*", element: <InteractiveTerminal /> },
   ])
   render(
-    <LanguageProvider language="en">
+    <LanguageProvider locale={locale}>
       <RouterProvider router={router} />
     </LanguageProvider>
   )
   const input = screen.getByRole("textbox")
   const output = screen.getByRole("log")
-  const run = (command: string) =>
-    userEvent.type(input, `${command}{Enter}`)
+  const run = (command: string) => userEvent.type(input, `${command}{Enter}`)
   return { router, input, output, run }
 }
 

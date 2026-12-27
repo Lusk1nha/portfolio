@@ -177,7 +177,7 @@ function homeCardHtml({ SITE }, assets) {
     <div class="status"><span>~/home</span><span>TypeScript · UTF-8 · LF</span></div></div>`
 }
 
-function pageCards({ SITE, SITE_TITLE }, { PROJECTS }) {
+function pageCards({ SITE, SITE_TITLE }, { PROJECTS }, { content }) {
   const by = SITE_TITLE
   const stack = SITE.stack
   return [
@@ -228,7 +228,7 @@ function pageCards({ SITE, SITE_TITLE }, { PROJECTS }) {
       file: project.slug,
       command: `cd ~/projects/${project.slug}`,
       title: project.name,
-      subtitle: project.tagline.en,
+      subtitle: content.projects[project.slug].tagline,
       chips: project.stack.slice(0, 5),
     })),
   ]
@@ -247,13 +247,15 @@ async function loadData() {
     site: await load("site"),
     projects: await load("projects"),
     brand: await load("brand"),
+    content: (await vite.ssrLoadModule("/src/infrastructure/content/en.ts"))
+      .locale.content,
   }
   await vite.close()
   return data
 }
 
-async function buildCards({ site, projects, brand }) {
-  const cards = [{ file: "home" }, ...pageCards(site, projects)]
+async function buildCards({ site, projects, brand, content }) {
+  const cards = [{ file: "home" }, ...pageCards(site, projects, { content })]
 
   const assets = {
     font: dataUri("font/woff2", fs.readFileSync(FONT)),

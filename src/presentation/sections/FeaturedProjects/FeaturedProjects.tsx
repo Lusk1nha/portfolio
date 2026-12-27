@@ -1,19 +1,14 @@
+import { useCatalog } from "@/presentation/hooks/useCatalog"
 import { Link } from "react-router-dom"
 import { ArrowRightIcon } from "@phosphor-icons/react"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
-import { ProjectCard } from "@/presentation/components/ui/ProjectCard/ProjectCard"
 import { ProjectFeature } from "@/presentation/components/ui/ProjectFeature/ProjectFeature"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
-import { StaticProjectRepository } from "@/infrastructure/repositories/StaticProjectRepository"
-import { GetFeaturedProjects } from "@/application/use-cases/GetFeaturedProjects"
-
-const [work, product, ...others] = new GetFeaturedProjects(
-  new StaticProjectRepository()
-).execute()
 
 export function FeaturedProjects() {
   const { t } = useLanguage()
+  const [work, ...others] = useCatalog().featuredProjects
 
   return (
     <section aria-labelledby="projects-title" className="px-4 py-16 sm:px-6">
@@ -26,12 +21,13 @@ export function FeaturedProjects() {
 
         <div className="space-y-5">
           <ProjectFeature project={work} />
-          <ProjectFeature project={product} flip />
-          <div className="grid gap-5 md:grid-cols-2">
-            {others.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
+          {others.map((project, i) => (
+            <ProjectFeature
+              key={project.slug}
+              project={project}
+              flip={i % 2 === 0}
+            />
+          ))}
         </div>
 
         <Link

@@ -10,7 +10,6 @@ import { ProjectStatus } from "@/presentation/components/ui/ProjectStatus/Projec
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { PROJECT_SHOTS } from "@/presentation/data/projectShots"
-import { localText } from "@/domain/value-objects/LocalText"
 import type { Project } from "@/domain/entities/Project"
 
 interface ProjectFeatureProps {
@@ -27,7 +26,7 @@ export function ProjectFeature({
   flip = false,
   grouped = false,
 }: ProjectFeatureProps) {
-  const { t, language } = useLanguage()
+  const { t, content } = useLanguage()
   const origin =
     project.company ??
     (grouped ? undefined : t.projects.context[project.context])
@@ -48,7 +47,7 @@ export function ProjectFeature({
           </Link>
         </h3>
         <p className="mt-3 text-[15px] leading-relaxed text-(--muted) sm:text-[16px]">
-          {localText(project.tagline, language)}
+          {project.tagline}
         </p>
 
         {outcome ? (
@@ -57,12 +56,12 @@ export function ProjectFeature({
               {outcome.value}
             </span>
             <span className="max-w-36 text-[15px] leading-snug text-(--fg)">
-              {localText(outcome.label, language)}
+              {outcome.label}
             </span>
           </p>
         ) : (
           <p className="mt-5 text-[15px] leading-relaxed text-(--fg)">
-            {localText(project.result, language)}
+            {project.result}
           </p>
         )}
 
@@ -114,6 +113,7 @@ export function ProjectFeature({
         {cover ? (
           <ProjectShot
             shot={cover}
+            alt={content.projects[slug].shots![0]}
             sizes="(min-width: 1024px) 620px, 100vw"
             className={`mt-6 ml-6 w-full max-w-none self-start rounded-tl-lg border border-(--border) shadow-2xl sm:mt-10 sm:ml-10 lg:absolute lg:top-0 lg:h-full lg:w-auto ${
               flip ? "lg:right-10 lg:left-auto lg:ml-0 lg:rounded-tr-lg" : ""

@@ -2,7 +2,6 @@ import { Link } from "react-router-dom"
 import { ArrowRightIcon } from "@phosphor-icons/react"
 import { ProjectStatus } from "@/presentation/components/ui/ProjectStatus/ProjectStatus"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
-import { localText } from "@/domain/value-objects/LocalText"
 import type { Project } from "@/domain/entities/Project"
 
 interface ProjectCardProps {
@@ -13,7 +12,7 @@ interface ProjectCardProps {
 
 /** Text-only card. Projects with something to show use ProjectFeature. */
 export function ProjectCard({ project, grouped = false }: ProjectCardProps) {
-  const { t, language } = useLanguage()
+  const { t } = useLanguage()
   const origin =
     project.company ??
     (grouped ? undefined : t.projects.context[project.context])
@@ -35,10 +34,10 @@ export function ProjectCard({ project, grouped = false }: ProjectCardProps) {
         </Link>
       </h3>
       <p className="mt-2 text-[15px] leading-relaxed text-(--fg)">
-        {localText(project.tagline, language)}
+        {project.tagline}
       </p>
       <p className="mt-3 text-[14px] leading-relaxed text-(--muted)">
-        {localText(project.result, language)}
+        {project.result}
       </p>
 
       <div className="mt-auto flex items-end justify-between gap-4 pt-6">

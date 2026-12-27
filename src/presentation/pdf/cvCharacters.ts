@@ -1,8 +1,5 @@
-import { zh } from "@/i18n/zh"
-import {
-  CAREER_INTERLUDES,
-  EXPERIENCES,
-} from "@/infrastructure/data/experiences.data"
+import { locale } from "@/infrastructure/content/zh"
+import { StaticExperienceRepository } from "@/infrastructure/repositories/StaticExperienceRepository"
 import { STACK_ITEMS } from "@/infrastructure/data/stack.data"
 
 /** Printable ASCII plus the symbols and accents written into CvDocument. */
@@ -15,21 +12,25 @@ const FIXED =
  * these; a unit test fails when it needs to be rebuilt.
  */
 export function cvCharacters(): string {
+  const { t: zh, content } = locale
+  const repository = new StaticExperienceRepository(content)
   const text = JSON.stringify([
     zh.hero.title,
     zh.experience.present,
     zh.stack.groups,
     zh.cv,
-    EXPERIENCES.map((e) => [
-      e.company,
-      e.role.zh,
-      e.location.zh,
-      e.modality.zh,
-      e.description.zh,
-      e.highlights.zh,
-      e.stack,
-    ]),
-    CAREER_INTERLUDES.map((item) => item.title.zh),
+    repository
+      .getAll()
+      .map((e) => [
+        e.company,
+        e.role,
+        e.location,
+        e.modality,
+        e.description,
+        e.highlights,
+        e.stack,
+      ]),
+    repository.getInterludes().map((item) => item.title),
     STACK_ITEMS.map((item) => item.name),
     "年",
   ])

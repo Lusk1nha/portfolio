@@ -1,3 +1,4 @@
+import { useCatalog } from "@/presentation/hooks/useCatalog"
 import {
   ChatsCircleIcon,
   GraduationCapIcon,
@@ -12,9 +13,7 @@ import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useSeo } from "@/presentation/hooks/useSeo"
-import { localText } from "@/domain/value-objects/LocalText"
 import type { SystemKind } from "@/domain/entities/Client"
-import { CLIENTS } from "@/infrastructure/data/clients.data"
 
 const KIND_ICONS: Record<SystemKind, Icon> = {
   learning: GraduationCapIcon,
@@ -26,7 +25,8 @@ const KIND_ICONS: Record<SystemKind, Icon> = {
 }
 
 export function ClientsPage() {
-  const { t, language } = useLanguage()
+  const { t } = useLanguage()
+  const { clients } = useCatalog()
 
   useSeo({
     ...t.seo.clients,
@@ -56,7 +56,7 @@ export function ClientsPage() {
           </div>
           {/* The 1px gaps over the border colour draw the grid lines. */}
           <ul className="grid gap-px bg-(--border) md:grid-cols-2">
-            {CLIENTS.map((client) => {
+            {clients.map((client) => {
               const KindIcon = KIND_ICONS[client.kind]
               return (
                 <li
@@ -71,7 +71,7 @@ export function ClientsPage() {
                       {client.name}
                     </h2>
                     <p className="mt-1 text-[14px] leading-relaxed text-(--muted)">
-                      {localText(client.project, language)}
+                      {client.project}
                     </p>
                   </div>
                 </li>

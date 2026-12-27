@@ -110,9 +110,9 @@ export const PAGES: readonly PageDefinition[] = [
 
 export type NavPageId = Exclude<PageId, "project" | "privacy">
 
-export const NAV_PAGES = PAGES.filter((page) => page.nav) as readonly (
-  PageDefinition & { id: Exclude<NavPageId, "home"> }
-)[]
+export const NAV_PAGES = PAGES.filter(
+  (page) => page.nav
+) as readonly (PageDefinition & { id: Exclude<NavPageId, "home"> })[]
 
 /** Module of a page, as keyed in the Vite manifest. */
 export function pageModule({ component }: PageDefinition): string {

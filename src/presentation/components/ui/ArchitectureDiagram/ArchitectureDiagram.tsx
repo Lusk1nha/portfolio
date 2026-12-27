@@ -1,6 +1,4 @@
 import type { CSSProperties } from "react"
-import { useLanguage } from "@/presentation/contexts/useLanguage"
-import { localText } from "@/domain/value-objects/LocalText"
 import type { ArchitectureLayer } from "@/domain/entities/Project"
 
 interface ArchitectureDiagramProps {
@@ -13,12 +11,10 @@ export function ArchitectureDiagram({
   layers,
   compact = false,
 }: ArchitectureDiagramProps) {
-  const { language } = useLanguage()
-
   return (
     <ol className="w-full">
       {layers.map(({ label, parts }, i) => (
-        <li key={label.en}>
+        <li key={label}>
           {i > 0 && (
             <span
               aria-hidden
@@ -32,7 +28,7 @@ export function ArchitectureDiagram({
             <span
               className={`block text-(--muted) ${compact ? "mb-1.5 text-[13px]" : "mb-2.5 text-[13px]"}`}
             >
-              {localText(label, language)}
+              {label}
             </span>
             <span className="flex flex-wrap gap-2">
               {parts.map((part) => (

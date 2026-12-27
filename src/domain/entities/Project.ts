@@ -1,11 +1,13 @@
-import type { LocalList, LocalText } from "@/domain/value-objects/LocalText"
+import type { ProjectSlug } from "@/domain/content/slugs"
 import type { Outcome } from "./Experience"
 
 export type ProjectStatus = "active" | "delivered" | "released" | "wip"
 
+export type ProjectContext = "professional" | "personal"
+
 /** One row of the simplified architecture view. */
 export interface ArchitectureLayer {
-  readonly label: LocalText
+  readonly label: string
   readonly parts: readonly string[]
 }
 
@@ -15,21 +17,28 @@ export interface ProjectLinks {
   readonly demo?: string
 }
 
-export interface Project {
-  readonly slug: string
+/** What is true of a project in every language. */
+export interface ProjectFacts {
+  readonly slug: ProjectSlug
   readonly name: string
-  readonly tagline: LocalText
-  readonly problem: LocalText
-  readonly built: LocalList
-  readonly result: LocalText
-  readonly outcome?: Outcome
-  readonly context: "professional" | "personal"
+  readonly context: ProjectContext
   /** Named only when the project belongs to a single employer. */
   readonly company?: string
   readonly status: ProjectStatus
   readonly featured: boolean
   readonly stack: readonly string[]
   readonly language: string
-  readonly architecture: readonly ArchitectureLayer[]
+  readonly outcome?: string
+  /** Parts of each architecture layer, top to bottom. */
+  readonly layers: readonly (readonly string[])[]
   readonly links: ProjectLinks
+}
+
+export interface Project extends Omit<ProjectFacts, "outcome" | "layers"> {
+  readonly tagline: string
+  readonly problem: string
+  readonly built: readonly string[]
+  readonly result: string
+  readonly outcome?: Outcome
+  readonly architecture: readonly ArchitectureLayer[]
 }

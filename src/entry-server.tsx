@@ -7,6 +7,7 @@ import {
   StaticRouterProvider,
 } from "react-router-dom"
 import App from "@/App"
+import { loadLocale, localeModule } from "@/infrastructure/content/loadLocale"
 import {
   DEFAULT_LANGUAGE,
   HTML_LANG,
@@ -34,17 +35,18 @@ export const routes = [
     path,
     language,
     url: localizedPath(language, path),
-    module: pageModule(page),
+    modules: [localeModule(language), pageModule(page)],
   }))
 )
 
-export { HTML_LANG, OG_LOCALE }
+export { HTML_LANG, localeModule, OG_LOCALE }
 
 export async function render(url: string) {
   const language = languageFromPath(url)
   const handler = createStaticHandler(appRoutes, {
     basename: languageBase(language),
   })
+  const locale = await loadLocale(language)
   const context = await handler.query(new Request(`http://localhost${url}`))
 
   if (context instanceof Response) {
@@ -55,7 +57,7 @@ export async function render(url: string) {
 
   const { prelude } = await prerenderToNodeStream(
     <StrictMode>
-      <App language={language}>
+      <App locale={locale}>
         <StaticRouterProvider
           router={router}
           context={context}

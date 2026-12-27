@@ -3,6 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import {
   HTML_LANG,
+  localeModule,
   OG_LOCALE,
   render,
   routes,
@@ -22,7 +23,7 @@ const fontFile = fs
   .find((f) => /^jetbrains-mono-latin-wght-normal.*\.woff2$/.test(f))
 
 /** Preloads the text font and the page's chunks, found before any JS runs. */
-function preloadTags(module) {
+function preloadTags(modules) {
   const files = new Set()
   const collect = (key) => {
     const chunk = manifest[key]
@@ -30,7 +31,7 @@ function preloadTags(module) {
     files.add(chunk.file)
     chunk.imports?.forEach(collect)
   }
-  if (module) collect(module)
+  modules.forEach(collect)
   // Vite already preloads the entry's own imports.
   for (const file of files) if (template.includes(file)) files.delete(file)
 
@@ -94,13 +95,13 @@ function sitemapEntry({ canonical, alternates }) {
 }
 
 /** Replacer functions keep `$` sequences in the content literal. */
-function buildPage(appHtml, seo, module) {
+function buildPage(appHtml, seo, modules) {
   return template
     .replace('<html lang="en">', `<html lang="${HTML_LANG[seo.language]}">`)
     .replace(
       SEO_BLOCK,
       () => `${seoTags(seo)}
-    ${preloadTags(module)}`
+    ${preloadTags(modules)}`
     )
     .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`)
 }
@@ -127,9 +128,9 @@ function assertOgImageExists(seo) {
 }
 
 const entries = []
-for (const { url, module } of routes) {
+for (const { url, modules } of routes) {
   const { html: appHtml, seo } = await render(url)
-  const html = buildPage(appHtml, seo, module)
+  const html = buildPage(appHtml, seo, modules)
   assertInlineScriptsAllowed(html)
   assertOgImageExists(seo)
 
@@ -143,7 +144,7 @@ console.log(`prerendered ${entries.length} pages`)
 
 // Vercel serves 404.html, with a real 404 status, for any unknown path.
 const notFound = await render("/404")
-fs.writeFileSync("dist/404.html", buildPage(notFound.html, notFound.seo))
+fs.writeFileSync("dist/404.html", buildPage(notFound.html, notFound.seo, [localeModule("en")]))
 console.log("prerendered 404.html")
 
 fs.writeFileSync(

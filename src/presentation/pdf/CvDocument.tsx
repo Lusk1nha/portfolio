@@ -1,3 +1,5 @@
+import { StaticExperienceRepository } from "@/infrastructure/repositories/StaticExperienceRepository"
+import type { Content } from "@/infrastructure/content/types"
 import {
   Document,
   Page,
@@ -6,12 +8,7 @@ import {
   Link,
   StyleSheet,
 } from "@react-pdf/renderer"
-import {
-  CAREER_INTERLUDES,
-  EXPERIENCES,
-} from "@/infrastructure/data/experiences.data"
 import { STACK_ITEMS } from "@/infrastructure/data/stack.data"
-import { localText, localTextArray } from "@/domain/value-objects/LocalText"
 import {
   getYearsOfExperience,
   getYearsLabel,
@@ -330,11 +327,15 @@ function Section({
 // ─── Main Document ────────────────────────────────────────────────────────────
 
 interface CvDocumentProps {
+  content: Content
   language: Language
   t: Translations
 }
 
-export function CvDocument({ language, t }: CvDocumentProps) {
+export function CvDocument({ language, t, content }: CvDocumentProps) {
+  const repository = new StaticExperienceRepository(content)
+  const experiences = repository.getAll()
+  const interludes = repository.getInterludes()
   const s = createStyles(cvFontFamily(language))
   const yearsLabel = getYearsLabel(language)
   const years = getYearsOfExperience()
@@ -401,10 +402,10 @@ export function CvDocument({ language, t }: CvDocumentProps) {
 
         {/* ── Experience ──────────────────────────────────────── */}
         <Section s={s} title={t.cv.experience.title}>
-          {EXPERIENCES.map((exp) => (
+          {experiences.map((exp) => (
             <View key={exp.id} style={s.expItem} wrap={false}>
               <View style={s.expTopRow}>
-                <Text style={s.expRole}>{localText(exp.role, language)}</Text>
+                <Text style={s.expRole}>{exp.role}</Text>
                 <Text style={s.expPeriod}>
                   {formatPeriod(
                     exp.startDate,
@@ -417,16 +418,14 @@ export function CvDocument({ language, t }: CvDocumentProps) {
               <Text style={s.expCompany}>
                 {exp.company}
                 {"  ·  "}
-                {localText(exp.location, language)}
+                {exp.location}
                 {"  ·  "}
-                {localText(exp.modality, language)}
+                {exp.modality}
               </Text>
 
-              <Text style={s.expDescription}>
-                {localText(exp.description, language)}
-              </Text>
+              <Text style={s.expDescription}>{exp.description}</Text>
 
-              {localTextArray(exp.highlights, language).map((highlight, i) => (
+              {exp.highlights.map((highlight, i) => (
                 <View key={i} style={s.highlight}>
                   <Text style={s.bulletSymbol}>•</Text>
                   <Text style={s.highlightText}>{highlight}</Text>
@@ -444,11 +443,9 @@ export function CvDocument({ language, t }: CvDocumentProps) {
               )}
             </View>
           ))}
-          {CAREER_INTERLUDES.map((item) => (
+          {interludes.map((item) => (
             <View key={item.id} style={s.expTopRow} wrap={false}>
-              <Text style={s.expDescription}>
-                {localText(item.title, language)}
-              </Text>
+              <Text style={s.expDescription}>{item.title}</Text>
               <Text style={s.expPeriod}>
                 {formatPeriod(
                   item.startDate,

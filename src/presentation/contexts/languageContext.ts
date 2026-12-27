@@ -1,10 +1,4 @@
 import { createContext } from "react"
-import type { Language } from "@/domain/value-objects/Language"
-import type { Translations } from "@/i18n/pt"
+import type { Locale } from "@/infrastructure/content/types"
 
-export interface LanguageContextValue {
-  language: Language
-  t: Translations
-}
-
-export const LanguageContext = createContext<LanguageContextValue | null>(null)
+export const LanguageContext = createContext<Locale | null>(null)

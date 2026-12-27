@@ -1,9 +1,8 @@
-import { useLanguage } from "@/presentation/contexts/useLanguage"
-import { localText } from "@/domain/value-objects/LocalText"
 import type { Shot } from "@/presentation/data/projectShots"
 
 interface ProjectShotProps {
   shot: Shot
+  alt: string
   /** The `sizes` attribute for the layout the image sits in. */
   sizes: string
   className?: string
@@ -13,11 +12,11 @@ interface ProjectShotProps {
 
 export function ProjectShot({
   shot,
+  alt,
   sizes,
   className = "",
   priority = false,
 }: ProjectShotProps) {
-  const { language } = useLanguage()
   return (
     <picture className="contents">
       <source type="image/avif" srcSet={shot.avif} sizes={sizes} />
@@ -25,7 +24,7 @@ export function ProjectShot({
         src={shot.fallback}
         width={shot.width}
         height={shot.height}
-        alt={localText(shot.alt, language)}
+        alt={alt}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"

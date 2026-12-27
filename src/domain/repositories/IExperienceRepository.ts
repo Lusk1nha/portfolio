@@ -1,6 +1,6 @@
-import type { Experience } from "../entities/Experience"
+import type { CareerInterlude, Experience } from "../entities/Experience"
 
 export interface IExperienceRepository {
   getAll(): Experience[]
-  getById(id: string): Experience | null
+  getInterludes(): CareerInterlude[]
 }
