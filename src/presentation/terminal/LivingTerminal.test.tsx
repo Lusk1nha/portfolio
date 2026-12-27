@@ -4,16 +4,19 @@ import { createMemoryRouter, RouterProvider } from "react-router-dom"
 import { describe, expect, it } from "vitest"
 import { LanguageProvider } from "@/presentation/contexts/LanguageContext"
 import { locale } from "@/infrastructure/content/en"
-import { InteractiveTerminal } from "./InteractiveTerminal"
+import { ThemeProvider } from "@/presentation/contexts/ThemeContext"
+import { LivingTerminal } from "./LivingTerminal"
 
 function setup() {
   const router = createMemoryRouter([
-    { path: "*", element: <InteractiveTerminal /> },
+    { path: "*", element: <LivingTerminal /> },
   ])
   render(
-    <LanguageProvider locale={locale}>
-      <RouterProvider router={router} />
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider locale={locale}>
+        <RouterProvider router={router} />
+      </LanguageProvider>
+    </ThemeProvider>
   )
   const input = screen.getByRole("textbox")
   const output = screen.getByRole("log")
@@ -45,6 +48,19 @@ describe("terminal", () => {
     const { router, run } = setup()
     await run("cv")
     await expect.poll(() => router.state.location.pathname).toBe("/cv")
+  })
+
+  it("shows who this is before anything is typed", () => {
+    const { output } = setup()
+    expect(output).toHaveTextContent("$ whoami")
+    expect(output).toHaveTextContent("Lucas Pedro da Hora")
+  })
+
+  it("finishes typing the status on the first key press", async () => {
+    const { input, output } = setup()
+    await userEvent.type(input, "x")
+    expect(output).toHaveTextContent("$ deploy --status")
+    expect(output).toHaveTextContent("75")
   })
 
   it("clears the screen", async () => {

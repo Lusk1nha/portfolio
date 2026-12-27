@@ -18,13 +18,9 @@ import {
   localizedPath,
 } from "@/domain/value-objects/Language"
 import { routes as appRoutes } from "@/presentation/router/routes"
-import { PAGES, pageModule } from "@/presentation/router/pages"
+import { INDEXABLE } from "@/presentation/router/indexable"
+import { pageModule } from "@/presentation/router/pages"
 import { lastRenderedSeo } from "@/presentation/hooks/useSeo"
-
-/** Every indexable path and the page behind it. */
-const INDEXABLE = PAGES.flatMap((page) =>
-  (page.staticPaths?.() ?? [page.path]).map((path) => ({ path, page }))
-)
 
 /** Every page in every language. Drives both prerendering and the sitemap. */
 export const routes = [

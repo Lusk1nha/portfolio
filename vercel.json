@@ -40,7 +40,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-e6HHQ9X1GVyNd0gxa7H3ZeqtG+T+ezA3/u4TIGh0S6c=' 'sha256-6gnp2K5f4ylRuEyw854J6XY+hg1Rn4z18p/YYxnYrF4=' https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://c.clarity.ms; font-src 'self' data:; connect-src 'self' data: blob: https://vitals.vercel-insights.com https://va.vercel-scripts.com https://www.clarity.ms https://*.clarity.ms; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
+          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-Y2Nx+2lOMsXKeYAUOzMgYRXmjaNsyoZ6lUW1aG2QShA=' 'sha256-6gnp2K5f4ylRuEyw854J6XY+hg1Rn4z18p/YYxnYrF4=' https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://c.clarity.ms; font-src 'self' data:; connect-src 'self' data: blob: https://vitals.vercel-insights.com https://va.vercel-scripts.com https://www.clarity.ms https://*.clarity.ms; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
         }
       ]
     }

@@ -14,19 +14,18 @@ export interface Translations {
     cv: string
   }
   hero: {
-    badge: string
-    greeting: string
     name: string
     /** Transliteration, decorative only: the name itself is never translated. */
     name_note?: string
     title: string
-    subtitle: string
-    description: string
     cta_projects: string
     cta_contact: string
     cta_cv: string
     location: string
     languages: string
+    proof: string
+    clients_label: string
+    portrait_alt: string
   }
   about: {
     title: string
@@ -266,18 +265,17 @@ export const pt: Translations = {
     cv: "currículo",
   },
   hero: {
-    badge: "apaixonado por arquitetura e código",
-    greeting: "Olá, eu sou",
     name: "Lucas Pedro da Hora",
     title: "Desenvolvedor Full Stack Sênior",
-    subtitle: "React · TypeScript · Node.js · NestJS · PostgreSQL",
-    description:
-      "Projeto e entrego plataformas web de ponta a ponta, com {years} de experiência, Clean Architecture e DDD na base e automação com IA onde ela faz diferença.",
     cta_projects: "Ver projetos",
     cta_contact: "Entrar em contato",
     cta_cv: "Ver currículo",
     location: "São Paulo, SP",
     languages: "PT Nativo · EN Intermediário (leitura e escrita)",
+    proof:
+      "Responde pela plataforma Workflow, da arquitetura à sustentação. A vazão de entrega subiu cerca de 5x.",
+    clients_label: "Sistemas que ajudei a entregar",
+    portrait_alt: "Retrato de Lucas Pedro da Hora",
   },
   about: {
     title: "Sobre mim",

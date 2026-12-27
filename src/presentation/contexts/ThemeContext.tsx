@@ -2,6 +2,7 @@ import { createStore } from "./createStore"
 import { ThemeContext, type ThemeContextValue } from "./themeContext"
 import type { ThemeName } from "@/domain/value-objects/ThemeName"
 import { DEFAULT_THEME } from "@/domain/value-objects/ThemeName"
+import { localPreferenceStorage as storage } from "@/infrastructure/browser/localPreferenceStorage"
 import { THEMES } from "@/infrastructure/data/themes.data"
 
 const STORAGE_KEY = "portfolio:theme"
@@ -14,7 +15,7 @@ function resolveStoredTheme(): ThemeName {
   if (isTheme(fromUrl)) {
     return fromUrl
   }
-  const stored = localStorage.getItem(STORAGE_KEY)
+  const stored = storage.read(STORAGE_KEY)
   if (isTheme(stored)) {
     return stored
   }
@@ -29,7 +30,7 @@ const themeStore = createStore(resolveStoredTheme, DEFAULT_THEME)
  */
 function applyTheme(name: ThemeName) {
   document.documentElement.setAttribute("data-theme", name)
-  localStorage.setItem(STORAGE_KEY, name)
+  storage.write(STORAGE_KEY, name)
   themeStore.set(name)
 }
 

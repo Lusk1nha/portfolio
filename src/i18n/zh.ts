@@ -11,19 +11,18 @@ export const zh: Translations = {
     cv: "简历",
   },
   hero: {
-    badge: "热爱架构与代码",
-    greeting: "你好，我是",
     name: "Lucas Pedro da Hora",
     name_note: "卢卡斯·佩德罗·达奥拉",
     title: "高级全栈开发工程师",
-    subtitle: "React · TypeScript · Node.js · NestJS · PostgreSQL",
-    description:
-      "我端到端地设计并交付 Web 平台，拥有 {years}经验，以 Clean Architecture 和 DDD 为核心，并在真正有价值的地方引入 AI 自动化。",
     cta_projects: "查看项目",
     cta_contact: "联系我",
     cta_cv: "查看简历",
     location: "巴西圣保罗",
     languages: "葡萄牙语母语 · 英语中级（读写）",
+    proof:
+      "负责 Workflow 平台，从架构设计到上线运维。交付吞吐量提升至约 5 倍。",
+    clients_label: "参与交付的系统",
+    portrait_alt: "Lucas Pedro da Hora 的肖像",
   },
   about: {
     title: "关于我",

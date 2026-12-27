@@ -1,11 +1,18 @@
-import { defineConfig } from 'vitest/config'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
-import path from 'path'
-import { compression } from 'vite-plugin-compression2'
-import { ViteImageOptimizer } from 'vite-plugin-image-optimizer'
+import { defineConfig } from "vitest/config"
+import react from "@vitejs/plugin-react"
+import tailwindcss from "@tailwindcss/vite"
+import path from "path"
+import { execSync } from "node:child_process"
+import { compression } from "vite-plugin-compression2"
+import { ViteImageOptimizer } from "vite-plugin-image-optimizer"
+
+/** Shown by `deploy --status`; Vercel builds have no git checkout to ask. */
+const buildCommit = (
+  process.env.VERCEL_GIT_COMMIT_SHA ?? execSync("git rev-parse HEAD").toString()
+).slice(0, 7)
 
 export default defineConfig({
+  define: { __BUILD_COMMIT__: JSON.stringify(buildCommit) },
   plugins: [
     react(),
     tailwindcss(),
@@ -18,28 +25,34 @@ export default defineConfig({
     }),
     // Pages are prerendered after this step, so compressing HTML here would
     // leave stale copies behind.
-    compression({ algorithms: ['gzip'], exclude: /\.html$/ }),
-    compression({ algorithms: ['brotliCompress'], exclude: /\.html$/ }),
+    compression({ algorithms: ["gzip"], exclude: /\.html$/ }),
+    compression({ algorithms: ["brotliCompress"], exclude: /\.html$/ }),
   ],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      "@": path.resolve(__dirname, "./src"),
     },
   },
   test: {
-    environment: 'jsdom',
+    environment: "jsdom",
     globals: true,
-    setupFiles: ['./src/test/setup.ts'],
-    include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs'],
+    setupFiles: ["./src/test/setup.ts"],
+    include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.mjs"],
   },
   build: {
+    // Tiny images would be inlined into the page chunk; they cache better alone.
+    assetsInlineLimit: 0,
     // Read by scripts/prerender.mjs to preload each page's chunk.
     manifest: true,
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(id)) {
-            return 'react-vendor'
+          if (
+            /node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(
+              id
+            )
+          ) {
+            return "react-vendor"
           }
         },
       },

@@ -11,18 +11,17 @@ export const en: Translations = {
     cv: "resume",
   },
   hero: {
-    badge: "passionate about architecture & code",
-    greeting: "Hey, I am",
     name: "Lucas Pedro da Hora",
     title: "Senior Full Stack Developer",
-    subtitle: "React · TypeScript · Node.js · NestJS · PostgreSQL",
-    description:
-      "I design and ship web platforms end to end, with {years} of experience, Clean Architecture and DDD at the core, and AI automation where it earns its place.",
     cta_projects: "View projects",
     cta_contact: "Get in touch",
     cta_cv: "View resume",
     location: "São Paulo, SP",
     languages: "PT Native · EN Intermediate (reading and writing)",
+    proof:
+      "Owns the Workflow platform from architecture to operation. Delivery throughput went up about 5x.",
+    clients_label: "Systems I helped deliver",
+    portrait_alt: "Portrait of Lucas Pedro da Hora",
   },
   about: {
     title: "About me",

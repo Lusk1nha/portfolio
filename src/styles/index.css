@@ -129,10 +129,34 @@ body {
   box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+html {
+  scroll-behavior: smooth;
+}
+
+/* One kill switch for CSS motion. The system setting applies unless the
+   visitor turned motion on; turning it off always applies. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"]) {
+    scroll-behavior: auto;
   }
+
+  html:not([data-motion="on"]) *,
+  html:not([data-motion="on"]) *::before,
+  html:not([data-motion="on"]) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html[data-motion="off"] {
+  scroll-behavior: auto;
+}
+
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
 }
 
 /* Anchor targets stop below the sticky header. */
@@ -171,24 +195,46 @@ body {
 /* Scroll-driven entrance. Pure CSS and progressive: content is never hidden,
    so it stays readable without JavaScript or timeline support. */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
+  .reveal {
+    animation: reveal-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
   }
 }
 
 /* Above-the-fold entrance: runs on load, never hides the text. */
-@media (prefers-reduced-motion: no-preference) {
-  .rise {
-    animation: reveal-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
+.rise {
+  animation: reveal-rise var(--motion-route) var(--ease-reveal) both;
+}
 
-  .blink {
-    animation: blink 1s steps(1) infinite;
-  }
+.blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Grid identity: visible, subtle, fading out towards the edges. */
+.backdrop-grid {
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(
+    ellipse 90% 80% at 60% 0%,
+    rgb(0 0 0 / 45%),
+    transparent 75%
+  );
+}
+
+/* Grey photo, then multiplied by the accent: a two-colour print. */
+.duotone {
+  position: relative;
+  isolation: isolate;
+  background: var(--accent);
+}
+
+.duotone img {
+  filter: grayscale(1) contrast(1.1) brightness(1.15);
+  mix-blend-mode: multiply;
 }
 
 /* Link between two architecture layers, with a pulse travelling down it. */
@@ -209,10 +255,8 @@ body {
   content: "";
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .signal::after {
-    animation: signal 2.4s ease-in-out calc(var(--i) * 0.35s) infinite both;
-  }
+.signal::after {
+  animation: signal 2.4s ease-in-out calc(var(--i) * 0.35s) infinite both;
 }
 
 @keyframes signal {
@@ -240,11 +284,9 @@ body {
 }
 
 @supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-progress {
-      animation: scroll-progress linear both;
-      animation-timeline: scroll(root);
-    }
+  .scroll-progress {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
   }
 }
 
@@ -279,6 +321,6 @@ body {
 
 @keyframes reveal-rise {
   from {
-    transform: translateY(18px);
+    transform: translateY(14px);
   }
 }

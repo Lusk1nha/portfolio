@@ -13,6 +13,8 @@
             new URLSearchParams(location.search).get("theme") ||
             localStorage.getItem("portfolio:theme")
           if (theme && /^[\w-]+$/.test(theme)) root.dataset.theme = theme
+          var motion = localStorage.getItem("portfolio:motion")
+          if (motion === "on" || motion === "off") root.dataset.motion = motion
 
           // English URLs send visitors to the language they picked before.
           var language = localStorage.getItem("portfolio:language")

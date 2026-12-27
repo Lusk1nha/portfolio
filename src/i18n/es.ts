@@ -11,18 +11,17 @@ export const es: Translations = {
     cv: "cv",
   },
   hero: {
-    badge: "apasionado por la arquitectura y el código",
-    greeting: "Hola, soy",
     name: "Lucas Pedro da Hora",
     title: "Desarrollador Full Stack Senior",
-    subtitle: "React · TypeScript · Node.js · NestJS · PostgreSQL",
-    description:
-      "Diseño y entrego plataformas web de principio a fin, con {years} de experiencia, Clean Architecture y DDD como base y automatización con IA donde aporta valor.",
     cta_projects: "Ver proyectos",
     cta_contact: "Contactar",
     cta_cv: "Ver currículum",
     location: "São Paulo, SP",
     languages: "PT Nativo · EN Intermedio (lectura y escritura)",
+    proof:
+      "Responsable de la plataforma Workflow, de la arquitectura al mantenimiento. La capacidad de entrega subió cerca de 5 veces.",
+    clients_label: "Sistemas que ayudé a entregar",
+    portrait_alt: "Retrato de Lucas Pedro da Hora",
   },
   about: {
     title: "Sobre mí",
