@@ -1,5 +1,5 @@
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useSeo } from "@/presentation/hooks/useSeo"
 import {
   PRIVACY,

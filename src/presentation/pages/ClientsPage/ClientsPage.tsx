@@ -10,7 +10,7 @@ import {
 import { Link } from "react-router-dom"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useSeo } from "@/presentation/hooks/useSeo"
 import { localText } from "@/domain/value-objects/LocalText"
 import type { SystemKind } from "@/domain/entities/Client"

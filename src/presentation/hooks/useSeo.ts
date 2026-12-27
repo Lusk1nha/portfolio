@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import {
   DEFAULT_LANGUAGE,
   HREFLANG,

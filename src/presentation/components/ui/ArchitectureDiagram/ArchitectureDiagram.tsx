@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { localText } from "@/domain/value-objects/LocalText"
 import type { ArchitectureLayer } from "@/domain/entities/Project"
 

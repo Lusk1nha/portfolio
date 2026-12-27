@@ -12,7 +12,7 @@ import { ProjectShot } from "@/presentation/components/ui/ProjectShot/ProjectSho
 import { ProjectStatus } from "@/presentation/components/ui/ProjectStatus/ProjectStatus"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { NotFoundPage } from "@/presentation/pages/NotFoundPage/NotFoundPage"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { PERSON_REF, useSeo } from "@/presentation/hooks/useSeo"
 import { PROJECT_SHOTS } from "@/presentation/data/projectShots"
 import { type Language, localizedPath } from "@/domain/value-objects/Language"

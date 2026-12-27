@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react"
 import { useLocation } from "react-router-dom"
 import { CaretDownIcon } from "@phosphor-icons/react"
 import { Flag } from "@/presentation/components/ui/Flag/Flag"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import {
   HTML_LANG,
   type Language,

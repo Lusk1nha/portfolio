@@ -3,7 +3,7 @@ import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionT
 import { Tag } from "@/presentation/components/ui/Tag/Tag"
 import { SkillBar } from "@/presentation/components/ui/SkillBar/SkillBar"
 import { WhenVisible } from "@/presentation/components/ui/WhenVisible/WhenVisible"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { StaticStackRepository } from "@/infrastructure/repositories/StaticStackRepository"
 import { GetStackGroups } from "@/application/use-cases/GetStackGroups"
 import type { StackGroup } from "@/domain/entities/StackItem"

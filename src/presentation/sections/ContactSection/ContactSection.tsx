@@ -11,7 +11,7 @@ import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionT
 import { Button } from "@/presentation/components/ui/Button/Button"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { Card } from "@/presentation/components/ui/Card/Card"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 
 const CONTACT_LINKS = [
   {

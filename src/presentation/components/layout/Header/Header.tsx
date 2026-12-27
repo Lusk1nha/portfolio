@@ -4,7 +4,7 @@ import { CaretRightIcon, ListIcon, XIcon } from "@phosphor-icons/react"
 import { Logo } from "@/presentation/components/ui/Logo/Logo"
 import { ThemeSwitcher } from "../../shared/ThemeSwitcher/ThemeSwitcher"
 import { LanguageToggle } from "../../shared/LanguageToggle/LanguageToggle"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useActiveSection } from "@/presentation/hooks/useActiveSection"
 
 /** The logo already leads home, so home itself is not listed. */

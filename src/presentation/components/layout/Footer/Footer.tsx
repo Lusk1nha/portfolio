@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { HeartIcon } from "@phosphor-icons/react"
 import { Logo } from "@/presentation/components/ui/Logo/Logo"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 
 export function Footer() {
   const { t } = useLanguage()

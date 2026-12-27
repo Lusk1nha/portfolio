@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom"
 import { useHydrated } from "@/presentation/hooks/useHydrated"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useSeo } from "@/presentation/hooks/useSeo"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 

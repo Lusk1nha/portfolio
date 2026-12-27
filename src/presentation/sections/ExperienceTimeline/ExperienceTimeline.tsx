@@ -10,7 +10,7 @@ import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionT
 import { Tag } from "@/presentation/components/ui/Tag/Tag"
 import { Badge } from "@/presentation/components/ui/Badge/Badge"
 import { ExperienceGantt } from "@/presentation/components/ui/ExperienceGantt/ExperienceGantt"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { formatMonth } from "@/presentation/utils/formatMonth"
 import { localText, localTextArray } from "@/domain/value-objects/LocalText"
 import { CAREER_INTERLUDES } from "@/infrastructure/data/experiences.data"

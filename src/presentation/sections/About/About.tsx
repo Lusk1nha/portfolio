@@ -5,7 +5,7 @@ import {
   GraduationCapIcon,
 } from "@phosphor-icons/react"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { getYearsOfExperience } from "@/domain/value-objects/YearsOfExperience"
 
 export function About() {

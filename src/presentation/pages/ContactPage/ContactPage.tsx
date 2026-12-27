@@ -1,4 +1,4 @@
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { ContactSection } from "@/presentation/sections/ContactSection/ContactSection"
 import { useSeo } from "@/presentation/hooks/useSeo"
 

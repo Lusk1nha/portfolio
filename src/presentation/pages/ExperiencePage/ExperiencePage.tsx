@@ -1,4 +1,4 @@
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { ExperienceTimeline } from "@/presentation/sections/ExperienceTimeline/ExperienceTimeline"
 import { useSeo } from "@/presentation/hooks/useSeo"
 

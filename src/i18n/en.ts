@@ -195,8 +195,6 @@ export const en: Translations = {
   theme: {
     label: "Theme",
     toggle: "Switch theme",
-    shuffle: "Shuffle themes",
-    shuffle_stop: "Stop shuffling",
   },
   language: {
     toggle: "PT",

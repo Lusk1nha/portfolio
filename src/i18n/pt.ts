@@ -182,8 +182,6 @@ export interface Translations {
   theme: {
     label: string
     toggle: string
-    shuffle: string
-    shuffle_stop: string
   }
   language: {
     toggle: string
@@ -452,8 +450,6 @@ export const pt: Translations = {
   theme: {
     label: "Tema",
     toggle: "Trocar tema",
-    shuffle: "Alternar temas sozinho",
-    shuffle_stop: "Parar de alternar",
   },
   language: {
     toggle: "EN",

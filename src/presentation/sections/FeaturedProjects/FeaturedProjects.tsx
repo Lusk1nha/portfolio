@@ -4,7 +4,7 @@ import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionT
 import { ProjectCard } from "@/presentation/components/ui/ProjectCard/ProjectCard"
 import { ProjectFeature } from "@/presentation/components/ui/ProjectFeature/ProjectFeature"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { StaticProjectRepository } from "@/infrastructure/repositories/StaticProjectRepository"
 import { GetFeaturedProjects } from "@/application/use-cases/GetFeaturedProjects"
 

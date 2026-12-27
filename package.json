@@ -9,6 +9,7 @@
     "images": "node scripts/images.mjs",
     "cv-font": "node scripts/cv-font.mjs",
     "lint": "eslint .",
+    "budget": "node scripts/budget.mjs",
     "preview": "vite preview",
     "format": "prettier --write \"src/**/*.{ts,tsx,css,json,md}\" \"./*.{json,md}\"",
     "test": "vitest run",

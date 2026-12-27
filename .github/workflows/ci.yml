@@ -29,11 +29,17 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Lint
+        run: pnpm lint
+
       - name: Run unit tests
         run: pnpm test
 
       - name: Build
         run: pnpm build
+
+      - name: Check bundle budget
+        run: pnpm budget
 
   e2e:
     name: E2E Tests

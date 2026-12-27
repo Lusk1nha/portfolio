@@ -11,7 +11,7 @@ import {
   TranslateIcon,
   UserIcon,
 } from "@phosphor-icons/react"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useSeo } from "@/presentation/hooks/useSeo"
 import { getYearsLabel } from "@/domain/value-objects/YearsOfExperience"
 import { localText, localTextArray } from "@/domain/value-objects/LocalText"

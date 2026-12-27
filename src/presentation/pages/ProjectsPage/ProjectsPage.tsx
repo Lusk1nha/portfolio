@@ -2,7 +2,7 @@ import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionT
 import { ProjectCard } from "@/presentation/components/ui/ProjectCard/ProjectCard"
 import { ProjectFeature } from "@/presentation/components/ui/ProjectFeature/ProjectFeature"
 import { ProjectLanguageBar } from "@/presentation/components/ui/ProjectLanguageBar/ProjectLanguageBar"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useSeo } from "@/presentation/hooks/useSeo"
 import { StaticProjectRepository } from "@/infrastructure/repositories/StaticProjectRepository"
 import { GetAllProjects } from "@/application/use-cases/GetAllProjects"

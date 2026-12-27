@@ -1,8 +1,7 @@
 import { useState, useRef, useEffect } from "react"
-import { createPortal } from "react-dom"
-import { SunIcon, MoonIcon, ShuffleIcon } from "@phosphor-icons/react"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
-import { useTheme } from "@/presentation/contexts/ThemeContext"
+import { SunIcon, MoonIcon } from "@phosphor-icons/react"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
+import { useTheme } from "@/presentation/contexts/useTheme"
 import type { Theme } from "@/domain/entities/Theme"
 
 function ThemeSwatch({
@@ -55,11 +54,9 @@ function ThemeSwatch({
 }
 
 export function ThemeSwitcher() {
-  const { theme, themeData, themes, setTheme, autoCycle, toggleAutoCycle } =
-    useTheme()
+  const { theme, themeData, themes, setTheme } = useTheme()
   const { t } = useLanguage()
   const [open, setOpen] = useState(false)
-  const [toast, setToast] = useState<string | null>(null)
   const ref = useRef<HTMLDivElement>(null)
 
   const darkThemes = themes.filter((t) => t.mode === "dark")
@@ -82,15 +79,6 @@ export function ThemeSwitcher() {
     }
   }, [])
 
-  // Toast whenever the theme changes while auto-cycling
-  useEffect(() => {
-    if (!autoCycle) return
-    setToast(themeData.label)
-    const id = setTimeout(() => setToast(null), 2500)
-    return () => clearTimeout(id)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [theme, autoCycle])
-
   const ModeIcon = themeData.mode === "dark" ? MoonIcon : SunIcon
 
   return (
@@ -107,42 +95,8 @@ export function ThemeSwitcher() {
         </span>
       </button>
 
-      {typeof document !== "undefined" &&
-        createPortal(
-          toast && (
-            <div
-              className="rise fixed right-6 bottom-6 z-[100] flex items-center gap-2.5 rounded-md border-2 bg-(--surface-2) px-4 py-3 text-sm whitespace-nowrap text-(--fg) shadow-2xl"
-              style={{
-                borderColor: "var(--accent)",
-                boxShadow: "0 0 24px -4px var(--accent)",
-              }}
-            >
-              <span
-                className="size-2.5 shrink-0 animate-pulse rounded-full"
-                style={{ background: "var(--accent)" }}
-              />
-              <span className="text-(--muted)">{t.theme.label}:</span>
-              <span className="font-semibold text-(--accent)">{toast}</span>
-            </div>
-          ),
-          document.body
-        )}
-
       {open && (
         <div className="rise fixed inset-x-4 top-16 z-50 max-h-[75dvh] overflow-y-auto rounded-sm border border-(--border) bg-(--surface-2) p-3 shadow-2xl sm:absolute sm:inset-x-auto sm:top-12 sm:right-0 sm:w-80">
-          <button
-            onClick={toggleAutoCycle}
-            aria-pressed={autoCycle}
-            className={`mb-3 flex h-10 w-full items-center justify-center gap-2 rounded-sm border text-[13px] ${
-              autoCycle
-                ? "border-(--accent) bg-(--accent)/10 text-(--accent)"
-                : "border-(--border) text-(--fg) hover:border-(--accent)"
-            }`}
-          >
-            <ShuffleIcon size={15} aria-hidden />
-            {autoCycle ? t.theme.shuffle_stop : t.theme.shuffle}
-          </button>
-
           {/* Dark group */}
           <div className="mb-3">
             <p className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold tracking-widest text-(--muted) uppercase">

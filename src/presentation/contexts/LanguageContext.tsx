@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect } from "react"
+import { useEffect } from "react"
 import type { Language } from "@/domain/value-objects/Language"
 import { HTML_LANG } from "@/domain/value-objects/Language"
 import { pt } from "@/i18n/pt"
@@ -7,13 +7,7 @@ import { es } from "@/i18n/es"
 import { fr } from "@/i18n/fr"
 import { zh } from "@/i18n/zh"
 import type { Translations } from "@/i18n/pt"
-
-interface LanguageContextValue {
-  language: Language
-  t: Translations
-}
-
-const LanguageContext = createContext<LanguageContextValue | null>(null)
+import { LanguageContext } from "./languageContext"
 
 const TRANSLATIONS: Record<Language, Translations> = { pt, en, es, fr, zh }
 
@@ -35,10 +29,4 @@ export function LanguageProvider({
       {children}
     </LanguageContext.Provider>
   )
-}
-
-export function useLanguage(): LanguageContextValue {
-  const ctx = useContext(LanguageContext)
-  if (!ctx) throw new Error("useLanguage must be used within LanguageProvider")
-  return ctx
 }

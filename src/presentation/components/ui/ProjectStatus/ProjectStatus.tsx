@@ -1,4 +1,4 @@
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import type { ProjectStatus as Status } from "@/domain/entities/Project"
 
 const DOT: Record<Status, string> = {

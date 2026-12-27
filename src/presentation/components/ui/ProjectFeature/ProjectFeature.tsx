@@ -8,7 +8,7 @@ import { ArchitectureDiagram } from "@/presentation/components/ui/ArchitectureDi
 import { ProjectShot } from "@/presentation/components/ui/ProjectShot/ProjectShot"
 import { ProjectStatus } from "@/presentation/components/ui/ProjectStatus/ProjectStatus"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { PROJECT_SHOTS } from "@/presentation/data/projectShots"
 import { localText } from "@/domain/value-objects/LocalText"
 import type { Project } from "@/domain/entities/Project"

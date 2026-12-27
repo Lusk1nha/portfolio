@@ -1,5 +1,5 @@
 import { Outlet, ScrollRestoration } from "react-router-dom"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { Header } from "../Header/Header"
 import { Footer } from "../Footer/Footer"
 

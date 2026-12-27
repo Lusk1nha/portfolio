@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react"
 import { useNavigate, type NavigateFunction } from "react-router-dom"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import type { Translations } from "@/i18n/pt"
 import { getYearsLabel } from "@/domain/value-objects/YearsOfExperience"
 

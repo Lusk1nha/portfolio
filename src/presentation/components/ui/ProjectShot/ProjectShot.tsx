@@ -1,4 +1,4 @@
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { localText } from "@/domain/value-objects/LocalText"
 import type { Shot } from "@/presentation/data/projectShots"
 

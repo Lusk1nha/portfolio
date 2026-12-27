@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { ArrowRightIcon } from "@phosphor-icons/react"
 import { ProjectStatus } from "@/presentation/components/ui/ProjectStatus/ProjectStatus"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { localText } from "@/domain/value-objects/LocalText"
 import type { Project } from "@/domain/entities/Project"
 

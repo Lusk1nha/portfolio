@@ -191,8 +191,6 @@ export const zh: Translations = {
   theme: {
     label: "主题",
     toggle: "切换主题",
-    shuffle: "随机切换主题",
-    shuffle_stop: "停止随机切换",
   },
   language: {
     toggle: "中文",
