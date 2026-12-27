@@ -117,6 +117,8 @@ export const en: Translations = {
     note: "Companies whose systems I helped deliver. Only the name and the type of system are listed: internal details stay with each company.",
   },
   contact: {
+    copy: "copy",
+    copied: "copied",
     title: "Contact",
     subtitle: "$ send --message",
     description: "You can reach me by email, LinkedIn or GitHub.",

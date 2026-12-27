@@ -116,6 +116,8 @@ export const zh: Translations = {
     note: "我曾参与交付这些公司的系统。这里只列出公司名称和系统类型，内部细节归各公司所有。",
   },
   contact: {
+    copy: "复制",
+    copied: "已复制",
     title: "联系",
     subtitle: "$ send --message",
     description: "可通过邮件、LinkedIn 或 GitHub 与我联系。",

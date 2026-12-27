@@ -192,6 +192,15 @@ export function CvPage() {
         ref={printRef}
         className="mx-auto max-w-3xl rounded-sm border border-(--border) bg-(--surface) p-8 shadow-lg print:border-none print:p-0 print:shadow-none"
       >
+        <p
+          aria-hidden
+          className="mb-6 flex justify-between text-[13px] text-(--muted) print:hidden"
+        >
+          <span>CV(1)</span>
+          <span>man lucas</span>
+          <span>CV(1)</span>
+        </p>
+
         {/* Header */}
         <div className="mb-8 border-b border-(--border) pb-6 print:mb-6">
           <div

@@ -118,6 +118,8 @@ export const es: Translations = {
     note: "Empresas cuyos sistemas ayudé a entregar. Solo indico el nombre y el tipo de sistema: los detalles internos quedan en cada empresa.",
   },
   contact: {
+    copy: "copiar",
+    copied: "copiado",
     title: "Contacto",
     subtitle: "$ send --message",
     description: "Puede escribirme por correo, LinkedIn o GitHub.",

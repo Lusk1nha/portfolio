@@ -1,3 +1,4 @@
+import { CopyEmail } from "@/presentation/terminal/CopyEmail"
 import { useState } from "react"
 import {
   GithubLogoIcon,
@@ -91,6 +92,8 @@ export function ContactSection({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
         />
 
         <div className="space-y-8">
+          <CopyEmail />
+
           <Card accentTop className="p-6">
             <p className="mb-6 text-sm leading-relaxed text-(--muted)">
               {t.contact.description}

@@ -10,3 +10,18 @@ export const SITE = {
 } as const
 
 export const SITE_TITLE = `${SITE.name} — ${SITE.role}`
+
+/** What this site is built with: evidence a reader can open and check. */
+export const THIS_SITE = {
+  name: "lucaspedro.dev",
+  stack: [
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Vite",
+    "pnpm",
+    "DDD",
+    "Clean Architecture",
+    "SOLID",
+  ],
+}

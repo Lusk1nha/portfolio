@@ -280,6 +280,26 @@ html[data-motion="off"] *::after {
   }
 }
 
+/* The career line grows with the scroll, where the browser can do that. */
+.graph-line-gap {
+  border-left: 1px dashed var(--muted);
+}
+
+@supports (animation-timeline: view()) {
+  .graph-line {
+    transform-origin: top;
+    animation: graph-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+
+@keyframes graph-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
 .reply {
   animation: reveal-rise var(--motion-slow) var(--ease-reveal) 700ms both;
 }

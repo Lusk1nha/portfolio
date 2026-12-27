@@ -114,6 +114,8 @@ export interface Translations {
     note: string
   }
   contact: {
+    copy: string
+    copied: string
     title: string
     subtitle: string
     description: string
@@ -376,6 +378,8 @@ export const pt: Translations = {
     note: "Empresas cujos sistemas ajudei a entregar. Listo apenas o nome e o tipo de sistema: detalhes internos ficam com cada empresa.",
   },
   contact: {
+    copy: "copiar",
+    copied: "copiado",
     title: "Contato",
     subtitle: "$ send --message",
     description: "Fale comigo por e-mail, LinkedIn ou GitHub.",
