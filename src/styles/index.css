@@ -136,6 +136,8 @@ body {
 
 html {
   scroll-behavior: smooth;
+  /* Focused and anchored elements stop above the status bar. */
+  scroll-padding-bottom: 3.5rem;
 }
 
 /* Lenis does the easing itself; two smoothings would fight. */
