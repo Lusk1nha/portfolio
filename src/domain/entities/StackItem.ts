@@ -1,7 +1,6 @@
 export type StackGroup =
   | "frontend"
   | "backend"
-  | "cloud"
   | "ai"
   | "architecture"
   | "tools"

@@ -119,7 +119,6 @@ export const es: Translations = {
     groups: {
       frontend: "Frontend",
       backend: "Backend",
-      cloud: "Cloud e Infraestructura",
       ai: "Inteligencia Artificial",
       architecture: "Arquitectura",
       tools: "Herramientas",

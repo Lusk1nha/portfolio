@@ -117,7 +117,6 @@ export const zh: Translations = {
     groups: {
       frontend: "前端",
       backend: "后端",
-      cloud: "云与基础设施",
       ai: "人工智能",
       architecture: "架构",
       tools: "工具",

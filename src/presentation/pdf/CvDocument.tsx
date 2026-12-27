@@ -34,7 +34,6 @@ const C = {
 const STACK_GROUP_ORDER: StackGroup[] = [
   "frontend",
   "backend",
-  "cloud",
   "ai",
   "architecture",
   "tools",
@@ -344,7 +343,6 @@ export function CvDocument({ language, t, content }: CvDocumentProps) {
   const groupLabels: Record<StackGroup, string> = {
     frontend: t.stack.groups.frontend,
     backend: t.stack.groups.backend,
-    cloud: t.stack.groups.cloud,
     ai: t.stack.groups.ai,
     architecture: t.stack.groups.architecture,
     tools: t.stack.groups.tools,

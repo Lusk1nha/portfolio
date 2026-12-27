@@ -42,11 +42,11 @@ export const STACK_ITEMS: StackItem[] = [
   },
   { id: "mongodb", name: "MongoDB", group: "backend", featured: false },
 
-  // Cloud & Infra
+  // Messaging
   {
     id: "rabbitmq",
     name: "RabbitMQ",
-    group: "cloud",
+    group: "backend",
     featured: true,
   },
 

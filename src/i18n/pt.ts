@@ -115,7 +115,6 @@ export interface Translations {
     groups: {
       frontend: string
       backend: string
-      cloud: string
       ai: string
       architecture: string
       tools: string
@@ -392,7 +391,6 @@ export const pt: Translations = {
     groups: {
       frontend: "Frontend",
       backend: "Backend",
-      cloud: "Cloud & Infra",
       ai: "Inteligência Artificial",
       architecture: "Arquitetura",
       tools: "Ferramentas",
