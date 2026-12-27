@@ -107,12 +107,13 @@ h3 {
 }
 
 @media (hover: hover) {
-  .selectable:hover,
-  .selectable:hover :is(span, p, svg, h2, h3, dt, dd) {
+  /* The palette moves its own selection with the pointer: no second one. */
+  .selectable:not([cmdk-item]):hover,
+  .selectable:not([cmdk-item]):hover :is(span, p, svg, h2, h3, dt, dd) {
     color: var(--accent-fg);
   }
 
-  .selectable:hover {
+  .selectable:not([cmdk-item]):hover {
     background-color: var(--accent);
   }
 }
@@ -297,6 +298,42 @@ html[data-motion="off"] *::after {
 @keyframes graph-grow {
   from {
     transform: scaleY(0);
+  }
+}
+
+/* Route changes, where the browser supports view transitions. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion-slow);
+}
+
+::view-transition-group(project-title) {
+  animation-duration: var(--motion-route);
+  animation-timing-function: var(--ease-route);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"])::view-transition-group(*),
+  html:not([data-motion="on"])::view-transition-old(*),
+  html:not([data-motion="on"])::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+html[data-motion="off"]::view-transition-group(*),
+html[data-motion="off"]::view-transition-old(*),
+html[data-motion="off"]::view-transition-new(*) {
+  animation: none !important;
+}
+
+.palette {
+  transition:
+    opacity var(--motion-base) var(--ease-reveal),
+    translate var(--motion-base) var(--ease-reveal);
+
+  @starting-style {
+    opacity: 0;
+    translate: -50% 8px;
   }
 }
 

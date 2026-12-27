@@ -1,6 +1,7 @@
-import { Link } from "react-router-dom"
+import { Link, useViewTransitionState } from "react-router-dom"
 import type { Project } from "@/domain/entities/Project"
 import { ProjectStatus } from "@/presentation/components/ui/ProjectStatus/ProjectStatus"
+import { SHARED_TITLE } from "./sharedTitle"
 import { DEMOS } from "./demoRegistry"
 import { ProjectPreview } from "./ProjectPreview"
 
@@ -14,10 +15,14 @@ export function ProcessRow({
   selected: boolean
   onSelect: () => void
 }) {
+  const path = `/projects/${project.slug}`
+  const opening = useViewTransitionState(path)
+
   return (
     <li className="border-b border-(--border)">
       <Link
-        to={`/projects/${project.slug}`}
+        to={path}
+        viewTransition
         data-selected={selected}
         aria-labelledby={`${project.slug}-name`}
         aria-describedby={`${project.slug}-about`}
@@ -32,6 +37,7 @@ export function ProcessRow({
           <h3
             id={`${project.slug}-name`}
             className="text-lg font-bold text-(--fg)"
+            style={opening ? SHARED_TITLE : undefined}
           >
             {project.name}
           </h3>

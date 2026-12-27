@@ -10,6 +10,7 @@ import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useCatalog } from "@/presentation/hooks/useCatalog"
 import { LivingTerminal } from "@/presentation/terminal/LivingTerminal"
 import { SITE } from "@/infrastructure/data/site.data"
+import { Backdrop } from "@/presentation/backdrop/Backdrop"
 import { Portrait } from "./Portrait"
 
 const SOCIAL_LINKS = [
@@ -24,7 +25,7 @@ export function Hero() {
 
   return (
     <section className="relative overflow-hidden px-4 py-8 sm:px-6 sm:py-16">
-      <div aria-hidden className="backdrop-grid absolute inset-0" />
+      <Backdrop />
 
       <div className="relative mx-auto max-w-6xl">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">

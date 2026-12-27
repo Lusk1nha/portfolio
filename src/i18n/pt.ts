@@ -13,6 +13,19 @@ export interface Translations {
     contact: string
     cv: string
   }
+  palette: {
+    label: string
+    placeholder: string
+    empty: string
+    pages: string
+    actions: string
+    projects: string
+    themes: string
+    languages: string
+    copy_email: string
+    download_cv: string
+    open: string
+  }
   status: { motion: string; on: string; off: string }
   hero: {
     name: string
@@ -270,6 +283,19 @@ export const pt: Translations = {
     clients: "clientes",
     contact: "contato",
     cv: "currículo",
+  },
+  palette: {
+    label: "Paleta de comandos",
+    placeholder: "buscar ou executar...",
+    empty: "Nada encontrado.",
+    pages: "páginas",
+    actions: "ações",
+    projects: "projetos",
+    themes: "temas",
+    languages: "idiomas",
+    copy_email: "copiar e-mail",
+    download_cv: "baixar currículo (PDF)",
+    open: "comandos",
   },
   status: { motion: "movimento", on: "ligado", off: "desligado" },
   hero: {

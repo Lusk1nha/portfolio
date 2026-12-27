@@ -3,18 +3,13 @@ import { useLocation } from "react-router-dom"
 import { CaretDownIcon } from "@phosphor-icons/react"
 import { Flag } from "@/presentation/components/ui/Flag/Flag"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
+import { rememberLanguage } from "@/presentation/utils/rememberLanguage"
 import {
   HTML_LANG,
-  type Language,
   LANGUAGE_REGISTRY,
   LANGUAGES,
   localizedPath,
 } from "@/domain/value-objects/Language"
-
-/** Read by the inline script in index.html, which sends returning visitors on. */
-function rememberLanguage(language: Language) {
-  localStorage.setItem("portfolio:language", language)
-}
 
 export function LanguageToggle() {
   const { language } = useLanguage()

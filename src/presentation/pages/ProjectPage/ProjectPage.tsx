@@ -13,6 +13,7 @@ import { ProjectShot } from "@/presentation/components/ui/ProjectShot/ProjectSho
 import { ProjectStatus } from "@/presentation/components/ui/ProjectStatus/ProjectStatus"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { NotFoundPage } from "@/presentation/pages/NotFoundPage/NotFoundPage"
+import { SHARED_TITLE } from "@/presentation/components/projects/sharedTitle"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { PERSON_REF, useSeo } from "@/presentation/hooks/useSeo"
 import { PROJECT_SHOTS } from "@/presentation/data/projectShots"
@@ -123,6 +124,7 @@ function CaseStudy({ project }: { project: Project }) {
         >
           <Link
             to="/projects"
+            viewTransition
             className="inline-flex items-center gap-2 py-2 text-(--muted) hover:text-(--accent)"
           >
             <ArrowLeftIcon size={15} aria-hidden />
@@ -134,7 +136,10 @@ function CaseStudy({ project }: { project: Project }) {
         </nav>
 
         <header className="rise">
-          <h1 className="text-4xl leading-[1.05] font-extrabold tracking-tighter text-balance text-(--fg) sm:text-6xl">
+          <h1
+            style={SHARED_TITLE}
+            className="text-4xl leading-[1.05] font-extrabold tracking-tighter text-balance text-(--fg) sm:text-6xl"
+          >
             {name}
           </h1>
           <p className="mt-5 max-w-3xl text-[17px] leading-relaxed text-(--muted) sm:text-xl sm:leading-relaxed">

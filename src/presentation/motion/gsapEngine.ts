@@ -20,9 +20,19 @@ export const engine: MotionEngine = {
     gsap.ticker.add(tick)
     gsap.ticker.lagSmoothing(0)
 
-    return () => {
-      gsap.ticker.remove(tick)
-      lenis.destroy()
+    return {
+      pause: () => lenis.stop(),
+      resume: () => lenis.start(),
+      destroy() {
+        gsap.ticker.remove(tick)
+        lenis.destroy()
+      },
     }
+  },
+
+  onFrame(callback) {
+    const tick = () => callback()
+    gsap.ticker.add(tick)
+    return () => gsap.ticker.remove(tick)
   },
 }

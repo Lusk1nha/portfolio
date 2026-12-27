@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom"
+import { Link, useViewTransitionState } from "react-router-dom"
+import { SHARED_TITLE } from "@/presentation/components/projects/sharedTitle"
 import {
   ArrowRightIcon,
   DownloadSimpleIcon,
@@ -32,6 +33,8 @@ export function ProjectFeature({
     (grouped ? undefined : t.projects.context[project.context])
   const { slug, links, outcome } = project
   const cover = PROJECT_SHOTS[slug]?.[0]
+  const path = `/projects/${slug}`
+  const opening = useViewTransitionState(path)
 
   return (
     <article className="group relative overflow-hidden rounded-md border border-(--border) bg-(--surface) lg:grid lg:grid-cols-2">
@@ -41,8 +44,11 @@ export function ProjectFeature({
           <ProjectStatus status={project.status} />
         </p>
 
-        <h3 className="mt-4 text-2xl leading-tight font-extrabold tracking-tight text-(--fg) sm:text-4xl">
-          <Link to={`/projects/${slug}`} className="hover:text-(--accent)">
+        <h3
+          style={opening ? SHARED_TITLE : undefined}
+          className="mt-4 text-2xl leading-tight font-extrabold tracking-tight text-(--fg) sm:text-4xl"
+        >
+          <Link to={path} viewTransition className="hover:text-(--accent)">
             {project.name}
           </Link>
         </h3>
@@ -71,7 +77,8 @@ export function ProjectFeature({
 
         <div className="mt-auto flex flex-wrap gap-2.5 pt-8">
           <Link
-            to={`/projects/${slug}`}
+            to={path}
+            viewTransition
             aria-label={`${t.projects.read_case}: ${project.name}`}
             className={buttonClass()}
           >
