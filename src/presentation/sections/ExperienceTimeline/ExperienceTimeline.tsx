@@ -177,7 +177,7 @@ export function ExperienceTimeline({ compact = false }: { compact?: boolean }) {
         {compact && (
           <Link
             to="/experience"
-            className="inline-flex items-center gap-1.5 py-2 text-[13px] text-(--accent) underline-offset-4 hover:underline"
+            className="selectable inline-flex min-h-11 items-center gap-1.5 rounded-sm px-2 text-[13px] text-(--accent)"
           >
             {t.experience.view_all}
             <ArrowRightIcon size={13} aria-hidden />

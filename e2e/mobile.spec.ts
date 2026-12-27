@@ -74,3 +74,36 @@ for (const [width, height] of [
     }
   })
 }
+
+test.describe("touch", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+  for (const path of [
+    "/pt",
+    "/pt/projects",
+    "/pt/projects/workflow-platform",
+    "/pt/experience",
+    "/pt/cv",
+    "/pt/clients",
+  ]) {
+    test(`${path} has no target under 44px`, async ({ page }) => {
+      await page.goto(path)
+      const small = await page.evaluate(() =>
+        [...document.querySelectorAll("a, button, input, textarea")]
+          .filter((element) => !element.closest(".sr-only"))
+          .map((element) => ({ element, box: element.getBoundingClientRect() }))
+          .filter(
+            ({ box }) =>
+              box.width > 1 &&
+              box.height > 1 &&
+              (box.width < 43.5 || box.height < 43.5)
+          )
+          .map(
+            ({ element, box }) =>
+              `${element.textContent || element.getAttribute("aria-label")} ${box.width}x${box.height}`
+          )
+      )
+      expect(small).toEqual([])
+    })
+  }
+})

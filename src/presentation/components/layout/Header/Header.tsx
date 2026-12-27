@@ -56,7 +56,7 @@ export function Header() {
               key={route.id}
               to={route.path}
               aria-current={current(route)}
-              className="selectable flex h-9 items-center self-center rounded-sm px-3.5 text-[14px] text-(--muted)"
+              className="selectable flex h-11 items-center self-center rounded-sm px-3.5 text-[14px] text-(--muted)"
             >
               {t.nav[route.id]}
             </Link>
@@ -64,7 +64,7 @@ export function Header() {
         </nav>
 
         {/* One control group instead of loose boxes */}
-        <div className="flex h-10 shrink-0 items-stretch divide-x divide-(--border) rounded-sm border border-(--border) bg-(--surface) lg:*:nth-2:border-r-0">
+        <div className="flex h-[2.875rem] shrink-0 items-stretch divide-x divide-(--border) rounded-sm border border-(--border) bg-(--surface) lg:*:nth-2:border-r-0">
           <ThemeSwitcher />
           <LanguageToggle />
           <button

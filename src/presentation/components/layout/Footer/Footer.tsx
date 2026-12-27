@@ -28,7 +28,7 @@ export function Footer() {
         {t.footer.recording}{" "}
         <Link
           to="/privacy"
-          className="inline-block py-1 text-(--accent) underline underline-offset-4"
+          className="selectable inline-flex min-h-11 items-center rounded-sm px-2 text-(--accent) underline underline-offset-4"
         >
           {t.footer.privacy}
         </Link>

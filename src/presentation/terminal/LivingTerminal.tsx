@@ -132,7 +132,7 @@ export function LivingTerminal() {
           )}
         </div>
 
-        <label className="flex items-center gap-2 border-t border-(--border) px-3 py-2">
+        <label className="flex items-center gap-2 border-t border-(--border) px-3">
           <span aria-hidden className="text-(--accent)">
             $
           </span>
@@ -142,7 +142,7 @@ export function LivingTerminal() {
             value={input}
             onChange={(event) => setInput(event.target.value)}
             onKeyDown={handleKeyDown}
-            className="min-w-0 flex-1 bg-transparent text-[16px] text-(--fg) caret-(--accent) placeholder:text-(--muted) sm:text-[13px]"
+            className="min-h-11 min-w-0 flex-1 bg-transparent text-[16px] text-(--fg) caret-(--accent) placeholder:text-(--muted) sm:text-[13px]"
             aria-label={t.terminal.input_label}
             placeholder={t.terminal.placeholder}
             autoComplete="off"
@@ -161,7 +161,7 @@ export function LivingTerminal() {
                 event.preventDefault()
                 submit(id)
               }}
-              className="selectable flex h-11 items-center rounded-sm border border-(--border) px-3 font-mono text-[13px] text-(--muted) sm:h-9"
+              className="selectable flex h-11 min-w-11 items-center justify-center rounded-sm border border-(--border) px-3 font-mono text-[13px] text-(--muted) sm:h-9"
             >
               {id}
             </Link>
