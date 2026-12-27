@@ -28,29 +28,52 @@ export function Hero() {
       <Backdrop />
 
       <div className="relative mx-auto max-w-6xl">
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+        {/* The source order is the phone order; the terminal comes last. */}
+        <div className="grid gap-x-10 gap-y-6 lg:grid-cols-[1.1fr_1fr] lg:content-center lg:items-start">
           <div>
-            <Portrait />
-            <h1 className="mt-5 text-[clamp(2.25rem,8vw,4rem)] leading-[1.02] font-extrabold tracking-tight text-balance text-(--fg)">
-              {t.hero.name}
-            </h1>
-            {t.hero.name_note && (
-              <p aria-hidden className="text-[13px] text-(--muted)">
-                {t.hero.name_note}
-              </p>
-            )}
+            <div className="flex items-center gap-4 lg:block">
+              <Portrait />
+              <div className="lg:mt-5">
+                <h1 className="text-[clamp(1.9rem,6vw,3.5rem)] leading-[1.02] font-extrabold tracking-tight text-balance text-(--fg)">
+                  {t.hero.name}
+                </h1>
+                {t.hero.name_note && (
+                  <p aria-hidden className="text-[13px] text-(--muted)">
+                    {t.hero.name_note}
+                  </p>
+                )}
+              </div>
+            </div>
             <p className="mt-3 text-lg font-semibold text-(--accent) sm:text-xl">
               {t.hero.title}
             </p>
-            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-(--fg)">
+            <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-(--fg)">
               {t.hero.proof}
             </p>
-            <p className="mt-3 text-[13px] text-(--muted)">
-              {SITE.stack.join(" · ")}
-            </p>
 
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              <Link to="/projects" className={buttonClass()}>
+            <div className="mt-4 border-t border-(--border) pt-3">
+              <p id="hero-clients" className="text-[13px] text-(--muted)">
+                {t.hero.clients_label}
+              </p>
+              <ul
+                aria-labelledby="hero-clients"
+                className="-mx-2 mt-1 flex flex-wrap font-display text-[16px] font-bold text-(--fg) sm:text-lg"
+              >
+                {clients.map(({ id, name }) => (
+                  <li key={id}>
+                    <Link
+                      to="/clients"
+                      className="selectable flex min-h-11 items-center rounded-sm px-2"
+                    >
+                      {name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              <Link to="/projects" viewTransition className={buttonClass()}>
                 {t.hero.cta_projects}
               </Link>
               <Link to="/cv" className={buttonClass({ variant: "outline" })}>
@@ -61,7 +84,7 @@ export function Hero() {
               </Link>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="flex items-center gap-1.5 text-[13px] text-(--muted)">
                 <MapPinIcon size={13} aria-hidden />
                 {t.hero.location}
@@ -84,27 +107,6 @@ export function Hero() {
           </div>
 
           <LivingTerminal />
-        </div>
-
-        <div className="mt-10 border-t border-(--border) pt-5">
-          <p id="hero-clients" className="text-[13px] text-(--muted)">
-            {t.hero.clients_label}
-          </p>
-          <ul
-            aria-labelledby="hero-clients"
-            className="mt-2 flex flex-wrap gap-x-6 gap-y-1 font-display text-[17px] font-bold text-(--fg) sm:text-xl"
-          >
-            {clients.map(({ id, name }) => (
-              <li key={id}>
-                <Link
-                  to="/clients"
-                  className="selectable flex min-h-11 items-center rounded-sm px-2"
-                >
-                  {name}
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

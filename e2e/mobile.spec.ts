@@ -52,3 +52,25 @@ test("the top bar fits every phone, with the widest label", async ({
     }
   }
 })
+
+for (const [width, height] of [
+  [390, 844],
+  [940, 720],
+  [1440, 900],
+]) {
+  test(`name, proof and every client are in the first screen at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto("/pt")
+    const list = page.getByRole("list", { name: /sistemas/i })
+    const bar = await page
+      .getByRole("button", { name: /^movimento/ })
+      .boundingBox()
+    for (const link of await list.getByRole("link").all()) {
+      const box = (await link.boundingBox())!
+      expect(box.y + box.height).toBeLessThanOrEqual(bar!.y)
+      expect(box.height).toBeGreaterThanOrEqual(44)
+    }
+  })
+}
