@@ -153,6 +153,7 @@ export interface Translations {
     }
   }
   cv: {
+    man: { name: string; see_also: string }
     title: string
     subtitle: string
     print: string
@@ -428,6 +429,7 @@ export const pt: Translations = {
     },
   },
   cv: {
+    man: { name: "Nome", see_also: "Ver também" },
     title: "Currículo",
     subtitle: "$ cat curriculo.md",
     print: "Imprimir / Salvar PDF",

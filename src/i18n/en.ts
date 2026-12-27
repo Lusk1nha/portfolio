@@ -158,8 +158,9 @@ export const en: Translations = {
     },
   },
   cv: {
+    man: { name: "Name", see_also: "See also" },
     title: "Resume",
-    subtitle: "$ cat resume.md",
+    subtitle: "$ man lucas",
     print: "Print / Save as PDF",
     download: "Download PDF",
     download_loading: "Generating PDF...",

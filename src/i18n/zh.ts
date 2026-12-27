@@ -155,8 +155,9 @@ export const zh: Translations = {
     },
   },
   cv: {
+    man: { name: "名称", see_also: "另见" },
     title: "简历",
-    subtitle: "$ cat resume.md",
+    subtitle: "$ man lucas",
     print: "打印 / 存为 PDF",
     download: "下载 PDF",
     download_loading: "正在生成 PDF……",

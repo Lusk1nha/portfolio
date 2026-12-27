@@ -20,7 +20,7 @@ export function CvDownloadButton(props: Locale) {
     <button
       onClick={handleClick}
       disabled={loading}
-      className="flex items-center gap-1.5 rounded-sm border border-(--accent)/40 bg-(--accent)/8 px-3 py-1.5 text-[13px] text-(--accent) transition-all hover:border-(--accent)/70 hover:bg-(--accent)/15 disabled:cursor-wait disabled:opacity-60"
+      className="selectable flex min-h-11 cursor-pointer items-center gap-1.5 rounded-sm border border-(--accent) px-3 text-[13px] text-(--accent) disabled:cursor-wait disabled:opacity-60"
     >
       <DownloadSimpleIcon size={13} aria-hidden />
       {loading ? t.cv.download_loading : t.cv.download}
