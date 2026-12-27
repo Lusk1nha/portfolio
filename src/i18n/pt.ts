@@ -431,7 +431,7 @@ export const pt: Translations = {
   cv: {
     man: { name: "Nome", see_also: "Ver também" },
     title: "Currículo",
-    subtitle: "$ cat curriculo.md",
+    subtitle: "$ man lucas",
     print: "Imprimir / Salvar PDF",
     download: "Baixar PDF",
     download_loading: "Gerando PDF...",

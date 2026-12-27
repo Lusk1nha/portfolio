@@ -175,3 +175,12 @@ test.describe("without JavaScript", () => {
     )
   })
 })
+
+for (const prefix of ["", "/pt", "/es", "/fr", "/zh"]) {
+  test(`${prefix || "/en"} resume is a man page, not a markdown file`, async ({
+    page,
+  }) => {
+    await page.goto(`${prefix}/cv`)
+    await expect(page.getByRole("main")).toContainText("$ man lucas")
+  })
+}
