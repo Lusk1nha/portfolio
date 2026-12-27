@@ -1,14 +1,9 @@
+import { stackSlug, uses } from "../stack/technology"
+
+export { stackSlug }
+
 interface Stacked {
   readonly stack: readonly string[]
-}
-
-/** "Node.js" becomes "nodejs", the form used in URLs and command flags. */
-export function stackSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .replace(/[.]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
 }
 
 export function filterByStack<T extends Stacked>(
@@ -17,6 +12,10 @@ export function filterByStack<T extends Stacked>(
 ): T[] {
   const wanted = query ? stackSlug(query) : ""
   if (!wanted) return [...projects]
+  // A full name matches as everywhere else. A shortened one, as typed in
+  // `projects --nest`, is only tried when no project has it in full.
+  const exact = projects.filter(({ stack }) => uses(stack, query!))
+  if (exact.length > 0) return exact
   return projects.filter(({ stack }) =>
     stack.some((name) => stackSlug(name).startsWith(wanted))
   )
