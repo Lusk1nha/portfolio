@@ -7,6 +7,7 @@ import { useCatalog } from "@/presentation/hooks/useCatalog"
 import { useHydrated } from "@/presentation/hooks/useHydrated"
 import { useSeo } from "@/presentation/hooks/useSeo"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
+import { PS_COLUMNS } from "@/presentation/components/projects/columns"
 import { ProcessRow } from "@/presentation/components/projects/ProcessRow"
 import { ProjectPreview } from "@/presentation/components/projects/ProjectPreview"
 import { StackFilter } from "@/presentation/components/projects/StackFilter"
@@ -22,8 +23,6 @@ const byLanguage = (projects: readonly Project[]) =>
   )
     .map(([language, count]) => ({ language, count }))
     .sort((a, b) => b.count - a.count)
-
-const CONTEXTS = ["professional", "personal"] as const
 
 export function ProjectsPage() {
   const { t } = useLanguage()
@@ -58,45 +57,44 @@ export function ProjectsPage() {
           {stack && `${visible.length} ${t.projects.title}`}
         </p>
 
-        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8">
-          <div className="space-y-10">
+        <div className="md:grid md:grid-cols-[minmax(0,1fr)_17rem] md:gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8">
+          <div className="min-w-0">
+            <p
+              aria-hidden
+              className={`${PS_COLUMNS} border-b border-(--border) px-2 pb-2 text-[13px] font-bold text-(--fg) max-sm:hidden`}
+            >
+              <span>PID</span>
+              <span>USER</span>
+              <span>STAT</span>
+              <span>COMMAND</span>
+            </p>
             {visible.length === 0 && (
-              <p className="text-[15px] text-(--muted)">
+              <p className="py-4 text-[15px] text-(--muted)">
                 {t.projects.filter_empty}
               </p>
             )}
-            {CONTEXTS.map((context) => {
-              const rows = visible.filter((p) => p.context === context)
-              if (rows.length === 0) return null
-              return (
-                <section key={context} aria-labelledby={context}>
-                  <h2
-                    id={context}
-                    className="border-b border-(--border) pb-3 text-lg font-bold text-(--fg)"
-                  >
-                    {t.projects.group[context]}
-                  </h2>
-                  <ul>
-                    {rows.map((project) => (
-                      <ProcessRow
-                        key={project.slug}
-                        project={project}
-                        selected={project.slug === selected}
-                        onSelect={() => setSelected(project.slug)}
-                      />
-                    ))}
-                  </ul>
-                </section>
-              )
-            })}
+            <ul>
+              {visible.map((project) => (
+                <ProcessRow
+                  key={project.slug}
+                  project={project}
+                  pid={projects.indexOf(project) + 1}
+                  selected={project.slug === selected}
+                  onSelect={() => setSelected(project.slug)}
+                />
+              ))}
+            </ul>
           </div>
 
           {shown && (
-            <aside aria-hidden className="hidden lg:block">
+            <aside aria-hidden className="hidden md:block">
               <div
                 key={shown.slug}
-                className="rise sticky top-24 rounded-md border border-(--border) bg-(--surface) p-5"
+                className="rise sticky top-24 rounded-md border border-(--border) bg-(--surface) p-4"
               >
+                <p className="mb-3 text-[13px] font-bold text-(--fg)">
+                  $ preview {shown.slug}
+                </p>
                 <ProjectPreview project={shown} />
               </div>
             </aside>

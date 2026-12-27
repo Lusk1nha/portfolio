@@ -106,10 +106,7 @@ export const zh: Translations = {
     next: "下一个项目",
     origin: "来源",
     previous: "上一个项目",
-    group: {
-      professional: "工作项目",
-      personal: "个人项目",
-    },
+    user: { professional: "工作", personal: "个人" },
   },
   stack: {
     title: "技术栈",

@@ -108,10 +108,7 @@ export const fr: Translations = {
     next: "Projet suivant",
     origin: "Origine",
     previous: "Projet précédent",
-    group: {
-      professional: "Au travail",
-      personal: "Projets personnels",
-    },
+    user: { professional: "travail", personal: "perso" },
   },
   stack: {
     title: "Stack",

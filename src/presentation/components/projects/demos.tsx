@@ -4,7 +4,7 @@ import { useLanguage } from "@/presentation/contexts/useLanguage"
 export function PriceDrop() {
   const { t } = useLanguage()
   return (
-    <figure>
+    <figure className="rounded-sm border border-(--border) p-3">
       <svg viewBox="0 0 200 80" fill="none" className="w-full">
         <path
           className="draw"

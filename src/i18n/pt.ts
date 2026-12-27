@@ -104,10 +104,7 @@ export interface Translations {
     next: string
     origin: string
     previous: string
-    group: {
-      professional: string
-      personal: string
-    }
+    user: { professional: string; personal: string }
   }
   stack: {
     title: string
@@ -380,10 +377,7 @@ export const pt: Translations = {
     next: "Próximo projeto",
     origin: "Origem",
     previous: "Projeto anterior",
-    group: {
-      professional: "No trabalho",
-      personal: "Projetos pessoais",
-    },
+    user: { professional: "trabalho", personal: "pessoal" },
   },
   stack: {
     title: "Stack",
