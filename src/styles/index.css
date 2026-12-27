@@ -249,26 +249,73 @@ html[data-motion="off"] *::after {
   mix-blend-mode: multiply;
 }
 
-/* Link between two architecture layers, with a pulse travelling down it. */
+/* The architecture diagram runs one cycle per request: a packet travels down
+   each connector and the layer it reaches lights up. Only transform and
+   opacity move. */
+.live {
+  --step: 0.9s;
+  --cycle: calc(var(--layers) * var(--step));
+}
+
 .signal {
   position: relative;
   display: block;
-  width: 1px;
+  overflow: hidden;
+  width: 2px;
   margin-inline: auto;
   background: var(--border);
 }
 
 .signal::after {
   position: absolute;
-  inset: 0 -1px auto;
-  height: 40%;
-  border-radius: 2px;
+  inset: 0 0 auto;
+  height: 60%;
   background: var(--accent);
   content: "";
+  opacity: 0;
+  animation: packet var(--cycle) linear calc(var(--i) * var(--step) - 0.7s)
+    infinite;
 }
 
-.signal::after {
-  animation: signal 2.4s ease-in-out calc(var(--i) * 0.35s) infinite both;
+.live .node {
+  position: relative;
+}
+
+.live .node::after {
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--accent);
+  border-radius: inherit;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  animation: light var(--cycle) linear calc(var(--i) * var(--step)) infinite;
+}
+
+@keyframes packet {
+  0% {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(170%);
+  }
+  21%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes light {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  30%,
+  100% {
+    opacity: 0;
+  }
 }
 
 /* A line that draws itself; pathLength="1" on the shape. */
@@ -303,10 +350,53 @@ html[data-motion="off"] *::after {
   }
 }
 
-/* Route changes, where the browser supports view transitions. */
-::view-transition-old(root),
+/* Route changes, where the browser supports view transitions, in turns: the old
+   page leaves, the project title travels over an empty page, and only then the
+   new one shows. Text never collides. */
+/* The frame of the site is the same on every page: it does not blink. */
+.chrome-header {
+  view-transition-name: site-header;
+}
+
+.chrome-status {
+  view-transition-name: site-status;
+}
+
+::view-transition-old(root) {
+  animation: leave var(--motion-fast) linear both;
+}
+
+::view-transition-group(project-title) {
+  animation-duration: var(--motion-base);
+  animation-delay: var(--motion-fast);
+  animation-timing-function: var(--ease-route);
+  animation-fill-mode: both;
+}
+
+/* One title all the way: the arriving one, never crossfaded with the other. */
+::view-transition-old(project-title) {
+  display: none;
+}
+
+::view-transition-new(project-title) {
+  animation: none;
+}
+
 ::view-transition-new(root) {
-  animation-duration: var(--motion-slow);
+  animation: enter var(--motion-fast) var(--ease-reveal)
+    calc(var(--motion-fast) + var(--motion-base)) both;
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+  }
 }
 
 ::view-transition-group(project-title) {
@@ -341,21 +431,6 @@ html[data-motion="off"]::view-transition-new(*) {
 
 .reply {
   animation: reveal-rise var(--motion-slow) var(--ease-reveal) 700ms both;
-}
-
-@keyframes signal {
-  from {
-    opacity: 0;
-    transform: translateY(0);
-  }
-  20% {
-    opacity: 1;
-  }
-  35%,
-  to {
-    opacity: 0;
-    transform: translateY(150%);
-  }
 }
 
 /* Accent line on top of the header. It fills as the page scrolls. */

@@ -11,7 +11,7 @@ export function StatusBar() {
   const animate = useMotionPolicy()?.animate ?? true
 
   return (
-    <div className="sticky bottom-0 z-30 border-t border-(--border) bg-(--surface)">
+    <div className="chrome-status sticky bottom-0 z-30 border-t border-(--border) bg-(--surface)">
       <div className="mx-auto flex h-11 max-w-6xl items-center gap-4 px-4 text-[13px] text-(--muted) sm:px-6">
         <span aria-hidden className="size-2 rounded-full bg-(--success)" />
         <span className="max-sm:hidden">

@@ -33,7 +33,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-(--border) bg-(--bg)/90 px-4 backdrop-blur-md sm:px-6">
+    <header className="chrome-header sticky top-0 z-40 border-b border-(--border) bg-(--bg)/90 px-4 backdrop-blur-md sm:px-6">
       <div aria-hidden className="scroll-progress" />
 
       <div className="mx-auto flex h-15 max-w-6xl items-center justify-between gap-4">
