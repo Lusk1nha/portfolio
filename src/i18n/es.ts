@@ -56,6 +56,16 @@ export const es: Translations = {
     view_all: "Ver trayectoria completa",
   },
   projects: {
+    filter_all: "todo",
+    filter_label: "Filtrar por tecnología",
+    filter_empty: "Ningún proceso usa esa tecnología.",
+    preview: {
+      demo: "demostración",
+      price: "El precio bajó: momento de avisar",
+      ticket: "Ticket: no puedo acceder al sistema desde esta mañana.",
+      reply:
+        "Sugerencia de la IA local: pide la hora del error y revisa el estado del acceso.",
+    },
     title: "Proyectos",
     subtitle: "$ ls -la ~/proyectos",
     view_all: "Ver todos los proyectos",

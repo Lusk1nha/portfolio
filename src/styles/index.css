@@ -268,6 +268,22 @@ html[data-motion="off"] *::after {
   animation: signal 2.4s ease-in-out calc(var(--i) * 0.35s) infinite both;
 }
 
+/* A line that draws itself; pathLength="1" on the shape. */
+.draw {
+  stroke-dasharray: 1;
+  animation: draw 900ms var(--ease-reveal) both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.reply {
+  animation: reveal-rise var(--motion-slow) var(--ease-reveal) 700ms both;
+}
+
 @keyframes signal {
   from {
     opacity: 0;

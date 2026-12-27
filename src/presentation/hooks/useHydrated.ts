@@ -1,11 +1,11 @@
 import { useSyncExternalStore } from "react"
 
-const subscribe = () => () => {}
+const never = () => () => {}
 
-/** False on the server and during hydration, true from the next render on. */
-export function useHydrated(): boolean {
+/** False on the server and during hydration, so both render the same page. */
+export function useHydrated() {
   return useSyncExternalStore(
-    subscribe,
+    never,
     () => true,
     () => false
   )

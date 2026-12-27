@@ -55,6 +55,16 @@ export const en: Translations = {
     view_all: "View full timeline",
   },
   projects: {
+    filter_all: "all",
+    filter_label: "Filter by technology",
+    filter_empty: "No process uses that technology.",
+    preview: {
+      demo: "demonstration",
+      price: "The price dropped: time to alert",
+      ticket: "Ticket: I can’t access the system since this morning.",
+      reply:
+        "Local AI suggestion: ask when the error started and check the sign-in status.",
+    },
     title: "Projects",
     subtitle: "$ ls -la ~/projects",
     view_all: "View all projects",

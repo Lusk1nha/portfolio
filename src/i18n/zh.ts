@@ -56,6 +56,15 @@ export const zh: Translations = {
     view_all: "查看完整经历",
   },
   projects: {
+    filter_all: "全部",
+    filter_label: "按技术筛选",
+    filter_empty: "没有使用该技术的项目。",
+    preview: {
+      demo: "演示",
+      price: "价格下降：发送提醒",
+      ticket: "工单：从今天早上起无法访问系统。",
+      reply: "本地 AI 建议：询问出错时间，并检查登录状态。",
+    },
     title: "项目",
     subtitle: "$ ls -la ~/projects",
     view_all: "查看所有项目",

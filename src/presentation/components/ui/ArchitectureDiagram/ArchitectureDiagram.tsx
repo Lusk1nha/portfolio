@@ -34,7 +34,7 @@ export function ArchitectureDiagram({
               {parts.map((part) => (
                 <span
                   key={part}
-                  className={`flex-auto rounded-sm bg-(--accent)/10 text-center font-medium text-(--fg) ${
+                  className={`selectable flex-auto rounded-sm bg-(--accent)/10 text-center font-medium text-(--fg) ${
                     compact
                       ? "px-2 py-1 text-[13px]"
                       : "px-3 py-2.5 text-[14px]"

@@ -1,11 +1,17 @@
-import { useCatalog } from "@/presentation/hooks/useCatalog"
+import { useState } from "react"
+import { useSearchParams } from "react-router-dom"
 import type { Project } from "@/domain/entities/Project"
-import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
-import { ProjectCard } from "@/presentation/components/ui/ProjectCard/ProjectCard"
-import { ProjectFeature } from "@/presentation/components/ui/ProjectFeature/ProjectFeature"
-import { ProjectLanguageBar } from "@/presentation/components/ui/ProjectLanguageBar/ProjectLanguageBar"
-import { useLanguage } from "@/presentation/contexts/useLanguage"
+import type { ProjectSlug } from "@/domain/content/slugs"
+import { filterByStack, stackSlug, topStacks } from "@/domain/projects/filter"
+import { useCatalog } from "@/presentation/hooks/useCatalog"
+import { useHydrated } from "@/presentation/hooks/useHydrated"
 import { useSeo } from "@/presentation/hooks/useSeo"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
+import { ProcessRow } from "@/presentation/components/projects/ProcessRow"
+import { ProjectPreview } from "@/presentation/components/projects/ProjectPreview"
+import { StackFilter } from "@/presentation/components/projects/StackFilter"
+import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
+import { ProjectLanguageBar } from "@/presentation/components/ui/ProjectLanguageBar/ProjectLanguageBar"
 
 const byLanguage = (projects: readonly Project[]) =>
   Object.entries(
@@ -17,21 +23,26 @@ const byLanguage = (projects: readonly Project[]) =>
     .map(([language, count]) => ({ language, count }))
     .sort((a, b) => b.count - a.count)
 
-const byContext = (projects: readonly Project[]) =>
-  (["professional", "personal"] as const).map((context) => {
-    const [lead, ...rest] = projects.filter((p) => p.context === context)
-    return { context, lead, rest }
-  })
+const CONTEXTS = ["professional", "personal"] as const
 
 export function ProjectsPage() {
   const { t } = useLanguage()
   const { projects } = useCatalog()
+  const [params] = useSearchParams()
+  const hydrated = useHydrated()
+  const [selected, setSelected] = useState<ProjectSlug | null>(null)
 
   useSeo({
     ...t.seo.projects,
     path: "/projects",
     image: "projects",
   })
+
+  // The prerendered page lists everything; the filter applies after that.
+  const stack = hydrated ? params.get("stack") : null
+  const visible = filterByStack(projects, stack ?? "")
+  const shown = visible.find((p) => p.slug === selected) ?? visible[0]
+  const stacks = topStacks(projects, 8)
 
   return (
     <div className="px-4 py-16 sm:px-6">
@@ -41,35 +52,55 @@ export function ProjectsPage() {
           title={t.projects.title}
           subtitle={t.projects.subtitle}
         />
+        <StackFilter stacks={stacks} active={stack && stackSlug(stack)} />
 
-        <div className="space-y-16">
-          {byContext(projects).map(({ context, lead, rest }, i) => (
-            <section key={context} aria-labelledby={context}>
-              <h2
-                id={context}
-                className="mb-5 flex items-center gap-4 text-lg font-bold text-(--fg)"
+        <p role="status" className="sr-only">
+          {stack && `${visible.length} ${t.projects.title}`}
+        </p>
+
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8">
+          <div className="space-y-10">
+            {visible.length === 0 && (
+              <p className="text-[15px] text-(--muted)">
+                {t.projects.filter_empty}
+              </p>
+            )}
+            {CONTEXTS.map((context) => {
+              const rows = visible.filter((p) => p.context === context)
+              if (rows.length === 0) return null
+              return (
+                <section key={context} aria-labelledby={context}>
+                  <h2
+                    id={context}
+                    className="border-b border-(--border) pb-3 text-lg font-bold text-(--fg)"
+                  >
+                    {t.projects.group[context]}
+                  </h2>
+                  <ul>
+                    {rows.map((project) => (
+                      <ProcessRow
+                        key={project.slug}
+                        project={project}
+                        selected={project.slug === selected}
+                        onSelect={() => setSelected(project.slug)}
+                      />
+                    ))}
+                  </ul>
+                </section>
+              )
+            })}
+          </div>
+
+          {shown && (
+            <aside aria-hidden className="hidden lg:block">
+              <div
+                key={shown.slug}
+                className="rise sticky top-24 rounded-md border border-(--border) bg-(--surface) p-5"
               >
-                {t.projects.group[context]}
-                <span aria-hidden className="h-px flex-1 bg-(--border)" />
-                <span
-                  aria-hidden
-                  className="text-[13px] font-normal text-(--muted)"
-                >
-                  {rest.length + 1}
-                </span>
-              </h2>
-              <div className="space-y-5">
-                <ProjectFeature grouped project={lead} flip={i % 2 === 1} />
-                <div
-                  className={`grid gap-5 md:grid-cols-2 ${rest.length === 3 ? "lg:grid-cols-3" : ""}`}
-                >
-                  {rest.map((project) => (
-                    <ProjectCard key={project.slug} grouped project={project} />
-                  ))}
-                </div>
+                <ProjectPreview project={shown} />
               </div>
-            </section>
-          ))}
+            </aside>
+          )}
         </div>
 
         <div className="mt-16">

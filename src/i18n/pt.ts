@@ -59,6 +59,10 @@ export interface Translations {
     view_all: string
   }
   projects: {
+    filter_all: string
+    filter_label: string
+    filter_empty: string
+    preview: { demo: string; price: string; ticket: string; reply: string }
     title: string
     subtitle: string
     view_all: string
@@ -310,6 +314,16 @@ export const pt: Translations = {
     view_all: "Ver trajetória completa",
   },
   projects: {
+    filter_all: "tudo",
+    filter_label: "Filtrar por tecnologia",
+    filter_empty: "Nenhum processo com essa tecnologia.",
+    preview: {
+      demo: "demonstração",
+      price: "O preço caiu: hora do alerta",
+      ticket: "Chamado: não consigo acessar o sistema desde hoje cedo.",
+      reply:
+        "Sugestão da IA local: peça o horário do erro e confira o status do login.",
+    },
     title: "Projetos",
     subtitle: "$ ls -la ~/projects",
     view_all: "Ver todos os projetos",
