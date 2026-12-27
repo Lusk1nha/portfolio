@@ -96,7 +96,10 @@ export function Hero() {
           >
             {clients.map(({ id, name }) => (
               <li key={id}>
-                <Link to="/clients" className="inline-block py-1.5">
+                <Link
+                  to="/clients"
+                  className="selectable flex min-h-11 items-center rounded-sm px-2"
+                >
                   {name}
                 </Link>
               </li>

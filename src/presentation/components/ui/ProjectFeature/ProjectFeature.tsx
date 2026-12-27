@@ -48,7 +48,7 @@ export function ProjectFeature({
           style={opening ? SHARED_TITLE : undefined}
           className="mt-4 text-2xl leading-tight font-extrabold tracking-tight text-(--fg) sm:text-4xl"
         >
-          <Link to={path} viewTransition className="hover:text-(--accent)">
+          <Link to={path} viewTransition className="selectable rounded-sm">
             {project.name}
           </Link>
         </h3>
