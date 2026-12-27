@@ -115,6 +115,17 @@ function CaseStudy({ project }: { project: Project }) {
     : []
   const [cover, ...shots] = PROJECT_SHOTS[slug] ?? []
 
+  const architecture = (
+    <Block title={t.projects.architecture}>
+      <ArchitectureDiagram layers={project.architecture} />
+      {!links.repo && (
+        <p className="mt-4 text-[14px] leading-relaxed text-(--muted)">
+          {t.projects.private_note}
+        </p>
+      )}
+    </Block>
+  )
+
   return (
     <article className="px-4 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-6xl">
@@ -215,6 +226,8 @@ function CaseStudy({ project }: { project: Project }) {
               </figure>
             )}
 
+            {!cover && architecture}
+
             <Block title={t.projects.problem}>
               <p className="max-w-2xl text-[17px] leading-relaxed text-(--fg)">
                 {project.problem}
@@ -253,14 +266,7 @@ function CaseStudy({ project }: { project: Project }) {
               </ul>
             </Block>
 
-            <Block title={t.projects.architecture}>
-              <ArchitectureDiagram layers={project.architecture} />
-              {!links.repo && (
-                <p className="mt-4 text-[14px] leading-relaxed text-(--muted)">
-                  {t.projects.private_note}
-                </p>
-              )}
-            </Block>
+            {cover && architecture}
 
             {shots.map((shot, i) => (
               <figure
