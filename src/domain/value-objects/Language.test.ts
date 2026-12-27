@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest"
-import { languageBase, languageFromPath, localizedPath } from "./Language"
+import fs from "node:fs"
+import {
+  DEFAULT_LANGUAGE,
+  LANGUAGE_REGISTRY,
+  languageBase,
+  languageFromPath,
+  LANGUAGES,
+  localizedPath,
+} from "./Language"
 
 describe("localized URLs", () => {
   it("keeps English at the root", () => {
@@ -20,5 +28,20 @@ describe("localized URLs", () => {
     expect(languageFromPath("/zh/cv")).toBe("zh")
     expect(languageFromPath("/en/cv")).toBe("en")
     expect(languageFromPath("/ptx")).toBe("en")
+  })
+})
+
+describe("language registry", () => {
+  it.each(LANGUAGES)("%s is fully described", (language) => {
+    for (const value of Object.values(LANGUAGE_REGISTRY[language])) {
+      expect(value).not.toBe("")
+    }
+  })
+
+  // The script runs before any module, so it cannot import the registry.
+  it("matches the redirect script in index.html", () => {
+    const html = fs.readFileSync("index.html", "utf-8")
+    const prefixed = LANGUAGES.filter((l) => l !== DEFAULT_LANGUAGE).join("|")
+    expect(html).toContain(`/^(${prefixed})$/`)
   })
 })

@@ -3,7 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import {
   HTML_LANG,
-  pageModule,
+  OG_LOCALE,
   render,
   routes,
 } from "../dist-server/entry-server.js"
@@ -22,7 +22,7 @@ const fontFile = fs
   .find((f) => /^jetbrains-mono-latin-wght-normal.*\.woff2$/.test(f))
 
 /** Preloads the text font and the page's chunks, found before any JS runs. */
-function preloadTags(page) {
+function preloadTags(module) {
   const files = new Set()
   const collect = (key) => {
     const chunk = manifest[key]
@@ -30,7 +30,7 @@ function preloadTags(page) {
     files.add(chunk.file)
     chunk.imports?.forEach(collect)
   }
-  if (page) collect(pageModule(page))
+  if (module) collect(module)
   // Vite already preloads the entry's own imports.
   for (const file of files) if (template.includes(file)) files.delete(file)
 
@@ -48,14 +48,6 @@ const escape = (value) =>
     .replaceAll('"', "&quot;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
-
-const OG_LOCALE = {
-  en: "en_US",
-  pt: "pt_BR",
-  es: "es_ES",
-  fr: "fr_FR",
-  zh: "zh_CN",
-}
 
 function seoTags(seo) {
   const meta = (attr, key, value) =>
@@ -102,13 +94,13 @@ function sitemapEntry({ canonical, alternates }) {
 }
 
 /** Replacer functions keep `$` sequences in the content literal. */
-function buildPage(appHtml, seo, page) {
+function buildPage(appHtml, seo, module) {
   return template
     .replace('<html lang="en">', `<html lang="${HTML_LANG[seo.language]}">`)
     .replace(
       SEO_BLOCK,
       () => `${seoTags(seo)}
-    ${preloadTags(page)}`
+    ${preloadTags(module)}`
     )
     .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`)
 }
@@ -135,9 +127,9 @@ function assertOgImageExists(seo) {
 }
 
 const entries = []
-for (const { url, path: page } of routes) {
+for (const { url, module } of routes) {
   const { html: appHtml, seo } = await render(url)
-  const html = buildPage(appHtml, seo, page)
+  const html = buildPage(appHtml, seo, module)
   assertInlineScriptsAllowed(html)
   assertOgImageExists(seo)
 

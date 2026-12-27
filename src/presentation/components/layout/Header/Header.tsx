@@ -5,19 +5,10 @@ import { Logo } from "@/presentation/components/ui/Logo/Logo"
 import { ThemeSwitcher } from "../../shared/ThemeSwitcher/ThemeSwitcher"
 import { LanguageToggle } from "../../shared/LanguageToggle/LanguageToggle"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
+import { NAV_PAGES } from "@/presentation/router/pages"
 import { useActiveSection } from "@/presentation/hooks/useActiveSection"
 
-/** The logo already leads home, so home itself is not listed. */
-const NAV_ROUTES = [
-  { key: "projects", path: "/projects" },
-  { key: "experience", path: "/experience" },
-  { key: "stack", path: "/stack" },
-  { key: "clients", path: "/clients" },
-  { key: "contact", path: "/contact" },
-  { key: "cv", path: "/cv" },
-] as const
-
-type NavRoute = (typeof NAV_ROUTES)[number]
+type NavRoute = (typeof NAV_PAGES)[number]
 
 export function Header() {
   const { t } = useLanguage()
@@ -34,10 +25,10 @@ export function Header() {
   }, [mobileOpen])
 
   /** On the home page the visible section is current; elsewhere, the route. */
-  function current({ key, path }: NavRoute) {
+  function current({ id, path }: NavRoute) {
     if (pathname === path) return "page"
     const active =
-      pathname === "/" ? key === section : pathname.startsWith(`${path}/`)
+      pathname === "/" ? id === section : pathname.startsWith(`${path}/`)
     return active ? "true" : undefined
   }
 
@@ -60,14 +51,14 @@ export function Header() {
 
         {/* Editor tabs: the current one sits on the header's bottom border */}
         <nav aria-label="Main" className="hidden h-full lg:flex">
-          {NAV_ROUTES.map((route) => (
+          {NAV_PAGES.map((route) => (
             <Link
-              key={route.key}
+              key={route.id}
               to={route.path}
               aria-current={current(route)}
               className="-mb-px flex items-center border-b-2 border-transparent px-3.5 text-[14px] text-(--muted) hover:text-(--fg) aria-[current]:border-(--accent) aria-[current]:bg-linear-to-t aria-[current]:from-(--accent)/10 aria-[current]:to-transparent aria-[current]:text-(--fg)"
             >
-              {t.nav[route.key]}
+              {t.nav[route.id]}
             </Link>
           ))}
         </nav>
@@ -97,9 +88,9 @@ export function Header() {
       >
         <div className="overflow-hidden">
           <div className="border-b border-(--border) bg-(--bg) px-4 pb-4 shadow-2xl sm:px-6">
-            {NAV_ROUTES.map((route) => (
+            {NAV_PAGES.map((route) => (
               <Link
-                key={route.key}
+                key={route.id}
                 to={route.path}
                 aria-current={current(route)}
                 onClick={() => setMobileOpen(false)}
@@ -109,7 +100,7 @@ export function Header() {
                   <span aria-hidden className="text-(--muted)">
                     ~/
                   </span>
-                  {t.nav[route.key]}
+                  {t.nav[route.id]}
                 </span>
                 <CaretRightIcon
                   size={14}
