@@ -21,6 +21,16 @@ const LINE_STYLES: Record<LineType, string> = {
 /** Pages offered as chips, the touch and no-JavaScript way to run commands. */
 const CHIPS = NAV_PAGES.filter(({ id }) => id !== "clients")
 
+function Line({ type, content }: OutputLine) {
+  return (
+    <div
+      className={`min-h-5 leading-5 whitespace-pre-wrap ${LINE_STYLES[type]}`}
+    >
+      {content}
+    </div>
+  )
+}
+
 /**
  * The hero's terminal. `whoami` is already on screen in the prerendered page,
  * `deploy --status` types itself, and then it takes commands.
@@ -97,24 +107,27 @@ export function LivingTerminal() {
           role="log"
           aria-label={t.terminal.output_label}
           tabIndex={0}
-          className="h-80 overflow-y-auto p-3 sm:h-[26.5rem]"
+          className="max-h-[34rem] min-h-80 overflow-y-auto p-3"
           // Only a mouse focuses the input: on touch it would open the keyboard.
           onPointerUp={(event) => {
             if (event.pointerType === "mouse") inputRef.current?.focus()
           }}
         >
           {state.lines.map((line) => (
-            <div
-              key={line.id}
-              className={`min-h-5 leading-5 whitespace-pre-wrap ${LINE_STYLES[line.type]}`}
-            >
-              {line.content}
-            </div>
+            <Line key={line.id} {...line} />
           ))}
           {state.phase === "playing" && (
-            <div aria-hidden className="leading-5 text-(--fg)">
-              $ {state.script.command.slice(0, state.typed)}
-              <span className="blink ml-px inline-block h-4 w-2 bg-(--accent) align-text-bottom" />
+            <div aria-hidden data-testid="terminal-typing">
+              <div className="leading-5 text-(--fg)">
+                $ {state.script.command.slice(0, state.typed)}
+                <span className="blink ml-px inline-block h-4 w-2 bg-(--accent) align-text-bottom" />
+              </div>
+              {/* Holds the room the answer will take, so nothing moves. */}
+              <div className="invisible">
+                {state.script.output.map((line, i) => (
+                  <Line key={i} {...line} />
+                ))}
+              </div>
             </div>
           )}
         </div>

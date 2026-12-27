@@ -80,8 +80,12 @@ test("the status types itself and leaves who-am-i on screen", async ({
   await page.goto("/")
   const output = page.getByTestId("terminal-output")
   await expect(output).toContainText("$ whoami")
-  await expect(output).toContainText("$ deploy --status")
-  await expect(output).toContainText("lucaspedro.dev — online")
+  await expect(output).toContainText("$ deploy --status", {
+    useInnerText: true,
+  })
+  await expect(output).toContainText("lucaspedro.dev — online", {
+    useInnerText: true,
+  })
 })
 
 test("with reduced motion the status is there at once", async ({ page }) => {
@@ -89,7 +93,7 @@ test("with reduced motion the status is there at once", async ({ page }) => {
   await page.goto("/")
   await expect(page.getByTestId("terminal-output")).toContainText(
     "lucaspedro.dev — online",
-    { timeout: 1000 }
+    { timeout: 1000, useInnerText: true }
   )
 })
 
@@ -115,4 +119,15 @@ test("turning motion off is remembered and stops the typing", async ({
   await page.reload()
   await expect(page.locator("html")).toHaveAttribute("data-motion", "off")
   await expect(toggle).toHaveAttribute("aria-pressed", "false")
+})
+
+test("typing the status never pushes who-am-i out of a phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto("/pt")
+  const output = page.getByTestId("terminal-output")
+  await expect(page.getByTestId("terminal-typing")).toHaveCount(0)
+  expect(await output.evaluate((el) => el.scrollTop)).toBe(0)
+  await expect(output.getByText("$ whoami")).toBeInViewport()
 })

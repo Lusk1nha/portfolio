@@ -9,7 +9,7 @@ import {
 import { useMotionPolicy } from "@/presentation/motion/useMotionPolicy"
 
 /** A beat before the first keystroke, so the eye finds the cursor. */
-const START_DELAY = 500
+const START_DELAY = 200
 
 const SKIP_EVENTS = ["pointerdown", "keydown", "wheel", "touchstart"]
 

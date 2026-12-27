@@ -61,6 +61,7 @@ describe("terminal", () => {
     await userEvent.type(input, "x")
     expect(output).toHaveTextContent("$ deploy --status")
     expect(output).toHaveTextContent("75")
+    expect(screen.queryByTestId("terminal-typing")).not.toBeInTheDocument()
   })
 
   it("clears the screen", async () => {
