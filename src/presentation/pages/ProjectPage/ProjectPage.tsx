@@ -14,6 +14,7 @@ import { ProjectStatus } from "@/presentation/components/ui/ProjectStatus/Projec
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { NotFoundPage } from "@/presentation/pages/NotFoundPage/NotFoundPage"
 import { SHARED_TITLE } from "@/presentation/components/projects/sharedTitle"
+import { neighbours } from "@/domain/projects/neighbours"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { PERSON_REF, useSeo } from "@/presentation/hooks/useSeo"
 import { PROJECT_SHOTS } from "@/presentation/data/projectShots"
@@ -105,14 +106,13 @@ function CaseStudy({ project }: { project: Project }) {
   })
 
   const { projects: all } = useCatalog()
-  const index = all.indexOf(project)
-  const siblings = [
-    {
-      label: t.projects.previous,
-      target: all[(index - 1 + all.length) % all.length],
-    },
-    { label: t.projects.next, target: all[(index + 1) % all.length] },
-  ]
+  const around = neighbours(all, slug)
+  const siblings = around
+    ? [
+        { label: t.projects.previous, target: around.previous },
+        { label: t.projects.next, target: around.next },
+      ]
+    : []
   const [cover, ...shots] = PROJECT_SHOTS[slug] ?? []
 
   return (
@@ -125,7 +125,7 @@ function CaseStudy({ project }: { project: Project }) {
           <Link
             to="/projects"
             viewTransition
-            className="inline-flex items-center gap-2 py-2 text-(--muted) hover:text-(--accent)"
+            className="selectable inline-flex min-h-11 items-center gap-2 rounded-sm px-2 text-(--muted)"
           >
             <ArrowLeftIcon size={15} aria-hidden />
             ~/projects
@@ -286,12 +286,13 @@ function CaseStudy({ project }: { project: Project }) {
             <Link
               key={label}
               to={`/projects/${target.slug}`}
-              className={`group bg-(--surface) p-5 hover:bg-(--surface-2) sm:p-6 ${
+              viewTransition
+              className={`selectable bg-(--surface) p-5 sm:p-6 ${
                 i === 1 ? "order-first sm:order-none sm:text-right" : ""
               }`}
             >
               <span className="block text-[13px] text-(--muted)">{label}</span>
-              <span className="mt-1 block text-lg font-bold text-(--fg) group-hover:text-(--accent)">
+              <span className="mt-1 block text-lg font-bold text-(--fg)">
                 {target.name}
               </span>
             </Link>
