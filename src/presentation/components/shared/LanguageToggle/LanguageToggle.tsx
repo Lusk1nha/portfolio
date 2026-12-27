@@ -75,10 +75,7 @@ export function LanguageToggle() {
                 lang={HTML_LANG[code]}
                 aria-current={active ? "true" : undefined}
                 onClick={() => rememberLanguage(code)}
-                className="flex w-full items-center justify-between gap-4 px-3 py-3 text-left text-[13px] transition-colors hover:bg-(--surface-2)"
-                style={{
-                  color: active ? "var(--accent)" : "var(--muted)",
-                }}
+                className="selectable flex w-full items-center justify-between gap-4 px-3 py-3 text-left text-[13px] text-(--muted)"
               >
                 <span className="flex items-center gap-2.5 font-medium">
                   <Flag language={code} />

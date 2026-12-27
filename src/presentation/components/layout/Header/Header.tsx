@@ -56,7 +56,7 @@ export function Header() {
               key={route.id}
               to={route.path}
               aria-current={current(route)}
-              className="-mb-px flex items-center border-b-2 border-transparent px-3.5 text-[14px] text-(--muted) hover:text-(--fg) aria-[current]:border-(--accent) aria-[current]:bg-linear-to-t aria-[current]:from-(--accent)/10 aria-[current]:to-transparent aria-[current]:text-(--fg)"
+              className="selectable flex h-9 items-center self-center rounded-sm px-3.5 text-[14px] text-(--muted)"
             >
               {t.nav[route.id]}
             </Link>
@@ -94,7 +94,7 @@ export function Header() {
                 to={route.path}
                 aria-current={current(route)}
                 onClick={() => setMobileOpen(false)}
-                className="group flex h-13 items-center justify-between border-b border-(--border) text-[16px] text-(--fg) last:border-b-0 aria-[current]:text-(--accent)"
+                className="selectable flex h-13 items-center justify-between border-b border-(--border) px-2 text-[16px] text-(--fg) last:border-b-0"
               >
                 <span>
                   <span aria-hidden className="text-(--muted)">
@@ -105,7 +105,7 @@ export function Header() {
                 <CaretRightIcon
                   size={14}
                   aria-hidden
-                  className="text-(--muted) group-aria-[current]:text-(--accent)"
+                  className="text-(--muted)"
                 />
               </Link>
             ))}

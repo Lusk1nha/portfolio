@@ -5,7 +5,7 @@ import type { ThemeName } from "@/domain/value-objects/ThemeName"
 export interface ThemeContextValue {
   theme: ThemeName
   themeData: Theme
-  themes: Theme[]
+  themes: readonly Theme[]
   setTheme: (name: ThemeName) => void
 }
 

@@ -1,5 +1,6 @@
 import fs from "node:fs"
 import { describe, expect, it } from "vitest"
+import { renderThemes } from "../../scripts/themes-render.mjs"
 
 /** WCAG 2.2 AA for body text. */
 const AA = 4.5
@@ -7,17 +8,12 @@ const AA = 4.5
 /** Secondary text is small and monospaced, so it gets more than the minimum. */
 const MUTED = 5.3
 
-const css = fs.readFileSync("src/styles/themes.css", "utf-8")
-const themes = [...css.matchAll(/\[data-theme="([^"]+)"\]\s*\{([^}]*)\}/g)].map(
-  ([, name, body]) => ({
-    name,
-    color: Object.fromEntries(
-      [...body.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})\b/gi)].map((m) => [
-        m[1],
-        m[2],
-      ])
-    ) as Record<string, string>,
-  })
+/** The amber of the logo. */
+const BRAND_AMBER = "#ff9f38"
+
+const read = (file: string) => fs.readFileSync(file, "utf-8")
+const registry: Record<string, { tokens: Record<string, string> }> = JSON.parse(
+  read("src/styles/themes.json")
 )
 
 function luminance(hex: string) {
@@ -48,13 +44,21 @@ const PAIRS = [
   ["destructive", "surface"],
 ]
 
-describe("theme contrast", () => {
-  it("finds every theme", () => expect(themes.length).toBe(29))
+describe("theme registry", () => {
+  it("matches the generated files", () => {
+    const { css, ts } = renderThemes(registry)
+    expect(read("src/styles/themes.css"), "run scripts/themes.mjs").toBe(css)
+    expect(read("src/infrastructure/data/themes.data.ts")).toBe(ts)
+  })
 
-  it.each(themes)("$name meets WCAG AA", ({ color }) => {
+  it("uses the amber of the logo by default", () => {
+    expect(registry["ayu-dark"].tokens.accent).toBe(BRAND_AMBER)
+  })
+
+  it.each(Object.entries(registry))("%s meets WCAG AA", (_, { tokens }) => {
     for (const [text, background] of PAIRS) {
       expect(
-        contrast(color[text], color[background]),
+        contrast(tokens[text], tokens[background]),
         `${text} on ${background}`
       ).toBeGreaterThanOrEqual(text === "muted" ? MUTED : AA)
     }

@@ -14,7 +14,38 @@
   line-gap-override: 0%;
 }
 
+@font-face {
+  font-family: "Archivo Display";
+  src: url("../assets/fonts/archivo-display.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+}
+
+/* Arial stretched to Archivo's box, so the swap does not move the layout. */
+@font-face {
+  font-family: "Archivo Fallback";
+  src:
+    local("Arial"), local("Liberation Sans"), local("Arimo"),
+    local("Helvetica");
+  size-adjust: 99%;
+  ascent-override: 89%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
+/* The same vocabulary as domain/motion/tokens.ts; a test keeps them equal. */
+:root {
+  --motion-select: 60ms;
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 360ms;
+  --motion-route: 450ms;
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-route: cubic-bezier(0.87, 0, 0.13, 1);
+}
+
 @theme {
+  --font-display: "Archivo Display", "Archivo Fallback", sans-serif;
   --font-sans: "JetBrains Mono Variable", "JetBrains Mono Fallback", monospace;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono Fallback", monospace;
 
@@ -42,7 +73,44 @@
     "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC",
     sans-serif;
   --font-sans: var(--font-mono);
+  --font-display: var(--font-mono);
   font-family: var(--font-mono);
+}
+
+/* Mono is the machine's voice; the sans is the person's. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+/* The signature gesture: the current row is inverted in amber, like a
+   selection in a terminal. It cuts, it does not fade. */
+.selectable {
+  transition:
+    background-color var(--motion-select) linear,
+    color var(--motion-select) linear;
+}
+
+.selectable:is(:focus-visible, :active, [aria-current], [data-selected="true"]),
+.selectable:is(:focus-visible, :active, [aria-current], [data-selected="true"])
+  :is(span, p, svg, h2, h3, dt, dd) {
+  color: var(--accent-fg);
+}
+
+.selectable:is(:focus-visible, :active, [aria-current], [data-selected="true"]) {
+  background-color: var(--accent);
+}
+
+@media (hover: hover) {
+  .selectable:hover,
+  .selectable:hover :is(span, p, svg, h2, h3, dt, dd) {
+    color: var(--accent-fg);
+  }
+
+  .selectable:hover {
+    background-color: var(--accent);
+  }
 }
 
 html {
@@ -55,15 +123,9 @@ body {
   background-color: var(--bg);
   color: var(--fg);
   font-family: var(--font-mono);
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
 }
 
 * {
-  transition-property: background-color, border-color, color, fill, stroke;
-  transition-duration: 0.2s;
-  transition-timing-function: ease;
   box-sizing: border-box;
 }
 

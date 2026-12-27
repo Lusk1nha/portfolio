@@ -104,11 +104,11 @@ export function ContactSection({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-3 rounded-sm border border-(--border) bg-(--surface-2) px-3 py-3 transition-all hover:border-(--accent)/50 hover:bg-(--surface-hover)"
+                    className="selectable flex items-center gap-3 rounded-sm border border-(--border) px-3 py-3"
                   >
                     <Icon
                       size={16}
-                      className="shrink-0 text-(--muted) transition-colors group-hover:text-(--accent)"
+                      className="shrink-0 text-(--muted)"
                       style={{ color: undefined }}
                     />
                     <div className="min-w-0">

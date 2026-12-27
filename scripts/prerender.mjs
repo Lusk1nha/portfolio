@@ -18,9 +18,16 @@ const manifest = JSON.parse(
   fs.readFileSync("dist/.vite/manifest.json", "utf-8")
 )
 
-const fontFile = fs
-  .readdirSync("dist/assets")
-  .find((f) => /^jetbrains-mono-latin-wght-normal.*\.woff2$/.test(f))
+const assets = fs.readdirSync("dist/assets")
+/** The heading and text fonts, both used above the fold. */
+const fontFiles = [
+  /^jetbrains-mono-latin-wght-normal.*\.woff2$/,
+  /^archivo-display.*\.woff2$/,
+].map((pattern) => {
+  const file = assets.find((name) => pattern.test(name))
+  if (!file) throw new Error(`No font matches ${pattern}`)
+  return file
+})
 
 /** Preloads the text font and the page's chunks, found before any JS runs. */
 function preloadTags(modules) {
@@ -36,7 +43,10 @@ function preloadTags(modules) {
   for (const file of files) if (template.includes(file)) files.delete(file)
 
   return [
-    `<link rel="preload" href="/assets/${fontFile}" as="font" type="font/woff2" crossorigin />`,
+    ...fontFiles.map(
+      (file) =>
+        `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`
+    ),
     ...[...files].map(
       (file) => `<link rel="modulepreload" crossorigin href="/${file}" />`
     ),
@@ -144,7 +154,10 @@ console.log(`prerendered ${entries.length} pages`)
 
 // Vercel serves 404.html, with a real 404 status, for any unknown path.
 const notFound = await render("/404")
-fs.writeFileSync("dist/404.html", buildPage(notFound.html, notFound.seo, [localeModule("en")]))
+fs.writeFileSync(
+  "dist/404.html",
+  buildPage(notFound.html, notFound.seo, [localeModule("en")])
+)
 console.log("prerendered 404.html")
 
 fs.writeFileSync(

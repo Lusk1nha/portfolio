@@ -1,11 +1,11 @@
-import type { ThemeName, ThemeMode } from "../value-objects/ThemeName"
+import type { ThemeMode, ThemeName } from "../value-objects/ThemeName"
 
 export interface Theme {
   readonly name: ThemeName
   readonly label: string
+  readonly mode: ThemeMode
+  /** Offered in the switcher; the rest sit behind `theme --all`. */
+  readonly signature: boolean
   readonly accent: string
   readonly bg: string
-  readonly fg: string
-  readonly description: string
-  readonly mode: ThemeMode
 }

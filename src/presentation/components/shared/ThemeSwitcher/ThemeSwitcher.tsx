@@ -59,8 +59,8 @@ export function ThemeSwitcher() {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
-  const darkThemes = themes.filter((t) => t.mode === "dark")
-  const lightThemes = themes.filter((t) => t.mode === "light")
+  const darkThemes = themes.filter((t) => t.signature && t.mode === "dark")
+  const lightThemes = themes.filter((t) => t.signature && t.mode === "light")
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {

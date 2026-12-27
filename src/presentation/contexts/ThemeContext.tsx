@@ -1,19 +1,22 @@
 import { createStore } from "./createStore"
 import { ThemeContext, type ThemeContextValue } from "./themeContext"
 import type { ThemeName } from "@/domain/value-objects/ThemeName"
-import { DEFAULT_THEME, THEME_NAMES } from "@/domain/value-objects/ThemeName"
+import { DEFAULT_THEME } from "@/domain/value-objects/ThemeName"
 import { THEMES } from "@/infrastructure/data/themes.data"
 
 const STORAGE_KEY = "portfolio:theme"
 
+const isTheme = (name: string | null): name is ThemeName =>
+  THEMES.some((theme) => theme.name === name)
+
 function resolveStoredTheme(): ThemeName {
   const fromUrl = new URLSearchParams(window.location.search).get("theme")
-  if (fromUrl && THEME_NAMES.includes(fromUrl as ThemeName)) {
-    return fromUrl as ThemeName
+  if (isTheme(fromUrl)) {
+    return fromUrl
   }
   const stored = localStorage.getItem(STORAGE_KEY)
-  if (stored && THEME_NAMES.includes(stored as ThemeName)) {
-    return stored as ThemeName
+  if (isTheme(stored)) {
+    return stored
   }
   return DEFAULT_THEME
 }
@@ -44,8 +47,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const value: ThemeContextValue = {
     theme,
-    themeData: THEMES[theme],
-    themes: THEME_NAMES.map((n) => THEMES[n]),
+    themeData: THEMES.find((t) => t.name === theme)!,
+    themes: THEMES,
     setTheme,
   }
 
