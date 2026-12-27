@@ -4,7 +4,7 @@ import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useTheme } from "@/presentation/contexts/useTheme"
 import type { Theme } from "@/domain/entities/Theme"
 
-function ThemeSwatch({
+function ThemeOption({
   theme,
   active,
   onClick,
@@ -13,43 +13,30 @@ function ThemeSwatch({
   active: boolean
   onClick: () => void
 }) {
+  const Mode = theme.mode === "dark" ? MoonIcon : SunIcon
   return (
-    <button
-      onClick={onClick}
-      title={theme.label}
-      aria-pressed={active}
-      className={`group relative flex flex-col gap-1.5 rounded-sm border p-2.5 text-left transition-all ${
-        active
-          ? "border-(--accent) bg-(--accent)/8"
-          : "border-(--border) hover:border-(--accent)/50 hover:bg-(--surface-hover)"
-      }`}
-    >
-      {/* Color preview */}
-      <div
-        className="flex h-7 w-full overflow-hidden rounded-sm border border-black/10"
-        style={{ background: theme.bg }}
+    <li>
+      <button
+        type="button"
+        onClick={onClick}
+        aria-current={active ? "true" : undefined}
+        className="selectable flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-sm px-3 text-left text-[13px] text-(--fg)"
       >
-        <div className="h-full w-1/2" style={{ background: theme.bg }} />
-        <div className="h-full w-1/2" style={{ background: theme.accent }} />
-      </div>
-
-      {/* Label */}
-      <span
-        className={`truncate text-[13px] leading-none font-medium ${
-          active ? "text-(--accent)" : "text-(--muted) group-hover:text-(--fg)"
-        }`}
-      >
-        {theme.label}
-      </span>
-
-      {/* Active indicator */}
-      {active && (
+        {/* The colours of that theme, not of the current one. */}
         <span
-          className="absolute top-1.5 right-1.5 size-1.5 rounded-full"
-          style={{ background: "var(--accent)" }}
-        />
-      )}
-    </button>
+          aria-hidden
+          className="flex size-5 shrink-0 items-center justify-center rounded-sm border border-(--border)"
+          style={{ background: theme.bg }}
+        >
+          <span
+            className="size-2 rounded-full"
+            style={{ background: theme.accent }}
+          />
+        </span>
+        <span className="flex-1">{theme.label}</span>
+        <Mode size={13} aria-hidden />
+      </button>
+    </li>
   )
 }
 
@@ -59,8 +46,13 @@ export function ThemeSwitcher() {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
-  const darkThemes = themes.filter((t) => t.signature && t.mode === "dark")
-  const lightThemes = themes.filter((t) => t.signature && t.mode === "light")
+  const trigger = useRef<HTMLButtonElement>(null)
+
+  function pick(name: string) {
+    setTheme(name)
+    setOpen(false)
+    trigger.current?.focus()
+  }
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -84,6 +76,7 @@ export function ThemeSwitcher() {
   return (
     <div ref={ref} className="relative">
       <button
+        ref={trigger}
         onClick={() => setOpen((o) => !o)}
         className="flex h-full min-w-11 items-center justify-center gap-2 px-3 text-[13px] text-(--muted) hover:text-(--fg)"
         aria-label={`${t.theme.toggle}: ${themeData.label}`}
@@ -96,47 +89,18 @@ export function ThemeSwitcher() {
       </button>
 
       {open && (
-        <div className="rise fixed inset-x-4 top-16 z-50 max-h-[75dvh] overflow-y-auto rounded-sm border border-(--border) bg-(--surface-2) p-3 shadow-2xl sm:absolute sm:inset-x-auto sm:top-12 sm:right-0 sm:w-80">
-          {/* Dark group */}
-          <div className="mb-3">
-            <p className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold tracking-widest text-(--muted) uppercase">
-              <MoonIcon size={10} />
-              Dark
-            </p>
-            <div className="grid grid-cols-4 gap-1.5">
-              {darkThemes.map((t) => (
-                <ThemeSwatch
-                  key={t.name}
-                  theme={t}
-                  active={theme === t.name}
-                  onClick={() => {
-                    setTheme(t.name)
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Light group */}
-          <div className="border-t border-(--border) pt-3">
-            <p className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold tracking-widest text-(--muted) uppercase">
-              <SunIcon size={10} />
-              Light
-            </p>
-            <div className="grid grid-cols-4 gap-1.5">
-              {lightThemes.map((t) => (
-                <ThemeSwatch
-                  key={t.name}
-                  theme={t}
-                  active={theme === t.name}
-                  onClick={() => {
-                    setTheme(t.name)
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
+        <ul className="rise absolute top-full right-0 z-50 mt-2 w-60 rounded-sm border border-(--border) bg-(--surface-2) p-1 shadow-2xl">
+          {themes
+            .filter((t) => t.signature)
+            .map((t) => (
+              <ThemeOption
+                key={t.name}
+                theme={t}
+                active={theme === t.name}
+                onClick={() => pick(t.name)}
+              />
+            ))}
+        </ul>
       )}
     </div>
   )
