@@ -190,7 +190,19 @@ export interface Translations {
     not_found_hint: string
     of_experience: string
     location: string
+    deploy: {
+      online: string
+      commit: string
+      pages: string
+      languages: string
+      checks: string
+      checks_value: string
+    }
+    theme: { available: string; unknown: string }
     help: {
+      filter: string
+      theme: string
+      deploy: string
       help: string
       whoami: string
       skills: string
@@ -434,7 +446,19 @@ export const pt: Translations = {
     not_found_hint: "digite 'help' para ver os comandos",
     of_experience: "de experiência",
     location: "São Paulo, Brasil (UTC-3)",
+    deploy: {
+      online: "no ar",
+      commit: "commit",
+      pages: "páginas",
+      languages: "idiomas",
+      checks: "checagens",
+      checks_value: "testes · contraste · orçamento",
+    },
+    theme: { available: "temas", unknown: "tema desconhecido" },
     help: {
+      filter: "filtra por tecnologia",
+      theme: "lista ou troca o tema",
+      deploy: "status do site no ar",
       help: "mostra esta mensagem",
       whoami: "sobre mim",
       skills: "stack técnica",

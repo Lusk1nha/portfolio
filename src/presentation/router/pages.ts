@@ -1,16 +1,6 @@
 import type { ComponentType } from "react"
+import type { PageId } from "@/domain/content/pages"
 import { PROJECT_SLUGS } from "@/domain/content/slugs"
-
-export type PageId =
-  | "home"
-  | "projects"
-  | "project"
-  | "experience"
-  | "stack"
-  | "clients"
-  | "contact"
-  | "cv"
-  | "privacy"
 
 export interface PageDefinition {
   readonly id: PageId
