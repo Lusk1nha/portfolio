@@ -10,6 +10,7 @@ export const es: Translations = {
     contact: "contacto",
     cv: "cv",
   },
+  status: { motion: "movimiento", on: "activado", off: "desactivado" },
   hero: {
     name: "Lucas Pedro da Hora",
     title: "Desarrollador Full Stack Senior",

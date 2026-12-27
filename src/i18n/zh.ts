@@ -10,6 +10,7 @@ export const zh: Translations = {
     contact: "联系",
     cv: "简历",
   },
+  status: { motion: "动效", on: "开", off: "关" },
   hero: {
     name: "Lucas Pedro da Hora",
     name_note: "卢卡斯·佩德罗·达奥拉",

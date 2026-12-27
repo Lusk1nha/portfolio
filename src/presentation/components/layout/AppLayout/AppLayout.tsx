@@ -2,6 +2,8 @@ import { Outlet, ScrollRestoration } from "react-router-dom"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { Header } from "../Header/Header"
 import { Footer } from "../Footer/Footer"
+import { StatusBar } from "../StatusBar/StatusBar"
+import { SmoothScroll } from "@/presentation/motion/SmoothScroll"
 
 export function AppLayout() {
   const { t } = useLanguage()
@@ -21,7 +23,9 @@ export function AppLayout() {
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <Outlet />
       </main>
+      <StatusBar />
       <Footer />
+      <SmoothScroll />
       {/* First loads all share the key "default": tell them apart by path. */}
       <ScrollRestoration
         getKey={({ key, pathname }) => (key === "default" ? pathname : key)}

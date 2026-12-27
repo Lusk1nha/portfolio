@@ -25,8 +25,7 @@
 @font-face {
   font-family: "Archivo Fallback";
   src:
-    local("Arial"), local("Liberation Sans"), local("Arimo"),
-    local("Helvetica");
+    local("Arial"), local("Liberation Sans"), local("Arimo"), local("Helvetica");
   size-adjust: 99%;
   ascent-override: 89%;
   descent-override: 21%;
@@ -98,7 +97,12 @@ h3 {
   color: var(--accent-fg);
 }
 
-.selectable:is(:focus-visible, :active, [aria-current], [data-selected="true"]) {
+.selectable:is(
+  :focus-visible,
+  :active,
+  [aria-current],
+  [data-selected="true"]
+) {
   background-color: var(--accent);
 }
 
@@ -131,6 +135,11 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Lenis does the easing itself; two smoothings would fight. */
+html.lenis {
+  scroll-behavior: auto;
 }
 
 /* One kill switch for CSS motion. The system setting applies unless the

@@ -104,3 +104,15 @@ test("the hero stands without JavaScript", async ({ browser }) => {
   await expect(page.getByText("Siemens Healthineers").first()).toBeVisible()
   await context.close()
 })
+
+test("turning motion off is remembered and stops the typing", async ({
+  page,
+}) => {
+  await page.goto("/")
+  const toggle = page.getByRole("button", { name: /^motion:/ })
+  await toggle.click()
+  await expect(toggle).toHaveAttribute("aria-pressed", "false")
+  await page.reload()
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "off")
+  await expect(toggle).toHaveAttribute("aria-pressed", "false")
+})

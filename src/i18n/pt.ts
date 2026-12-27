@@ -13,6 +13,7 @@ export interface Translations {
     contact: string
     cv: string
   }
+  status: { motion: string; on: string; off: string }
   hero: {
     name: string
     /** Transliteration, decorative only: the name itself is never translated. */
@@ -264,6 +265,7 @@ export const pt: Translations = {
     contact: "contato",
     cv: "currículo",
   },
+  status: { motion: "movimento", on: "ligado", off: "desligado" },
   hero: {
     name: "Lucas Pedro da Hora",
     title: "Desenvolvedor Full Stack Sênior",

@@ -1,3 +1,4 @@
+import { CountUp } from "@/presentation/components/shared/CountUp/CountUp"
 import {
   GraduationCapIcon,
   HeartIcon,
@@ -43,7 +44,7 @@ export function About() {
                 {label}
               </dt>
               <dd className="order-1 w-20 shrink-0 text-3xl font-bold text-(--accent) tabular-nums sm:w-auto sm:text-4xl">
-                {value}
+                <CountUp>{value}</CountUp>
               </dd>
             </div>
           ))}
