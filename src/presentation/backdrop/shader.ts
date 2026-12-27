@@ -9,15 +9,19 @@ attribute vec2 p;
 void main() { gl_Position = vec4(p, 0.0, 1.0); }`
 
 const FRAGMENT = `
-precision mediump float;
+precision highp float;
 uniform vec2 size;
 uniform vec2 light;
 uniform vec3 color;
 uniform float time;
 
-// Ordered 4x4 dither, built from the 2x2 one.
+// Ordered 4x4 dither, built from the 2x2 one. Coordinates are wrapped first:
+// squaring a large one loses the fraction on GPUs with short floats.
 float bayer2(vec2 a) { a = floor(a); return fract(a.x / 2.0 + a.y * a.y * 0.75); }
-float bayer4(vec2 a) { return bayer2(a * 0.5) * 0.25 + bayer2(a); }
+float bayer4(vec2 a) {
+  vec2 cell = mod(floor(a), 4.0);
+  return bayer2(cell * 0.5) * 0.25 + bayer2(cell);
+}
 
 void main() {
   vec2 at = gl_FragCoord.xy;
@@ -41,7 +45,11 @@ export function mountShader(
   canvas: HTMLCanvasElement,
   onFrame: (callback: () => void) => () => void
 ): () => void {
-  const gl = canvas.getContext("webgl", { antialias: false })
+  // A software renderer would cost more than the effect is worth.
+  const gl = canvas.getContext("webgl", {
+    antialias: false,
+    failIfMajorPerformanceCaveat: true,
+  })
   if (!gl) return () => {}
 
   const program = gl.createProgram()
