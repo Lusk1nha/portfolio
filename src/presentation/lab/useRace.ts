@@ -13,6 +13,7 @@ import type {
   SimulationCommand,
   SimulationEvent,
 } from "@/infrastructure/lab/protocol"
+import { createFollower } from "./follower"
 import { useMotionPolicy } from "@/presentation/motion/useMotionPolicy"
 
 /** Beyond this many pixels a sharper picture is not worth its cost. */
@@ -47,6 +48,7 @@ export function useRace(
     wasm: useRef<HTMLCanvasElement>(null),
   }
   const hosts = useRef<Partial<Record<EngineKind, SimulationHost>>>({})
+  const followers = useRef<ReturnType<typeof createFollower>[]>([])
   const automatic = useRef(withoutRust)
   const [lifecycle, dispatch] = useReducer(transition, IDLE)
   const [choice, setChoice] = useState<number | null>(null)
@@ -55,6 +57,10 @@ export function useRace(
   const [offThread, setOffThread] = useState<boolean>()
   const [readings, setReadings] = useState<
     Partial<Record<EngineKind, Readings>>
+  >({})
+  /** Until then the still picture stays: a slow machine takes seconds. */
+  const [pictured, setPictured] = useState<
+    Partial<Record<EngineKind, boolean>>
   >({})
   const animate = useMotionPolicy()?.animate
   const { status } = lifecycle
@@ -69,6 +75,8 @@ export function useRace(
     failed: () => void
   ) {
     const canvas = canvases[engine].current!
+    const follower = createFollower(canvas)
+    followers.current.push(follower)
     hosts.current[engine] = startSimulation(
       canvas,
       {
@@ -82,7 +90,10 @@ export function useRace(
         if (event.type === "ready") ready(event.size, event.wasmSize)
         else if (event.type === "stats") {
           setReadings((r) => ({ ...r, [engine]: event }))
-        } else failed()
+        } else if (event.type === "pictured") {
+          setPictured((all) => ({ ...all, [engine]: true }))
+        } else if (event.type === "turned") follower.shown(event)
+        else failed()
       }
     )
   }
@@ -103,7 +114,9 @@ export function useRace(
       )
     }
 
-    // Rust goes first: it decides the size of both.
+    // Rust goes first: it decides the size of both. That is on purpose, and
+    // said on the page: sized by TypeScript both would be smooth, and there
+    // would be nothing to compare.
     launchEngine(
       "wasm",
       wanted,
@@ -186,11 +199,15 @@ export function useRace(
     wasm,
     offThread,
     readings,
+    pictured,
     toggle: () => (status === "idle" ? start() : dispatch("toggle")),
     restart,
     launch: (from: ScreenPoint, to: ScreenPoint, power: number) =>
       all({ type: "launch", from, to, power }),
-    turn: (by: ScreenPoint) => all({ type: "turn", ...by }),
+    turn: (by: ScreenPoint) => {
+      followers.current.forEach((follower) => follower.turn(by))
+      all({ type: "turn", ...by })
+    },
     dive: () => all({ type: "dive" }),
   }
 }

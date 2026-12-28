@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { presetsOf } from "./experiments"
-import { LANES, MAX_STARS, SOURCES } from "@/domain/lab/constants/gravity"
+import { LANES, MAX_STARS, SOURCES } from "./constants/gravity"
 import {
   calibratedCount,
   centreOf,

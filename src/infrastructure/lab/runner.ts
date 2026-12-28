@@ -25,7 +25,9 @@ export function createRunner(
   world: World,
   options: StartOptions,
   wasmSize: number,
-  report: (event: SimulationEvent) => void
+  report: (event: SimulationEvent) => void,
+  /** Waits until what was drawn is really there. */
+  finish: () => void = () => {}
 ) {
   let { bounds } = options
   /** Share of the full resolution that this machine can draw in time. */
@@ -50,7 +52,24 @@ export function createRunner(
   let last = 0
 
   const seconds = () => (options.travel ? elapsed / 1000 : world.still)
-  const draw = () => world.draw(seconds())
+  /** Turns asked for since the last picture, and those the last one shows. */
+  let asked = { x: 0, y: 0 }
+  let shown = { x: 0, y: 0 }
+
+  function draw() {
+    world.draw(seconds())
+    shown = { x: shown.x + asked.x, y: shown.y + asked.y }
+    asked = { x: 0, y: 0 }
+  }
+
+  let pictured = false
+
+  /** Said one frame later, when the picture has reached the screen. */
+  function answerTurns() {
+    if (!shown.x && !shown.y) return
+    report({ type: "turned", ...shown })
+    shown = { x: 0, y: 0 }
+  }
 
   function reset(size: number) {
     world.reset(size)
@@ -64,10 +83,17 @@ export function createRunner(
     const started = performance.now()
     if (started < next - 2) return
     next = Math.max(next + FRAME, started)
-    elapsed += started - last
+    if (steps && !pictured) {
+      pictured = true
+      finish()
+      report({ type: "pictured" })
+    }
+    answerTurns()
+    const passed = started - last
+    elapsed += passed
     last = started
 
-    world.step(seconds())
+    world.step(seconds(), passed / 1000)
     const now = performance.now()
     busy += now - started
     steps++
@@ -77,7 +103,7 @@ export function createRunner(
     if (now - since >= REPORT) {
       const fps = (frames * 1000) / (now - since)
       const stepMs = busy / frames
-      report({ type: "stats", fps, stepMs, steps })
+      report({ type: "stats", fps, size: world.size(), stepMs, steps })
       // Slow because of the picture, not of the sums that are being compared.
       const drawing = stepMs < 500 / fps
       if (fps < SLOW && drawing && sharpness > COARSEST) {
@@ -103,7 +129,9 @@ export function createRunner(
     frame = requestAnimationFrame(loop)
   }
 
-  const size = options.size ?? world.calibrate()
+  // Always, even when the size is given: both engines start equally warm.
+  const fitting = world.calibrate()
+  const size = options.size ?? fitting
   reset(size)
   report({ type: "ready", size, wasmSize })
 
@@ -119,8 +147,11 @@ export function createRunner(
           break
         case "turn":
           world.turn?.(command)
+          asked = { x: asked.x + command.x, y: asked.y + command.y }
           // While running, the next frame shows it soon enough.
-          if (!frame) draw()
+          if (frame) break
+          draw()
+          answerTurns()
           break
         case "dive":
           world.dive?.(seconds())

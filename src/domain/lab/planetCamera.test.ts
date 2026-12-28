@@ -6,7 +6,7 @@ describe("planet camera", () => {
   it("finds the place that is under the point tapped", () => {
     const camera = planetCamera(20, 1.6)
     const { eye, right, up, forward, lens } = camera
-    const place = onPlanet(camera, { x: 0.2, y: -0.3 }, 0)!
+    const place = onPlanet(camera, { x: 0.2, y: -0.3 }, 0)
     const ray: Vector = [
       place[0] - eye[0],
       place[1] - eye[1],
@@ -21,22 +21,29 @@ describe("planet camera", () => {
 
   it("follows the ground as the planet turns", () => {
     const camera = planetCamera(20, 1.6)
-    const [x, y] = onPlanet(camera, { x: 0, y: 0 }, 0)!
-    const [turnedX, turnedY] = onPlanet(camera, { x: 0, y: 0 }, Math.PI)!
+    const [x, y] = onPlanet(camera, { x: 0, y: 0 }, 0)
+    const [turnedX, turnedY] = onPlanet(camera, { x: 0, y: 0 }, Math.PI)
 
     expect(turnedX).toBeCloseTo(-x)
     expect(turnedY).toBeCloseTo(-y)
   })
 
-  it("finds nothing beside the planet", () => {
-    expect(onPlanet(planetCamera(20, 1.6), { x: 1, y: 1 }, 0)).toBeNull()
+  it("takes a throw beside the planet to the edge that is in sight", () => {
+    const camera = planetCamera(20, 1.6)
+    const place = onPlanet(camera, { x: 1, y: 1 }, 0)
+    const eye = Math.hypot(...camera.eye)
+
+    expect(Math.hypot(...place)).toBeCloseTo(1)
+    // Not behind the horizon, and on the side that was tapped.
+    expect(dot(place, camera.eye) / eye).toBeGreaterThan(1 / eye)
+    expect(dot(place, camera.right)).toBeGreaterThan(0)
+    expect(dot(place, camera.up)).toBeGreaterThan(0)
   })
 
   it.each([0.5, 1.6, 2.4])("stays close to it on a %f screen", (aspect) => {
     for (let s = 0; s < 100; s += 5) {
       const camera = planetCamera(s, aspect)
       expect(Math.hypot(...camera.eye)).toBeGreaterThan(1.3)
-      expect(onPlanet(camera, { x: 0, y: 0 }, 0)).not.toBeNull()
     }
   })
 

@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest"
 import { presetsOf } from "./experiments"
 import type { Vector } from "./camera"
-import { MAX_CELLS } from "@/domain/lab/constants/planet"
+import { MAX_CELLS } from "./constants/planet"
 import {
   calibratedCells,
   directionOf,
   mapFor,
   seedPlanet,
+  sinceImpact,
   strike,
 } from "./planet"
 
@@ -64,4 +65,22 @@ describe("planet", () => {
     expect(change(directionOf(60, 75, planet))).toBeGreaterThan(0)
     expect(change([-at[0], -at[1], -at[2]])).toBe(0)
   })
+})
+
+describe("a falling rock", () => {
+  it.each([1 / 60, 0.1, 0.5, 3])(
+    "is seen at the moment it hits, with pictures %f s apart",
+    (apart) => {
+      let since = -1.3
+      let pictures = 0
+      while (since < 0) {
+        since = sinceImpact(since, apart)
+        pictures++
+      }
+      expect(since).toBe(0)
+      // In real time: a slow machine does not make it fall slower.
+      expect(pictures * apart - 1.3).toBeLessThan(apart * 1.01)
+      expect(sinceImpact(since, apart)).toBe(apart)
+    }
+  )
 })

@@ -3,6 +3,7 @@ import {
   centreOf,
   dragCores,
   launchHole,
+  RUNS,
   seedGalaxies,
 } from "@/domain/lab/galaxy"
 import { galaxyCamera, onPlane } from "@/domain/lab/galaxyCamera"
@@ -33,6 +34,7 @@ const createWorld: WorldModule["createWorld"] = (canvas, compiled) => {
     still: 7,
     calibrate: () =>
       calibratedCount(SAMPLE, timeOf(create(seedGalaxies(SAMPLE)).step)),
+    size: () => engine.state.length / RUNS,
     reset(count) {
       const universe = seedGalaxies(count)
       engine = create(universe)

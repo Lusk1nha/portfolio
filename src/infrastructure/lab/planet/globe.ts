@@ -1,4 +1,5 @@
 import type { Camera, Vector } from "@/domain/lab/camera"
+import { METEOR_FALL } from "@/domain/lab/experiments"
 import { reliefOf, type Planet } from "@/domain/lab/planet"
 import { SUN } from "@/domain/lab/planetCamera"
 import type { ErosionEngine } from "@/domain/ports/Engine"
@@ -38,12 +39,9 @@ const GROUND_EVERY = 3
 export interface Strike {
   readonly at: Vector
   readonly radius: number
-  /** Simulated seconds since it hit; negative while still falling. */
+  /** Real seconds since it hit; negative while still falling. */
   readonly since: number
 }
-
-/** Seconds a rock is seen falling. */
-export const FALL = 1.3
 
 /** Burning pieces thrown out of a crater, and how long the last ones fly. */
 const PIECES = 2600
@@ -185,7 +183,7 @@ export function createGlobe(canvas: HTMLCanvasElement | OffscreenCanvas) {
           const come = place.map(
             (v, axis) => v * 0.55 + right[axis] * 0.8 + up[axis] * 0.45
           )
-          const height = -since / FALL
+          const height = -since / METEOR_FALL
           const point = (h: number) =>
             place.map((v, axis) => v + come[axis] * h * 1.5)
           rocks.set([...point(height), 0.6 + radius * 7], i * 4)

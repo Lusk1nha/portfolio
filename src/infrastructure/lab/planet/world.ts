@@ -1,15 +1,17 @@
 import { NO_ORBIT } from "@/domain/lab/camera"
+import { METEOR_FALL } from "@/domain/lab/experiments"
 import {
   calibratedCells,
   mapFor,
   seedPlanet,
+  sinceImpact,
   strike,
   type Planet,
 } from "@/domain/lab/planet"
 import { onPlanet, planetCamera, spinAt } from "@/domain/lab/planetCamera"
 import type { ErosionEngine } from "@/domain/ports/Engine"
 import { timeOf, type WorldModule } from "../world"
-import { createGlobe, FALL, type Strike } from "./globe"
+import { createGlobe, type Strike } from "./globe"
 import wasmUrl from "./planet.wasm?url"
 import { createTypescriptEngine } from "./typescriptEngine"
 import { createWasmEngine } from "./wasmEngine"
@@ -38,6 +40,7 @@ const createWorld: WorldModule["createWorld"] = (canvas, compiled) => {
       const { step } = create(seedPlanet(SAMPLE))
       return calibratedCells(SAMPLE, timeOf(step) * ROUNDS)
     },
+    size: () => engine.terrain.length,
     reset(cells) {
       planet = seedPlanet(cells)
       engine = create(planet)
@@ -45,11 +48,11 @@ const createWorld: WorldModule["createWorld"] = (canvas, compiled) => {
       strikes = []
       steps = 0
     },
-    step() {
+    step(_, passed) {
       for (let i = 0; i < ROUNDS; i++) engine.step()
       steps++
       strikes = strikes.map((one) => {
-        const since = one.since + 1 / 60
+        const since = sinceImpact(one.since, passed)
         if (one.since < 0 && since >= 0) {
           const { terrain, water } = engine
           strike({ ...mapFor(terrain.length), terrain, water }, one)
@@ -73,9 +76,8 @@ const createWorld: WorldModule["createWorld"] = (canvas, compiled) => {
     },
     launch({ from, power }, seconds) {
       const at = onPlanet(camera(seconds), from, spinAt(seconds))
-      if (!at) return
       const radius = 0.04 + power * 0.085
-      strikes = [...strikes, { at, radius, since: -FALL }].slice(-8)
+      strikes = [...strikes, { at, radius, since: -METEOR_FALL }].slice(-8)
     },
     turn({ x, y }) {
       orbit = { turn: orbit.turn - x * 1.1, lift: orbit.lift - y * 0.8 }

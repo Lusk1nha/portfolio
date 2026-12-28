@@ -61,6 +61,7 @@ const createWorld: WorldModule["createWorld"] = (canvas, compiled) => {
       const ms = timeOf(() => engine.trace(view, width, height))
       return calibratedRays(SAMPLE, ms)
     },
+    size: () => grid.width * grid.height,
     reset(rays) {
       size = rays
       steps = 0

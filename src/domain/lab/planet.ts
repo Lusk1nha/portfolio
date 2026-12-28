@@ -140,6 +140,13 @@ export function seedPlanet(cells: number): Planet {
   return { width, height, terrain, water, rain }
 }
 
+/**
+ * Real seconds since a rock hit, one picture later; negative while it falls.
+ * However far apart pictures are, one of them shows the moment it hits.
+ */
+export const sinceImpact = (since: number, passed: number) =>
+  since < 0 ? Math.min(since + passed, 0) : since + passed
+
 export interface Impact {
   readonly at: Vector
   /** Of the crater, as an angle seen from the centre of the planet. */

@@ -260,21 +260,34 @@ html[data-motion="off"] *::after {
 }
 
 /* Strength gathering while a finger is held on a lab experiment. */
-.charge {
+.aim {
   opacity: 0;
-  transition: opacity 150ms;
 }
-.charge circle + circle {
+.aim-strength {
   transform: rotate(-90deg);
   transform-origin: center;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
 }
-.charge[data-charging="true"] {
+.aim[data-mark="aiming"] {
   opacity: 1;
-  transition-delay: 120ms;
 }
-.charge[data-charging="true"] circle + circle {
+.aim[data-mark="aiming"] .aim-strength {
   stroke-dashoffset: 0;
   transition: stroke-dashoffset 1100ms linear;
+}
+/* Closes on the spot for as long as a meteor falls. */
+.aim[data-mark="landing"] {
+  opacity: 0;
+  animation: aim-landing 1300ms ease-in;
+}
+@keyframes aim-landing {
+  0%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
 }
