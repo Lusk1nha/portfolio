@@ -1,5 +1,6 @@
 import fs from "node:fs"
 import { describe, expect, it } from "vitest"
+import { SYNTAX } from "@/infrastructure/data/syntax.data"
 import { renderThemes } from "../../scripts/themes-render.mjs"
 
 /** WCAG 2.2 AA for body text. */
@@ -12,9 +13,10 @@ const MUTED = 5.3
 const BRAND_AMBER = "#ff9f38"
 
 const read = (file: string) => fs.readFileSync(file, "utf-8")
-const registry: Record<string, { tokens: Record<string, string> }> = JSON.parse(
-  read("src/styles/themes.json")
-)
+const registry: Record<
+  string,
+  { signature: boolean; tokens: Record<string, string> }
+> = JSON.parse(read("src/styles/themes.json"))
 
 function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -63,4 +65,33 @@ describe("theme registry", () => {
       ).toBeGreaterThanOrEqual(text === "muted" ? MUTED : AA)
     }
   })
+})
+
+/** WCAG 2.2 AA for shapes that mean something: here, a project's state. */
+const SHAPE = 3
+
+describe("syntax colours of the immersive mode", () => {
+  it("exist for the signature themes, and only for them", () => {
+    const signature = Object.keys(registry).filter(
+      (name) => registry[name].signature
+    )
+    expect(Object.keys(SYNTAX).sort()).toEqual(signature.sort())
+  })
+
+  it.each(Object.entries(SYNTAX))(
+    "%s can be told from the ground and from the accent",
+    (name, colors) => {
+      const { tokens } = registry[name]
+      const states = Object.values(colors)
+      expect(new Set([...states, tokens.accent]).size).toBe(5)
+      for (const color of states) {
+        for (const ground of ["bg", "surface", "surface-hover"]) {
+          expect(
+            contrast(color, tokens[ground]),
+            `${color} on ${ground}`
+          ).toBeGreaterThanOrEqual(SHAPE)
+        }
+      }
+    }
+  )
 })
