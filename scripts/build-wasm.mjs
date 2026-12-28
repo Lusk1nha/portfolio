@@ -1,5 +1,5 @@
 /**
- * Compiles the particle simulation and copies the module next to the adapter
+ * Compiles the gravity simulation and copies the module next to the adapter
  * that loads it. The result is committed, so only this script needs Rust.
  *
  *   pnpm wasm
@@ -10,7 +10,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
-const crate = path.join(root, "wasm/particles")
+const crate = path.join(root, "wasm/gravity")
 
 const rustc = (...args) =>
   execFileSync("rustc", args, { cwd: crate }).toString().trim()
@@ -29,15 +29,15 @@ execFileSync(
     stdio: "inherit",
     env: {
       ...process.env,
-      // SIMD runs four strands at once; a browser without it gets TypeScript.
+      // SIMD pulls on four stars at once; a browser without it gets TypeScript.
       RUSTFLAGS: `-C target-feature=+simd128 --remap-path-prefix=${sources}=/rustc/${commit} --remap-path-prefix=${root}=.`,
     },
   }
 )
 
-const output = path.join(root, "src/infrastructure/lab/particles.wasm")
+const output = path.join(root, "src/infrastructure/lab/gravity.wasm")
 fs.copyFileSync(
-  path.join(crate, "target/wasm32-unknown-unknown/release/particles.wasm"),
+  path.join(crate, "target/wasm32-unknown-unknown/release/gravity.wasm"),
   output
 )
-console.log(`particles.wasm: ${fs.statSync(output).size} bytes`)
+console.log(`gravity.wasm: ${fs.statSync(output).size} bytes`)

@@ -83,9 +83,9 @@ jobs:
         with:
           node-version: 20
 
-      # rustup reads wasm/particles/rust-toolchain.toml.
+      # rustup reads wasm/gravity/rust-toolchain.toml.
       - name: Rebuild the module
         run: node scripts/build-wasm.mjs
 
       - name: Compare with the committed one
-        run: git diff --exit-code src/infrastructure/lab/particles.wasm
+        run: git diff --exit-code src/infrastructure/lab/gravity.wasm

@@ -1,20 +1,20 @@
 import fs from "node:fs"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import type { SimulationEvent } from "./protocol"
+import type { SimulationEvent, StartOptions } from "./protocol"
 import { createRunner } from "./runner"
 
 let frames: FrameRequestCallback[] = []
+let clock = 0
 
-const options = {
-  bounds: { width: 200, height: 100 },
-  count: 80,
+const options: StartOptions = {
+  bounds: { width: 200, height: 128 },
+  count: 1024,
   engine: "wasm",
-  wasmUrl: "/particles.wasm",
-  color: "#ff9f38",
-} as const
+  wasmUrl: "/gravity.wasm",
+}
 
 function fakeCanvas() {
-  const image = { data: new Uint8ClampedArray(200 * 100 * 4) }
+  const image = { data: new Uint8ClampedArray(200 * 128 * 4) }
   const context = { createImageData: () => image, putImageData: vi.fn() }
   return {
     canvas: { getContext: () => context } as unknown as HTMLCanvasElement,
@@ -23,67 +23,84 @@ function fakeCanvas() {
   }
 }
 
-const tick = (times: number) => {
-  for (let i = 0; i < times; i++) frames.shift()?.(0)
+const tick = (times: number, milliseconds = 100) => {
+  for (let i = 0; i < times; i++) {
+    clock += milliseconds
+    frames.shift()?.(clock)
+  }
 }
 
-async function start(response: () => Response) {
-  vi.stubGlobal("fetch", async () => response())
+async function start(overrides: Partial<StartOptions> = {}) {
   const events: SimulationEvent[] = []
   const { canvas, context, image } = fakeCanvas()
-  const runner = await createRunner(canvas, options, (e) => events.push(e))
+  const runner = await createRunner(
+    canvas,
+    { ...options, ...overrides },
+    (event) => events.push(event)
+  )
   return { runner, events, context, image }
 }
 
-const module = () =>
-  new Response(
-    new Uint8Array(fs.readFileSync("src/infrastructure/lab/particles.wasm"))
-  )
+const moduleBytes = fs.readFileSync("src/infrastructure/lab/gravity.wasm")
 
 beforeEach(() => {
   frames = []
+  vi.stubGlobal("fetch", async () => new Response(new Uint8Array(moduleBytes)))
+  vi.spyOn(performance, "now").mockImplementation(() => clock)
   vi.stubGlobal("requestAnimationFrame", (run: FrameRequestCallback) =>
     frames.push(run)
   )
   vi.stubGlobal("cancelAnimationFrame", () => (frames = []))
 })
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
 
 describe("simulation runner", () => {
-  it("reports the module's real size and then the time of a step", async () => {
-    const { events, image } = await start(module)
-    tick(30)
+  it("draws the first instant and waits to be told to run", async () => {
+    const { events, image } = await start()
 
-    expect(events[0]).toEqual({
-      type: "ready",
-      wasmSize: fs.statSync("src/infrastructure/lab/particles.wasm").size,
-    })
-    expect(events[1]).toMatchObject({ type: "stats", engine: "wasm" })
-    expect(image.data.some((byte) => byte === 0x9f)).toBe(true)
+    expect(events).toEqual([
+      { type: "ready", count: 1024, wasmSize: moduleBytes.length },
+    ])
+    expect(image.data.some((byte) => byte > 0)).toBe(true)
+    expect(frames).toHaveLength(0)
   })
 
-  it("falls back to TypeScript when the module does not load", async () => {
-    const { events } = await start(() => new Response("", { status: 404 }))
-    tick(30)
-
-    expect(events[0]).toEqual({ type: "ready", wasmSize: null })
-    expect(events[1]).toMatchObject({ engine: "typescript" })
-  })
-
-  it("changes engines while running", async () => {
-    const { runner, events } = await start(module)
-    runner.send({ type: "engine", engine: "typescript" })
-    tick(30)
-
-    expect(events.at(-1)).toMatchObject({ engine: "typescript" })
-  })
-
-  it("draws nothing while paused, and leaves no frame behind", async () => {
-    const { runner, context } = await start(module)
-    runner.send({ type: "pause" })
+  it("reports frames per second and how far it has got", async () => {
+    const { runner, events } = await start()
+    runner.send({ type: "resume" })
     tick(5)
-    expect(context.putImageData).not.toHaveBeenCalled()
 
+    expect(events[1]).toMatchObject({ type: "stats", fps: 10, steps: 5 })
+  })
+
+  it("starts over on reset", async () => {
+    const { runner, events } = await start({ engine: "typescript" })
+    runner.send({ type: "resume" })
+    tick(5)
+    runner.send({ type: "reset", count: 2048 })
+    tick(5)
+
+    expect(events.at(-1)).toMatchObject({ steps: 5 })
+  })
+
+  it("sizes itself when no count is given", async () => {
+    // A clock that does not move: the fastest machine there is.
+    const { events } = await start({ count: null })
+
+    expect(events[0]).toMatchObject({ count: 8192 })
+  })
+
+  it("fails when the module does not load", async () => {
+    vi.stubGlobal("fetch", async () => new Response("", { status: 404 }))
+
+    await expect(start()).rejects.toThrow()
+  })
+
+  it("leaves no frame behind", async () => {
+    const { runner } = await start()
     runner.send({ type: "resume" })
     runner.send({ type: "resume" })
     expect(frames).toHaveLength(1)

@@ -261,11 +261,13 @@ export interface Translations {
     resume: string
     failed: string
     hint: string
+    restart: string
+    auto: string
     hud: {
-      engine: string
       size: string
       step: string
-      particles: string
+      time: string
+      stars: string
       thread: string
       worker: string
       main_thread: string
@@ -557,21 +559,23 @@ export const pt: Translations = {
     intro:
       "Experimentos com data, abertos para mexer. Nada aqui é baixado antes de você mandar rodar.",
     experiments: {
-      particles: {
-        title: "Partículas em Rust",
-        text: "Fios de partículas em uma integração de Verlet, rodando fora da thread principal. O mesmo algoritmo existe em Rust (WebAssembly) e em TypeScript: troque e compare o tempo de um passo no seu aparelho. No Rust, SIMD resolve quatro fios por vez.",
+      galaxies: {
+        title: "Colisão de galáxias",
+        text: "Cada estrela puxa todas as outras, a cada quadro: com 5 mil, são 25 milhões de pares. O mesmo universo roda em TypeScript e em Rust (WebAssembly com SIMD), largando no mesmo instante. Veja quem chega primeiro à colisão.",
       },
     },
     run: "rodar",
     pause: "pausar",
     resume: "continuar",
     failed: "A simulação não pôde iniciar neste navegador.",
-    hint: "Passe o ponteiro pela área para empurrar os fios.",
+    hint: "Toque ou arraste em um dos universos para lançar um buraco negro nos dois.",
+    restart: "reiniciar",
+    auto: "auto",
     hud: {
-      engine: "motor",
       size: "tamanho do .wasm",
       step: "um passo",
-      particles: "partículas",
+      time: "tempo",
+      stars: "estrelas",
       thread: "onde roda",
       worker: "worker",
       main_thread: "thread principal",
@@ -581,7 +585,7 @@ export const pt: Translations = {
     lab: {
       title: "Lab",
       description:
-        "Experimentos de Lucas Pedro da Hora: uma simulação de partículas em Rust e WebAssembly, com o mesmo algoritmo em TypeScript e os tempos medidos no seu aparelho.",
+        "Experimentos de Lucas Pedro da Hora: duas galáxias colidindo, a mesma gravidade em TypeScript e em Rust com WebAssembly, lado a lado no seu navegador.",
     },
     home: {
       description:

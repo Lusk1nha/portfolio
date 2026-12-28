@@ -1,4 +1,4 @@
-export type ExperimentId = "particles"
+export type ExperimentId = "galaxies"
 
 export interface Experiment {
   readonly id: ExperimentId
@@ -8,5 +8,5 @@ export interface Experiment {
 
 /** What the lab shows, newest first. A new experiment is one record here. */
 export const EXPERIMENTS: readonly Experiment[] = [
-  { id: "particles", date: "2026-12-27" },
+  { id: "galaxies", date: "2026-12-27" },
 ]

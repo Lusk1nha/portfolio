@@ -1,76 +1,47 @@
 // @vitest-environment node
 import fs from "node:fs"
 import { describe, expect, it } from "vitest"
-import { NO_POINTER, seedState, STRAND, windAt } from "@/domain/lab/particles"
+import { launchHole, seedGalaxies } from "@/domain/lab/galaxy"
 import type { SimulationEngine } from "@/domain/ports/SimulationEngine"
 import { createTypescriptEngine } from "./typescriptEngine"
-import { loadParticles } from "./wasmEngine"
+import { loadGravity } from "./wasmEngine"
 
-const bounds = { width: 640, height: 360 }
-const initial = seedState(800, bounds)
+const COUNT = 512
+const initial = seedGalaxies(COUNT)
 
 const compiled = () => {
-  const file = fs.readFileSync("src/infrastructure/lab/particles.wasm")
-  return loadParticles(new Uint8Array(file).buffer)
+  const file = fs.readFileSync("src/infrastructure/lab/gravity.wasm")
+  return loadGravity(new Uint8Array(file).buffer)
 }
 
-function run(engine: SimulationEngine, pointer = NO_POINTER) {
-  for (let i = 0; i < 40; i++) engine.step(bounds, pointer, windAt(i))
-  return engine.state
+function run(engine: SimulationEngine, steps = 30) {
+  for (let i = 0; i < steps; i++) engine.step()
+  // Positions of everything that is not waiting far away.
+  return Array.from(engine.state.subarray(0, COUNT - 4))
 }
 
-const furthestApart = (a: Float32Array, b: Float32Array) =>
-  a.reduce((most, value, i) => Math.max(most, Math.abs(value - b[i])), 0)
+const furthestApart = (a: number[], b: number[]) =>
+  Math.max(...a.map((value, i) => Math.abs(value - b[i])))
 
-describe("simulation engines", () => {
-  it.each([
-    ["at rest", NO_POINTER],
-    ["pushed by the pointer", { x: 320, y: 200, radius: 80 }],
-  ])("Rust and TypeScript agree, %s", async (_, pointer) => {
+describe("gravity engines", () => {
+  it("Rust and TypeScript agree, black hole included", async () => {
     const wasm = (await compiled()).createEngine(initial)
     const typescript = createTypescriptEngine(initial)
-
-    // Single against double precision: less than half a pixel apart.
-    expect(
-      furthestApart(run(wasm, pointer), run(typescript, pointer))
-    ).toBeLessThan(0.5)
-  })
-
-  it("keeps every particle inside the bounds", async () => {
-    const state = run((await compiled()).createEngine(initial))
-    const count = state.length / 4
-
-    for (let i = 0; i < count; i++) {
-      expect(state[i]).toBeGreaterThanOrEqual(0)
-      expect(state[i]).toBeLessThanOrEqual(bounds.width)
-      expect(state[count + i]).toBeLessThanOrEqual(bounds.height)
+    for (const engine of [wasm, typescript]) {
+      launchHole(engine.state, { x: 500, y: 320, vx: 1, vy: 0 }, 0)
     }
+
+    // Single against double precision: less than half a unit apart.
+    expect(furthestApart(run(wasm), run(typescript))).toBeLessThan(0.5)
   })
 
-  it("keeps each strand pinned by its first particle", async () => {
-    const state = run((await compiled()).createEngine(initial), {
-      x: initial[0],
-      y: initial[800],
-      radius: 80,
-    })
+  it("moves the two cores towards each other", () => {
+    const engine = createTypescriptEngine(initial)
+    const gap = () => Math.abs(engine.state[0] - engine.state[1])
+    const before = gap()
+    run(engine, 120)
 
-    // The first run of links: one head per strand.
-    for (let i = 0; i < 800 / STRAND; i++) {
-      expect(state[i]).toBe(initial[i])
-      expect(state[800 + i]).toBe(initial[800 + i])
-    }
-  })
-
-  it("agrees with the pointer resting on a pinned head", async () => {
-    const pointer = { x: initial[0], y: initial[800], radius: 80 }
-    const wasm = run((await compiled()).createEngine(initial), pointer)
-
-    expect(wasm.every(Number.isFinite)).toBe(true)
-  })
-
-  it("actually moves", () => {
-    expect(
-      furthestApart(run(createTypescriptEngine(initial)), initial)
-    ).toBeGreaterThan(1)
+    expect(gap()).toBeLessThan(before)
+    expect(engine.state.every(Number.isFinite)).toBe(true)
   })
 })

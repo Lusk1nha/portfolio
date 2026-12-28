@@ -262,21 +262,23 @@ export const en: Translations = {
     intro:
       "Dated experiments, open to play with. Nothing here is downloaded before you ask it to run.",
     experiments: {
-      particles: {
-        title: "Particles in Rust",
-        text: "Strands of particles in a Verlet integration, running off the main thread. The same algorithm exists in Rust (WebAssembly) and in TypeScript: switch and compare the time of one step on your device. In Rust, SIMD solves four strands at once.",
+      galaxies: {
+        title: "Galaxy collision",
+        text: "Every star pulls every other star, every frame: with 5 thousand that is 25 million pairs. The same universe runs in TypeScript and in Rust (WebAssembly with SIMD), starting at the same instant. See which one reaches the collision first.",
       },
     },
     run: "run",
     pause: "pause",
     resume: "resume",
     failed: "The simulation could not start in this browser.",
-    hint: "Move the pointer over the area to push the strands.",
+    hint: "Tap or drag on either universe to throw a black hole into both.",
+    restart: "restart",
+    auto: "auto",
     hud: {
-      engine: "engine",
       size: ".wasm size",
       step: "one step",
-      particles: "particles",
+      time: "time",
+      stars: "stars",
       thread: "runs on",
       worker: "worker",
       main_thread: "main thread",
@@ -286,7 +288,7 @@ export const en: Translations = {
     lab: {
       title: "Lab",
       description:
-        "Experiments by Lucas Pedro da Hora: a particle simulation in Rust and WebAssembly, the same algorithm in TypeScript, and timings measured on your device.",
+        "Experiments by Lucas Pedro da Hora: two galaxies colliding, the same gravity in TypeScript and in Rust with WebAssembly, side by side in your browser.",
     },
     home: {
       description:
