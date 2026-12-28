@@ -21,6 +21,12 @@ const copyOf = (language: Language) =>
 Element.prototype.scrollIntoView = () => {}
 
 const COLORS = PROJECTS.map(() => "#fff")
+const PROPS = {
+  colors: COLORS,
+  pointed: null,
+  onPoint: () => {},
+  onChoose: () => {},
+}
 
 describe.each(LANGUAGES)("stops in %s", (language) => {
   it.each(STATIONS)(
@@ -35,7 +41,7 @@ describe.each(LANGUAGES)("stops in %s", (language) => {
       const { container } = render(
         <MemoryRouter>
           <LanguageProvider locale={locale}>
-            <Panel colors={COLORS} chosen={0} onChoose={() => {}} />
+            <Panel {...PROPS} chosen={0} />
           </LanguageProvider>
         </MemoryRouter>
       )
@@ -51,7 +57,7 @@ describe.each(LANGUAGES)("stops in %s", (language) => {
     render(
       <MemoryRouter>
         <LanguageProvider locale={locale}>
-          <PANELS.projects colors={COLORS} chosen={1} onChoose={() => {}} />
+          <PANELS.projects {...PROPS} chosen={1} />
         </LanguageProvider>
       </MemoryRouter>
     )

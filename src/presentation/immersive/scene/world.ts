@@ -1,12 +1,7 @@
 import {
-  BufferAttribute,
-  BufferGeometry,
-  Color,
   DirectionalLight,
   Group,
   HemisphereLight,
-  type Material,
-  Mesh,
   MeshBasicMaterial,
   MeshLambertMaterial,
   PointLight,
@@ -14,8 +9,10 @@ import {
 import type { Diorama, Point } from "@/domain/immersive/diorama"
 import type { ScenePalette } from "@/domain/ports/ImmersiveScene"
 import { createGrid } from "./grid"
+import { createMesh } from "./mesh"
 import type { Scope } from "./scope"
 import { footShade, glowShade, groundShade } from "./shade"
+import { createShelf } from "./shelf"
 import { createSigns } from "./signs"
 import {
   addBox,
@@ -23,45 +20,15 @@ import {
   addMark,
   addTrail,
   createSurface,
-  type Surface,
 } from "./surface"
-import { tonesOf } from "./tones"
 
 /** Side of the floor's squares: fine enough to hold a soft shadow. */
 const TILE = 0.25
 
-function toMesh(
-  surface: Surface,
-  material: Material,
-  lit: boolean,
-  scope: Scope
-) {
-  const { positions, normals, paints, shades } = surface
-  const geometry = scope.own(new BufferGeometry())
-  const attribute = (values: number[]) =>
-    new BufferAttribute(new Float32Array(values), 3)
-  geometry.setAttribute("position", attribute(positions))
-  geometry.setAttribute("normal", attribute(normals))
-  const colors = new BufferAttribute(new Float32Array(positions.length), 3)
-  geometry.setAttribute("color", colors)
-
-  return {
-    mesh: new Mesh(geometry, scope.own(material)),
-    paint(palette: ScenePalette) {
-      const toneOf = tonesOf(palette, lit)
-      const color = new Color()
-      paints.forEach((paint, i) => {
-        color.copy(toneOf(paint)).multiplyScalar(shades[i])
-        colors.setXYZ(i, color.r, color.g, color.b)
-      })
-      colors.needsUpdate = true
-    },
-  }
-}
-
 /**
  * The whole diorama out of its table, in a handful of draw calls: what takes
- * the light, what is its own light, the grid and the names on the floor.
+ * the light, what is its own light, the projects, the grid and the names on the
+ * floor.
  */
 export function createWorld({ solids, trails, signs }: Diorama, scope: Scope) {
   const [floor, ...parts] = solids
@@ -97,6 +64,7 @@ export function createWorld({ solids, trails, signs }: Diorama, scope: Scope) {
   const bright = createSurface()
   for (const { points } of trails) addTrail(bright, points)
   for (const solid of parts) {
+    if (solid.part === "projects") continue
     const add = solid.shape === "box" ? addBox : addCylinder
     // What is all amber is a light, not something lit.
     if (solid.tone === "accent") add(bright, solid, glowShade)
@@ -105,9 +73,23 @@ export function createWorld({ solids, trails, signs }: Diorama, scope: Scope) {
   }
 
   const surfaces = [
-    toMesh(lit, new MeshLambertMaterial({ vertexColors: true }), true, scope),
-    toMesh(bright, new MeshBasicMaterial({ vertexColors: true }), false, scope),
+    createMesh(
+      lit,
+      new MeshLambertMaterial({ vertexColors: true }),
+      true,
+      scope
+    ),
+    createMesh(
+      bright,
+      new MeshBasicMaterial({ vertexColors: true }),
+      false,
+      scope
+    ),
   ]
+  const shelf = createShelf(
+    parts.filter(({ part }) => part === "projects"),
+    scope
+  )
   const grid = createGrid(floor, scope)
   const names = createSigns(signs, scope)
 
@@ -120,12 +102,22 @@ export function createWorld({ solids, trails, signs }: Diorama, scope: Scope) {
   screen.position.set(0, 2, 2.4)
 
   const group = new Group()
-  group.add(...surfaces.map(({ mesh }) => mesh), grid, names, sky, sun, screen)
+  group.add(
+    ...surfaces.map(({ mesh }) => mesh),
+    ...shelf.meshes,
+    grid,
+    names,
+    sky,
+    sun,
+    screen
+  )
 
   return {
     group,
+    shelf,
     paint(palette: ScenePalette) {
       for (const surface of surfaces) surface.paint(palette)
+      shelf.paint(palette)
       grid.material.uniforms.color.value.set(palette.fg)
       names.material.color.set(palette.muted)
 

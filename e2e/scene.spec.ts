@@ -16,6 +16,8 @@ declare global {
     Immersive: { createScene: typeof createScene }
     scene: ReturnType<typeof createScene>
     lost: number
+    pointed: (number | null)[]
+    chosen: number[]
     /** Things of each kind that were taken and not given back. */
     held: Record<string, number>
     contexts: WebGL2RenderingContext[]
@@ -69,6 +71,8 @@ function audit() {
   const count = (what: string, by: number) =>
     (held[what] = (held[what] ?? 0) + by)
   window.lost = 0
+  window.pointed = []
+  window.chosen = []
   window.frames = 0
   window.contexts = []
 
@@ -162,6 +166,9 @@ const enter = (page: Page) =>
         station,
         palette,
         dpr: 1,
+        onDrawn: () => {},
+        onPoint: (project) => window.pointed.push(project),
+        onChoose: (project) => window.chosen.push(project),
         onLost: () => window.lost++,
       })
       for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
@@ -196,10 +203,10 @@ test("draws the diorama in few calls, from where the stop says", async ({
   await open(page)
   await enter(page)
   const stats = await page.evaluate(() => window.scene.stats())
-  // Lit things, bright things, the grid, the names and the sheet they are
+  // Lit things, bright things, two for the projects, the grid, the names and the sheet they are
   // drawn on. The rest of the sixty
   // calls and ninety thousand triangles is for what is still to come.
-  expect(stats.drawCalls).toBe(5)
+  expect(stats.drawCalls).toBe(7)
   expect(stats.triangles).toBeGreaterThan(10_000)
   expect(stats.triangles).toBeLessThan(25_000)
 
@@ -254,6 +261,47 @@ test("turns with the hand, and goes back when it lets go", async ({ page }) => {
   await page.mouse.move(...middle)
   await page.waitForTimeout(ARRIVED)
   expect(changed(await picture(page), rest)).toBeLessThan(SAME)
+})
+
+test("a press on a project says which; a pull or the floor says nothing", async ({
+  page,
+}) => {
+  await open(page)
+  await enter(page)
+  await page.evaluate((station) => window.scene.goTo(station), projects)
+  await page.waitForTimeout(ARRIVED)
+
+  const box = (await page.locator("canvas").boundingBox())!
+  const pointed = () => page.evaluate(() => window.pointed.at(-1) ?? null)
+  let found: [number, number] | null = null
+  for (let y = 0.35; y < 0.8 && !found; y += 0.05) {
+    for (let x = 0.1; x < 0.95 && !found; x += 0.05) {
+      const at = [box.x + box.width * x, box.y + box.height * y] as const
+      await page.mouse.move(...at)
+      await page.waitForTimeout(60)
+      if ((await pointed()) !== null) found = [...at]
+    }
+  }
+  expect(found).not.toBeNull()
+  const chosen = () => page.evaluate(() => window.chosen)
+
+  await page.mouse.down()
+  await page.mouse.move(found![0] + 40, found![1])
+  await page.mouse.up()
+  expect(await chosen()).toEqual([])
+
+  await page.mouse.move(box.x + 4, box.y + box.height - 4)
+  await page.waitForTimeout(800)
+  expect(await pointed()).toBeNull()
+  await page.mouse.down()
+  await page.mouse.up()
+  expect(await chosen()).toEqual([])
+
+  await page.mouse.move(...found!)
+  await expect.poll(pointed).not.toBeNull()
+  await page.mouse.down()
+  await page.mouse.up()
+  expect(await chosen()).toEqual([await pointed()])
 })
 
 test("does not leave the smoothing of edges to the canvas", async ({

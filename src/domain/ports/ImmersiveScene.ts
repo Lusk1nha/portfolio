@@ -28,6 +28,8 @@ export interface ImmersiveScene {
   /** Sets out for a stop, from wherever it is; the last one asked for wins. */
   goTo(station: Station): void
   setPalette(palette: ScenePalette): void
+  /** Which project is looked at and which one is open, by their places. */
+  light(pointed: number | null, chosen: number | null): void
   stats(): SceneStats
   /**
    * Gives everything back, the graphics context included, so its canvas cannot
@@ -41,6 +43,12 @@ export interface SceneOptions {
   readonly palette: ScenePalette
   /** Pixels drawn per CSS pixel, at most. */
   readonly dpr: number
+  /** The first picture is on the canvas. */
+  readonly onDrawn: () => void
+  /** The mouse came to rest on another project, or on none. */
+  readonly onPoint: (project: number | null) => void
+  /** A project was pressed. */
+  readonly onChoose: (project: number) => void
   /** The device took the graphics away. The scene is over: dispose of it. */
   readonly onLost: () => void
 }

@@ -23,6 +23,8 @@ export const copy: ImmersiveCopy = {
       "Chaque message entre par la gateway et attend son tour dans la file.",
   },
   choose: "Choisissez un projet",
+  load: "charger en 3D",
+  failed: "la 3D n’a pas démarré : image fixe",
   gate: {
     "less-motion": "moins d’animations activé : image fixe",
     "no-webgl2": "pas de WebGL2 dans ce navigateur : image fixe",

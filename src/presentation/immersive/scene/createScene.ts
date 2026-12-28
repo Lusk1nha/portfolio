@@ -1,4 +1,4 @@
-import { Color, Scene, WebGLRenderer } from "three"
+import { Color, Raycaster, Scene, Vector2, WebGLRenderer } from "three"
 import { createDiorama } from "@/domain/immersive/diorama"
 import type {
   ImmersiveScene,
@@ -17,7 +17,7 @@ import { createWorld } from "./world"
  */
 export function createScene(
   canvas: HTMLCanvasElement,
-  { station, palette, dpr, onLost }: SceneOptions
+  { station, palette, dpr, onDrawn, onPoint, onChoose, onLost }: SceneOptions
 ): ImmersiveScene {
   const scope = createScope()
   const renderer = new WebGLRenderer({
@@ -42,7 +42,31 @@ export function createScene(
   const diorama = createDiorama(palette.projects.length)
   const world = createWorld(diorama, scope)
   scene.add(world.group)
-  const eye = createCamera(canvas, diorama, station, scope)
+
+  const caster = new Raycaster()
+  const place = new Vector2()
+  function projectAt(x: number, y: number) {
+    caster.setFromCamera(place.set(x, y), eye.camera)
+    return world.shelf.hit(caster.ray)
+  }
+  const eye = createCamera(
+    canvas,
+    diorama,
+    station,
+    (x, y) => {
+      const project = projectAt(x, y)
+      if (project !== null) onChoose(project)
+    },
+    scope
+  )
+  let pointed: number | null = null
+  function point() {
+    const mouse = eye.pointing()
+    const next = mouse && projectAt(...mouse)
+    if (next === pointed) return
+    pointed = next
+    onPoint(next)
+  }
 
   function paint(next: ScenePalette) {
     background.set(next.bg)
@@ -65,16 +89,23 @@ export function createScene(
   paint(palette)
 
   const rate = createFrameRate()
+  let last: number | null = null
   renderer.setAnimationLoop((now) => {
-    rate.tick(now)
+    // The first one also prepares the graphics card, and says nothing of speed.
+    if (last !== null) rate.tick(now)
     eye.tick(now)
+    point()
+    world.shelf.tick(last === null ? 0 : now - last)
     screen.draw(scene, eye.camera)
+    if (last === null) onDrawn()
+    last = now
   })
   scope.defer(() => renderer.setAnimationLoop(null))
 
   return {
     goTo: eye.goTo,
     setPalette: paint,
+    light: world.shelf.light,
     stats: () => ({
       fps: rate.read(),
       drawCalls: renderer.info.render.calls,

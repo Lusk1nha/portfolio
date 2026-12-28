@@ -8,7 +8,10 @@ import { StackPanel } from "./StackPanel"
 
 export interface PanelProps {
   readonly colors: readonly string[]
+  /** The project under the mouse, here or in the picture. */
+  readonly pointed: number | null
   readonly chosen: number | null
+  readonly onPoint: (project: number | null) => void
   readonly onChoose: (project: number | null) => void
 }
 

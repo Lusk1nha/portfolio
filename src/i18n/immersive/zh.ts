@@ -21,6 +21,8 @@ export const copy: ImmersiveCopy = {
     contact: "每条消息都从网关进入，并在队列中等待处理。",
   },
   choose: "选择一个项目",
+  load: "加载 3D",
+  failed: "3D 未能启动：静态画面",
   gate: {
     "less-motion": "已开启减少动态效果：静态画面",
     "no-webgl2": "此浏览器不支持 WebGL2：静态画面",

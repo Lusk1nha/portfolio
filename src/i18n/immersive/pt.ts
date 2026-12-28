@@ -10,6 +10,9 @@ export interface ImmersiveCopy {
   station: Record<StationId, string>
   about: Record<StationId, string>
   choose: string
+  /** Asked first, with the size, of who is saving data. */
+  load: string
+  failed: string
   gate: Record<Gate, string>
 }
 
@@ -35,6 +38,8 @@ export const copy: ImmersiveCopy = {
     contact: "Toda mensagem entra pelo gateway e espera a vez na fila.",
   },
   choose: "Escolha um projeto",
+  load: "carregar em 3D",
+  failed: "o 3D não abriu: imagem parada",
   gate: {
     "less-motion": "menos movimento ativo: imagem parada",
     "no-webgl2": "sem WebGL2 neste navegador: imagem parada",

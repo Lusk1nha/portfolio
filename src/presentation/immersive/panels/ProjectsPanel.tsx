@@ -5,7 +5,13 @@ import { useCatalog } from "@/presentation/hooks/useCatalog"
 import { Heading } from "./Heading"
 import type { PanelProps } from "./panels"
 
-export function ProjectsPanel({ colors, chosen, onChoose }: PanelProps) {
+export function ProjectsPanel({
+  colors,
+  pointed,
+  chosen,
+  onPoint,
+  onChoose,
+}: PanelProps) {
   const { t } = useLanguage()
   const { projects } = useCatalog()
   const list = useRef<HTMLUListElement>(null)
@@ -27,6 +33,11 @@ export function ProjectsPanel({ colors, chosen, onChoose }: PanelProps) {
               <button
                 type="button"
                 className="im-row"
+                data-pointed={i === pointed}
+                onPointerEnter={() => onPoint(i)}
+                onPointerLeave={() => onPoint(null)}
+                onFocus={() => onPoint(i)}
+                onBlur={() => onPoint(null)}
                 aria-expanded={open}
                 aria-controls={open ? `im-${project.slug}` : undefined}
                 onClick={() => onChoose(open ? null : i)}

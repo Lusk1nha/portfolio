@@ -24,6 +24,8 @@ export const copy: ImmersiveCopy = {
       "Every message comes in through the gateway and waits in the queue.",
   },
   choose: "Choose a project",
+  load: "load in 3D",
+  failed: "3D did not start: still picture",
   gate: {
     "less-motion": "less motion is on: still picture",
     "no-webgl2": "no WebGL2 in this browser: still picture",

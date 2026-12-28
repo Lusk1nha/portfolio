@@ -1,4 +1,6 @@
+import { gzipSync } from "node:zlib"
 import { expect, type Page, test } from "@playwright/test"
+import { SCENE_KB } from "../src/presentation/immersive/stage/sceneSize"
 
 const entry = (page: Page) => page.getByRole("button", { name: "immersive" })
 const mode = (page: Page) => page.getByRole("dialog")
@@ -40,7 +42,7 @@ test("nothing is downloaded before it is asked for", async ({ page }) => {
   await expect(mode(page)).toHaveCount(0)
 })
 
-test("saving data, not even resting on the button downloads", async ({
+test("saving data, nothing comes unasked, and the scene says its size", async ({
   page,
 }) => {
   await page.addInitScript(() =>
@@ -55,6 +57,18 @@ test("saving data, not even resting on the button downloads", async ({
   expect(files).toEqual([])
   await entry(page).click()
   await expect(mode(page)).toBeVisible()
+
+  const scene = () => files.filter((file) => file.includes("createScene"))
+  await expect(mode(page)).toContainText("tier 0")
+  await page.waitForTimeout(500)
+  expect(scene()).toEqual([])
+  const load = mode(page).getByRole("button", { name: `${SCENE_KB} KB` })
+  const coming = page.waitForResponse(/createScene/)
+  await load.click()
+  const size = gzipSync(await (await coming).body()).length / 1000
+  expect(Math.abs(size - SCENE_KB) / SCENE_KB).toBeLessThan(0.1)
+  await expect(load).toHaveCount(0)
+  await expect(mode(page)).toContainText("webgl2")
 })
 
 test("leaves by Escape, button and Back, to the same place and focus", async ({
@@ -166,7 +180,9 @@ test("one push of the wheel is one stop, and the page stays put", async ({
   await enter(page)
   const before = await page.evaluate(() => window.scrollY)
   await page.mouse.move(300, 400)
-  for (let i = 0; i < 12; i++) await page.mouse.wheel(0, 90)
+  // All at once, as a hand does: waiting for each would make them gestures of
+  // their own while the scene is starting.
+  await Promise.all(Array.from({ length: 12 }, () => page.mouse.wheel(0, 90)))
   await expect(heading(page)).toHaveText("Projects")
   await page.waitForTimeout(300)
   await expect(heading(page)).toHaveText("Projects")
@@ -195,15 +211,89 @@ test("says so when it cannot be downloaded, and the page goes on", async ({
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
 })
 
-test("a cartridge in the drawing opens its project", async ({ page }) => {
+/** Moves over the picture until something answers to the mouse. */
+async function findCartridge(page: Page) {
+  const canvas = page.locator(".im-canvas")
+  const box = (await canvas.boundingBox())!
+  for (let y = 0.35; y < 0.8; y += 0.05) {
+    for (let x = 0.08; x < 0.95; x += 0.05) {
+      const at = [box.x + box.width * x, box.y + box.height * y] as const
+      await page.mouse.move(...at)
+      await page.waitForTimeout(60)
+      if ((await canvas.getAttribute("data-pointing")) === "true") return at
+    }
+  }
+  throw new Error("no cartridge answers")
+}
+
+test("a cartridge in the scene lights its row, and pressed opens it", async ({
+  page,
+}) => {
   await enter(page)
+  await expect(page.locator('.im-scene[data-drawn="true"]')).toBeVisible()
+  await expect(page.locator(".im-picture")).toHaveCount(0)
   await stop(page, "projects").click()
-  await page.waitForTimeout(1500)
-  await page.locator(".im-cartridge").first().click()
-  await expect(mode(page).locator('[aria-expanded="true"]')).toHaveCount(1)
+  await page.waitForTimeout(2000)
+
+  await findCartridge(page)
+  const row = mode(page).locator('.im-row[data-pointed="true"]')
+  await expect(row).toHaveCount(1)
+  const name = (await page.locator(".im-pointed").textContent())!
+  await expect(row).toContainText(name)
+
+  await page.mouse.down()
+  await page.mouse.up()
+  await expect(mode(page).locator('[aria-expanded="true"]')).toContainText(name)
   await expect(
     mode(page).getByRole("link", { name: "Read the case" })
   ).toBeVisible()
+  // The keyboard is still where it was.
+  await expect(stop(page, "projects")).toBeFocused()
+  await page.keyboard.press("ArrowRight")
+  await expect(heading(page)).toHaveText("Stack")
+  await expect(page.locator(".im-pointed")).toHaveCount(0)
+})
+
+test("a row under the mouse points at its cartridge", async ({ page }) => {
+  await enter(page)
+  await expect(page.locator('.im-scene[data-drawn="true"]')).toBeVisible()
+  await stop(page, "projects").click()
+  await mode(page)
+    .getByRole("button", { name: /Conduit/ })
+    .hover()
+  await expect(page.locator(".im-pointed")).toHaveText("Conduit")
+})
+
+test("without the scene, the drawing goes on at the same stop", async ({
+  page,
+}) => {
+  await page.route(/createScene/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 600))
+    await route.abort()
+  })
+  await enter(page)
+  await stop(page, "stack").click()
+  await expect(mode(page)).toContainText("3D did not start")
+  await expect(page.locator(".im-picture")).toBeVisible()
+  await expect(page.locator(".im-canvas")).toHaveCount(0)
+  await expect(heading(page)).toHaveText("Stack")
+})
+
+test("if the device takes the graphics away, the drawing is back", async ({
+  page,
+}) => {
+  await enter(page)
+  await expect(page.locator('.im-scene[data-drawn="true"]')).toBeVisible()
+  await stop(page, "experience").click()
+  await page.locator(".im-canvas").evaluate((canvas: HTMLCanvasElement) => {
+    canvas
+      .getContext("webgl2")!
+      .getExtension("WEBGL_lose_context")!
+      .loseContext()
+  })
+  await expect(mode(page)).toContainText("tier 0")
+  await expect(page.locator(".im-picture")).toBeVisible()
+  await expect(heading(page)).toHaveText("Experience")
 })
 
 test.describe("with less motion", () => {
@@ -221,6 +311,18 @@ test.describe("with less motion", () => {
     await expect(mode(page)).toContainText("tier 0")
     await expect(mode(page)).toContainText("less motion is on")
     expect(await still(page)).toBe(true)
+  })
+
+  test("a cartridge in the drawing opens its project, without a scene", async ({
+    page,
+  }) => {
+    const files = watch(page)
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await enter(page)
+    await stop(page, "projects").click()
+    await page.locator(".im-cartridge").first().click()
+    await expect(mode(page).locator('[aria-expanded="true"]')).toHaveCount(1)
+    expect(files.filter((file) => file.includes("createScene"))).toEqual([])
   })
 
   test("asked for by the system wins over motion turned on in the site", async ({
