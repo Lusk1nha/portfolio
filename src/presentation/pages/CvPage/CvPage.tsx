@@ -99,7 +99,7 @@ export function CvPage() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="selectable flex min-h-11 cursor-pointer items-center gap-1.5 rounded-sm border border-(--border) px-3 text-[13px] text-(--muted)"
+            className="selectable flex min-h-11 cursor-pointer items-center gap-1.5 rounded-sm border border-(--muted) px-3 text-[13px] text-(--fg)"
           >
             <PrinterIcon size={13} aria-hidden />
             {t.cv.print}

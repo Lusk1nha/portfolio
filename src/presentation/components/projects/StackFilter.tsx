@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { Link } from "react-router-dom"
 import { stackSlug } from "@/domain/projects/filter"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
@@ -11,6 +12,10 @@ export function StackFilter({
   active: string | null
 }) {
   const { t } = useLanguage()
+  // The chip lights up on the click, not after the list has re-rendered. The
+  // URL stays the source of truth: any change to it takes the choice back.
+  const [choice, setChoice] = useState({ active, picked: active })
+  if (choice.active !== active) setChoice({ active, picked: active })
   const options = [
     { label: t.projects.filter_all, query: null },
     ...stacks.map((name) => ({ label: name, query: stackSlug(name) })),
@@ -28,7 +33,12 @@ export function StackFilter({
               to={query ? `?stack=${query}` : "."}
               replace
               preventScrollReset
-              aria-current={query === active ? "true" : undefined}
+              aria-current={query === choice.picked ? "true" : undefined}
+              onClick={(event) => {
+                // A new tab leaves this page as it is.
+                if (event.metaKey || event.ctrlKey || event.shiftKey) return
+                setChoice({ active, picked: query })
+              }}
               className="selectable flex h-11 items-center rounded-sm border border-(--border) px-3 text-[13px] text-(--muted)"
             >
               {label}
