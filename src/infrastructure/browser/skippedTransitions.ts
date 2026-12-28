@@ -4,11 +4,11 @@
  * would bring up the error screen over a page that is fine. A change that fails
  * also rejects `finished`, and that one is still heard.
  */
-export function allowSkippedTransitions(page: Document = document) {
+export function allowSkippedTransitions() {
   // Not in every browser; there the router changes pages without animation.
-  const start = page.startViewTransition?.bind(page)
+  const start = document.startViewTransition?.bind(document)
   if (!start) return
-  page.startViewTransition = (update) => {
+  document.startViewTransition = (update) => {
     const transition = start(update)
     transition.ready.catch(() => {})
     return transition

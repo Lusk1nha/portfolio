@@ -36,7 +36,8 @@ export function ImmersiveEntry() {
       <button
         type="button"
         className="mt-1 min-h-11 cursor-pointer text-left text-[13px] text-(--muted) hover:text-(--accent)"
-        onPointerEnter={intend}
+        // Not on entering: the page may have moved under a hand that is still.
+        onPointerMove={intend}
         onPointerLeave={forget}
         onFocus={intend}
         onBlur={forget}
