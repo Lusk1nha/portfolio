@@ -260,16 +260,34 @@ export const zh: Translations = {
       galaxies: {
         title: "星系碰撞",
         text: "每一帧，每颗恒星都受到 64 个大质量天体的牵引：26.2 万颗恒星就是 1700 万次引力计算。这是同一场碰撞，被一分为二：一边用 TypeScript 计算物理，另一边用 Rust（带 SIMD 的 WebAssembly），同时起步。拖动分界线，看看哪一边落后。",
+        hint: "在太空中点击或拖动，向两个宇宙同时投入一个黑洞。",
+        unit: "恒星数",
+        action: "投掷黑洞",
+      },
+      planet: {
+        title: "行星诞生",
+        text: "雨水落在一颗只有岩石的星球上。每一帧，水从一个格子流向另一个格子，冲走泥土，又在远处沉积下来，直到出现河流、湖泊和三角洲。随后是绿色植被和城市的灯光。侵蚀过程一边用 TypeScript 运行，一边用 Rust 运行：看看哪个世界先焕发生机。地形起伏经过夸大，以便看清。",
+        hint: "拖动可以转动行星。点击向两个世界投下陨石，按住再松开则更大。",
+        unit: "格子数",
+        action: "投掷陨石",
+      },
+      "black-hole": {
+        title: "近观黑洞",
+        text: "每条光线都从眼睛一路追踪到终点，并被引力弯曲：因此气体盘会同时出现在阴影的上方和下方。坠入时，同样的计算会把整片天空收拢成你头顶的一个圆。每一帧都会重新追踪所有光线，一边用 TypeScript，另一边用 Rust。与真实的黑洞不同，它不自转，喷流的光也按直线传播。",
+        hint: "拖动可以转动视角。点击投下一颗恒星，按住则更大，或者亲自坠入。",
+        unit: "光线数",
+        action: "投掷恒星",
       },
     },
     spotlight:
       "多达 52.4 万颗恒星，两个星系彼此撕裂又融为一体。同一套物理分别用 TypeScript 和 Rust 运行，各占半个屏幕，你还可以向两边投入黑洞。",
     open: "观看碰撞",
+    worlds: "实验室的世界",
+    dive: "坠入",
     run: "运行",
     pause: "暂停",
     resume: "继续",
     failed: "模拟无法在此浏览器中启动。",
-    hint: "在太空中点击或拖动，向两个宇宙同时投入一个黑洞。",
     fullscreen: "全屏",
     leave_fullscreen: "退出全屏",
     split: "TypeScript 与 Rust 的分界线",
@@ -279,7 +297,6 @@ export const zh: Translations = {
       size: ".wasm 大小",
       step: "每步耗时",
       time: "时间",
-      stars: "恒星数",
       thread: "运行位置",
       worker: "Worker 线程",
       main_thread: "主线程",
@@ -289,7 +306,7 @@ export const zh: Translations = {
     lab: {
       title: "实验室",
       description:
-        "Lucas Pedro da Hora 的实验：两个星系相撞，同一套引力计算分别用 TypeScript 和 Rust（WebAssembly）运行，在你的浏览器中并排呈现。",
+        "Lucas Pedro da Hora 的实验：相撞的星系、被雨水雕刻的行星和一个黑洞，同一套物理计算分别用 TypeScript 和 Rust 运行。",
     },
     home: {
       description:

@@ -1,7 +1,8 @@
-import { useEffect, useReducer, useRef, useState } from "react"
+import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react"
 import type { ScreenPoint } from "@/domain/lab/camera"
+import type { Experiment } from "@/domain/lab/experiments"
 import { IDLE, transition } from "@/domain/lab/lifecycle"
-import type { EngineKind } from "@/domain/ports/SimulationEngine"
+import type { EngineKind } from "@/domain/ports/Engine"
 import {
   canRunOffThread,
   startSimulation,
@@ -12,13 +13,8 @@ import type {
   SimulationCommand,
   SimulationEvent,
 } from "@/infrastructure/lab/protocol"
-import wasmUrl from "@/infrastructure/lab/gravity.wasm?url"
 import { useMotionPolicy } from "@/presentation/motion/useMotionPolicy"
 
-/** Without workers both universes share the page's thread: keep them small. */
-const MAIN_THREAD_COUNT = 16_384
-/** When Rust cannot run there is nothing to size the race by. */
-const FALLBACK_COUNT = 65_536
 /** Beyond this many pixels a sharper picture is not worth its cost. */
 const MAX_PIXELS = 2_300_000
 
@@ -38,20 +34,23 @@ function pixelsOf(element: HTMLElement): Bounds {
 }
 
 /**
- * Two universes from the same instant, one stepped by TypeScript and one by
- * Rust. Nothing is downloaded until `toggle` is first called; both pause out of
- * view or when motion is turned off, and end with the component.
+ * An experiment run twice from the same instant, by TypeScript and by Rust.
+ * Nothing is downloaded until `toggle` is first called; both pause out of view
+ * or when motion is turned off, and end with the component.
  */
-export function useGalaxyRace() {
+export function useRace(
+  { id: experiment, onMainThread, withoutRust }: Experiment,
+  autoStart: boolean
+) {
   const canvases = {
     typescript: useRef<HTMLCanvasElement>(null),
     wasm: useRef<HTMLCanvasElement>(null),
   }
   const hosts = useRef<Partial<Record<EngineKind, SimulationHost>>>({})
-  const automatic = useRef(FALLBACK_COUNT)
+  const automatic = useRef(withoutRust)
   const [lifecycle, dispatch] = useReducer(transition, IDLE)
   const [choice, setChoice] = useState<number | null>(null)
-  const [count, setCount] = useState<number>()
+  const [size, setSize] = useState<number>()
   const [wasm, setWasm] = useState<{ size?: number; failed?: boolean }>({})
   const [offThread, setOffThread] = useState<boolean>()
   const [readings, setReadings] = useState<
@@ -66,7 +65,7 @@ export function useGalaxyRace() {
   function launchEngine(
     engine: EngineKind,
     wanted: number | null,
-    ready: (count: number, wasmSize: number) => void,
+    ready: (size: number, wasmSize: number) => void,
     failed: () => void
   ) {
     const canvas = canvases[engine].current!
@@ -74,13 +73,13 @@ export function useGalaxyRace() {
       canvas,
       {
         bounds: pixelsOf(canvas),
-        count: wanted,
+        experiment,
+        size: wanted,
         engine,
-        wasmUrl: new URL(wasmUrl, location.href).href,
         travel: animate !== false,
       },
       (event) => {
-        if (event.type === "ready") ready(event.count, event.wasmSize)
+        if (event.type === "ready") ready(event.size, event.wasmSize)
         else if (event.type === "stats") {
           setReadings((r) => ({ ...r, [engine]: event }))
         } else failed()
@@ -90,45 +89,45 @@ export function useGalaxyRace() {
 
   function start() {
     const threaded = canRunOffThread()
-    const wanted = threaded ? choice : MAIN_THREAD_COUNT
+    const wanted = threaded ? choice : onMainThread
     setOffThread(threaded)
     dispatch("start")
 
-    const startTypescript = (bodies: number) => {
-      setCount(bodies)
+    const startTypescript = (size: number) => {
+      setSize(size)
       launchEngine(
         "typescript",
-        bodies,
+        size,
         () => dispatch("ready"),
         () => dispatch("fail")
       )
     }
 
-    // Rust goes first: it decides how many stars both universes get.
+    // Rust goes first: it decides the size of both.
     launchEngine(
       "wasm",
       wanted,
-      (bodies, size) => {
-        automatic.current = bodies
-        setWasm({ size })
-        startTypescript(bodies)
+      (fitting, bytes) => {
+        automatic.current = fitting
+        setWasm({ size: bytes })
+        startTypescript(fitting)
       },
       () => {
         hosts.current.wasm?.dispose()
         delete hosts.current.wasm
         setWasm({ failed: true })
-        startTypescript(wanted ?? FALLBACK_COUNT)
+        startTypescript(wanted ?? withoutRust)
       }
     )
   }
 
-  function restart(next: number | null = choice) {
-    setChoice(next)
+  function restart(wanted: number | null = choice) {
+    setChoice(wanted)
     if (status === "idle") return
-    const bodies = next ?? automatic.current
-    setCount(bodies)
+    const next = wanted ?? automatic.current
+    setSize(next)
     setReadings({})
-    all({ type: "reset", count: bodies })
+    all({ type: "reset", size: next })
   }
 
   useEffect(
@@ -170,18 +169,28 @@ export function useGalaxyRace() {
     }
   }, [])
 
+  // A tick later, so that a mount undone at once starts nothing.
+  const begin = useEffectEvent(() => status === "idle" && start())
+  useEffect(() => {
+    if (!autoStart) return
+    const timer = setTimeout(begin)
+    return () => clearTimeout(timer)
+  }, [autoStart])
+
   return {
     stage,
     canvases,
     status,
     choice,
-    count,
+    size,
     wasm,
     offThread,
     readings,
     toggle: () => (status === "idle" ? start() : dispatch("toggle")),
     restart,
-    launch: (from: ScreenPoint, to: ScreenPoint) =>
-      all({ type: "launch", from, to }),
+    launch: (from: ScreenPoint, to: ScreenPoint, power: number) =>
+      all({ type: "launch", from, to, power }),
+    turn: (by: ScreenPoint) => all({ type: "turn", ...by }),
+    dive: () => all({ type: "dive" }),
   }
 }

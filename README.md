@@ -23,7 +23,7 @@ O conceito é **um sistema rodando**, inspecionado ao vivo: terminal, lista de p
 - **HTML pré-renderizado**: todo o conteúdo existe sem JavaScript, com metadados, JSON-LD, sitemap e 404 reais por página
 - **Movimento opcional**: respeita `prefers-reduced-motion`, tem um botão na barra de status, e GSAP/Lenis só chegam no desktop, depois do carregamento
 - **Orçamento de bundle por rota** verificado no CI
-- **Lab** com duas galáxias colidindo lado a lado, a mesma gravidade em TypeScript e em Rust/WebAssembly com SIMD, só quando pedida
+- **Lab** com três experimentos, cada um partido ao meio entre TypeScript e Rust/WebAssembly com SIMD: duas galáxias em colisão, um planeta esculpido pela chuva e um buraco negro com a luz calculada raio a raio. Os três dividem um só palco e um buraco de minhoca leva de um ao outro. Dá para lançar meteoros, jogar estrelas e mergulhar no buraco negro. Nada é baixado antes do "rodar"
 
 ## ✦ Stack
 
@@ -54,22 +54,22 @@ A separação segue **DDD**: o domínio não conhece React, a infrastructure nã
 
 ## ✦ Páginas
 
-| Rota              | Descrição                                                               |
-| ----------------- | ----------------------------------------------------------------------- |
-| `/`               | Home — Hero, resumo de seções, projetos em destaque                     |
-| `/projects`       | Todos os projetos                                                       |
-| `/projects/:slug` | Estudo de caso: problema, o que foi construído, resultado e arquitetura |
-| `/experience`     | Timeline completo de experiência profissional                           |
-| `/stack`          | Stack técnica agrupada por categoria                                    |
-| `/lab`            | Experimentos datados; hoje, a colisão de galáxias                         |
-| `/clients`        | Clientes por tipo de sistema                                            |
-| `/contact`        | Contato + links sociais                                                 |
-| `/cv`             | Currículo completo com impressão e PDF                                  |
-| `/privacy`        | O que o site registra sobre uma visita                                  |
+| Rota              | Descrição                                                                          |
+| ----------------- | ---------------------------------------------------------------------------------- |
+| `/`               | Home — Hero, resumo de seções, projetos em destaque                                |
+| `/projects`       | Todos os projetos                                                                  |
+| `/projects/:slug` | Estudo de caso: problema, o que foi construído, resultado e arquitetura            |
+| `/experience`     | Timeline completo de experiência profissional                                      |
+| `/stack`          | Stack técnica agrupada por categoria                                               |
+| `/lab`            | Experimentos datados; colisão de galáxias, nascimento de um planeta e buraco negro |
+| `/clients`        | Clientes por tipo de sistema                                                       |
+| `/contact`        | Contato + links sociais                                                            |
+| `/cv`             | Currículo completo com impressão e PDF                                             |
+| `/privacy`        | O que o site registra sobre uma visita                                             |
 
 ## ✦ Primeiros passos
 
-**Pré-requisitos:** Node.js 20+ e pnpm. Rust só é preciso para mudar a simulação: o `.wasm` compilado está no repositório, e `pnpm wasm` o recompila a partir de `wasm/gravity/`.
+**Pré-requisitos:** Node.js 20+ e pnpm. Rust só é preciso para mudar as simulações: os `.wasm` compilados estão no repositório, e `pnpm wasm` os recompila a partir de `wasm/`.
 
 ```bash
 # Instalar dependências

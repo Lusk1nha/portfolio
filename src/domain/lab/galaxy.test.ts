@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+import { presetsOf } from "./experiments"
 import {
   calibratedCount,
   centreOf,
@@ -8,7 +9,6 @@ import {
   launchHole,
   MAX_STARS,
   MIN_STARS,
-  PRESETS,
   RUNS,
   seedGalaxies,
   SOURCES,
@@ -76,7 +76,10 @@ describe("star calibration", () => {
   })
 
   it("offers only whole groups", () => {
-    for (const count of [...PRESETS, calibratedCount(32_768, 1.3)]) {
+    for (const count of [
+      ...presetsOf("galaxies"),
+      calibratedCount(32_768, 1.3),
+    ]) {
       expect(count % LANES).toBe(0)
     }
   })

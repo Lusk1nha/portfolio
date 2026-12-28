@@ -222,3 +222,64 @@ html[data-motion="off"] *::after {
     transform: scale(1.04) translateY(1.5%);
   }
 }
+
+/* The line between the two halves of a lab experiment: only its handle shows. */
+.split-range {
+  appearance: none;
+  background: none;
+  cursor: ew-resize;
+  --split-arrows: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E");
+}
+.split-range::-webkit-slider-runnable-track {
+  background: none;
+}
+.split-range::-moz-range-track {
+  background: none;
+}
+.split-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgb(4 5 10 / 0.7) var(--split-arrows) center / 1.5rem no-repeat;
+}
+.split-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgb(4 5 10 / 0.7) var(--split-arrows) center / 1.5rem no-repeat;
+}
+.split-range:focus-visible {
+  outline: none;
+}
+.split-range:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.split-range:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Strength gathering while a finger is held on a lab experiment. */
+.charge {
+  opacity: 0;
+  transition: opacity 150ms;
+}
+.charge circle + circle {
+  transform: rotate(-90deg);
+  transform-origin: center;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.charge[data-charging="true"] {
+  opacity: 1;
+  transition-delay: 120ms;
+}
+.charge[data-charging="true"] circle + circle {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1100ms linear;
+}

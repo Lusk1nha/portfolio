@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest"
-import { cameraAt, onPlane, type Vector } from "./camera"
+import type { Vector } from "./camera"
+import { galaxyCamera, onPlane } from "./galaxyCamera"
 
 const dot = (a: Vector, b: Vector) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 
 /** Where a world point lands on the picture. */
 function project(point: Vector, seconds: number, aspect: number) {
-  const { eye, right, up, forward, lens } = cameraAt(seconds, aspect)
+  const { eye, right, up, forward, lens } = galaxyCamera(seconds, aspect)
   const p: Vector = [point[0] - eye[0], point[1] - eye[1], point[2] - eye[2]]
   const depth = dot(p, forward)
   return {
@@ -14,10 +15,10 @@ function project(point: Vector, seconds: number, aspect: number) {
   }
 }
 
-describe("camera", () => {
+describe("galaxy camera", () => {
   it.each([0, 5, 9, 30, 500])("puts a click back where it was, at %is", (s) => {
     const point = { x: 0.3, y: -0.2 }
-    const landed = project(onPlane(cameraAt(s, 1.6), point), s, 1.6)
+    const landed = project(onPlane(galaxyCamera(s, 1.6), point), s, 1.6)
 
     expect(landed.x).toBeCloseTo(point.x)
     expect(landed.y).toBeCloseTo(point.y)
@@ -35,7 +36,7 @@ describe("camera", () => {
 
   it("never jumps between shots", () => {
     for (let s = 0; s < 70; s += 0.05) {
-      const [a, b] = [cameraAt(s, 1.6).eye, cameraAt(s + 0.05, 1.6).eye]
+      const [a, b] = [galaxyCamera(s, 1.6).eye, galaxyCamera(s + 0.05, 1.6).eye]
       expect(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])).toBeLessThan(8)
     }
   })

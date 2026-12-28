@@ -1,7 +1,7 @@
 import { RUNS, SOURCES, type Universe } from "@/domain/lab/galaxy"
-import type { SimulationEngine } from "@/domain/ports/SimulationEngine"
+import type { GravityEngine } from "@/domain/ports/Engine"
 
-export function createTypescriptEngine(initial: Universe): SimulationEngine {
+export function createTypescriptEngine(initial: Universe): GravityEngine {
   const state = initial.state.slice()
   const sources = initial.sources.slice()
   const count = state.length / RUNS

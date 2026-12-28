@@ -255,14 +255,24 @@ export interface Translations {
     title: string
     subtitle: string
     intro: string
-    experiments: Record<ExperimentId, { title: string; text: string }>
+    experiments: Record<
+      ExperimentId,
+      {
+        title: string
+        text: string
+        hint: string
+        unit: string
+        action: string
+      }
+    >
     spotlight: string
     open: string
+    worlds: string
+    dive: string
     run: string
     pause: string
     resume: string
     failed: string
-    hint: string
     fullscreen: string
     leave_fullscreen: string
     split: string
@@ -272,7 +282,6 @@ export interface Translations {
       size: string
       step: string
       time: string
-      stars: string
       thread: string
       worker: string
       main_thread: string
@@ -567,16 +576,34 @@ export const pt: Translations = {
       galaxies: {
         title: "Colisão de galáxias",
         text: "Cada estrela é puxada por 64 grandes massas, a cada quadro: com 262 mil estrelas, são 17 milhões de atrações. É uma colisão só, cortada ao meio: de um lado a física em TypeScript, do outro em Rust (WebAssembly com SIMD), largando no mesmo instante. Arraste a linha e veja quem fica para trás.",
+        hint: "Toque ou arraste no espaço para lançar um buraco negro nos dois universos.",
+        unit: "estrelas",
+        action: "lançar um buraco negro",
+      },
+      planet: {
+        title: "Nasce um planeta",
+        text: "Um mundo de pedra recebe chuva. A cada quadro a água corre de célula em célula, arranca o solo e o deposita mais adiante, até surgirem rios, lagos e deltas. Depois vêm o verde e as luzes das cidades. A erosão roda em TypeScript de um lado e em Rust do outro: repare qual mundo ganha vida primeiro. O relevo é exagerado para dar para ver.",
+        hint: "Arraste para girar o planeta. Toque para lançar um meteoro nos dois mundos; segure antes de soltar para um maior.",
+        unit: "células",
+        action: "lançar um meteoro",
+      },
+      "black-hole": {
+        title: "Buraco negro de perto",
+        text: "Cada raio de luz é seguido do olho até onde ele termina, curvado pela gravidade: por isso o disco de gás aparece por cima e por baixo da sombra ao mesmo tempo. No mergulho, é a mesma conta que fecha o céu inteiro num círculo acima de você. A cada quadro todos os raios são traçados de novo, em TypeScript de um lado e em Rust do outro. Este não gira, ao contrário dos reais, e a luz dos jatos segue em linha reta.",
+        hint: "Arraste para girar a visão. Toque para jogar uma estrela, segure para uma maior, ou mergulhe você mesmo.",
+        unit: "raios",
+        action: "jogar uma estrela",
       },
     },
     spotlight:
       "Até 524 mil estrelas em duas galáxias que se rasgam e se fundem. A mesma física roda em TypeScript e em Rust, cada uma em metade da tela, e dá para lançar buracos negros nas duas.",
     open: "Ver a colisão",
+    worlds: "Mundos do lab",
+    dive: "mergulhar",
     run: "rodar",
     pause: "pausar",
     resume: "continuar",
     failed: "A simulação não pôde iniciar neste navegador.",
-    hint: "Toque ou arraste no espaço para lançar um buraco negro nos dois universos.",
     fullscreen: "tela cheia",
     leave_fullscreen: "sair da tela cheia",
     split: "Linha entre TypeScript e Rust",
@@ -586,7 +613,6 @@ export const pt: Translations = {
       size: "tamanho do .wasm",
       step: "um passo",
       time: "tempo",
-      stars: "estrelas",
       thread: "onde roda",
       worker: "worker",
       main_thread: "thread principal",
@@ -596,7 +622,7 @@ export const pt: Translations = {
     lab: {
       title: "Lab",
       description:
-        "Experimentos de Lucas Pedro da Hora: duas galáxias colidindo, a mesma gravidade em TypeScript e em Rust com WebAssembly, lado a lado no seu navegador.",
+        "Experimentos de Lucas Pedro da Hora: galáxias em colisão, um planeta esculpido pela chuva e um buraco negro, com a mesma física em TypeScript e em Rust.",
     },
     home: {
       description:

@@ -267,16 +267,34 @@ export const es: Translations = {
       galaxies: {
         title: "Colisión de galaxias",
         text: "A cada estrella la atraen 64 grandes masas, en cada fotograma: con 262 mil estrellas son 17 millones de atracciones. Es una sola colisión cortada por la mitad: de un lado la física en TypeScript, del otro en Rust (WebAssembly con SIMD), saliendo en el mismo instante. Arrastra la línea y mira cuál se queda atrás.",
+        hint: "Toca o arrastra en el espacio para lanzar un agujero negro en los dos universos.",
+        unit: "estrellas",
+        action: "lanzar un agujero negro",
+      },
+      planet: {
+        title: "Nace un planeta",
+        text: "Llueve sobre un mundo de roca desnuda. En cada fotograma el agua corre de celda en celda, arranca el suelo y lo deposita más adelante, hasta que aparecen ríos, lagos y deltas. Después llegan el verde y las luces de las ciudades. La erosión corre en TypeScript de un lado y en Rust del otro: mira qué mundo cobra vida primero. El relieve está exagerado para que se vea.",
+        hint: "Arrastra para girar el planeta. Toca para lanzar un meteorito a los dos mundos; mantén pulsado antes de soltar para uno mayor.",
+        unit: "celdas",
+        action: "lanzar un meteorito",
+      },
+      "black-hole": {
+        title: "Un agujero negro de cerca",
+        text: "Cada rayo de luz se sigue desde el ojo hasta donde termina, curvado por la gravedad: por eso el disco de gas aparece por encima y por debajo de la sombra a la vez. Al sumergirse, el mismo cálculo cierra el cielo entero en un círculo sobre ti. En cada fotograma se trazan de nuevo todos los rayos, en TypeScript a un lado y en Rust al otro. Este no gira, como sí hacen los reales, y la luz de sus chorros va en línea recta.",
+        hint: "Arrastra para girar la vista. Toca para lanzar una estrella, mantén pulsado para una mayor, o sumérgete tú.",
+        unit: "rayos",
+        action: "lanzar una estrella",
       },
     },
     spotlight:
       "Hasta 524 mil estrellas en dos galaxias que se desgarran y se fusionan. La misma física corre en TypeScript y en Rust, cada una en media pantalla, y puedes lanzar agujeros negros en las dos.",
     open: "Ver la colisión",
+    worlds: "Mundos del lab",
+    dive: "sumergirse",
     run: "ejecutar",
     pause: "pausar",
     resume: "continuar",
     failed: "La simulación no pudo iniciarse en este navegador.",
-    hint: "Toca o arrastra en el espacio para lanzar un agujero negro en los dos universos.",
     fullscreen: "pantalla completa",
     leave_fullscreen: "salir de pantalla completa",
     split: "Línea entre TypeScript y Rust",
@@ -286,7 +304,6 @@ export const es: Translations = {
       size: "tamaño del .wasm",
       step: "un paso",
       time: "tiempo",
-      stars: "estrellas",
       thread: "se ejecuta en",
       worker: "worker",
       main_thread: "hilo principal",
@@ -296,7 +313,7 @@ export const es: Translations = {
     lab: {
       title: "Lab",
       description:
-        "Experimentos de Lucas Pedro da Hora: dos galaxias en colisión, la misma gravedad en TypeScript y en Rust con WebAssembly, lado a lado en tu navegador.",
+        "Experimentos de Lucas Pedro da Hora: galaxias en colisión, un planeta tallado por la lluvia y un agujero negro, con la misma física en TypeScript y en Rust.",
     },
     home: {
       description:

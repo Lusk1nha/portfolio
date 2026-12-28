@@ -265,16 +265,34 @@ export const en: Translations = {
       galaxies: {
         title: "Galaxy collision",
         text: "Every star is pulled by 64 great masses, every frame: with 262 thousand stars that is 17 million pulls. It is one collision cut in half: on one side the physics in TypeScript, on the other in Rust (WebAssembly with SIMD), starting at the same instant. Drag the line and see which one falls behind.",
+        hint: "Tap or drag in space to throw a black hole into both universes.",
+        unit: "stars",
+        action: "throw a black hole",
+      },
+      planet: {
+        title: "A planet is born",
+        text: "Rain falls on a world of bare rock. Every frame the water runs from cell to cell, tears soil away and lays it down further on, until there are rivers, lakes and deltas. Then come the green and the lights of cities. The erosion runs in TypeScript on one side and in Rust on the other: watch which world comes to life first. The relief is exaggerated so that it can be seen.",
+        hint: "Drag to turn the planet. Tap to throw a meteor at both worlds; hold before letting go for a bigger one.",
+        unit: "cells",
+        action: "throw a meteor",
+      },
+      "black-hole": {
+        title: "A black hole up close",
+        text: "Every ray of light is followed from the eye to where it ends, bent by gravity: that is why the disc of gas shows above and below the shadow at once. In the dive, the same sums close the whole sky into a circle above you. Every frame all the rays are traced again, in TypeScript on one side and in Rust on the other. This one does not spin, as real ones do, and the light of its jets runs straight.",
+        hint: "Drag to turn the view. Tap to throw a star, hold for a bigger one, or dive in yourself.",
+        unit: "rays",
+        action: "throw a star",
       },
     },
     spotlight:
       "Up to 524 thousand stars in two galaxies that tear apart and merge. The same physics runs in TypeScript and in Rust, each on half of the screen, and you can throw black holes into both.",
     open: "Watch the collision",
+    worlds: "Worlds of the lab",
+    dive: "dive in",
     run: "run",
     pause: "pause",
     resume: "resume",
     failed: "The simulation could not start in this browser.",
-    hint: "Tap or drag in space to throw a black hole into both universes.",
     fullscreen: "full screen",
     leave_fullscreen: "leave full screen",
     split: "Line between TypeScript and Rust",
@@ -284,7 +302,6 @@ export const en: Translations = {
       size: ".wasm size",
       step: "one step",
       time: "time",
-      stars: "stars",
       thread: "runs on",
       worker: "worker",
       main_thread: "main thread",
@@ -294,7 +311,7 @@ export const en: Translations = {
     lab: {
       title: "Lab",
       description:
-        "Experiments by Lucas Pedro da Hora: two galaxies colliding, the same gravity in TypeScript and in Rust with WebAssembly, side by side in your browser.",
+        "Experiments by Lucas Pedro da Hora: colliding galaxies, a planet carved by rain and a black hole, with the same physics in TypeScript and in Rust.",
     },
     home: {
       description:

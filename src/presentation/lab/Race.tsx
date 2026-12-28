@@ -2,17 +2,20 @@ import {
   ArrowCounterClockwiseIcon,
   CornersInIcon,
   CornersOutIcon,
+  MeteorIcon,
   PauseIcon,
   PlayIcon,
 } from "@phosphor-icons/react"
-import { useEffect, useRef, useState, type PointerEvent } from "react"
+import { useRef } from "react"
 import type { ScreenPoint } from "@/domain/lab/camera"
-import { PRESETS } from "@/domain/lab/galaxy"
-import type { EngineKind } from "@/domain/ports/SimulationEngine"
+import type { Experiment } from "@/domain/lab/experiments"
+import type { EngineKind } from "@/domain/ports/Engine"
 import { HTML_LANG } from "@/domain/value-objects/Language"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useHydrated } from "@/presentation/hooks/useHydrated"
-import { useGalaxyRace } from "./useGalaxyRace"
+import { useMotionPolicy } from "@/presentation/motion/useMotionPolicy"
+import { useRace } from "./useRace"
+import { useThrow } from "./useThrow"
 
 const CONTROL =
   "selectable flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-(--muted) px-3 text-[13px] text-(--fg) tabular-nums disabled:cursor-default disabled:opacity-50"
@@ -37,37 +40,29 @@ const SIDES: { engine: EngineKind; name: string; clip: string; at: string }[] =
     },
   ]
 
-function pointIn({
-  currentTarget,
-  clientX,
-  clientY,
-}: PointerEvent<HTMLElement>): ScreenPoint {
-  const box = currentTarget.getBoundingClientRect()
-  return {
-    x: ((clientX - box.left) / box.width) * 2 - 1,
-    y: 1 - ((clientY - box.top) / box.height) * 2,
-  }
-}
+/** Where the button throws, one after another: a keyboard cannot point. */
+const TARGETS: ScreenPoint[] = [
+  { x: -0.25, y: -0.15 },
+  { x: 0.3, y: 0.1 },
+  { x: 0.05, y: -0.35 },
+]
 
-function useFullscreen() {
-  const element = useRef<HTMLDivElement>(null)
-  const [active, setActive] = useState(false)
-  useEffect(() => {
-    const update = () => setActive(document.fullscreenElement !== null)
-    document.addEventListener("fullscreenchange", update)
-    return () => document.removeEventListener("fullscreenchange", update)
-  }, [])
-  // Refused or missing (iPhone): the page is still there as it was.
-  const toggle = () =>
-    void (
-      active
-        ? document.exitFullscreen()
-        : element.current?.requestFullscreen?.()
-    )?.catch(() => {})
-  return { element, active, toggle }
-}
-
-export function GalaxyExperiment() {
+/** One experiment, cut in two by a line: TypeScript on one side, Rust on the other. */
+export function Race({
+  experiment,
+  first,
+  autoStart,
+  fullscreen,
+  onFullscreen,
+}: {
+  experiment: Experiment
+  /** Whether it is the one in sight when the page opens. */
+  first: boolean
+  /** Runs without being asked: the visitor already asked for another. */
+  autoStart: boolean
+  fullscreen: boolean
+  onFullscreen: () => void
+}) {
   const { t, language } = useLanguage()
   const hydrated = useHydrated()
   const {
@@ -76,19 +71,18 @@ export function GalaxyExperiment() {
     status,
     readings,
     choice,
-    count,
+    size,
     wasm,
     offThread,
     ...race
-  } = useGalaxyRace()
-  const {
-    element: wrapper,
-    active: fullscreen,
-    toggle: toggleFullscreen,
-  } = useFullscreen()
-  const pressed = useRef<ScreenPoint>(null)
+  } = useRace(experiment, autoStart)
   const { hud } = t.lab
+  const { title, text, hint, unit, action } = t.lab.experiments[experiment.id]
   const started = status === "running" || status === "paused"
+  const { ring, handlers } = useThrow(experiment, started, race)
+  const thrown = useRef(0)
+  // With reduced motion the camera stays where it is: there is no falling.
+  const animate = useMotionPolicy()?.animate
 
   const number = (value: number, digits = 0) =>
     value.toLocaleString(HTML_LANG[language], {
@@ -103,21 +97,17 @@ export function GalaxyExperiment() {
         ? t.lab.resume
         : t.lab.run
 
-  function release(event: PointerEvent<HTMLElement>) {
-    const from = pressed.current
-    pressed.current = null
-    if (from && started) race.launch(from, pointIn(event))
+  function throwOne() {
+    const { x, y } = TARGETS[thrown.current++ % TARGETS.length]
+    race.launch({ x, y }, { x: x + 0.2, y: y + 0.3 }, 0.6)
   }
 
   return (
-    <div
-      ref={wrapper}
-      className="relative left-1/2 flex w-dvw -translate-x-1/2 flex-col bg-(--bg) [&:fullscreen]:left-0 [&:fullscreen]:translate-x-0"
-    >
+    <>
       <div
         ref={stage}
         data-status={status}
-        className="relative isolate h-[min(82svh,60rem)] min-h-0 touch-pan-y overflow-hidden bg-[#04050a] text-white select-none in-[:fullscreen]:h-auto in-[:fullscreen]:flex-1"
+        className="relative isolate h-(--stage) touch-pan-y overflow-hidden bg-[#04050a] text-white select-none"
         style={
           {
             "--split": 50,
@@ -125,15 +115,15 @@ export function GalaxyExperiment() {
             "--line": "calc(1.375rem + (100% - 2.75rem) * var(--split) / 100)",
           } as React.CSSProperties
         }
-        onPointerDown={(event) => (pressed.current = pointIn(event))}
-        onPointerUp={release}
-        onPointerCancel={() => (pressed.current = null)}
+        {...handlers}
       >
         <img
-          src="/lab/galaxies.webp"
+          src={`/lab/${experiment.id}.webp`}
           alt=""
           width={1600}
           height={900}
+          loading={first ? "eager" : "lazy"}
+          decoding="async"
           draggable={false}
           className="absolute inset-0 size-full object-cover"
         />
@@ -153,6 +143,7 @@ export function GalaxyExperiment() {
         ))}
 
         <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/45 via-transparent via-30%" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-linear-to-t from-black/75 to-transparent" />
         {SIDES.map(({ engine, name, at }) => {
           const side = readings[engine]
           return (
@@ -191,7 +182,7 @@ export function GalaxyExperiment() {
           <>
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-y-0 left-(--line) w-px bg-white/60"
+              className="pointer-events-none absolute inset-y-0 left-(--line) w-px bg-linear-to-b from-white/70 from-70% to-transparent to-82%"
             />
             <input
               type="range"
@@ -203,25 +194,55 @@ export function GalaxyExperiment() {
               onChange={({ currentTarget }) =>
                 stage.current?.style.setProperty("--split", currentTarget.value)
               }
-              className="split-range absolute inset-x-0 top-[78%] h-11 w-full"
+              className="split-range absolute inset-x-0 top-[62%] h-11 w-full"
             />
           </>
         )}
 
-        {hydrated && !started && status !== "failed" && (
-          <button
-            type="button"
-            onClick={() => {
-              race.toggle()
-              stage.current?.scrollIntoView({ block: "center" })
-            }}
-            disabled={status === "loading"}
-            className="absolute top-[28%] left-1/2 flex min-h-14 -translate-1/2 cursor-pointer items-center gap-3 rounded-sm bg-(--accent) px-7 text-base font-bold text-(--accent-fg) disabled:opacity-70"
+        <div
+          ref={ring}
+          aria-hidden
+          data-charging="false"
+          className="charge pointer-events-none absolute size-20 -translate-1/2"
+        >
+          <svg viewBox="0 0 80 80" fill="none" strokeWidth="3">
+            <circle cx="40" cy="40" r="34" stroke="rgb(255 255 255 / 0.3)" />
+            <circle
+              cx="40"
+              cy="40"
+              r="34"
+              pathLength="1"
+              stroke="#ff9f38"
+              strokeLinecap="round"
+            />
+          </svg>
+        </div>
+
+        <div
+          data-started={started}
+          className="pointer-events-none absolute inset-x-4 top-[40%] flex -translate-y-1/2 flex-col items-center gap-7 text-center transition-opacity duration-700 data-[started=true]:opacity-0"
+        >
+          <h2
+            id={experiment.id}
+            className="max-w-4xl text-4xl leading-[1.02] font-extrabold text-balance [text-shadow:0_0_32px_#000,0_2px_6px_#000] sm:text-7xl"
           >
-            <PlayIcon size={18} weight="fill" aria-hidden />
-            {t.lab.run}
-          </button>
-        )}
+            {title}
+          </h2>
+          {hydrated && !started && status !== "failed" && (
+            <button
+              type="button"
+              onClick={() => {
+                race.toggle()
+                stage.current?.scrollIntoView({ block: "center" })
+              }}
+              disabled={status === "loading"}
+              className="pointer-events-auto flex min-h-14 cursor-pointer items-center gap-3 rounded-sm bg-(--accent) px-7 text-base font-bold text-(--accent-fg) disabled:opacity-70"
+            >
+              <PlayIcon size={18} weight="fill" aria-hidden />
+              {t.lab.run}
+            </button>
+          )}
+        </div>
         {status === "failed" && (
           <p className="absolute inset-x-4 top-1/2 text-center text-[15px]">
             {t.lab.failed}
@@ -233,6 +254,17 @@ export function GalaxyExperiment() {
         {/* Without JavaScript there is nothing to press. */}
         {hydrated && (
           <div className="flex flex-wrap items-center gap-2">
+            {started && (
+              <button type="button" onClick={throwOne} className={CONTROL}>
+                <MeteorIcon size={14} aria-hidden />
+                {action}
+              </button>
+            )}
+            {started && experiment.dive && animate && (
+              <button type="button" onClick={race.dive} className={CONTROL}>
+                {t.lab.dive}
+              </button>
+            )}
             {started && (
               <button type="button" onClick={race.toggle} className={CONTROL}>
                 {status === "running" ? (
@@ -252,11 +284,7 @@ export function GalaxyExperiment() {
               <ArrowCounterClockwiseIcon size={14} aria-hidden />
               {t.lab.restart}
             </button>
-            <button
-              type="button"
-              onClick={toggleFullscreen}
-              className={CONTROL}
-            >
+            <button type="button" onClick={onFullscreen} className={CONTROL}>
               {fullscreen ? (
                 <CornersInIcon size={14} aria-hidden />
               ) : (
@@ -266,13 +294,13 @@ export function GalaxyExperiment() {
             </button>
             <div
               role="group"
-              aria-label={hud.stars}
+              aria-label={unit}
               className="flex flex-wrap items-center gap-2 lg:ml-auto"
             >
               <span aria-hidden className="text-[13px] text-(--muted)">
-                {hud.stars}
+                {unit}
               </span>
-              {[null, ...PRESETS].map((preset) => (
+              {[null, ...experiment.presets].map((preset) => (
                 <button
                   key={preset ?? "auto"}
                   type="button"
@@ -288,10 +316,16 @@ export function GalaxyExperiment() {
             </div>
           </div>
         )}
-        <p className="mt-3 text-[13px] text-(--muted)">{t.lab.hint}</p>
+        <p className="mt-3 text-[13px] text-(--muted)">{hint}</p>
+        <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-(--fg) in-[:fullscreen]:hidden">
+          {text}
+        </p>
+        <p className="mt-2 text-[13px] text-(--muted) in-[:fullscreen]:hidden">
+          <time dateTime={experiment.date}>{experiment.date}</time>
+        </p>
         <dl className="mt-4 grid grid-cols-3 gap-x-6 in-[:fullscreen]:hidden">
           {[
-            [hud.stars, count && number(count)],
+            [unit, size && number(size)],
             [hud.size, wasm.size && `${number(wasm.size)} B`],
             [
               hud.thread,
@@ -311,6 +345,6 @@ export function GalaxyExperiment() {
           ))}
         </dl>
       </div>
-    </div>
+    </>
   )
 }
