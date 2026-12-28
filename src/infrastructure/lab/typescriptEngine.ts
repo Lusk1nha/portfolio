@@ -8,7 +8,9 @@ const DAMPING = 0.995
 const FALL = 0.08
 const REST = 3
 
-export function createTypescriptEngine(initial: Float32Array): SimulationEngine {
+export function createTypescriptEngine(
+  initial: Float32Array
+): SimulationEngine {
   const state = initial.slice()
   const count = state.length / 4
   const x = state.subarray(0, count)
@@ -16,14 +18,15 @@ export function createTypescriptEngine(initial: Float32Array): SimulationEngine 
   const px = state.subarray(count * 2, count * 3)
   const py = state.subarray(count * 3)
 
-  function step({ width, height }: Bounds, pointer: Pointer) {
+  function step({ width, height }: Bounds, pointer: Pointer, wind: number) {
     const { radius } = pointer
     for (let i = 0; i < count; i++) {
+      if (i % STRAND === 0) continue
       const vx = (x[i] - px[i]) * DAMPING
       const vy = (y[i] - py[i]) * DAMPING
       px[i] = x[i]
       py[i] = y[i]
-      x[i] += vx
+      x[i] += vx + wind
       y[i] += vy + FALL
 
       const dx = x[i] - pointer.x
@@ -38,17 +41,24 @@ export function createTypescriptEngine(initial: Float32Array): SimulationEngine 
     }
 
     for (let pass = 0; pass < ITERATIONS; pass++) {
-      for (let i = 1; i < count; i++) {
-        if (i % STRAND === 0) continue
-        const dx = x[i] - x[i - 1]
-        const dy = y[i] - y[i - 1]
-        const distance = Math.sqrt(dx * dx + dy * dy)
-        if (distance > 0) {
+      // Strand by strand, as the Rust loop does.
+      for (let head = 0; head < count; head += STRAND) {
+        const end = Math.min(head + STRAND, count)
+        for (let i = head + 1; i < end; i++) {
+          const dx = x[i] - x[i - 1]
+          const dy = y[i] - y[i - 1]
+          const distance = Math.sqrt(dx * dx + dy * dy)
+          if (distance === 0) continue
           const pull = ((distance - REST) / distance) * 0.5
-          x[i] -= dx * pull
-          y[i] -= dy * pull
-          x[i - 1] += dx * pull
-          y[i - 1] += dy * pull
+          // The pinned head never gives way: its neighbour moves twice.
+          const first = i === head + 1
+          const share = first ? 2 : 1
+          x[i] -= dx * pull * share
+          y[i] -= dy * pull * share
+          if (!first) {
+            x[i - 1] += dx * pull
+            y[i - 1] += dy * pull
+          }
         }
       }
       for (let i = 0; i < count; i++) {

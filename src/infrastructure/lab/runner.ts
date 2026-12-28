@@ -1,5 +1,8 @@
-import { NO_POINTER, seedState } from "@/domain/lab/particles"
-import type { EngineKind, SimulationEngine } from "@/domain/ports/SimulationEngine"
+import { NO_POINTER, seedState, windAt } from "@/domain/lab/particles"
+import type {
+  EngineKind,
+  SimulationEngine,
+} from "@/domain/ports/SimulationEngine"
 import type {
   SimulationCommand,
   SimulationEvent,
@@ -60,6 +63,7 @@ export async function createRunner(
   let frame = 0
   let elapsed = 0
   let frames = 0
+  let time = 0
 
   function draw() {
     const { state } = engine
@@ -77,7 +81,7 @@ export async function createRunner(
 
   function loop() {
     const started = performance.now()
-    engine.step(bounds, pointer)
+    engine.step(bounds, pointer, windAt(time++))
     elapsed += performance.now() - started
     draw()
 

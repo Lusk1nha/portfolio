@@ -1,7 +1,7 @@
 // @vitest-environment node
 import fs from "node:fs"
 import { describe, expect, it } from "vitest"
-import { NO_POINTER, seedState } from "@/domain/lab/particles"
+import { NO_POINTER, seedState, STRAND, windAt } from "@/domain/lab/particles"
 import type { SimulationEngine } from "@/domain/ports/SimulationEngine"
 import { createTypescriptEngine } from "./typescriptEngine"
 import { loadParticles } from "./wasmEngine"
@@ -15,7 +15,7 @@ const compiled = () => {
 }
 
 function run(engine: SimulationEngine, pointer = NO_POINTER) {
-  for (let i = 0; i < 40; i++) engine.step(bounds, pointer)
+  for (let i = 0; i < 40; i++) engine.step(bounds, pointer, windAt(i))
   return engine.state
 }
 
@@ -44,6 +44,19 @@ describe("simulation engines", () => {
       expect(state[i]).toBeGreaterThanOrEqual(0)
       expect(state[i]).toBeLessThanOrEqual(bounds.width)
       expect(state[count + i]).toBeLessThanOrEqual(bounds.height)
+    }
+  })
+
+  it("keeps each strand pinned by its first particle", async () => {
+    const state = run((await compiled()).createEngine(initial), {
+      x: initial[0],
+      y: initial[800],
+      radius: 80,
+    })
+
+    for (let i = 0; i < 800; i += STRAND) {
+      expect(state[i]).toBe(initial[i])
+      expect(state[800 + i]).toBe(initial[800 + i])
     }
   })
 

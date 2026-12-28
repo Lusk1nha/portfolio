@@ -23,10 +23,7 @@ export const IDLE: Lifecycle = { status: "idle" }
 
 const RUNNING: Lifecycle = { status: "running" }
 
-export function transition(
-  state: Lifecycle,
-  event: LifecycleEvent
-): Lifecycle {
+export function transition(state: Lifecycle, event: LifecycleEvent): Lifecycle {
   switch (state.status) {
     case "idle":
       return event === "start" ? { status: "loading" } : state

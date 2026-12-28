@@ -9,7 +9,8 @@ interface ParticlesModule {
     height: number,
     x: number,
     y: number,
-    radius: number
+    radius: number,
+    wind: number
   ): void
 }
 
@@ -32,8 +33,8 @@ export async function loadParticles(bytes: ArrayBuffer) {
       return {
         kind: "wasm",
         state,
-        step: ({ width, height }, { x, y, radius }) =>
-          module.step(count, width, height, x, y, radius),
+        step: ({ width, height }, { x, y, radius }, wind) =>
+          module.step(count, width, height, x, y, radius, wind),
       }
     },
   }

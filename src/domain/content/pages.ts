@@ -4,6 +4,7 @@ export type PageId =
   | "project"
   | "experience"
   | "stack"
+  | "lab"
   | "clients"
   | "contact"
   | "cv"

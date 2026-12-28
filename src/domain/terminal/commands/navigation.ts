@@ -5,6 +5,7 @@ const DESTINATIONS = [
   { name: "projects", page: "projects" },
   { name: "experience", page: "experience", aliases: ["exp"] },
   { name: "stack", page: "stack" },
+  { name: "lab", page: "lab" },
   { name: "clients", page: "clients" },
   { name: "cv", page: "cv", aliases: ["resume"] },
   { name: "home", page: "home" },
