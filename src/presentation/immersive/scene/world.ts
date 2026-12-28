@@ -11,7 +11,7 @@ import {
   MeshLambertMaterial,
   PointLight,
 } from "three"
-import { createDiorama, type Point } from "@/domain/immersive/diorama"
+import type { Diorama, Point } from "@/domain/immersive/diorama"
 import type { ScenePalette } from "@/domain/ports/ImmersiveScene"
 import { createGrid } from "./grid"
 import type { Scope } from "./scope"
@@ -63,8 +63,7 @@ function toMesh(
  * The whole diorama out of its table, in a handful of draw calls: what takes
  * the light, what is its own light, the grid and the names on the floor.
  */
-export function createWorld(projects: number, scope: Scope) {
-  const { solids, trails, signs } = createDiorama(projects)
+export function createWorld({ solids, trails, signs }: Diorama, scope: Scope) {
   const [floor, ...parts] = solids
 
   const lit = createSurface()
@@ -131,6 +130,8 @@ export function createWorld(projects: number, scope: Scope) {
       names.material.color.set(palette.muted)
 
       const dark = palette.mode === "dark"
+      // A little light shows on dark; it takes more ink to show on paper.
+      grid.material.uniforms.strength.value = dark ? 0.07 : 0.32
       sky.groundColor.set(palette.bg)
       sky.intensity = dark ? 2.4 : 2.1
       sun.intensity = dark ? 3.4 : 1.6

@@ -1,12 +1,14 @@
-import { Color, PerspectiveCamera, Scene, WebGLRenderer } from "three"
+import { Color, Scene, WebGLRenderer } from "three"
+import { createDiorama } from "@/domain/immersive/diorama"
 import type {
   ImmersiveScene,
   SceneOptions,
   ScenePalette,
 } from "@/domain/ports/ImmersiveScene"
+import { createCamera } from "./camera"
 import { createFrameRate } from "./frameRate"
-import { eyeOf, FOV } from "./pose"
 import { createScope } from "./scope"
+import { createScreen } from "./screen"
 import { createWorld } from "./world"
 
 /**
@@ -20,7 +22,8 @@ export function createScene(
   const scope = createScope()
   const renderer = new WebGLRenderer({
     canvas,
-    antialias: true,
+    // See `createScreen`, which does it instead.
+    antialias: false,
     powerPreference: "high-performance",
   })
   scope.defer(() => {
@@ -31,19 +34,15 @@ export function createScene(
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, dpr))
   scope.listen(canvas, "webglcontextlost", onLost)
 
+  const screen = createScreen(renderer, scope)
   const scene = new Scene()
   const background = new Color()
   scene.background = background
-  const camera = new PerspectiveCamera(FOV, 1, 1, 120)
 
-  const world = createWorld(palette.projects.length, scope)
+  const diorama = createDiorama(palette.projects.length)
+  const world = createWorld(diorama, scope)
   scene.add(world.group)
-
-  let current = station
-  function aim() {
-    camera.position.set(...eyeOf(current, camera.aspect))
-    camera.lookAt(...current.look)
-  }
+  const eye = createCamera(canvas, diorama, station, scope)
 
   function paint(next: ScenePalette) {
     background.set(next.bg)
@@ -55,30 +54,26 @@ export function createScene(
     // Hidden, it has no size to draw at.
     if (clientWidth === 0 || clientHeight === 0) return
     renderer.setSize(clientWidth, clientHeight, false)
-    camera.aspect = clientWidth / clientHeight
-    camera.updateProjectionMatrix()
-    aim()
+    screen.fit()
+    eye.reshape(clientWidth / clientHeight)
   }
   const resized = new ResizeObserver(fit)
   resized.observe(canvas)
   scope.defer(() => resized.disconnect())
 
   fit()
-  aim()
   paint(palette)
 
   const rate = createFrameRate()
   renderer.setAnimationLoop((now) => {
     rate.tick(now)
-    renderer.render(scene, camera)
+    eye.tick(now)
+    screen.draw(scene, eye.camera)
   })
   scope.defer(() => renderer.setAnimationLoop(null))
 
   return {
-    goTo(next) {
-      current = next
-      aim()
-    },
+    goTo: eye.goTo,
     setPalette: paint,
     stats: () => ({
       fps: rate.read(),

@@ -1,5 +1,6 @@
 import path from "node:path"
 import { expect, type Page, test } from "@playwright/test"
+import sharp from "sharp"
 import { build, type Rollup } from "vite"
 import { MOST_PROJECTS } from "../src/domain/immersive/diorama"
 import { STATIONS } from "../src/domain/immersive/stations"
@@ -35,7 +36,10 @@ const PALETTE: ScenePalette = {
   // As many as the shelf can hold: the most the scene can ever cost.
   projects: Array.from({ length: MOST_PROJECTS }, () => "#59c2ff"),
 }
-const [boot, , , , contact] = STATIONS
+const [boot, projects, , , contact] = STATIONS
+
+/** Longer than the longest way between two stops. */
+const ARRIVED = 2000
 
 let code: string
 
@@ -108,18 +112,19 @@ function audit() {
     return context
   } as typeof getContext
 
-  // The tool that drives this test listens too, for as long as the page lives.
-  const ofPlaywright = (type: string) =>
+  // The tool that drives this test listens too, but never on the canvas.
+  const ofPlaywright = (target: EventTarget, type: string) =>
+    !(target instanceof HTMLCanvasElement) &&
     /playwright|^(mouse|pointer|touch|click|auxclick|dblclick|contextmenu)/.test(
       type
     )
   const { addEventListener, removeEventListener } = EventTarget.prototype
   EventTarget.prototype.addEventListener = function (...args) {
-    if (!ofPlaywright(args[0])) count(`listener ${args[0]}`, 1)
+    if (!ofPlaywright(this, args[0])) count(`listener ${args[0]}`, 1)
     return addEventListener.apply(this, args)
   }
   EventTarget.prototype.removeEventListener = function (...args) {
-    if (!ofPlaywright(args[0])) count(`listener ${args[0]}`, -1)
+    if (!ofPlaywright(this, args[0])) count(`listener ${args[0]}`, -1)
     return removeEventListener.apply(this, args)
   }
 
@@ -164,24 +169,45 @@ const enter = (page: Page) =>
     [PALETTE, boot] as const
   )
 
+/** What is on the canvas right now, pixel by pixel. */
+const picture = async (page: Page) =>
+  sharp(await page.locator("canvas").screenshot())
+    .removeAlpha()
+    .raw()
+    .toBuffer()
+
+/** The share of two pictures an eye could tell apart. */
+function changed(a: Buffer, b: Buffer) {
+  let count = 0
+  for (let i = 0; i < a.length; i += 3) {
+    const by = [0, 1, 2].map((k) => Math.abs(a[i + k] - b[i + k]))
+    if (Math.max(...by) > 12) count++
+  }
+  return count / (a.length / 3)
+}
+
+/** Edges may fall a hair to either side; a hundredth is a different picture. */
+const SAME = 0.002
+const OTHER = 0.02
+
 test("draws the diorama in few calls, from where the stop says", async ({
   page,
 }) => {
   await open(page)
   await enter(page)
   const stats = await page.evaluate(() => window.scene.stats())
-  // Lit things, bright things, the grid and the names. The rest of the sixty
+  // Lit things, bright things, the grid, the names and the sheet they are
+  // drawn on. The rest of the sixty
   // calls and ninety thousand triangles is for what is still to come.
-  expect(stats.drawCalls).toBe(4)
+  expect(stats.drawCalls).toBe(5)
   expect(stats.triangles).toBeGreaterThan(10_000)
   expect(stats.triangles).toBeLessThan(25_000)
 
-  const picture = () => page.locator("canvas").screenshot()
-  const first = await picture()
+  const first = await picture(page)
   await page.evaluate((station) => window.scene.goTo(station), contact)
-  await page.waitForTimeout(100)
-  const second = await picture()
-  expect(second.equals(first)).toBe(false)
+  await page.waitForTimeout(ARRIVED)
+  const second = await picture(page)
+  expect(changed(second, first)).toBeGreaterThan(OTHER)
 
   await page.evaluate((palette) => window.scene.setPalette(palette), {
     ...PALETTE,
@@ -190,7 +216,57 @@ test("draws the diorama in few calls, from where the stop says", async ({
     surface: "#dfca90",
   })
   await page.waitForTimeout(100)
-  expect((await picture()).equals(second)).toBe(false)
+  expect(changed(await picture(page), second)).toBeGreaterThan(OTHER)
+})
+
+test("the last stop asked for wins, however it got there", async ({ page }) => {
+  await open(page)
+  await enter(page)
+  await page.evaluate((station) => window.scene.goTo(station), contact)
+  await page.waitForTimeout(ARRIVED)
+  const straight = await picture(page)
+
+  await page.evaluate((station) => window.scene.goTo(station), projects)
+  await page.waitForTimeout(500)
+  expect(changed(await picture(page), straight)).toBeGreaterThan(OTHER)
+  await page.evaluate((station) => window.scene.goTo(station), contact)
+  await page.waitForTimeout(ARRIVED)
+  expect(changed(await picture(page), straight)).toBeLessThan(SAME)
+})
+
+test("turns with the hand, and goes back when it lets go", async ({ page }) => {
+  await open(page)
+  await enter(page)
+  const { x, y, width, height } = (await page.locator("canvas").boundingBox())!
+  const middle = [x + width / 2, y + height / 2] as const
+  // In the very middle the mouse asks for nothing.
+  await page.mouse.move(...middle)
+  await page.waitForTimeout(ARRIVED)
+  const rest = await picture(page)
+
+  await page.mouse.down()
+  // Out of the canvas: the hand is still holding.
+  await page.mouse.move(x + width + 100, middle[1], { steps: 5 })
+  await page.waitForTimeout(600)
+  expect(changed(await picture(page), rest)).toBeGreaterThan(OTHER)
+
+  await page.mouse.up()
+  await page.mouse.move(...middle)
+  await page.waitForTimeout(ARRIVED)
+  expect(changed(await picture(page), rest)).toBeLessThan(SAME)
+})
+
+test("does not leave the smoothing of edges to the canvas", async ({
+  page,
+}) => {
+  await open(page)
+  await enter(page)
+  // It costs dark frames on some graphics cards, and none this test runs on.
+  expect(
+    await page.evaluate(
+      () => window.contexts[0].getContextAttributes()!.antialias
+    )
+  ).toBe(false)
 })
 
 test("follows the size of its canvas", async ({ page }) => {
@@ -213,9 +289,10 @@ test("entering and leaving five times leaves nothing behind", async ({
     expect(during.Buffer).toBeGreaterThan(0)
     expect(during.Program).toBeGreaterThan(0)
     expect(during.observer).toBe(1)
-    // Its own sheet of letters, on top of the blank ones left so far.
-    expect(during.Texture).toBe(4 * (i + 1) + 1)
+    // Its letters and its sheet, on top of the blank ones left so far.
+    expect(during.Texture).toBe(4 * (i + 1) + 2)
     expect(during["listener webglcontextlost"]).toBeGreaterThan(1)
+    expect(during["listener pointermove"]).toBe(1)
     await page.evaluate(() => window.scene.dispose())
   }
 

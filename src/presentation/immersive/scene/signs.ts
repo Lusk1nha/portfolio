@@ -10,7 +10,7 @@ import type { Sign } from "@/domain/immersive/diorama"
 import type { Scope } from "./scope"
 
 /** Height of the letters on the floor, as in the drawing. */
-const LETTER = 0.62
+export const LETTER = 0.62
 
 /** One row of the sheet per sign, in pixels. */
 const ROW = 96

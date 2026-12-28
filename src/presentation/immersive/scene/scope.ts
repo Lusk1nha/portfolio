@@ -11,9 +11,15 @@ export function createScope() {
       undo.push(() => resource.dispose())
       return resource
     },
-    listen(target: EventTarget, type: string, listener: () => void) {
-      target.addEventListener(type, listener)
-      undo.push(() => target.removeEventListener(type, listener))
+    listen<E extends Event>(
+      target: EventTarget,
+      type: string,
+      listener: (event: E) => void
+    ) {
+      target.addEventListener(type, listener as EventListener)
+      undo.push(() =>
+        target.removeEventListener(type, listener as EventListener)
+      )
     },
     dispose() {
       while (undo.length > 0) undo.pop()!()

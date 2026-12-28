@@ -25,6 +25,7 @@ export interface SceneStats {
 
 /** The diorama in three dimensions, whatever draws it. */
 export interface ImmersiveScene {
+  /** Sets out for a stop, from wherever it is; the last one asked for wins. */
   goTo(station: Station): void
   setPalette(palette: ScenePalette): void
   stats(): SceneStats

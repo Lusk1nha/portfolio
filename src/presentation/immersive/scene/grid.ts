@@ -30,7 +30,7 @@ export function createGrid({ at, size }: Solid, scope: Scope) {
     new ShaderMaterial({
       vertexShader: VERTEX,
       fragmentShader: FRAGMENT,
-      uniforms: { color: { value: new Color() }, strength: { value: 0.2 } },
+      uniforms: { color: { value: new Color() }, strength: { value: 0 } },
       transparent: true,
       depthWrite: false,
       side: DoubleSide,
