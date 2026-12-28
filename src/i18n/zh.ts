@@ -259,7 +259,7 @@ export const zh: Translations = {
     experiments: {
       particles: {
         title: "Rust 粒子",
-        text: "用 Verlet 积分模拟的粒子链，在主线程之外运行。同一算法分别用 Rust（WebAssembly）和 TypeScript 实现：切换后可比较在你设备上计算一步的耗时。",
+        text: "用 Verlet 积分模拟的粒子链，在主线程之外运行。同一算法分别用 Rust（WebAssembly）和 TypeScript 实现：切换后可比较在你设备上计算一步的耗时。Rust 版本利用 SIMD 一次处理四条粒子链。",
       },
     },
     run: "运行",

@@ -266,7 +266,7 @@ export const fr: Translations = {
     experiments: {
       particles: {
         title: "Particules en Rust",
-        text: "Des brins de particules dans une intégration de Verlet, hors du fil principal. Le même algorithme existe en Rust (WebAssembly) et en TypeScript : changez et comparez la durée d'un pas sur votre appareil.",
+        text: "Des brins de particules dans une intégration de Verlet, hors du fil principal. Le même algorithme existe en Rust (WebAssembly) et en TypeScript : changez et comparez la durée d'un pas sur votre appareil. En Rust, le SIMD traite quatre brins à la fois.",
       },
     },
     run: "lancer",

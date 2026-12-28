@@ -266,7 +266,7 @@ export const es: Translations = {
     experiments: {
       particles: {
         title: "Partículas en Rust",
-        text: "Hilos de partículas en una integración de Verlet, fuera del hilo principal. El mismo algoritmo existe en Rust (WebAssembly) y en TypeScript: cambia y compara el tiempo de un paso en tu equipo.",
+        text: "Hilos de partículas en una integración de Verlet, fuera del hilo principal. El mismo algoritmo existe en Rust (WebAssembly) y en TypeScript: cambia y compara el tiempo de un paso en tu equipo. En Rust, SIMD resuelve cuatro hilos a la vez.",
       },
     },
     run: "ejecutar",

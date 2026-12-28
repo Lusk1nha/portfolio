@@ -18,10 +18,13 @@ export function createTypescriptEngine(
   const px = state.subarray(count * 2, count * 3)
   const py = state.subarray(count * 3)
 
+  // Link `l` of strand `s` sits at `l * strands + s`, as in the Rust engine.
+  const strands = count / STRAND
+
   function step({ width, height }: Bounds, pointer: Pointer, wind: number) {
     const { radius } = pointer
-    for (let i = 0; i < count; i++) {
-      if (i % STRAND === 0) continue
+    // The first run of links holds the pinned heads.
+    for (let i = strands; i < count; i++) {
       const vx = (x[i] - px[i]) * DAMPING
       const vy = (y[i] - py[i]) * DAMPING
       px[i] = x[i]
@@ -41,23 +44,23 @@ export function createTypescriptEngine(
     }
 
     for (let pass = 0; pass < ITERATIONS; pass++) {
-      // Strand by strand, as the Rust loop does.
-      for (let head = 0; head < count; head += STRAND) {
-        const end = Math.min(head + STRAND, count)
-        for (let i = head + 1; i < end; i++) {
-          const dx = x[i] - x[i - 1]
-          const dy = y[i] - y[i - 1]
+      for (let link = 1; link < STRAND; link++) {
+        // The pinned head never gives way: its neighbour moves twice.
+        const pinned = link === 1
+        const share = pinned ? 2 : 1
+        const end = (link + 1) * strands
+        for (let i = link * strands; i < end; i++) {
+          const above = i - strands
+          const dx = x[i] - x[above]
+          const dy = y[i] - y[above]
           const distance = Math.sqrt(dx * dx + dy * dy)
           if (distance === 0) continue
           const pull = ((distance - REST) / distance) * 0.5
-          // The pinned head never gives way: its neighbour moves twice.
-          const first = i === head + 1
-          const share = first ? 2 : 1
           x[i] -= dx * pull * share
           y[i] -= dy * pull * share
-          if (!first) {
-            x[i - 1] += dx * pull
-            y[i - 1] += dy * pull
+          if (!pinned) {
+            x[above] += dx * pull
+            y[above] += dy * pull
           }
         }
       }

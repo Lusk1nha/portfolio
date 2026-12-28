@@ -559,7 +559,7 @@ export const pt: Translations = {
     experiments: {
       particles: {
         title: "Partículas em Rust",
-        text: "Fios de partículas em uma integração de Verlet, rodando fora da thread principal. O mesmo algoritmo existe em Rust (WebAssembly) e em TypeScript: troque e compare o tempo de um passo no seu aparelho.",
+        text: "Fios de partículas em uma integração de Verlet, rodando fora da thread principal. O mesmo algoritmo existe em Rust (WebAssembly) e em TypeScript: troque e compare o tempo de um passo no seu aparelho. No Rust, SIMD resolve quatro fios por vez.",
       },
     },
     run: "rodar",

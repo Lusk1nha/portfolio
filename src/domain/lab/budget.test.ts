@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { MAX_PARTICLES, particleCount } from "./budget"
-import { STRAND } from "./particles"
+import { LANES, STRAND } from "./particles"
 
 const desktop = { cores: 16, finePointer: true, wide: true, offThread: true }
 
@@ -19,11 +19,11 @@ describe("particle budget", () => {
     expect(particleCount({ ...desktop, offThread: false })).toBe(1_600)
   })
 
-  it("always fills whole strands and fits the engine", () => {
+  it("always fills whole groups of strands and fits the engine", () => {
     for (const offThread of [true, false]) {
       for (const wide of [true, false]) {
         const count = particleCount({ ...desktop, offThread, wide })
-        expect(count % STRAND).toBe(0)
+        expect(count % (STRAND * LANES)).toBe(0)
         expect(count).toBeLessThanOrEqual(MAX_PARTICLES)
       }
     }

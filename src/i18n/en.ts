@@ -264,7 +264,7 @@ export const en: Translations = {
     experiments: {
       particles: {
         title: "Particles in Rust",
-        text: "Strands of particles in a Verlet integration, running off the main thread. The same algorithm exists in Rust (WebAssembly) and in TypeScript: switch and compare the time of one step on your device.",
+        text: "Strands of particles in a Verlet integration, running off the main thread. The same algorithm exists in Rust (WebAssembly) and in TypeScript: switch and compare the time of one step on your device. In Rust, SIMD solves four strands at once.",
       },
     },
     run: "run",

@@ -54,10 +54,18 @@ describe("simulation engines", () => {
       radius: 80,
     })
 
-    for (let i = 0; i < 800; i += STRAND) {
+    // The first run of links: one head per strand.
+    for (let i = 0; i < 800 / STRAND; i++) {
       expect(state[i]).toBe(initial[i])
       expect(state[800 + i]).toBe(initial[800 + i])
     }
+  })
+
+  it("agrees with the pointer resting on a pinned head", async () => {
+    const pointer = { x: initial[0], y: initial[800], radius: 80 }
+    const wasm = run((await compiled()).createEngine(initial), pointer)
+
+    expect(wasm.every(Number.isFinite)).toBe(true)
   })
 
   it("actually moves", () => {

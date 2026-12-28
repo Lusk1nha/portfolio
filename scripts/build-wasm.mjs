@@ -29,7 +29,8 @@ execFileSync(
     stdio: "inherit",
     env: {
       ...process.env,
-      RUSTFLAGS: `--remap-path-prefix=${sources}=/rustc/${commit} --remap-path-prefix=${root}=.`,
+      // SIMD runs four strands at once; a browser without it gets TypeScript.
+      RUSTFLAGS: `-C target-feature=+simd128 --remap-path-prefix=${sources}=/rustc/${commit} --remap-path-prefix=${root}=.`,
     },
   }
 )
