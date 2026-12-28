@@ -43,6 +43,8 @@ export interface SceneOptions {
   readonly palette: ScenePalette
   /** Pixels drawn per CSS pixel, at most. */
   readonly dpr: number
+  /** Letters in the rain of code, seen or not. */
+  readonly particles: number
   /** The first picture is on the canvas. */
   readonly onDrawn: () => void
   /** The mouse came to rest on another project, or on none. */

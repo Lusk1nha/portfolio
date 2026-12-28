@@ -11,14 +11,18 @@ import { createScope } from "./scope"
 import { createScreen } from "./screen"
 import { createWorld } from "./world"
 
+/** The most a single frame moves the world, in milliseconds. */
+const LONGEST = 100
+
 /**
  * The diorama drawn by three.js, and the only door to it: what comes out is the
  * port, with nothing of the library in it. Throws where there is no WebGL2.
  */
 export function createScene(
   canvas: HTMLCanvasElement,
-  { station, palette, dpr, onDrawn, onPoint, onChoose, onLost }: SceneOptions
+  options: SceneOptions
 ): ImmersiveScene {
+  const { station, palette, onDrawn, onPoint, onChoose, onLost } = options
   const scope = createScope()
   const renderer = new WebGLRenderer({
     canvas,
@@ -31,7 +35,7 @@ export function createScene(
     // Browsers keep only a few contexts, and collect them when they please.
     renderer.forceContextLoss()
   })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, dpr))
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, options.dpr))
   scope.listen(canvas, "webglcontextlost", onLost)
 
   const screen = createScreen(renderer, scope)
@@ -40,7 +44,7 @@ export function createScene(
   scene.background = background
 
   const diorama = createDiorama(palette.projects.length)
-  const world = createWorld(diorama, scope)
+  const world = createWorld(diorama, options.particles, scope)
   scene.add(world.group)
 
   const caster = new Raycaster()
@@ -79,6 +83,7 @@ export function createScene(
     if (clientWidth === 0 || clientHeight === 0) return
     renderer.setSize(clientWidth, clientHeight, false)
     screen.fit()
+    world.rain.fit(canvas.height)
     eye.reshape(clientWidth / clientHeight)
   }
   const resized = new ResizeObserver(fit)
@@ -88,6 +93,7 @@ export function createScene(
   fit()
   paint(palette)
 
+  const { clock } = world
   const rate = createFrameRate()
   let last: number | null = null
   renderer.setAnimationLoop((now) => {
@@ -95,7 +101,10 @@ export function createScene(
     if (last !== null) rate.tick(now)
     eye.tick(now)
     point()
-    world.shelf.tick(last === null ? 0 : now - last)
+    const passed = last === null ? 0 : now - last
+    world.shelf.tick(passed)
+    // Back from another tab, everything goes on from where it was.
+    clock.value += Math.min(passed, LONGEST) / 1000
     screen.draw(scene, eye.camera)
     if (last === null) onDrawn()
     last = now

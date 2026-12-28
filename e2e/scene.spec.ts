@@ -3,6 +3,7 @@ import { expect, type Page, test } from "@playwright/test"
 import sharp from "sharp"
 import { build, type Rollup } from "vite"
 import { MOST_PROJECTS } from "../src/domain/immersive/diorama"
+import { QUALITY } from "../src/domain/immersive/quality"
 import { STATIONS } from "../src/domain/immersive/stations"
 import type { ScenePalette } from "../src/domain/ports/ImmersiveScene"
 import type { createScene } from "../src/presentation/immersive/scene/createScene"
@@ -22,6 +23,10 @@ declare global {
     held: Record<string, number>
     contexts: WebGL2RenderingContext[]
     frames: number
+    /** The time frames are told, and the one waiting while it stands still. */
+    now: number
+    still: boolean
+    next: FrameRequestCallback
     visited: WeakRef<HTMLCanvasElement>[]
   }
 }
@@ -145,7 +150,13 @@ function audit() {
   const { requestAnimationFrame } = window
   window.requestAnimationFrame = (callback) => {
     window.frames++
-    return requestAnimationFrame.call(window, callback)
+    if (window.still) {
+      window.next = callback
+      return 0
+    }
+    return requestAnimationFrame.call(window, (now) =>
+      callback((window.now = now))
+    )
   }
 }
 
@@ -155,10 +166,13 @@ async function open(page: Page) {
   await page.addScriptTag({ content: code })
 }
 
-/** Puts a scene on a canvas of its own and lets it draw a little. */
-const enter = (page: Page) =>
+/**
+ * Puts a scene on a canvas of its own and lets it draw a little. Without rain,
+ * which does not come round: two pictures of the same place are the same.
+ */
+const enter = (page: Page, particles = 0) =>
   page.evaluate(
-    async ([palette, station]) => {
+    async ([palette, station, particles]) => {
       const canvas = document.createElement("canvas")
       canvas.style.cssText = "display:block;width:320px;height:240px"
       document.body.replaceChildren(canvas)
@@ -166,6 +180,7 @@ const enter = (page: Page) =>
         station,
         palette,
         dpr: 1,
+        particles,
         onDrawn: () => {},
         onPoint: (project) => window.pointed.push(project),
         onChoose: (project) => window.chosen.push(project),
@@ -173,8 +188,24 @@ const enter = (page: Page) =>
       })
       for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
     },
-    [PALETTE, boot] as const
+    [PALETTE, boot, particles] as const
   )
+
+/** Everything that moves by itself is where it was after this long. */
+const ROUND = 12_800
+
+/** From here on time only goes by with `pass`, and always the same way. */
+async function hold(page: Page) {
+  await page.evaluate(() => {
+    window.still = true
+    return new Promise((done) => setTimeout(done, 100))
+  })
+}
+
+const pass = (page: Page, ms: number) =>
+  page.evaluate((ms) => {
+    for (let gone = 0; gone < ms; gone += 50) window.next((window.now += 50))
+  }, ms)
 
 /** What is on the canvas right now, pixel by pixel. */
 const picture = async (page: Page) =>
@@ -193,20 +224,23 @@ function changed(a: Buffer, b: Buffer) {
   return count / (a.length / 3)
 }
 
-/** Edges may fall a hair to either side; a hundredth is a different picture. */
+/**
+ * Edges may fall a hair to either side. A tenth is another picture: more than
+ * all that moves by itself.
+ */
 const SAME = 0.002
-const OTHER = 0.02
+const OTHER = 0.1
 
 test("draws the diorama in few calls, from where the stop says", async ({
   page,
 }) => {
   await open(page)
-  await enter(page)
+  await enter(page, QUALITY.A.particles)
   const stats = await page.evaluate(() => window.scene.stats())
-  // Lit things, bright things, two for the projects, the grid, the names and the sheet they are
-  // drawn on. The rest of the sixty
+  // Lit things, bright things, two for the projects, the grid, the names, the
+  // packets, the rain and the sheet they are drawn on. The rest of the sixty
   // calls and ninety thousand triangles is for what is still to come.
-  expect(stats.drawCalls).toBe(7)
+  expect(stats.drawCalls).toBe(9)
   expect(stats.triangles).toBeGreaterThan(10_000)
   expect(stats.triangles).toBeLessThan(25_000)
 
@@ -226,40 +260,66 @@ test("draws the diorama in few calls, from where the stop says", async ({
   expect(changed(await picture(page), second)).toBeGreaterThan(OTHER)
 })
 
+test("goes on by itself, and with more rain the more it may spend", async ({
+  page,
+}) => {
+  await open(page)
+  /** What moves in a second, with the camera standing still. */
+  async function moves(particles: number) {
+    await page.evaluate(() => (window.still = false))
+    await enter(page, particles)
+    await hold(page)
+    await pass(page, 3000)
+    const before = await picture(page)
+    await pass(page, 1000)
+    const share = changed(await picture(page), before)
+    await page.evaluate(() => window.scene.dispose())
+    return share
+  }
+  const packets = await moves(0)
+  const thin = await moves(QUALITY.C.particles)
+  const thick = await moves(QUALITY.A.particles)
+  expect(packets).toBeGreaterThan(SAME)
+  expect(thin).toBeGreaterThan(packets + SAME)
+  expect(thick).toBeGreaterThan(thin + SAME)
+})
+
 test("the last stop asked for wins, however it got there", async ({ page }) => {
   await open(page)
   await enter(page)
+  await hold(page)
   await page.evaluate((station) => window.scene.goTo(station), contact)
-  await page.waitForTimeout(ARRIVED)
+  await pass(page, ROUND)
   const straight = await picture(page)
 
   await page.evaluate((station) => window.scene.goTo(station), projects)
-  await page.waitForTimeout(500)
+  await pass(page, 500)
   expect(changed(await picture(page), straight)).toBeGreaterThan(OTHER)
   await page.evaluate((station) => window.scene.goTo(station), contact)
-  await page.waitForTimeout(ARRIVED)
+  await pass(page, ROUND - 500)
   expect(changed(await picture(page), straight)).toBeLessThan(SAME)
 })
 
 test("turns with the hand, and goes back when it lets go", async ({ page }) => {
   await open(page)
   await enter(page)
+  await hold(page)
   const { x, y, width, height } = (await page.locator("canvas").boundingBox())!
   const middle = [x + width / 2, y + height / 2] as const
   // In the very middle the mouse asks for nothing.
   await page.mouse.move(...middle)
-  await page.waitForTimeout(ARRIVED)
+  await pass(page, ROUND)
   const rest = await picture(page)
 
   await page.mouse.down()
   // Out of the canvas: the hand is still holding.
   await page.mouse.move(x + width + 100, middle[1], { steps: 5 })
-  await page.waitForTimeout(600)
+  await pass(page, 600)
   expect(changed(await picture(page), rest)).toBeGreaterThan(OTHER)
 
   await page.mouse.up()
   await page.mouse.move(...middle)
-  await page.waitForTimeout(ARRIVED)
+  await pass(page, ROUND - 600)
   expect(changed(await picture(page), rest)).toBeLessThan(SAME)
 })
 
@@ -331,14 +391,14 @@ test("entering and leaving five times leaves nothing behind", async ({
 }) => {
   await open(page)
   for (let i = 0; i < 5; i++) {
-    await enter(page)
+    await enter(page, QUALITY.A.particles)
     const during = await page.evaluate(() => ({ ...window.held }))
     // The audit sees what it has to see, or the zeros below prove nothing.
     expect(during.Buffer).toBeGreaterThan(0)
     expect(during.Program).toBeGreaterThan(0)
     expect(during.observer).toBe(1)
-    // Its letters and its sheet, on top of the blank ones left so far.
-    expect(during.Texture).toBe(4 * (i + 1) + 2)
+    // Two of letters and its sheet, on top of the blank ones left so far.
+    expect(during.Texture).toBe(4 * (i + 1) + 3)
     expect(during["listener webglcontextlost"]).toBeGreaterThan(1)
     expect(during["listener pointermove"]).toBe(1)
     await page.evaluate(() => window.scene.dispose())

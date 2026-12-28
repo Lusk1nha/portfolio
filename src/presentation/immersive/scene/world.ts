@@ -10,8 +10,10 @@ import type { Diorama, Point } from "@/domain/immersive/diorama"
 import type { ScenePalette } from "@/domain/ports/ImmersiveScene"
 import { createGrid } from "./grid"
 import { createMesh } from "./mesh"
+import { type Clock, createPackets } from "./packets"
 import type { Scope } from "./scope"
 import { footShade, glowShade, groundShade } from "./shade"
+import { createRain } from "./rain"
 import { createShelf } from "./shelf"
 import { createSigns } from "./signs"
 import {
@@ -27,10 +29,14 @@ const TILE = 0.25
 
 /**
  * The whole diorama out of its table, in a handful of draw calls: what takes
- * the light, what is its own light, the projects, the grid and the names on the
- * floor.
+ * the light, what is its own light, the projects, the packets on their way, the
+ * grid and the names on the floor, and the rain of code around it.
  */
-export function createWorld({ solids, trails, signs }: Diorama, scope: Scope) {
+export function createWorld(
+  { solids, trails, routes, signs }: Diorama,
+  particles: number,
+  scope: Scope
+) {
   const [floor, ...parts] = solids
 
   const lit = createSurface()
@@ -64,7 +70,7 @@ export function createWorld({ solids, trails, signs }: Diorama, scope: Scope) {
   const bright = createSurface()
   for (const { points } of trails) addTrail(bright, points)
   for (const solid of parts) {
-    if (solid.part === "projects") continue
+    if (solid.part === "projects" || solid.slot !== undefined) continue
     const add = solid.shape === "box" ? addBox : addCylinder
     // What is all amber is a light, not something lit.
     if (solid.tone === "accent") add(bright, solid, glowShade)
@@ -93,6 +99,11 @@ export function createWorld({ solids, trails, signs }: Diorama, scope: Scope) {
   const grid = createGrid(floor, scope)
   const names = createSigns(signs, scope)
 
+  /** Seconds the world has been running; the graphics card does the rest. */
+  const clock: Clock = { value: 0 }
+  const packets = createPackets(routes, parts, clock, scope)
+  const rain = createRain(particles, floor, clock, scope)
+
   // From the left, the front and above: a top, a front and a side that differ.
   const sky = new HemisphereLight()
   const sun = new DirectionalLight()
@@ -107,6 +118,8 @@ export function createWorld({ solids, trails, signs }: Diorama, scope: Scope) {
     ...shelf.meshes,
     grid,
     names,
+    packets.mesh,
+    rain.mesh,
     sky,
     sun,
     screen
@@ -115,9 +128,13 @@ export function createWorld({ solids, trails, signs }: Diorama, scope: Scope) {
   return {
     group,
     shelf,
+    rain,
+    clock,
     paint(palette: ScenePalette) {
       for (const surface of surfaces) surface.paint(palette)
       shelf.paint(palette)
+      packets.paint(palette)
+      rain.paint(palette)
       grid.material.uniforms.color.value.set(palette.fg)
       names.material.color.set(palette.muted)
 

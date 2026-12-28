@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import type { Quality } from "@/domain/immersive/quality"
 import type { Station } from "@/domain/immersive/stations"
 import type { ImmersiveScene, SceneStats } from "@/domain/ports/ImmersiveScene"
 import { useTheme } from "@/presentation/contexts/useTheme"
@@ -8,8 +9,8 @@ interface Props {
   station: Station
   /** One colour per project, in the order of the shelf. */
   colors: readonly string[]
-  /** Pixels drawn per CSS pixel, at most. */
-  dpr: number
+  /** What the scene may spend. */
+  quality: Quality
   pointed: number | null
   chosen: number | null
   onPoint: (project: number | null) => void
@@ -54,11 +55,12 @@ export function ScenePicture(props: Props) {
         document.fonts.load(LETTERS),
       ])
       if (gone) return
-      const { station, mode, colors, dpr } = latest.current
+      const { station, mode, colors, quality } = latest.current
       made = createScene(canvas.current!, {
         station,
         palette: readPalette(mode, colors),
-        dpr,
+        dpr: quality.dpr,
+        particles: quality.particles,
         onDrawn: () => latest.current.onDrawn(),
         onPoint: (project) => latest.current.onPoint(project),
         onChoose: (project) => latest.current.onChoose(project),

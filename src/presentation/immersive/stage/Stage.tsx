@@ -47,7 +47,7 @@ export function Stage({ tier, onStats, onFailed, ...picture }: Props) {
           <ScenePicture
             station={station}
             colors={colors}
-            dpr={QUALITY[tier].dpr}
+            quality={QUALITY[tier]}
             pointed={pointed}
             chosen={chosen}
             onPoint={onPoint}

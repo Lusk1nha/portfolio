@@ -41,12 +41,32 @@ export interface Solid {
   readonly marks?: readonly Mark[]
   /** Which project it stands for; the only solids that can be chosen. */
   readonly project?: number
+  /** Its place in the queue. A picture that moves takes it from there on. */
+  readonly slot?: number
 }
 
-/** Data on its way, along the floor. */
+/** A line of dashes on the floor, where data passes. */
 export interface Trail {
   readonly points: readonly (readonly [x: number, z: number])[]
 }
+
+/** What packets do, from one thing to the next, along the trails. */
+export interface Route extends Trail {
+  /** When they leave, in steps of the queue; every round is the same. */
+  readonly turns: readonly number[]
+}
+
+/** Steps of the queue in a round, and how far a packet goes in each. */
+export const ROUND = 4
+export const PACE = 2.4
+
+export const lengthOf = ({ points }: Trail) =>
+  points
+    .slice(1)
+    .reduce(
+      (sum, [x, z], i) => sum + Math.hypot(x - points[i][0], z - points[i][1]),
+      0
+    )
 
 /** A name painted on the floor, read from the left. Decoration only. */
 export interface Sign {
@@ -59,6 +79,7 @@ export interface Sign {
 export interface Diorama {
   readonly solids: readonly Solid[]
   readonly trails: readonly Trail[]
+  readonly routes: readonly Route[]
   readonly signs: readonly Sign[]
 }
 
@@ -137,6 +158,13 @@ const gateway: Solid[] = [
 /** Packets stand on whole slots: some are taken, some are free. */
 const SLOTS = [1, 1, 0, 1, 1, 1, 0, 1]
 
+/** The row of slots: where the first one is, and from one to the next. */
+export const QUEUE = {
+  first: [-4, 0.3, 3.6] as Point,
+  step: 0.86,
+  slots: SLOTS.length,
+}
+
 const queue: Solid[] = [
   box("queue", [-1, 0, 3.6], [6.6, 0.3, 1.1], "body", {
     marks: SLOTS.map((_, i) =>
@@ -147,9 +175,10 @@ const queue: Solid[] = [
     taken
       ? box(
           "queue",
-          [-4 + i * 0.86, 0.3, 3.6],
+          [QUEUE.first[0] + i * QUEUE.step, QUEUE.first[1], QUEUE.first[2]],
           [0.48, 0.48, 0.48],
-          i === 4 ? "accent" : "panel"
+          i === 4 ? "accent" : "panel",
+          { slot: i }
         )
       : []
   ),
@@ -311,6 +340,43 @@ const trails: Trail[] = [
   },
 ]
 
+const way = (...points: Trail["points"]) => ({ points })
+
+/** The workers from the front to the back: where their trails are. */
+const DOORS = [3.3, 1.6, -0.1]
+
+/** Steps of the queue a worker takes with each packet. */
+const WORK = 0.6
+
+const fromQueue = (turn: number, ...rest: Trail["points"]): Route => ({
+  ...way([2.3, 3.6], [3.2, 3.6], ...rest),
+  turns: [turn],
+})
+
+/** What goes in on its turn comes out when it got there and was worked on. */
+const after = (route: Route) =>
+  route.turns.map((turn) => turn + lengthOf(route) / PACE + WORK)
+
+const dispatched = DOORS.map((z, i) => fromQueue(i, [3.2, z], [3.7, z]))
+const kept = fromQueue(3, [3.2, -3.2])
+
+const routes: Route[] = [
+  // Asked, let in, and put in line.
+  { ...trails[0], turns: [0, 1, 2, 3] },
+  { ...trails[1], turns: [0.5, 1.5, 2.5, 3.5] },
+  // One leaves the line at every step: a worker each, and the cache.
+  ...dispatched,
+  kept,
+  ...dispatched.map((route, i) => ({
+    ...way([5.5, DOORS[i]], [6.6, DOORS[i]], [6.6, -2.8]),
+    turns: after(route),
+  })),
+  { ...trails[9], turns: after(kept) },
+  // The terminal writes down all it does, and asks for more.
+  { ...trails[10], turns: [0, 2] },
+  { ...trails[11], turns: [1, 3] },
+]
+
 const signs: Sign[] = [
   { part: "terminal", text: "terminal", at: [-1.7, 1.85] },
   { part: "gateway", text: "gateway", at: [-7.4, 5] },
@@ -336,6 +402,7 @@ export function createDiorama(projects: number): Diorama {
       ...shelf(projects),
     ],
     trails,
+    routes,
     signs,
   }
 }
