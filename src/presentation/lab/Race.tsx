@@ -253,7 +253,7 @@ export function Race({
               type="button"
               onClick={() => {
                 race.toggle()
-                bringIntoView(stage.current!)
+                bringIntoView(stage.current!, animate)
               }}
               disabled={status === "loading"}
               className="pointer-events-auto flex min-h-14 cursor-pointer items-center gap-3 rounded-sm bg-(--accent) px-7 text-base font-bold text-(--accent-fg) disabled:opacity-70"
