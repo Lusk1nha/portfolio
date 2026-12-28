@@ -1,10 +1,11 @@
 // @vitest-environment node
 import fs from "node:fs"
 import { describe, expect, it } from "vitest"
-import { SOURCES } from "@/domain/lab/constants/gravity"
+import { MAX_STARS, SOURCES } from "@/domain/lab/constants/gravity"
 import {
   HOLES,
   launchHole,
+  RUNS,
   seedGalaxies,
   separation,
 } from "@/domain/lab/galaxy"
@@ -13,8 +14,7 @@ import { createTypescriptEngine } from "./typescriptEngine"
 import { compileBytes } from "../compile"
 import { createWasmEngine } from "./wasmEngine"
 
-const COUNT = 2_048
-const initial = seedGalaxies(COUNT)
+const initial = seedGalaxies(2_048)
 
 const compiled = () => {
   const file = fs.readFileSync("src/infrastructure/lab/galaxies/gravity.wasm")
@@ -25,30 +25,44 @@ function run(engine: GravityEngine, steps: number) {
   for (let i = 0; i < steps; i++) engine.step()
 }
 
-describe("gravity engines", () => {
-  it("Rust and TypeScript agree, black hole included", async () => {
-    const wasm = createWasmEngine(await compiled())(initial)
-    const typescript = createTypescriptEngine(initial)
-    for (const engine of [wasm, typescript]) {
-      launchHole(engine, [0, 0, 0], [0.5, 0, 0], 0)
-      run(engine, 60)
-    }
-
+/** The furthest apart that any star got, in place and in velocity. */
+function furthest(a: Float32Array, b: Float32Array) {
+  const count = a.length / RUNS
+  const worst = { place: 0, velocity: 0 }
+  for (let i = 0; i < a.length; i++) {
+    const star = i % count
     // Slots still waiting are parked too far away for single precision.
-    const waiting = (i: number) =>
-      i % COUNT > SOURCES - HOLES && i % COUNT < SOURCES
-    const apart = wasm.state
-      .subarray(0, COUNT * 3)
-      .reduce(
-        (worst, value, i) =>
-          waiting(i)
-            ? worst
-            : Math.max(worst, Math.abs(value - typescript.state[i])),
-        0
-      )
-    // Single against double precision, in a disc a hundred units wide.
-    expect(apart).toBeLessThan(0.1)
-  })
+    if (star > SOURCES - HOLES && star < SOURCES) continue
+    const what = i < count * 3 ? "place" : "velocity"
+    worst[what] = Math.max(worst[what], Math.abs(a[i] - b[i]))
+  }
+  return worst
+}
+
+describe("gravity engines", () => {
+  // The largest is the most the page offers; fewer steps keep it in seconds.
+  it.each([
+    { stars: 2_048, steps: 60 },
+    { stars: MAX_STARS, steps: 20 },
+  ])(
+    "Rust and TypeScript agree on $stars stars, black hole included",
+    async ({ stars, steps }) => {
+      const universe = seedGalaxies(stars)
+      const wasm = createWasmEngine(await compiled())(universe)
+      const typescript = createTypescriptEngine(universe)
+      for (const engine of [wasm, typescript]) {
+        launchHole(engine, [0, 0, 0], [0.5, 0, 0], 0)
+        run(engine, steps)
+      }
+
+      // Single against double precision, in a disc a hundred units wide where
+      // stars move by about one unit in a step.
+      const { place, velocity } = furthest(wasm.state, typescript.state)
+      expect(place).toBeLessThan(0.001)
+      expect(velocity).toBeLessThan(0.0001)
+    },
+    30_000
+  )
 
   it("brings the two cores together", () => {
     const engine = createTypescriptEngine(initial)
