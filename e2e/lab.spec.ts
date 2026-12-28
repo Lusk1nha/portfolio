@@ -1,20 +1,30 @@
 import { expect, test, type Page } from "@playwright/test"
 
-const stage = (page: Page) => page.locator("[data-status]")
-const panel = (page: Page, engine: "typescript" | "wasm") =>
-  page.locator(`div[data-engine=${engine}]`)
+const article = (page: Page, experiment = "galaxies") =>
+  page.locator(`article[aria-labelledby="${experiment}"]`)
+const stage = (page: Page, experiment?: string) =>
+  article(page, experiment).locator("[data-status]")
+const panel = (
+  page: Page,
+  engine: "typescript" | "wasm",
+  experiment?: string
+) => article(page, experiment).locator(`div[data-engine=${engine}]`)
 
 /** A value of the readings list, by its label. */
-const reading = (page: Page, label: string) =>
-  page.locator("dt", { hasText: label }).locator("+ dd")
+const reading = (page: Page, label: string, experiment?: string) =>
+  article(page, experiment).locator("dt", { hasText: label }).locator("+ dd")
 
-const button = (page: Page, name: string) =>
-  page.getByRole("button", { name, exact: true })
+const button = (page: Page, name: string, experiment?: string) =>
+  article(page, experiment).getByRole("button", { name, exact: true })
 
-async function run(page: Page) {
+async function run(page: Page, experiment?: string) {
   await page.goto("/lab")
-  await button(page, "run").click()
-  await expect(stage(page)).toHaveAttribute("data-status", "running")
+  await button(page, "run", experiment).click()
+  await expect(stage(page, experiment)).toHaveAttribute(
+    "data-status",
+    "running",
+    { timeout: 20_000 }
+  )
 }
 
 test("nothing of the simulation is downloaded before it is asked for", async ({
@@ -26,7 +36,7 @@ test("nothing of the simulation is downloaded before it is asked for", async ({
   await expect(button(page, "run")).toBeVisible()
   await page.waitForLoadState("networkidle")
 
-  expect(files.filter((url) => /\.wasm|worker|runner|sky/.test(url))).toEqual(
+  expect(files.filter((url) => /\.wasm|worker|start|world/.test(url))).toEqual(
     []
   )
 })
@@ -52,6 +62,33 @@ test("runs both universes, each in a worker, on the same stars", async ({
   expect(page.workers()).toHaveLength(2)
 })
 
+for (const { id, unit, smallest } of [
+  { id: "planet", unit: "cells", smallest: "131,072" },
+  { id: "black-hole", unit: "rays", smallest: "65,536" },
+]) {
+  test(`runs ${id} in both languages, and takes a tap`, async ({ page }) => {
+    const errors: string[] = []
+    page.on("pageerror", (error) => errors.push(error.message))
+    await page.goto("/lab")
+    await button(page, smallest, id).click()
+    await button(page, "run", id).click()
+
+    await expect(panel(page, "typescript", id)).toContainText(/\d+fps/, {
+      timeout: 20_000,
+    })
+    await expect(panel(page, "wasm", id)).toContainText(/\d+fps/)
+    await expect(reading(page, unit, id)).toHaveText(smallest)
+    await stage(page, id).click({ position: { x: 200, y: 300 } })
+    await button(page, "restart", id).click()
+    await expect(panel(page, "wasm", id)).toContainText(/\d+fps/)
+
+    // The others were not asked for.
+    await expect(stage(page)).toHaveAttribute("data-status", "idle")
+    expect(page.workers()).toHaveLength(2)
+    expect(errors).toEqual([])
+  })
+}
+
 test("takes the number of stars asked for, and pauses", async ({ page }) => {
   await run(page)
   await button(page, "65,536").click()
@@ -65,7 +102,7 @@ test("the line between the two sides moves with the keyboard", async ({
   page,
 }) => {
   await run(page)
-  const line = page.getByRole("slider", {
+  const line = article(page).getByRole("slider", {
     name: "Line between TypeScript and Rust",
   })
   await line.press("End")
@@ -131,9 +168,13 @@ test.describe("without JavaScript", () => {
     await page.goto("/pt/lab")
 
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Lab")
-    await expect(
-      page.getByRole("heading", { name: "Colisão de galáxias" })
-    ).toBeVisible()
+    for (const name of [
+      "Colisão de galáxias",
+      "Nasce um planeta",
+      "Buraco negro de perto",
+    ]) {
+      await expect(page.getByRole("heading", { name })).toBeVisible()
+    }
     await expect(page.getByRole("button", { name: "rodar" })).toHaveCount(0)
   })
 })

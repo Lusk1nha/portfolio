@@ -15,9 +15,6 @@ export const HOLES = 4
 export const MIN_STARS = 16_384
 export const MAX_STARS = 524_288
 
-/** Sizes the visitor can ask for. */
-export const PRESETS = [65_536, 262_144, 524_288] as const
-
 /** Values per star in the state: x, y, z and the three velocities. */
 export const RUNS = 6
 

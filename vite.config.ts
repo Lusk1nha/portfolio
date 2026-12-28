@@ -39,6 +39,8 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.mjs"],
   },
+  // Each experiment is a chunk of its own, which only module workers can load.
+  worker: { format: "es" },
   build: {
     // Tiny images would be inlined into the page chunk; they cache better alone.
     assetsInlineLimit: 0,

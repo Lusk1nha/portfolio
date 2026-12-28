@@ -1,6 +1,6 @@
 /**
- * Compiles the gravity simulation and copies the module next to the adapter
- * that loads it. The result is committed, so only this script needs Rust.
+ * Compiles the lab's simulations and copies each module next to the adapter that
+ * loads it. The results are committed, so only this script needs Rust.
  *
  *   pnpm wasm
  */
@@ -10,10 +10,18 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
-const crate = path.join(root, "wasm/gravity")
+
+/** Crate in wasm/, and the experiment it belongs to. */
+const CRATES = {
+  gravity: "galaxies",
+  planet: "planet",
+  light: "blackHole",
+}
 
 const rustc = (...args) =>
-  execFileSync("rustc", args, { cwd: crate }).toString().trim()
+  execFileSync("rustc", args, { cwd: path.join(root, "wasm/gravity") })
+    .toString()
+    .trim()
 
 // Panic messages carry source paths. With the standard library's sources
 // installed they point into the home folder of whoever builds; rewrite them to
@@ -21,23 +29,29 @@ const rustc = (...args) =>
 const commit = rustc("-vV").match(/commit-hash: (\w+)/)[1]
 const sources = path.join(rustc("--print", "sysroot"), "lib/rustlib/src/rust")
 
-execFileSync(
-  "cargo",
-  ["build", "--release", "--target", "wasm32-unknown-unknown"],
-  {
-    cwd: crate,
-    stdio: "inherit",
-    env: {
-      ...process.env,
-      // SIMD pulls on four stars at once; a browser without it gets TypeScript.
-      RUSTFLAGS: `-C target-feature=+simd128 --remap-path-prefix=${sources}=/rustc/${commit} --remap-path-prefix=${root}=.`,
-    },
-  }
-)
+for (const [name, experiment] of Object.entries(CRATES)) {
+  const crate = path.join(root, "wasm", name)
+  execFileSync(
+    "cargo",
+    ["build", "--release", "--target", "wasm32-unknown-unknown"],
+    {
+      cwd: crate,
+      stdio: "inherit",
+      env: {
+        ...process.env,
+        // Four values per instruction; a browser without SIMD gets TypeScript.
+        RUSTFLAGS: `-C target-feature=+simd128 --remap-path-prefix=${sources}=/rustc/${commit} --remap-path-prefix=${root}=.`,
+      },
+    }
+  )
 
-const output = path.join(root, "src/infrastructure/lab/gravity.wasm")
-fs.copyFileSync(
-  path.join(crate, "target/wasm32-unknown-unknown/release/gravity.wasm"),
-  output
-)
-console.log(`gravity.wasm: ${fs.statSync(output).size} bytes`)
+  const output = path.join(
+    root,
+    `src/infrastructure/lab/${experiment}/${name}.wasm`
+  )
+  fs.copyFileSync(
+    path.join(crate, `target/wasm32-unknown-unknown/release/${name}.wasm`),
+    output
+  )
+  console.log(`${name}.wasm: ${fs.statSync(output).size} bytes`)
+}

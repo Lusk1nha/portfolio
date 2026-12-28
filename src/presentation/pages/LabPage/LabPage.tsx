@@ -2,7 +2,7 @@ import { EXPERIMENTS } from "@/domain/lab/experiments"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useSeo } from "@/presentation/hooks/useSeo"
-import { EXPERIMENT_VIEWS } from "@/presentation/lab/experiments"
+import { Race } from "@/presentation/lab/Race"
 
 export function LabPage() {
   const { t } = useLanguage()
@@ -21,11 +21,15 @@ export function LabPage() {
           {t.lab.intro}
         </p>
 
-        {EXPERIMENTS.map(({ id, date }) => {
-          const View = EXPERIMENT_VIEWS[id]
+        {EXPERIMENTS.map((experiment, i) => {
+          const { id, date } = experiment
           const { title, text } = t.lab.experiments[id]
           return (
-            <article key={id} aria-labelledby={id}>
+            <article
+              key={id}
+              aria-labelledby={id}
+              className="not-first-of-type:mt-24"
+            >
               <p className="text-[13px] text-(--muted)">
                 <time dateTime={date}>{date}</time>
               </p>
@@ -38,7 +42,7 @@ export function LabPage() {
               <p className="mt-2 mb-6 max-w-2xl text-[15px] leading-relaxed text-(--muted)">
                 {text}
               </p>
-              <View />
+              <Race experiment={experiment} first={i === 0} />
             </article>
           )
         })}

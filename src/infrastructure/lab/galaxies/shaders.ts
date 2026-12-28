@@ -1,8 +1,6 @@
-/** GLSL for the sky. Light is added up in HDR and only toned down at the end. */
+import { ACES, BACKDROP, HEAD } from "../gl"
 
-const HEAD = `#version 300 es
-precision highp float;
-`
+/** GLSL for the sky. Light is added up in HDR and only toned down at the end. */
 
 /** Shared by stars and gas: where a body lands and what colour it burns. */
 const BODY = `${HEAD}
@@ -89,29 +87,6 @@ void main() {
   light = vec4(colour * fall * fall * fall, 1);
 }`
 
-/** One triangle over everything, without a buffer. */
-export const SCREEN_VERTEX = `${HEAD}
-out vec2 uv;
-void main() {
-  uv = vec2(gl_VertexID == 1 ? 2 : 0, gl_VertexID == 2 ? 2 : 0);
-  gl_Position = vec4(uv * 2.0 - 1.0, 0, 1);
-}`
-
-/** A nine tap blur along \`stride\`, also used to shrink a picture. */
-export const BLUR_FRAGMENT = `${HEAD}
-in vec2 uv;
-uniform sampler2D source;
-uniform vec2 stride;
-out vec4 light;
-void main() {
-  vec3 sum = texture(source, uv).rgb * 0.2270;
-  sum += (texture(source, uv + stride * 1.3846).rgb
-        + texture(source, uv - stride * 1.3846).rgb) * 0.3162;
-  sum += (texture(source, uv + stride * 3.2308).rgb
-        + texture(source, uv - stride * 3.2308).rgb) * 0.0703;
-  light = vec4(sum, 1);
-}`
-
 /** Puts the layers together, bends light around black holes, tones it down. */
 export const FINAL_FRAGMENT = `${HEAD}
 in vec2 uv;
@@ -124,29 +99,7 @@ uniform vec4 holes[4]; // x, y on screen, Einstein radius, 1 when present
 uniform float exposure;
 out vec4 pixel;
 
-float hash(vec3 p) {
-  p = fract(p * 0.3183 + 0.1);
-  p *= 17.0;
-  return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
-}
-
-// Stars far beyond both galaxies, fixed to the direction we look in.
-vec3 backdrop(vec3 ray) {
-  vec3 sum = vec3(0);
-  for (int i = 0; i < 2; i++) {
-    vec3 q = ray * (90.0 + 80.0 * float(i));
-    vec3 cell = floor(q);
-    float lit = hash(cell + float(i) * 7.0);
-    vec3 centre = cell + 0.3 + 0.4 * vec3(
-      hash(cell + 3.1), hash(cell + 5.7), hash(cell + 9.2));
-    float d = length(q - centre);
-    float bright = step(0.955, lit) * smoothstep(0.13, 0.0, d);
-    sum += bright * mix(vec3(1, 0.75, 0.5), vec3(0.6, 0.75, 1),
-                        hash(cell + 1.3)) * (0.15 + 0.6 * hash(cell + 2.2));
-  }
-  return sum;
-}
-
+${BACKDROP}${ACES}
 void main() {
   float aspect = lens.y / lens.x;
   vec2 at = (uv * 2.0 - 1.0) * vec2(aspect, 1);
@@ -185,8 +138,5 @@ void main() {
   light /= 1.0 + peak * 0.32;
   light = mix(light, vec3(peak / (1.0 + peak * 0.32)),
               smoothstep(3.0, 30.0, peak) * 0.5);
-  light = light * (2.51 * light + 0.03) / (light * (2.43 * light + 0.59) + 0.14);
-  light = pow(clamp(light, 0.0, 1.0), vec3(1.0 / 2.2));
-  light += (hash(vec3(gl_FragCoord.xy, 1)) - 0.5) / 255.0;
-  pixel = vec4(light, 1);
+  pixel = vec4(tone(light), 1);
 }`

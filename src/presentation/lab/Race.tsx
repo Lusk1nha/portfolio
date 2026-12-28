@@ -7,12 +7,12 @@ import {
 } from "@phosphor-icons/react"
 import { useEffect, useRef, useState, type PointerEvent } from "react"
 import type { ScreenPoint } from "@/domain/lab/camera"
-import { PRESETS } from "@/domain/lab/galaxy"
-import type { EngineKind } from "@/domain/ports/SimulationEngine"
+import type { Experiment } from "@/domain/lab/experiments"
+import type { EngineKind } from "@/domain/ports/Engine"
 import { HTML_LANG } from "@/domain/value-objects/Language"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useHydrated } from "@/presentation/hooks/useHydrated"
-import { useGalaxyRace } from "./useGalaxyRace"
+import { useRace } from "./useRace"
 
 const CONTROL =
   "selectable flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-(--muted) px-3 text-[13px] text-(--fg) tabular-nums disabled:cursor-default disabled:opacity-50"
@@ -67,7 +67,15 @@ function useFullscreen() {
   return { element, active, toggle }
 }
 
-export function GalaxyExperiment() {
+/** One experiment, cut in two by a line: TypeScript on one side, Rust on the other. */
+export function Race({
+  experiment,
+  first,
+}: {
+  experiment: Experiment
+  /** Whether it is the one in sight when the page opens. */
+  first: boolean
+}) {
   const { t, language } = useLanguage()
   const hydrated = useHydrated()
   const {
@@ -76,11 +84,11 @@ export function GalaxyExperiment() {
     status,
     readings,
     choice,
-    count,
+    size,
     wasm,
     offThread,
     ...race
-  } = useGalaxyRace()
+  } = useRace(experiment)
   const {
     element: wrapper,
     active: fullscreen,
@@ -88,6 +96,7 @@ export function GalaxyExperiment() {
   } = useFullscreen()
   const pressed = useRef<ScreenPoint>(null)
   const { hud } = t.lab
+  const { hint, unit } = t.lab.experiments[experiment.id]
   const started = status === "running" || status === "paused"
 
   const number = (value: number, digits = 0) =>
@@ -130,10 +139,12 @@ export function GalaxyExperiment() {
         onPointerCancel={() => (pressed.current = null)}
       >
         <img
-          src="/lab/galaxies.webp"
+          src={`/lab/${experiment.id}.webp`}
           alt=""
           width={1600}
           height={900}
+          loading={first ? "eager" : "lazy"}
+          decoding="async"
           draggable={false}
           className="absolute inset-0 size-full object-cover"
         />
@@ -266,13 +277,13 @@ export function GalaxyExperiment() {
             </button>
             <div
               role="group"
-              aria-label={hud.stars}
+              aria-label={unit}
               className="flex flex-wrap items-center gap-2 lg:ml-auto"
             >
               <span aria-hidden className="text-[13px] text-(--muted)">
-                {hud.stars}
+                {unit}
               </span>
-              {[null, ...PRESETS].map((preset) => (
+              {[null, ...experiment.presets].map((preset) => (
                 <button
                   key={preset ?? "auto"}
                   type="button"
@@ -288,10 +299,10 @@ export function GalaxyExperiment() {
             </div>
           </div>
         )}
-        <p className="mt-3 text-[13px] text-(--muted)">{t.lab.hint}</p>
+        <p className="mt-3 text-[13px] text-(--muted)">{hint}</p>
         <dl className="mt-4 grid grid-cols-3 gap-x-6 in-[:fullscreen]:hidden">
           {[
-            [hud.stars, count && number(count)],
+            [unit, size && number(size)],
             [hud.size, wasm.size && `${number(wasm.size)} B`],
             [
               hud.thread,

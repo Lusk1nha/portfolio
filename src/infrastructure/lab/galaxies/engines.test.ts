@@ -8,25 +8,26 @@ import {
   separation,
   SOURCES,
 } from "@/domain/lab/galaxy"
-import type { SimulationEngine } from "@/domain/ports/SimulationEngine"
+import type { GravityEngine } from "@/domain/ports/Engine"
 import { createTypescriptEngine } from "./typescriptEngine"
-import { loadGravity } from "./wasmEngine"
+import { compileBytes } from "../compile"
+import { createWasmEngine } from "./wasmEngine"
 
 const COUNT = 2_048
 const initial = seedGalaxies(COUNT)
 
 const compiled = () => {
-  const file = fs.readFileSync("src/infrastructure/lab/gravity.wasm")
-  return loadGravity(new Uint8Array(file).buffer)
+  const file = fs.readFileSync("src/infrastructure/lab/galaxies/gravity.wasm")
+  return compileBytes(new Uint8Array(file).buffer)
 }
 
-function run(engine: SimulationEngine, steps: number) {
+function run(engine: GravityEngine, steps: number) {
   for (let i = 0; i < steps; i++) engine.step()
 }
 
 describe("gravity engines", () => {
   it("Rust and TypeScript agree, black hole included", async () => {
-    const wasm = (await compiled()).createEngine(initial)
+    const wasm = createWasmEngine(await compiled())(initial)
     const typescript = createTypescriptEngine(initial)
     for (const engine of [wasm, typescript]) {
       launchHole(engine, [0, 0, 0], [0.5, 0, 0], 0)

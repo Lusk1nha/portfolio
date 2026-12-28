@@ -267,6 +267,20 @@ export const fr: Translations = {
       galaxies: {
         title: "Collision de galaxies",
         text: "Chaque étoile est attirée par 64 grandes masses, à chaque image : avec 262 000 étoiles, cela fait 17 millions d'attractions. C'est une seule collision coupée en deux : d'un côté la physique en TypeScript, de l'autre en Rust (WebAssembly avec SIMD), en partant au même instant. Faites glisser la ligne et voyez lequel prend du retard.",
+        hint: "Touchez ou glissez dans l'espace pour lancer un trou noir dans les deux univers.",
+        unit: "étoiles",
+      },
+      planet: {
+        title: "Naissance d'une planète",
+        text: "La pluie tombe sur un monde de roche nue. À chaque image, l'eau court de cellule en cellule, arrache le sol et le dépose plus loin, jusqu'à former des rivières, des lacs et des deltas. Viennent ensuite la verdure et les lumières des villes. L'érosion tourne en TypeScript d'un côté et en Rust de l'autre : voyez quel monde prend vie en premier. Le relief est exagéré pour être visible.",
+        hint: "Touchez la planète pour lancer une météorite sur les deux mondes. Glissez pour un impact plus grand.",
+        unit: "cellules",
+      },
+      "black-hole": {
+        title: "Un trou noir de près",
+        text: "Chaque rayon de lumière est suivi de l'œil jusqu'à son terme, courbé par la gravité : c'est pourquoi le disque de gaz apparaît à la fois au-dessus et au-dessous de l'ombre. À chaque image, tous les rayons sont tracés à nouveau, en TypeScript d'un côté et en Rust de l'autre. Celui-ci ne tourne pas ; les vrais, si.",
+        hint: "Touchez l'espace pour lâcher une étoile dans le disque et voir la gravité l'étirer.",
+        unit: "rayons",
       },
     },
     spotlight:
@@ -276,7 +290,6 @@ export const fr: Translations = {
     pause: "pause",
     resume: "reprendre",
     failed: "La simulation n'a pas pu démarrer dans ce navigateur.",
-    hint: "Touchez ou glissez dans l'espace pour lancer un trou noir dans les deux univers.",
     fullscreen: "plein écran",
     leave_fullscreen: "quitter le plein écran",
     split: "Ligne entre TypeScript et Rust",
@@ -286,7 +299,6 @@ export const fr: Translations = {
       size: "taille du .wasm",
       step: "un pas",
       time: "temps",
-      stars: "étoiles",
       thread: "s'exécute dans",
       worker: "worker",
       main_thread: "fil principal",
@@ -296,7 +308,7 @@ export const fr: Translations = {
     lab: {
       title: "Lab",
       description:
-        "Expériences de Lucas Pedro da Hora : deux galaxies en collision, la même gravité en TypeScript et en Rust avec WebAssembly, côte à côte dans votre navigateur.",
+        "Expériences de Lucas Pedro da Hora : des galaxies en collision, une planète sculptée par la pluie et un trou noir, avec la même physique en TypeScript et en Rust.",
     },
     home: {
       description:

@@ -40,9 +40,8 @@ export function startSimulation(
   }
 
   let disposed = false
-  const runner = Promise.all([import("./runner"), import("./sky")]).then(
-    ([{ createRunner }, { createSky }]) =>
-      createRunner(createSky(canvas), options, report)
+  const runner = import("./start").then(({ start }) =>
+    start(canvas, options, report)
   )
   runner.catch(() => report({ type: "fail" }))
   return {
