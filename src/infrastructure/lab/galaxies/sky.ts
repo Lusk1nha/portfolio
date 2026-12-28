@@ -1,11 +1,6 @@
 import type { Camera } from "@/domain/lab/camera"
-import {
-  HOLES,
-  RUNS,
-  separation,
-  SOURCES,
-  type Universe,
-} from "@/domain/lab/galaxy"
+import { SOURCES } from "@/domain/lab/constants/gravity"
+import { HOLES, RUNS, separation, type Universe } from "@/domain/lab/galaxy"
 import type { GravityEngine } from "@/domain/ports/Engine"
 import {
   compile,

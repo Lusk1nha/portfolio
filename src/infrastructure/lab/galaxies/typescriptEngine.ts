@@ -1,4 +1,5 @@
-import { RUNS, SOURCES, type Universe } from "@/domain/lab/galaxy"
+import { SOURCES } from "@/domain/lab/constants/gravity"
+import { RUNS, type Universe } from "@/domain/lab/galaxy"
 import type { GravityEngine } from "@/domain/ports/Engine"
 
 export function createTypescriptEngine(initial: Universe): GravityEngine {

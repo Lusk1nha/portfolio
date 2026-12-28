@@ -94,6 +94,43 @@ export function rayThrough(
 
 type Shot = { readonly at: number } & Readonly<Record<string, number>>
 
+/**
+ * One value of a list of stops, in seconds, that passes through each of them
+ * without ever resting there: easing into every stop would halt the camera.
+ */
+export function glideAt<S extends Shot>(
+  stops: readonly S[],
+  key: keyof S,
+  seconds: number
+) {
+  const slope = (i: number) => {
+    const [from, to] = [stops[i], stops[i + 1]]
+    return from && to ? (to[key] - from[key]) / (to.at - from.at) : 0
+  }
+  /** Speed at a stop: between those around it, and never past either. */
+  const speed = (i: number) => {
+    const [before, after] = [slope(i - 1), slope(i)]
+    if (i === stops.length - 1) return before
+    return before * after > 0 ? (2 * before * after) / (before + after) : 0
+  }
+  const last = stops.length - 1
+  const i = Math.max(
+    stops.findLastIndex(({ at }) => at <= seconds),
+    0
+  )
+  if (i === last)
+    return stops[last][key] + speed(last) * (seconds - stops[last].at)
+  const [from, to] = [stops[i], stops[i + 1]]
+  const span = to.at - from.at
+  const t = Math.max((seconds - from.at) / span, 0)
+  return (
+    from[key] * (1 + 2 * t) * (1 - t) ** 2 +
+    to[key] * t * t * (3 - 2 * t) +
+    speed(i) * span * t * (1 - t) ** 2 +
+    speed(i + 1) * span * t * t * (t - 1)
+  )
+}
+
 /** Eases every value of a list of shots, in seconds, and holds the last one. */
 export function shotAt<S extends Shot>(
   shots: readonly S[],

@@ -1,19 +1,10 @@
 import type { Vector } from "./camera"
-
-/** Engines pull four stars at once, so counts are multiples of this. */
-export const LANES = 4
-
-/**
- * Bodies heavy enough to pull. They come first in the state and pull each other
- * and every star; the stars are too light to pull back.
- */
-export const SOURCES = 64
+import { MAX_STARS, SOURCES } from "./constants/gravity"
 
 /** The last sources, weightless until a black hole is thrown. */
 export const HOLES = 4
 
 export const MIN_STARS = 16_384
-export const MAX_STARS = 524_288
 
 /** Values per star in the state: x, y, z and the three velocities. */
 export const RUNS = 6

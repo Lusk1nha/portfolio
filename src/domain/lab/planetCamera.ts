@@ -2,6 +2,7 @@ import {
   dot,
   lookAt,
   NO_ORBIT,
+  normalize,
   polar,
   rayThrough,
   shotAt,
@@ -44,20 +45,23 @@ export function planetCamera(
   return lookAt(eye, polar(aside, beside, 0), aspect)
 }
 
-/** The place on the turning planet under a point of the picture, if any. */
+/**
+ * The place on the turning planet under a point of the picture. Beside the
+ * planet it is the closest one in sight, so that no throw is lost.
+ */
 export function onPlanet(
   camera: Camera,
   point: ScreenPoint,
   spin: number
-): Vector | null {
+): Vector {
   const { eye } = camera
   const ray = rayThrough(camera, point)
   const a = dot(ray, ray)
   const b = dot(eye, ray)
-  const inside = b * b - a * (dot(eye, eye) - 1)
-  if (inside < 0) return null
+  const inside = Math.max(b * b - a * (dot(eye, eye) - 1), 0)
   const reach = (-b - Math.sqrt(inside)) / a
-  const [x, y, z] = [0, 1, 2].map((i) => eye[i] + ray[i] * reach)
+  const at = (i: 0 | 1 | 2) => eye[i] + ray[i] * reach
+  const [x, y, z] = normalize([at(0), at(1), at(2)])
   return [
     x * Math.cos(spin) + y * Math.sin(spin),
     y * Math.cos(spin) - x * Math.sin(spin),

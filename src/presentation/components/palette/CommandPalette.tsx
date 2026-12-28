@@ -12,7 +12,6 @@ import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useTheme } from "@/presentation/contexts/useTheme"
 import { useCatalog } from "@/presentation/hooks/useCatalog"
 import { motionPreference } from "@/presentation/motion/motionPreference"
-import { pauseScroll } from "@/presentation/motion/scrollControl"
 import { useMotionPolicy } from "@/presentation/motion/useMotionPolicy"
 import { downloadCv } from "@/presentation/pdf/downloadCv"
 import { NAV_PAGES } from "@/presentation/router/pages"
@@ -60,12 +59,10 @@ export default function CommandPalette() {
   const navigate = useNavigate()
   const { pathname, search } = useLocation()
 
-  // The page stays put behind the dialog, and focus goes back where it was.
+  // Focus goes back where it was.
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null
-    const resume = pauseScroll()
     return () => {
-      resume()
       window.setTimeout(() => opener?.isConnected && opener.focus())
     }
   }, [])

@@ -27,10 +27,12 @@ interface Actions {
 /**
  * What a pointer does over an experiment. Where dragging aims, letting go
  * throws towards that side. Where it turns the view, holding still gathers
- * strength instead, shown by `ring`, and letting go throws.
+ * strength instead, and letting go throws. `ring` marks the aim from the first
+ * instant and, where the throw takes time to land, stays on the spot until it
+ * does. The page moves it, so it answers at once however slow the engines are.
  */
 export function useThrow(
-  { gesture }: Experiment,
+  { gesture, lands }: Experiment,
   enabled: boolean,
   { launch, turn }: Actions
 ) {
@@ -44,25 +46,36 @@ export function useThrow(
     turning: boolean
   }>(null)
 
-  const charge = (event?: PointerEvent<HTMLElement>) => {
-    const { current } = ring
-    if (!current) return
-    current.dataset.charging = String(event !== undefined)
-    if (!event) return
-    const box = event.currentTarget.getBoundingClientRect()
-    current.style.left = `${event.clientX - box.left}px`
-    current.style.top = `${event.clientY - box.top}px`
+  const mark = (state: "off" | "aiming" | "landing") => {
+    if (!ring.current) return
+    ring.current.dataset.mark = "off"
+    // Read, so that landing twice in a row plays twice.
+    void ring.current.offsetWidth
+    ring.current.dataset.mark = state
+  }
+
+  const aimAt = ({ x, y }: ScreenPoint) => {
+    ring.current?.style.setProperty("left", `${(x + 1) * 50}%`)
+    ring.current?.style.setProperty("top", `${(1 - y) * 50}%`)
   }
 
   return {
     ring,
+    /** Marks a throw made without a pointer. */
+    markAt(point: ScreenPoint) {
+      if (!lands) return
+      aimAt(point)
+      mark("landing")
+    },
     handlers: {
       onPointerDown(event: PointerEvent<HTMLElement>) {
         if (!enabled || event.button !== 0) return
         const from = pointIn(event.currentTarget, event)
         const { clientX: x, clientY: y, timeStamp: since } = event
         press.current = { from, last: from, x, y, since, turning: false }
-        if (gesture === "turn") charge(event)
+        if (gesture !== "turn") return
+        aimAt(from)
+        mark("aiming")
       },
       onPointerMove(event: PointerEvent<HTMLElement>) {
         const { current } = press
@@ -75,7 +88,7 @@ export function useThrow(
           if (moved < SLIP) return
           current.turning = true
           event.currentTarget.setPointerCapture(event.pointerId)
-          charge()
+          mark("off")
         }
         const point = pointIn(event.currentTarget, event)
         turn({ x: point.x - current.last.x, y: point.y - current.last.y })
@@ -84,14 +97,14 @@ export function useThrow(
       onPointerUp(event: PointerEvent<HTMLElement>) {
         const { current } = press
         press.current = null
-        charge()
         if (!current || current.turning) return
+        mark(lands ? "landing" : "off")
         const power = Math.min((event.timeStamp - current.since) / FULL, 1)
         launch(current.from, pointIn(event.currentTarget, event), power)
       },
       onPointerCancel() {
         press.current = null
-        charge()
+        mark("off")
       },
       // Holding a finger down is a gesture here, not a request for a menu.
       onContextMenu(event: React.MouseEvent) {

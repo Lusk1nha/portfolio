@@ -1,6 +1,6 @@
 /**
  * Compiles the lab's simulations and copies each module next to the adapter that
- * loads it. The results are committed, so only this script needs Rust.
+ * loads it, and the constants both languages share to the domain. The results are committed, so only this script needs Rust.
  *
  *   pnpm wasm
  */
@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { constantsModule } from "./wasm-constants.mjs"
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
 
@@ -52,6 +53,13 @@ for (const [name, experiment] of Object.entries(CRATES)) {
   fs.copyFileSync(
     path.join(crate, `target/wasm32-unknown-unknown/release/${name}.wasm`),
     output
+  )
+  fs.writeFileSync(
+    path.join(root, `src/domain/lab/constants/${name}.ts`),
+    constantsModule(
+      name,
+      fs.readFileSync(path.join(crate, "src/constants.rs"), "utf8")
+    )
   )
   console.log(`${name}.wasm: ${fs.statSync(output).size} bytes`)
 }

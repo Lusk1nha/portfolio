@@ -8,22 +8,15 @@
 
 #![allow(static_mut_refs)]
 
+mod constants;
+
+use constants::{MAX_RAYS as MAX, *};
 use core::arch::wasm32::*;
 
-const MAX: usize = 1_048_576;
-const LANES: usize = 4;
-const VALUES: usize = 4;
-/// Angle travelled in one step.
-const STRIDE: f32 = 0.1;
-/// Its cosine and sine; the library that knows them is larger than all this.
+/// Cosine and sine of `STRIDE`; the library that knows them is larger than all
+/// this.
 const COS: f64 = 0.995_004_165_278_025_8;
 const SIN: f64 = 0.099_833_416_646_828_15;
-/// Enough for light to go around twice.
-const STEPS: usize = 150;
-/// The horizon, as one over its distance.
-const HORIZON: f32 = 0.5;
-/// How far beyond infinity a ray is followed, so that edges stay smooth.
-const BEYOND: f32 = -0.02;
 
 #[repr(C, align(16))]
 struct Rays([f32; MAX * VALUES]);

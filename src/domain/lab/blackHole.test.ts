@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { dot } from "./camera"
 import { presetsOf } from "./experiments"
+import { MAX_RAYS } from "./constants/light"
 import {
   calibratedRays,
   DIVE,
@@ -8,7 +9,6 @@ import {
   holeCamera,
   INNER,
   lightAt,
-  MAX_RAYS,
   onDisc,
   OUTER,
 } from "./blackHole"
@@ -61,5 +61,22 @@ describe("black hole", () => {
     expect(lightAt(DIVE + 2)).toBe(1)
     const after = holeCamera(9, 1.6, undefined, DIVE + 0.01)
     expect(after).toEqual(holeCamera(9, 1.6))
+  })
+  it("never comes to rest on the way down", () => {
+    const at = (s: number) => holeCamera(9, 1.6, undefined, s)
+    for (let s = 1; s < DIVE - 0.5; s += 0.1) {
+      const [from, to] = [at(s), at(s + 0.1)]
+      const near = (camera: typeof from) =>
+        Math.log(Math.hypot(...camera.eye) - 2)
+      const turned = Math.acos(Math.min(dot(from.forward, to.forward), 1))
+      // Either the hole comes closer or the view turns, by an amount one sees.
+      expect(Math.abs(near(to) - near(from)) + turned).toBeGreaterThan(0.01)
+    }
+  })
+
+  it("leaves the screen dark for less than half a second", () => {
+    let dark = 0
+    for (let s = 0; s < DIVE + 2; s += 0.01) if (lightAt(s) < 0.05) dark += 0.01
+    expect(dark).toBeLessThan(0.5)
   })
 })

@@ -2,7 +2,6 @@ import {
   ArrowCounterClockwiseIcon,
   CornersInIcon,
   CornersOutIcon,
-  MeteorIcon,
   PauseIcon,
   PlayIcon,
 } from "@phosphor-icons/react"
@@ -14,6 +13,7 @@ import { HTML_LANG } from "@/domain/value-objects/Language"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useHydrated } from "@/presentation/hooks/useHydrated"
 import { useMotionPolicy } from "@/presentation/motion/useMotionPolicy"
+import { bringIntoView } from "./bringIntoView"
 import { useRace } from "./useRace"
 import { useThrow } from "./useThrow"
 
@@ -70,6 +70,7 @@ export function Race({
     canvases,
     status,
     readings,
+    pictured,
     choice,
     size,
     wasm,
@@ -77,9 +78,10 @@ export function Race({
     ...race
   } = useRace(experiment, autoStart)
   const { hud } = t.lab
-  const { title, text, hint, unit, action } = t.lab.experiments[experiment.id]
+  const { title, text, limits, hint, unit, action } =
+    t.lab.experiments[experiment.id]
   const started = status === "running" || status === "paused"
-  const { ring, handlers } = useThrow(experiment, started, race)
+  const { ring, markAt, handlers } = useThrow(experiment, started, race)
   const thrown = useRef(0)
   // With reduced motion the camera stays where it is: there is no falling.
   const animate = useMotionPolicy()?.animate
@@ -100,6 +102,7 @@ export function Race({
   function throwOne() {
     const { x, y } = TARGETS[thrown.current++ % TARGETS.length]
     race.launch({ x, y }, { x: x + 0.2, y: y + 0.3 }, 0.6)
+    markAt({ x, y })
   }
 
   return (
@@ -107,7 +110,7 @@ export function Race({
       <div
         ref={stage}
         data-status={status}
-        className="relative isolate h-(--stage) touch-pan-y overflow-hidden bg-[#04050a] text-white select-none"
+        className="relative isolate h-(--stage) touch-pan-y scroll-mt-[3.8125rem] overflow-hidden bg-[#04050a] text-white select-none"
         style={
           {
             "--split": 50,
@@ -123,23 +126,32 @@ export function Race({
           width={1600}
           height={900}
           loading={first ? "eager" : "lazy"}
+          fetchPriority={first ? "high" : undefined}
           decoding="async"
           draggable={false}
-          className="absolute inset-0 size-full object-cover"
+          data-gone={Boolean(
+            pictured.typescript && (pictured.wasm || wasm.failed)
+          )}
+          className="absolute inset-0 size-full object-cover transition-opacity delay-700 data-[gone=true]:opacity-0"
         />
         {SIDES.map(({ engine, clip }) => (
-          <canvas
+          // The clip stays put while the picture slides under it.
+          <div
             key={engine}
-            ref={canvases[engine]}
-            aria-hidden
-            className="absolute inset-0 size-full opacity-0 transition-opacity duration-700 data-[shown=true]:opacity-100"
-            data-shown={started && !(engine === "wasm" && wasm.failed)}
+            className="absolute inset-0"
             style={
               engine === "typescript" && wasm.failed
                 ? undefined
                 : { clipPath: clip }
             }
-          />
+          >
+            <canvas
+              ref={canvases[engine]}
+              aria-hidden
+              className="size-full opacity-0 transition-opacity duration-700 data-[shown=true]:opacity-100"
+              data-shown={pictured[engine] ?? false}
+            />
+          </div>
         ))}
 
         <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/45 via-transparent via-30%" />
@@ -154,7 +166,9 @@ export function Race({
             >
               <p className="text-[14px] font-bold sm:text-base">{name}</p>
               {engine === "wasm" && wasm.failed ? (
-                <p className="text-[13px] text-white/80">{t.lab.failed}</p>
+                <p className="text-[13px] text-white/80">
+                  {t.lab.without_rust}
+                </p>
               ) : (
                 started && (
                   <>
@@ -202,12 +216,18 @@ export function Race({
         <div
           ref={ring}
           aria-hidden
-          data-charging="false"
-          className="charge pointer-events-none absolute size-20 -translate-1/2"
+          data-mark="off"
+          className="aim pointer-events-none absolute size-20 -translate-1/2"
         >
           <svg viewBox="0 0 80 80" fill="none" strokeWidth="3">
             <circle cx="40" cy="40" r="34" stroke="rgb(255 255 255 / 0.3)" />
+            <path
+              d="M40 0v18M40 62v18M0 40h18M62 40h18M40 38v4"
+              stroke="#fff"
+              strokeWidth="2"
+            />
             <circle
+              className="aim-strength"
               cx="40"
               cy="40"
               r="34"
@@ -223,7 +243,7 @@ export function Race({
           className="pointer-events-none absolute inset-x-4 top-[40%] flex -translate-y-1/2 flex-col items-center gap-7 text-center transition-opacity duration-700 data-[started=true]:opacity-0"
         >
           <h2
-            id={experiment.id}
+            id={`${experiment.id}-title`}
             className="max-w-4xl text-4xl leading-[1.02] font-extrabold text-balance [text-shadow:0_0_32px_#000,0_2px_6px_#000] sm:text-7xl"
           >
             {title}
@@ -233,7 +253,7 @@ export function Race({
               type="button"
               onClick={() => {
                 race.toggle()
-                stage.current?.scrollIntoView({ block: "center" })
+                bringIntoView(stage.current!)
               }}
               disabled={status === "loading"}
               className="pointer-events-auto flex min-h-14 cursor-pointer items-center gap-3 rounded-sm bg-(--accent) px-7 text-base font-bold text-(--accent-fg) disabled:opacity-70"
@@ -256,7 +276,6 @@ export function Race({
           <div className="flex flex-wrap items-center gap-2">
             {started && (
               <button type="button" onClick={throwOne} className={CONTROL}>
-                <MeteorIcon size={14} aria-hidden />
                 {action}
               </button>
             )}
@@ -320,30 +339,32 @@ export function Race({
         <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-(--fg) in-[:fullscreen]:hidden">
           {text}
         </p>
+        <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-(--muted) in-[:fullscreen]:hidden">
+          {limits} {t.lab.method}
+        </p>
         <p className="mt-2 text-[13px] text-(--muted) in-[:fullscreen]:hidden">
           <time dateTime={experiment.date}>{experiment.date}</time>
         </p>
-        <dl className="mt-4 grid grid-cols-3 gap-x-6 in-[:fullscreen]:hidden">
-          {[
-            [unit, size && number(size)],
-            [hud.size, wasm.size && `${number(wasm.size)} B`],
-            [
-              hud.thread,
-              offThread === undefined
-                ? undefined
-                : offThread
-                  ? hud.worker
-                  : hud.main_thread,
-            ],
-          ].map(([name, value]) => (
-            <div key={String(name)} className="border-t border-(--border) pt-2">
-              <dt className="text-[13px] text-(--muted)">{name}</dt>
-              <dd className="text-[14px] text-(--fg) tabular-nums">
-                {value || "—"}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        {/* Only what is known: before it runs there is nothing to tell. */}
+        {size !== undefined && (
+          <dl className="mt-4 grid grid-cols-3 gap-x-6 in-[:fullscreen]:hidden">
+            {[
+              [unit, number(readings.typescript?.size ?? size)],
+              [hud.size, wasm.size && `${number(wasm.size)} B`],
+              [hud.thread, offThread ? hud.worker : hud.main_thread],
+            ].map(
+              ([name, value]) =>
+                value && (
+                  <div key={name} className="border-t border-(--border) pt-2">
+                    <dt className="text-[13px] text-(--muted)">{name}</dt>
+                    <dd className="text-[14px] text-(--fg) tabular-nums">
+                      {value}
+                    </dd>
+                  </div>
+                )
+            )}
+          </dl>
+        )}
       </div>
     </>
   )

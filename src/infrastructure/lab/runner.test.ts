@@ -17,6 +17,7 @@ const options: StartOptions = {
 const fakeWorld = () => ({
   still: 7,
   calibrate: vi.fn(() => 8192),
+  size: () => 4000,
   reset: vi.fn(),
   step: vi.fn(),
   draw: vi.fn(),
@@ -47,6 +48,7 @@ function start(overrides: Partial<StartOptions> = {}) {
 
 beforeEach(() => {
   frames = []
+  clock = 0
   vi.spyOn(performance, "now").mockImplementation(() => clock)
   vi.stubGlobal("requestAnimationFrame", (run: FrameRequestCallback) =>
     frames.push(run)
@@ -73,7 +75,12 @@ describe("simulation runner", () => {
     runner.send({ type: "resume" })
     tick(5)
 
-    expect(events[1]).toMatchObject({ type: "stats", fps: 10, steps: 5 })
+    expect(events.find(({ type }) => type === "stats")).toMatchObject({
+      fps: 10,
+      steps: 5,
+      // The real one, not the one that was asked for.
+      size: 4000,
+    })
   })
 
   it("starts over on reset", () => {
@@ -87,10 +94,54 @@ describe("simulation runner", () => {
     expect(events.at(-1)).toMatchObject({ steps: 5 })
   })
 
+  it("says once that there is a picture, a frame after drawing it", () => {
+    const { runner, events } = start()
+    const said = () => events.filter(({ type }) => type === "pictured").length
+    runner.send({ type: "resume" })
+    tick(1)
+    expect(said()).toBe(0)
+    tick(4)
+    expect(said()).toBe(1)
+  })
+
   it("asks the world for a size when none is given", () => {
     const { events } = start({ size: null })
 
     expect(events[0]).toMatchObject({ size: 8192 })
+  })
+
+  it("warms the engine up even when the size is given", () => {
+    const { world } = start({ size: 4096 })
+
+    expect(world.calibrate).toHaveBeenCalledTimes(1)
+    expect(world.reset).toHaveBeenLastCalledWith(4096)
+  })
+
+  it("tells the world how much real time went by, however slow it is", () => {
+    const { runner, world } = start({ travel: false })
+    runner.send({ type: "resume" })
+    tick(1, 500)
+
+    expect(world.step).toHaveBeenLastCalledWith(world.still, 0.5)
+  })
+
+  it("answers a turn once the picture that shows it is on the screen", () => {
+    const { runner, events, world } = start()
+    const answers = () => events.filter(({ type }) => type === "turned")
+    runner.send({ type: "resume" })
+    tick(2)
+    runner.send({ type: "turn", x: 0.25, y: 0 })
+    runner.send({ type: "turn", x: 0.25, y: 0.5 })
+    expect(answers()).toEqual([])
+
+    world.draw.mockClear()
+    tick(1)
+    expect(world.draw).toHaveBeenCalledTimes(1)
+    expect(answers()).toEqual([])
+    tick(1)
+    expect(answers()).toEqual([{ type: "turned", x: 0.5, y: 0.5 }])
+    tick(3)
+    expect(answers()).toHaveLength(1)
   })
 
   it("moves the camera with real time, not with steps", () => {

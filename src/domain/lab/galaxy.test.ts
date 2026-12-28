@@ -1,17 +1,15 @@
 import { describe, expect, it } from "vitest"
 import { presetsOf } from "./experiments"
+import { LANES, MAX_STARS, SOURCES } from "./constants/gravity"
 import {
   calibratedCount,
   centreOf,
   dragCores,
   HOLES,
-  LANES,
   launchHole,
-  MAX_STARS,
   MIN_STARS,
   RUNS,
   seedGalaxies,
-  SOURCES,
 } from "./galaxy"
 
 const COUNT = 4_096

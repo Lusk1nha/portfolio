@@ -35,3 +35,24 @@ test("a project opens its case from the list", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Baixou")
   expect(errors).toEqual([])
 })
+
+test("the page stays put behind the palette, and scrolls natively", async ({
+  page,
+}) => {
+  await page.goto("/")
+  await expect(page.getByTestId("terminal-output")).toContainText("$ deploy")
+  const top = () => page.evaluate(() => window.scrollY)
+  await page.mouse.move(600, 500)
+
+  await page.keyboard.press("Control+k")
+  await expect(page.getByRole("dialog")).toBeVisible()
+  await page.mouse.move(20, 700)
+  await page.mouse.wheel(0, 400)
+  await page.waitForTimeout(300)
+  expect(await top()).toBe(0)
+
+  await page.keyboard.press("Escape")
+  await expect(page.getByRole("dialog")).toHaveCount(0)
+  await page.mouse.wheel(0, 400)
+  await expect.poll(top).toBe(400)
+})

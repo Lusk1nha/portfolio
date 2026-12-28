@@ -12,9 +12,6 @@ export interface MotionSignals {
 export interface MotionPolicy {
   /** Typing, drawing and counting may play. */
   readonly animate: boolean
-  /** The animation libraries may be downloaded. */
-  readonly engine: boolean
-  readonly smoothScroll: boolean
   /** The black hole behind the hero, moving or not. */
   readonly scenery: boolean
   /** Spotlight that follows the pointer. */
@@ -30,13 +27,9 @@ export function resolveMotionPolicy({
 }: MotionSignals): MotionPolicy {
   const animate =
     preference === "on" || (preference === "system" && !reducedMotion)
-  const desktop = animate && !saveData && finePointer && wide
-
   return {
     animate,
     scenery: !saveData,
-    engine: desktop,
-    smoothScroll: desktop,
-    pointerEffects: desktop,
+    pointerEffects: animate && !saveData && finePointer && wide,
   }
 }

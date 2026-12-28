@@ -21,7 +21,7 @@ O conceito é **um sistema rodando**, inspecionado ao vivo: terminal, lista de p
 - **5 temas** no seletor; os demais (29 no total) seguem em `theme --all`, todos com contraste AA verificado por teste
 - **5 idiomas**, cada um com URLs próprias: inglês (padrão), PT-BR, ES, FR e chinês simplificado
 - **HTML pré-renderizado**: todo o conteúdo existe sem JavaScript, com metadados, JSON-LD, sitemap e 404 reais por página
-- **Movimento opcional**: respeita `prefers-reduced-motion`, tem um botão na barra de status, e GSAP/Lenis só chegam no desktop, depois do carregamento
+- **Movimento opcional**: respeita `prefers-reduced-motion` e tem um botão na barra de status. A rolagem é sempre a do navegador
 - **Orçamento de bundle por rota** verificado no CI
 - **Hero** com um buraco negro em pontos da cor do tema, cada ponto um raio de luz curvado: o mouse muda a vista e solta poeira que cai em espiral. Parado com movimento reduzido, ausente com economia de dados ou sem placa de vídeo
 - **Lab** com três experimentos, cada um partido ao meio entre TypeScript e Rust/WebAssembly com SIMD: duas galáxias em colisão, um planeta esculpido pela chuva e um buraco negro com a luz calculada raio a raio. Os três dividem um só palco e um buraco de minhoca leva de um ao outro. Dá para lançar meteoros, jogar estrelas e mergulhar no buraco negro. Nada é baixado antes do "rodar"
@@ -32,7 +32,7 @@ O conceito é **um sistema rodando**, inspecionado ao vivo: terminal, lista de p
 | -------------- | ------------------------------------------------------ |
 | **Framework**  | React 19 + TypeScript 6 + Vite 8                       |
 | **Estilo**     | Tailwind CSS v4 + CSS Custom Properties                |
-| **Animações**  | CSS; GSAP + Lenis atrás de uma interface própria       |
+| **Animações**  | CSS e WebGL2 próprio, sem biblioteca                   |
 | **Roteamento** | React Router v7                                        |
 | **Ícones**     | Phosphor Icons                                         |
 | **Fontes**     | JetBrains Mono + subset de Archivo para títulos        |
@@ -51,7 +51,11 @@ src/
   styles/          # themes.json gera themes.css
 ```
 
-A separação segue **DDD**: o domínio não conhece React, a infrastructure não conhece a UI, e a presentation apenas chama use-cases ou repositórios via interfaces (princípio D do SOLID).
+A separação segue **DDD**: o domínio não conhece React, o navegador nem as outras camadas; `application` só conhece o domínio; e a infrastructure não conhece a UI. O lint quebra o CI quando um import cruza essas linhas (`eslint.config.js`). A presentation é a camada de fora: ela escolhe e liga os adaptadores da infrastructure.
+
+As constantes físicas do lab são escritas só em Rust (`wasm/*/src/constants.rs`); `pnpm wasm` gera o par em TypeScript.
+
+O modo auto do lab é dimensionado pelo Rust de propósito: se fosse pelo TypeScript, os dois lados rodariam lisos e não haveria o que comparar. A página diz isso.
 
 ## ✦ Páginas
 

@@ -37,6 +37,7 @@ export const en: Translations = {
       "Owns the Workflow platform from architecture to operation. Delivery throughput went up about 5x.",
     clients_label: "Systems I helped deliver",
     hole: "Fall into this black hole",
+    dust: "Dust here is pulled from further away than real gravity would.",
     portrait_alt: "Portrait of Lucas Pedro da Hora",
   },
   about: {
@@ -265,7 +266,9 @@ export const en: Translations = {
     experiments: {
       galaxies: {
         title: "Galaxy collision",
-        text: "Every star is pulled by 64 great masses, every frame: with 262 thousand stars that is 17 million pulls. It is one collision cut in half: on one side the physics in TypeScript, on the other in Rust (WebAssembly with SIMD), starting at the same instant. Drag the line and see which one falls behind.",
+        text: "Every star is pulled by 60 great masses, plus the black holes you throw: with 262 thousand stars that is almost 16 million pulls per frame. It is one collision cut in half: on one side the physics in TypeScript, on the other in Rust (WebAssembly with SIMD), starting at the same instant. Drag the line and see which one falls behind.",
+        limits:
+          "What is simplified: stars do not pull each other, each galaxy weighs as a few dozen points, and the two centres merge by a formula for friction.",
         hint: "Tap or drag in space to throw a black hole into both universes.",
         unit: "stars",
         action: "throw a black hole",
@@ -273,6 +276,8 @@ export const en: Translations = {
       planet: {
         title: "A planet is born",
         text: "Rain falls on a world of bare rock. Every frame the water runs from cell to cell, tears soil away and lays it down further on, until there are rivers, lakes and deltas. Then come the green and the lights of cities. The erosion runs in TypeScript on one side and in Rust on the other: watch which world comes to life first. The relief is exaggerated so that it can be seen.",
+        limits:
+          "What is simplified: only the water and the soil are computed. The green, the cities, the clouds and the fire of an impact are drawn.",
         hint: "Drag to turn the planet. Tap to throw a meteor at both worlds; hold before letting go for a bigger one.",
         unit: "cells",
         action: "throw a meteor",
@@ -280,6 +285,8 @@ export const en: Translations = {
       "black-hole": {
         title: "A black hole up close",
         text: "Every ray of light is followed from the eye to where it ends, bent by gravity: that is why the disc of gas shows above and below the shadow at once. In the dive, the same sums close the whole sky into a circle above you. Every frame all the rays are traced again, in TypeScript on one side and in Rust on the other. This one does not spin, as real ones do, and the light of its jets runs straight.",
+        limits:
+          "What is simplified: the star you throw is 5 thousand pieces under approximate gravity, computed in TypeScript on both sides. Only the rays of light are being compared. The dust of the dive is drawn.",
         hint: "Drag to turn the view. Tap to throw a star, hold for a bigger one, or dive in yourself.",
         unit: "rays",
         action: "throw a star",
@@ -294,6 +301,10 @@ export const en: Translations = {
     pause: "pause",
     resume: "resume",
     failed: "The simulation could not start in this browser.",
+    without_rust:
+      "The Rust side did not start in this browser. TypeScript is running on its own.",
+    method:
+      "About the comparison: Rust computes in single precision (f32), four at a time; TypeScript does the same sums in double precision (f64), as all JavaScript does, and stores the results as f32. In auto mode the size is what fits in a frame for Rust, so TypeScript falls behind on purpose. Both warm up for the same number of steps before they start.",
     fullscreen: "full screen",
     leave_fullscreen: "leave full screen",
     split: "Line between TypeScript and Rust",

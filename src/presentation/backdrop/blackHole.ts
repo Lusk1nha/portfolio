@@ -219,11 +219,26 @@ export function mountBlackHole(
     dust.drop(x, y, vx + cos, vy + sin, 0.35 + Math.random() * 0.65)
   }
 
+  /** Dust let go on the hole itself would be gone at once: it rings it instead. */
+  function feed() {
+    for (let i = 0; i < HANDFUL * 2; i++) {
+      const turn = (i / HANDFUL) * Math.PI
+      const far = hole.radius * (1.5 + Math.random() * 1.1)
+      const x = hole.x + Math.cos(turn) * far
+      const y = hole.y + Math.sin(turn) * far
+      const { vx, vy } = around(hole, x, y, 0.75)
+      scatter(x, y, vx, vy, 40)
+    }
+  }
+
   function burst(event: PointerEvent) {
     const box = canvas.getBoundingClientRect()
     const x = event.clientX - box.left
     const y = box.bottom - event.clientY
     if (y < 0 || y > box.height) return
+    // A control has a purpose of its own: one gesture, one thing.
+    if ((event.target as Element).closest?.("a, button, input")) return
+    if (Math.hypot(x - hole.x, y - hole.y) < hole.radius * 1.4) return feed()
     const { vx, vy } = around(hole, x, y, 0.8)
     for (let i = 0; i < HANDFUL; i++) scatter(x, y, vx, vy, 130)
   }

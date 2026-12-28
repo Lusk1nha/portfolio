@@ -1,4 +1,5 @@
 import {
+  ArrowRightIcon,
   EnvelopeIcon,
   GithubLogoIcon,
   LinkedinLogoIcon,
@@ -23,7 +24,7 @@ const SOCIAL_LINKS = [
 export function Hero() {
   const { t } = useLanguage()
   const { clients } = useCatalog()
-  const hole = useRef<HTMLAnchorElement>(null)
+  const hole = useRef<HTMLDivElement>(null)
 
   return (
     <section className="relative overflow-hidden px-4 py-8 sm:px-6 sm:py-16 lg:pt-12">
@@ -111,19 +112,29 @@ export function Hero() {
           <div className="flex flex-col">
             <div data-quiet>
               <LivingTerminal />
+              <p className="mt-2 text-[13px] text-(--muted)">{t.hero.dust}</p>
             </div>
-            {/* The black hole itself is the way to the lab. It rises behind the
-                terminal, or on phones, where that comes first, at the end. */}
-            <Link
+            {/* The black hole rises behind the terminal, or on phones, where that
+                comes first, at the end. Pressing it lets dust go, as anywhere
+                else in the hero; only the words inside its shadow lead away. */}
+            <div
               ref={hole}
-              to="/lab#black-hole"
-              className="group -mb-8 flex h-60 items-end justify-center pb-9 sm:-mb-16 lg:order-first lg:mb-0 lg:h-48 lg:pb-12"
+              className="-mb-8 flex h-60 items-end justify-center pb-9 sm:-mb-16 lg:order-first lg:mb-0 lg:h-48 lg:pb-12"
             >
-              {/* Inside the shadow, where there is nothing else to see. */}
-              <span className="flex min-h-11 w-32 items-center justify-center text-center text-[13px] leading-snug text-balance text-(--fg) underline decoration-(--accent) underline-offset-4 group-hover:text-(--accent)">
-                {t.hero.hole}
-              </span>
-            </Link>
+              <Link
+                to="/lab#black-hole"
+                className="flex min-h-11 w-32 items-center justify-center text-center text-[13px] leading-snug text-balance text-(--fg) underline decoration-(--accent) underline-offset-4 hover:text-(--accent)"
+              >
+                <span>
+                  {t.hero.hole}
+                  <ArrowRightIcon
+                    size={12}
+                    aria-hidden
+                    className="ml-1 inline"
+                  />
+                </span>
+              </Link>
+            </div>
           </div>
         </div>
       </div>

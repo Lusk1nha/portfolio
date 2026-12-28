@@ -37,6 +37,7 @@ export const fr: Translations = {
       "Responsable de la plateforme Workflow, de l’architecture à la maintenance. Le débit de livraison a été multiplié par environ 5.",
     clients_label: "Systèmes que j’ai aidé à livrer",
     hole: "Tomber dans ce trou noir",
+    dust: "Ici, la poussière est attirée de plus loin qu'en réalité.",
     portrait_alt: "Portrait de Lucas Pedro da Hora",
   },
   about: {
@@ -267,7 +268,9 @@ export const fr: Translations = {
     experiments: {
       galaxies: {
         title: "Collision de galaxies",
-        text: "Chaque étoile est attirée par 64 grandes masses, à chaque image : avec 262 000 étoiles, cela fait 17 millions d'attractions. C'est une seule collision coupée en deux : d'un côté la physique en TypeScript, de l'autre en Rust (WebAssembly avec SIMD), en partant au même instant. Faites glisser la ligne et voyez lequel prend du retard.",
+        text: "Chaque étoile est attirée par 60 grandes masses, plus les trous noirs que vous lancez : avec 262 000 étoiles, cela fait presque 16 millions d'attractions par image. C'est une seule collision coupée en deux : d'un côté la physique en TypeScript, de l'autre en Rust (WebAssembly avec SIMD), en partant au même instant. Faites glisser la ligne et voyez lequel prend du retard.",
+        limits:
+          "Ce qui est simplifié : les étoiles ne s'attirent pas entre elles, chaque galaxie pèse comme quelques dizaines de points, et la fusion des deux centres suit une formule de friction.",
         hint: "Touchez ou glissez dans l'espace pour lancer un trou noir dans les deux univers.",
         unit: "étoiles",
         action: "lancer un trou noir",
@@ -275,6 +278,8 @@ export const fr: Translations = {
       planet: {
         title: "Naissance d'une planète",
         text: "La pluie tombe sur un monde de roche nue. À chaque image, l'eau court de cellule en cellule, arrache le sol et le dépose plus loin, jusqu'à former des rivières, des lacs et des deltas. Viennent ensuite la verdure et les lumières des villes. L'érosion tourne en TypeScript d'un côté et en Rust de l'autre : voyez quel monde prend vie en premier. Le relief est exagéré pour être visible.",
+        limits:
+          "Ce qui est simplifié : seuls l'eau et le sol sont calculés. La verdure, les villes, les nuages et le feu de l'impact sont dessinés.",
         hint: "Glissez pour tourner la planète. Touchez pour lancer une météorite sur les deux mondes ; maintenez avant de relâcher pour une plus grosse.",
         unit: "cellules",
         action: "lancer une météorite",
@@ -282,6 +287,8 @@ export const fr: Translations = {
       "black-hole": {
         title: "Un trou noir de près",
         text: "Chaque rayon de lumière est suivi de l'œil jusqu'à son terme, courbé par la gravité : c'est pourquoi le disque de gaz apparaît à la fois au-dessus et au-dessous de l'ombre. Pendant la plongée, le même calcul referme tout le ciel en un cercle au-dessus de vous. À chaque image, tous les rayons sont retracés, en TypeScript d'un côté et en Rust de l'autre. Celui-ci ne tourne pas, contrairement aux vrais, et la lumière de ses jets va tout droit.",
+        limits:
+          "Ce qui est simplifié : l'étoile que vous lancez est faite de 5 000 morceaux sous une gravité approchée, calculés en TypeScript des deux côtés. Seuls les rayons de lumière sont comparés. La poussière de la plongée est dessinée.",
         hint: "Glissez pour tourner la vue. Touchez pour lancer une étoile, maintenez pour une plus grosse, ou plongez vous-même.",
         unit: "rayons",
         action: "lancer une étoile",
@@ -296,6 +303,10 @@ export const fr: Translations = {
     pause: "pause",
     resume: "reprendre",
     failed: "La simulation n'a pas pu démarrer dans ce navigateur.",
+    without_rust:
+      "Le côté Rust n'a pas démarré dans ce navigateur. TypeScript tourne seul.",
+    method:
+      "Sur la comparaison : Rust calcule en simple précision (f32), quatre valeurs à la fois ; TypeScript fait les mêmes calculs en double précision (f64), comme tout JavaScript, et range le résultat en f32. En mode auto, la taille est celle qui tient dans une image pour Rust : TypeScript prend donc du retard, et c'est voulu. Les deux s'échauffent pendant le même nombre de pas avant de partir.",
     fullscreen: "plein écran",
     leave_fullscreen: "quitter le plein écran",
     split: "Ligne entre TypeScript et Rust",

@@ -17,8 +17,6 @@ describe("motion policy", () => {
     expect(policy()).toEqual({
       animate: true,
       scenery: true,
-      engine: true,
-      smoothScroll: true,
       pointerEffects: true,
     })
   })
@@ -35,22 +33,19 @@ describe("motion policy", () => {
     expect(policy({ preference: "off" }).animate).toBe(false)
   })
 
-  it("keeps CSS motion but loads no engine when saving data", () => {
+  it("keeps CSS motion but draws no scenery when saving data", () => {
     const saving = policy({ saveData: true })
     expect(saving.animate).toBe(true)
-    expect(saving.engine).toBe(false)
     expect(saving.pointerEffects).toBe(false)
     expect(saving.scenery).toBe(false)
   })
 
   it.each([{ finePointer: false }, { wide: false }])(
-    "keeps phones native with %o",
+    "follows no pointer on phones, with %o",
     (signals) => {
       const phone = policy(signals)
       expect(phone.animate).toBe(true)
-      expect(phone.smoothScroll).toBe(false)
       expect(phone.pointerEffects).toBe(false)
-      expect(phone.engine).toBe(false)
     }
   )
 })

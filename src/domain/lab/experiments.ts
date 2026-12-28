@@ -6,6 +6,8 @@ export interface Experiment {
   readonly date: string
   /** What dragging does: aim a throw, or turn the view. */
   readonly gesture: "aim" | "turn"
+  /** Seconds until what is thrown lands, where it takes a while. */
+  readonly lands?: number
   /** Whether there is something to fall into. */
   readonly dive?: boolean
   /** Sizes the visitor can ask for. */
@@ -15,6 +17,9 @@ export interface Experiment {
   /** When Rust cannot run there is nothing to size the race by. */
   readonly withoutRust: number
 }
+
+/** Seconds a meteor is seen falling. */
+export const METEOR_FALL = 1.3
 
 /**
  * What the lab shows, in order. A new experiment is one record here. Nothing of
@@ -32,6 +37,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
   {
     id: "planet",
     gesture: "turn",
+    lands: METEOR_FALL,
     date: "2026-12-27",
     presets: [131_072, 524_288, 1_179_648],
     onMainThread: 131_072,

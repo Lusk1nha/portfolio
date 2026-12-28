@@ -37,6 +37,7 @@ export const es: Translations = {
       "Responsable de la plataforma Workflow, de la arquitectura al mantenimiento. La capacidad de entrega subió cerca de 5 veces.",
     clients_label: "Sistemas que ayudé a entregar",
     hole: "Caer en este agujero negro",
+    dust: "Aquí el polvo es atraído desde más lejos que en la realidad.",
     portrait_alt: "Retrato de Lucas Pedro da Hora",
   },
   about: {
@@ -267,7 +268,9 @@ export const es: Translations = {
     experiments: {
       galaxies: {
         title: "Colisión de galaxias",
-        text: "A cada estrella la atraen 64 grandes masas, en cada fotograma: con 262 mil estrellas son 17 millones de atracciones. Es una sola colisión cortada por la mitad: de un lado la física en TypeScript, del otro en Rust (WebAssembly con SIMD), saliendo en el mismo instante. Arrastra la línea y mira cuál se queda atrás.",
+        text: "A cada estrella la atraen 60 grandes masas, más los agujeros negros que lances: con 262 mil estrellas son casi 16 millones de atracciones por fotograma. Es una sola colisión cortada por la mitad: de un lado la física en TypeScript, del otro en Rust (WebAssembly con SIMD), saliendo en el mismo instante. Arrastra la línea y mira cuál se queda atrás.",
+        limits:
+          "Qué está simplificado: las estrellas no se atraen entre sí, cada galaxia pesa como unas decenas de puntos, y la fusión de los dos centros sigue una fórmula de fricción.",
         hint: "Toca o arrastra en el espacio para lanzar un agujero negro en los dos universos.",
         unit: "estrellas",
         action: "lanzar un agujero negro",
@@ -275,6 +278,8 @@ export const es: Translations = {
       planet: {
         title: "Nace un planeta",
         text: "Llueve sobre un mundo de roca desnuda. En cada fotograma el agua corre de celda en celda, arranca el suelo y lo deposita más adelante, hasta que aparecen ríos, lagos y deltas. Después llegan el verde y las luces de las ciudades. La erosión corre en TypeScript de un lado y en Rust del otro: mira qué mundo cobra vida primero. El relieve está exagerado para que se vea.",
+        limits:
+          "Qué está simplificado: solo se calculan el agua y el suelo. El verde, las ciudades, las nubes y el fuego del impacto son dibujo.",
         hint: "Arrastra para girar el planeta. Toca para lanzar un meteorito a los dos mundos; mantén pulsado antes de soltar para uno mayor.",
         unit: "celdas",
         action: "lanzar un meteorito",
@@ -282,6 +287,8 @@ export const es: Translations = {
       "black-hole": {
         title: "Un agujero negro de cerca",
         text: "Cada rayo de luz se sigue desde el ojo hasta donde termina, curvado por la gravedad: por eso el disco de gas aparece por encima y por debajo de la sombra a la vez. Al sumergirse, el mismo cálculo cierra el cielo entero en un círculo sobre ti. En cada fotograma se trazan de nuevo todos los rayos, en TypeScript a un lado y en Rust al otro. Este no gira, como sí hacen los reales, y la luz de sus chorros va en línea recta.",
+        limits:
+          "Qué está simplificado: la estrella que lanzas son 5 mil pedazos bajo una gravedad aproximada, calculados en TypeScript en los dos lados. Solo se comparan los rayos de luz. El polvo de la caída es dibujo.",
         hint: "Arrastra para girar la vista. Toca para lanzar una estrella, mantén pulsado para una mayor, o sumérgete tú.",
         unit: "rayos",
         action: "lanzar una estrella",
@@ -296,6 +303,10 @@ export const es: Translations = {
     pause: "pausar",
     resume: "continuar",
     failed: "La simulación no pudo iniciarse en este navegador.",
+    without_rust:
+      "El lado en Rust no se inició en este navegador. TypeScript está funcionando solo.",
+    method:
+      "Sobre la comparación: Rust calcula en precisión simple (f32), de cuatro en cuatro; TypeScript hace las mismas cuentas en precisión doble (f64), como todo JavaScript, y guarda el resultado en f32. En modo auto, el tamaño es el que cabe en un fotograma para Rust, así que TypeScript se queda atrás a propósito. Los dos calientan el mismo número de pasos antes de salir.",
     fullscreen: "pantalla completa",
     leave_fullscreen: "salir de pantalla completa",
     split: "Línea entre TypeScript y Rust",

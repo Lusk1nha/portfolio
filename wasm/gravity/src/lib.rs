@@ -1,16 +1,15 @@
 //! Gravity of a few heavy bodies on very many stars, four stars per
 //! instruction. The TypeScript engine in
-//! `src/infrastructure/lab/typescriptEngine.ts` does the same work, and a
+//! `src/infrastructure/lab/galaxies/typescriptEngine.ts` does the same work, and a
 //! contract test keeps the two in step.
 //!
 //! State is six runs of `count` values: x, y, z and the three velocities. The
 //! first `SOURCES` bodies are the heavy ones.
 
-use core::arch::wasm32::*;
+mod constants;
 
-const MAX: usize = 524_288;
-const SOURCES: usize = 64;
-const LANES: usize = 4;
+use constants::{LANES, MAX_STARS as MAX, SOURCES};
+use core::arch::wasm32::*;
 
 static mut STATE: [f32; MAX * 6] = [0.0; MAX * 6];
 /// Mass, then softening squared.

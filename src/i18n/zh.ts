@@ -38,6 +38,7 @@ export const zh: Translations = {
       "负责 Workflow 平台，从架构设计到上线运维。交付吞吐量提升至约 5 倍。",
     clients_label: "参与交付的系统",
     hole: "坠入这个黑洞",
+    dust: "这里的尘埃会从比真实引力更远的地方被吸引。",
     portrait_alt: "Lucas Pedro da Hora 的肖像",
   },
   about: {
@@ -260,7 +261,9 @@ export const zh: Translations = {
     experiments: {
       galaxies: {
         title: "星系碰撞",
-        text: "每一帧，每颗恒星都受到 64 个大质量天体的牵引：26.2 万颗恒星就是 1700 万次引力计算。这是同一场碰撞，被一分为二：一边用 TypeScript 计算物理，另一边用 Rust（带 SIMD 的 WebAssembly），同时起步。拖动分界线，看看哪一边落后。",
+        text: "每颗恒星都受到 60 个大质量天体以及你投入的黑洞的牵引：26.2 万颗恒星，每一帧就是近 1600 万次引力计算。这是同一场碰撞，被一分为二：一边用 TypeScript 计算物理，另一边用 Rust（带 SIMD 的 WebAssembly），同时起步。拖动分界线，看看哪一边落后。",
+        limits:
+          "简化之处：恒星之间互不吸引，每个星系的质量由几十个点代表，两个中心按摩擦公式合并。",
         hint: "在太空中点击或拖动，向两个宇宙同时投入一个黑洞。",
         unit: "恒星数",
         action: "投掷黑洞",
@@ -268,6 +271,8 @@ export const zh: Translations = {
       planet: {
         title: "行星诞生",
         text: "雨水落在一颗只有岩石的星球上。每一帧，水从一个格子流向另一个格子，冲走泥土，又在远处沉积下来，直到出现河流、湖泊和三角洲。随后是绿色植被和城市的灯光。侵蚀过程一边用 TypeScript 运行，一边用 Rust 运行：看看哪个世界先焕发生机。地形起伏经过夸大，以便看清。",
+        limits:
+          "简化之处：只有水和泥土是计算出来的，植被、城市、云层和撞击的火光都是绘制效果。",
         hint: "拖动可以转动行星。点击向两个世界投下陨石，按住再松开则更大。",
         unit: "格子数",
         action: "投掷陨石",
@@ -275,6 +280,8 @@ export const zh: Translations = {
       "black-hole": {
         title: "近观黑洞",
         text: "每条光线都从眼睛一路追踪到终点，并被引力弯曲：因此气体盘会同时出现在阴影的上方和下方。坠入时，同样的计算会把整片天空收拢成你头顶的一个圆。每一帧都会重新追踪所有光线，一边用 TypeScript，另一边用 Rust。与真实的黑洞不同，它不自转，喷流的光也按直线传播。",
+        limits:
+          "简化之处：你投下的恒星由 5000 个碎块组成，受近似引力作用，两边都用 TypeScript 计算；真正比较的只有光线。坠入时的尘埃是绘制效果。",
         hint: "拖动可以转动视角。点击投下一颗恒星，按住则更大，或者亲自坠入。",
         unit: "光线数",
         action: "投掷恒星",
@@ -289,6 +296,9 @@ export const zh: Translations = {
     pause: "暂停",
     resume: "继续",
     failed: "模拟无法在此浏览器中启动。",
+    without_rust: "Rust 一侧未能在此浏览器中启动，目前只有 TypeScript 在运行。",
+    method:
+      "关于比较：Rust 以单精度（f32）计算，每次处理四个数；TypeScript 与所有 JavaScript 一样，以双精度（f64）做同样的计算，再存为 f32。自动模式的规模以 Rust 一帧能完成为准，因此 TypeScript 落后是有意为之。两边在起步前预热相同的步数。",
     fullscreen: "全屏",
     leave_fullscreen: "退出全屏",
     split: "TypeScript 与 Rust 的分界线",
