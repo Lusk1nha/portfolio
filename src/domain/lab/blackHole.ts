@@ -1,5 +1,6 @@
 import {
   dot,
+  glideAt,
   lookAt,
   NO_ORBIT,
   polar,
@@ -65,8 +66,9 @@ const FALL = [
 const BRINK = 2.0015
 
 /** Seconds from letting go to being back in orbit. */
-export const DIVE = 19.5
-const DARK = 18.4
+export const DIVE = 18.8
+/** Short: a screen that stays black looks broken. */
+const DARK = 18.5
 
 /** How much light is left during a dive: none while crossing over. */
 export function lightAt(diving: number | null) {
@@ -91,7 +93,8 @@ export function holeCamera(
   if (diving === null || diving > DIVE) {
     return lookAt(polar(far, around, angle), target, aspect)
   }
-  const { depth, tilt } = shotAt(FALL, diving)
+  const depth = glideAt(FALL, "depth", diving)
+  const tilt = glideAt(FALL, "tilt", diving)
   // Even steps in depth are even steps towards the horizon, not in distance.
   const near = 2 + (far - 2) ** (1 - depth) * (BRINK - 2) ** depth
   // Clear of the disc on the way down, and faster around as it gets closer.

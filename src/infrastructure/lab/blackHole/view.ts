@@ -88,8 +88,15 @@ export function createView(canvas: HTMLCanvasElement | OffscreenCanvas) {
       { eye, right, up, forward, lens }: Camera,
       time: number,
       stars: readonly Star[],
-      /** How much the hole is being fed, and how much light is left. */
-      { flare, bright }: { flare: number; bright: number }
+      /**
+       * How much the hole is being fed, how much light is left, and seconds
+       * since the visitor let go.
+       */
+      {
+        flare,
+        bright,
+        falling,
+      }: { flare: number; bright: number; falling: number }
     ) {
       gl.activeTexture(gl.TEXTURE0)
       gl.bindTexture(gl.TEXTURE_2D, traced)
@@ -121,6 +128,7 @@ export function createView(canvas: HTMLCanvasElement | OffscreenCanvas) {
       ])
       gl.uniform1f(shine.at("time"), time)
       gl.uniform1f(shine.at("bright"), bright)
+      gl.uniform1f(shine.at("falling"), falling)
       gl.uniform1f(shine.at("flare"), flare)
       drawScreen(gl)
 

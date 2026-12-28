@@ -13,6 +13,7 @@ uniform float time;      // simulated seconds
 uniform sampler2D debris; // what is left of the stars thrown in, by angle and distance
 uniform float flare;     // how much the hole is being fed
 uniform float bright;
+uniform float falling;   // real seconds since letting go
 out vec4 light;
 ${BACKDROP}
 
@@ -155,6 +156,34 @@ vec3 beyond(vec3 ray) {
   return backdrop(ray) * 1.1 + river + vec3(0.9, 0.93, 1.0) * speck * 0.8;
 }
 
+/**
+ * Dust that falls along with the visitor and overtakes them: without it the
+ * half of the view taken by the hole would be a still black. "away" is 1 for
+ * straight up; every grain keeps to a meridian of its own.
+ */
+vec3 dustfall(vec3 ray, vec3 out1, float away, float near) {
+  vec3 east = normalize(cross(vec3(0, 0, 1), out1));
+  float turn = atan(dot(ray, cross(out1, east)), dot(ray, east)) / (2.0 * PI) + 0.5;
+  float down = acos(clamp(away, -1.0, 1.0)) / PI;
+  vec3 sum = vec3(0);
+  for (int layer = 0; layer < 3; layer++) {
+    float lanes = 70.0 + float(layer) * 37.0;
+    float lane = floor(turn * lanes);
+    float luck = fract(sin(lane * 12.9898 + float(layer) * 78.233) * 43758.5453);
+    float at = fract(luck * 17.0 + falling * (0.16 + luck * 0.20));
+    // A streak: long behind the grain, nothing ahead of it.
+    float behind = at - down;
+    float streak = behind < 0.0 ? 0.0 : exp(-behind * (30.0 + luck * 40.0));
+    float side = (fract(turn * lanes) - 0.5) * sin(down * PI) * 260.0 / lanes;
+    float thin = exp(-side * side * 90.0);
+    // It reddens and goes out on its way to the horizon.
+    float left = smoothstep(1.0, 0.55, at) * smoothstep(0.0, 0.25, at);
+    sum += mix(vec3(0.85, 0.16, 0.03), vec3(1.0, 0.72, 0.42), left)
+         * streak * thin * left * step(0.45, luck);
+  }
+  return sum * near;
+}
+
 void main() {
   vec3 ray = normalize(basis * vec3((uv * 2.0 - 1.0) / lens, 1));
   float distance = length(eye);
@@ -196,6 +225,9 @@ void main() {
            * (distance > 3.0 ? step(away, 0.0) : step(0.0, away));
   }
   total += jets(ray, clear, escapes < 0.5) * smoothstep(5.0, 11.0, distance);
+  if (falling > 0.0) {
+    total += dustfall(ray, out1, away, smoothstep(9.0, 3.5, distance)) * clear * 0.9;
+  }
   light = vec4(total * bright, 1);
 }`
 

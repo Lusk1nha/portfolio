@@ -85,6 +85,7 @@ const createWorld: WorldModule["createWorld"] = (canvas, compiled) => {
       view.draw(engine.rays, camera(seconds), steps / 60, stars, {
         flare,
         bright: lightAt(diving(seconds)),
+        falling: diving(seconds) ?? 0,
       })
     },
     resize({ width, height }) {
