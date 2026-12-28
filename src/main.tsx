@@ -8,6 +8,7 @@ import App from "./App"
 import { HTML_LANG, languageFromPath } from "@/domain/value-objects/Language"
 import { createRouter } from "@/presentation/router"
 import { loadLocale } from "@/infrastructure/content/loadLocale"
+import { allowSkippedTransitions } from "@/infrastructure/browser/skippedTransitions"
 
 // Dev console easter egg — visible to anyone who opens DevTools
 console.log(
@@ -22,6 +23,8 @@ console.log(
   "%c type 'secret' in the terminal to find easter eggs",
   "color:#3b82f6;font-size:11px;font-family:monospace"
 )
+
+allowSkippedTransitions()
 
 const language = languageFromPath(window.location.pathname)
 const container = document.getElementById("root")!
