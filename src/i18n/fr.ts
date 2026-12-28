@@ -6,6 +6,7 @@ export const fr: Translations = {
     projects: "projets",
     experience: "expérience",
     stack: "stack",
+    lab: "lab",
     clients: "clients",
     contact: "contact",
     cv: "cv",
@@ -257,7 +258,43 @@ export const fr: Translations = {
     error: "Aucun fichier ou dossier de ce nom",
     home: "← retour à l'accueil",
   },
+  lab: {
+    title: "Lab",
+    subtitle: "$ ls ~/lab",
+    intro:
+      "Des expériences datées, à manipuler. Rien n'est téléchargé avant que vous ne lanciez l'exécution.",
+    experiments: {
+      galaxies: {
+        title: "Collision de galaxies",
+        text: "Chaque étoile est attirée par 64 grandes masses, à chaque image : avec 262 000 étoiles, cela fait 17 millions d'attractions. C'est une seule collision coupée en deux : d'un côté la physique en TypeScript, de l'autre en Rust (WebAssembly avec SIMD), en partant au même instant. Faites glisser la ligne et voyez lequel prend du retard.",
+      },
+    },
+    run: "lancer",
+    pause: "pause",
+    resume: "reprendre",
+    failed: "La simulation n'a pas pu démarrer dans ce navigateur.",
+    hint: "Touchez ou glissez dans l'espace pour lancer un trou noir dans les deux univers.",
+    fullscreen: "plein écran",
+    leave_fullscreen: "quitter le plein écran",
+    split: "Ligne entre TypeScript et Rust",
+    restart: "recommencer",
+    auto: "auto",
+    hud: {
+      size: "taille du .wasm",
+      step: "un pas",
+      time: "temps",
+      stars: "étoiles",
+      thread: "s'exécute dans",
+      worker: "worker",
+      main_thread: "fil principal",
+    },
+  },
   seo: {
+    lab: {
+      title: "Lab",
+      description:
+        "Expériences de Lucas Pedro da Hora : deux galaxies en collision, la même gravité en TypeScript et en Rust avec WebAssembly, côte à côte dans votre navigateur.",
+    },
     home: {
       description:
         "{role} à São Paulo avec {years} d'expérience en React, TypeScript, Node.js, NestJS et PostgreSQL. Clean Architecture, DDD et automatisation par IA.",

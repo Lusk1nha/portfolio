@@ -1,3 +1,4 @@
+import type { ExperimentId } from "@/domain/lab/experiments"
 interface PageSeo {
   title: string
   description: string
@@ -9,6 +10,7 @@ export interface Translations {
     projects: string
     experience: string
     stack: string
+    lab: string
     clients: string
     contact: string
     cv: string
@@ -249,7 +251,33 @@ export interface Translations {
     error: string
     home: string
   }
+  lab: {
+    title: string
+    subtitle: string
+    intro: string
+    experiments: Record<ExperimentId, { title: string; text: string }>
+    run: string
+    pause: string
+    resume: string
+    failed: string
+    hint: string
+    fullscreen: string
+    leave_fullscreen: string
+    split: string
+    restart: string
+    auto: string
+    hud: {
+      size: string
+      step: string
+      time: string
+      stars: string
+      thread: string
+      worker: string
+      main_thread: string
+    }
+  }
   seo: {
+    lab: PageSeo
     home: { description: string }
     projects: PageSeo
     experience: PageSeo
@@ -277,6 +305,7 @@ export const pt: Translations = {
     projects: "projetos",
     experience: "experiência",
     stack: "stack",
+    lab: "lab",
     clients: "clientes",
     contact: "contato",
     cv: "currículo",
@@ -527,7 +556,43 @@ export const pt: Translations = {
     error: "Arquivo ou diretório inexistente",
     home: "← voltar ao início",
   },
+  lab: {
+    title: "Lab",
+    subtitle: "$ ls ~/lab",
+    intro:
+      "Experimentos com data, abertos para mexer. Nada aqui é baixado antes de você mandar rodar.",
+    experiments: {
+      galaxies: {
+        title: "Colisão de galáxias",
+        text: "Cada estrela é puxada por 64 grandes massas, a cada quadro: com 262 mil estrelas, são 17 milhões de atrações. É uma colisão só, cortada ao meio: de um lado a física em TypeScript, do outro em Rust (WebAssembly com SIMD), largando no mesmo instante. Arraste a linha e veja quem fica para trás.",
+      },
+    },
+    run: "rodar",
+    pause: "pausar",
+    resume: "continuar",
+    failed: "A simulação não pôde iniciar neste navegador.",
+    hint: "Toque ou arraste no espaço para lançar um buraco negro nos dois universos.",
+    fullscreen: "tela cheia",
+    leave_fullscreen: "sair da tela cheia",
+    split: "Linha entre TypeScript e Rust",
+    restart: "reiniciar",
+    auto: "auto",
+    hud: {
+      size: "tamanho do .wasm",
+      step: "um passo",
+      time: "tempo",
+      stars: "estrelas",
+      thread: "onde roda",
+      worker: "worker",
+      main_thread: "thread principal",
+    },
+  },
   seo: {
+    lab: {
+      title: "Lab",
+      description:
+        "Experimentos de Lucas Pedro da Hora: duas galáxias colidindo, a mesma gravidade em TypeScript e em Rust com WebAssembly, lado a lado no seu navegador.",
+    },
     home: {
       description:
         "{role} em São Paulo com {years} de experiência em React, TypeScript, Node.js, NestJS e PostgreSQL. Clean Architecture, DDD e automação com IA.",

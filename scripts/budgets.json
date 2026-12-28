@@ -6,6 +6,7 @@
     "projects/workflow-platform": 132,
     "experience": 129,
     "stack": 125,
+    "lab": 127,
     "cv": 138
   },
   "forbiddenInInitial": ["ScrollTrigger", "lenis", "cmdk-"]

@@ -483,3 +483,42 @@ html[data-motion="off"]::view-transition-new(*) {
     transform: translateY(14px);
   }
 }
+
+/* The line between two pictures: only its handle takes the pointer. */
+.split-range {
+  appearance: none;
+  background: none;
+  pointer-events: none;
+}
+.split-range::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+.split-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+.split-range:focus-visible {
+  outline: none;
+}
+.split-range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.split-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

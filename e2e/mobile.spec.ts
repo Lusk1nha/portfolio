@@ -12,6 +12,7 @@ const ROUTES = [
   "/clients",
   "/contact",
   "/cv",
+  "/lab",
   "/privacy",
   "/does-not-exist",
 ]
@@ -84,6 +85,7 @@ test.describe("touch", () => {
     "/pt/projects/workflow-platform",
     "/pt/experience",
     "/pt/cv",
+    "/pt/lab",
     "/pt/clients",
   ]) {
     test(`${path} has no target under 44px`, async ({ page }) => {

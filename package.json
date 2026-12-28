@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.mjs",
     "images": "node scripts/images.mjs",
     "cv-font": "node scripts/cv-font.mjs",
+    "wasm": "node scripts/build-wasm.mjs",
     "lint": "eslint .",
     "budget": "node scripts/budget.mjs",
     "preview": "vite preview",

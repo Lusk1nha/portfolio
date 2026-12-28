@@ -6,6 +6,7 @@ export const en: Translations = {
     projects: "projects",
     experience: "experience",
     stack: "stack",
+    lab: "lab",
     clients: "clients",
     contact: "contact",
     cv: "resume",
@@ -255,7 +256,43 @@ export const en: Translations = {
     error: "No such file or directory",
     home: "← back to home",
   },
+  lab: {
+    title: "Lab",
+    subtitle: "$ ls ~/lab",
+    intro:
+      "Dated experiments, open to play with. Nothing here is downloaded before you ask it to run.",
+    experiments: {
+      galaxies: {
+        title: "Galaxy collision",
+        text: "Every star is pulled by 64 great masses, every frame: with 262 thousand stars that is 17 million pulls. It is one collision cut in half: on one side the physics in TypeScript, on the other in Rust (WebAssembly with SIMD), starting at the same instant. Drag the line and see which one falls behind.",
+      },
+    },
+    run: "run",
+    pause: "pause",
+    resume: "resume",
+    failed: "The simulation could not start in this browser.",
+    hint: "Tap or drag in space to throw a black hole into both universes.",
+    fullscreen: "full screen",
+    leave_fullscreen: "leave full screen",
+    split: "Line between TypeScript and Rust",
+    restart: "restart",
+    auto: "auto",
+    hud: {
+      size: ".wasm size",
+      step: "one step",
+      time: "time",
+      stars: "stars",
+      thread: "runs on",
+      worker: "worker",
+      main_thread: "main thread",
+    },
+  },
   seo: {
+    lab: {
+      title: "Lab",
+      description:
+        "Experiments by Lucas Pedro da Hora: two galaxies colliding, the same gravity in TypeScript and in Rust with WebAssembly, side by side in your browser.",
+    },
     home: {
       description:
         "{role} in São Paulo with {years} of experience in React, TypeScript, Node.js, NestJS and PostgreSQL. Clean Architecture, DDD and AI automation.",

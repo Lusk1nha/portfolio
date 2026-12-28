@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest"
 import { LanguageProvider } from "@/presentation/contexts/LanguageContext"
 import { locale } from "@/infrastructure/content/en"
 import { ThemeProvider } from "@/presentation/contexts/ThemeContext"
+import { PRERENDERED_PAGES } from "@/presentation/router/indexable"
 import { LivingTerminal } from "./LivingTerminal"
 
 function setup() {
@@ -60,7 +61,8 @@ describe("terminal", () => {
     const { input, output } = setup()
     await userEvent.type(input, "x")
     expect(output).toHaveTextContent("$ deploy --status")
-    expect(output).toHaveTextContent("75")
+    // The count on its own line: a commit hash may hold any digits.
+    expect(output).toHaveTextContent(new RegExp(`\\s${PRERENDERED_PAGES}\\s`))
     expect(screen.queryByTestId("terminal-typing")).not.toBeInTheDocument()
   })
 

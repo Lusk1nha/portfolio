@@ -6,6 +6,7 @@ export const es: Translations = {
     projects: "proyectos",
     experience: "experiencia",
     stack: "stack",
+    lab: "lab",
     clients: "clientes",
     contact: "contacto",
     cv: "cv",
@@ -257,7 +258,43 @@ export const es: Translations = {
     error: "No existe el archivo o el directorio",
     home: "← volver al inicio",
   },
+  lab: {
+    title: "Lab",
+    subtitle: "$ ls ~/lab",
+    intro:
+      "Experimentos con fecha, abiertos para jugar. Nada se descarga antes de que pidas ejecutarlo.",
+    experiments: {
+      galaxies: {
+        title: "Colisión de galaxias",
+        text: "A cada estrella la atraen 64 grandes masas, en cada fotograma: con 262 mil estrellas son 17 millones de atracciones. Es una sola colisión cortada por la mitad: de un lado la física en TypeScript, del otro en Rust (WebAssembly con SIMD), saliendo en el mismo instante. Arrastra la línea y mira cuál se queda atrás.",
+      },
+    },
+    run: "ejecutar",
+    pause: "pausar",
+    resume: "continuar",
+    failed: "La simulación no pudo iniciarse en este navegador.",
+    hint: "Toca o arrastra en el espacio para lanzar un agujero negro en los dos universos.",
+    fullscreen: "pantalla completa",
+    leave_fullscreen: "salir de pantalla completa",
+    split: "Línea entre TypeScript y Rust",
+    restart: "reiniciar",
+    auto: "auto",
+    hud: {
+      size: "tamaño del .wasm",
+      step: "un paso",
+      time: "tiempo",
+      stars: "estrellas",
+      thread: "se ejecuta en",
+      worker: "worker",
+      main_thread: "hilo principal",
+    },
+  },
   seo: {
+    lab: {
+      title: "Lab",
+      description:
+        "Experimentos de Lucas Pedro da Hora: dos galaxias en colisión, la misma gravedad en TypeScript y en Rust con WebAssembly, lado a lado en tu navegador.",
+    },
     home: {
       description:
         "{role} en São Paulo con {years} de experiencia en React, TypeScript, Node.js, NestJS y PostgreSQL. Clean Architecture, DDD y automatización con IA.",

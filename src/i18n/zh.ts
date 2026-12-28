@@ -6,6 +6,7 @@ export const zh: Translations = {
     projects: "项目",
     experience: "经历",
     stack: "技术栈",
+    lab: "实验室",
     clients: "客户",
     contact: "联系",
     cv: "简历",
@@ -251,7 +252,42 @@ export const zh: Translations = {
     error: "没有那个文件或目录",
     home: "← 返回首页",
   },
+  lab: {
+    title: "实验室",
+    subtitle: "$ ls ~/lab",
+    intro: "带日期的实验，欢迎动手尝试。在你点击运行之前，不会下载任何内容。",
+    experiments: {
+      galaxies: {
+        title: "星系碰撞",
+        text: "每一帧，每颗恒星都受到 64 个大质量天体的牵引：26.2 万颗恒星就是 1700 万次引力计算。这是同一场碰撞，被一分为二：一边用 TypeScript 计算物理，另一边用 Rust（带 SIMD 的 WebAssembly），同时起步。拖动分界线，看看哪一边落后。",
+      },
+    },
+    run: "运行",
+    pause: "暂停",
+    resume: "继续",
+    failed: "模拟无法在此浏览器中启动。",
+    hint: "在太空中点击或拖动，向两个宇宙同时投入一个黑洞。",
+    fullscreen: "全屏",
+    leave_fullscreen: "退出全屏",
+    split: "TypeScript 与 Rust 的分界线",
+    restart: "重新开始",
+    auto: "自动",
+    hud: {
+      size: ".wasm 大小",
+      step: "每步耗时",
+      time: "时间",
+      stars: "恒星数",
+      thread: "运行位置",
+      worker: "Worker 线程",
+      main_thread: "主线程",
+    },
+  },
   seo: {
+    lab: {
+      title: "实验室",
+      description:
+        "Lucas Pedro da Hora 的实验：两个星系相撞，同一套引力计算分别用 TypeScript 和 Rust（WebAssembly）运行，在你的浏览器中并排呈现。",
+    },
     home: {
       description:
         "{role}，现居巴西圣保罗，拥有 {years} React、TypeScript、Node.js、NestJS 和 PostgreSQL 经验，专注 Clean Architecture、DDD 和 AI 自动化。",
