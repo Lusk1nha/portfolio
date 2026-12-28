@@ -140,11 +140,6 @@ html {
   scroll-padding-bottom: 3.5rem;
 }
 
-/* Lenis does the easing itself; two smoothings would fight. */
-html.lenis {
-  scroll-behavior: auto;
-}
-
 /* One kill switch for CSS motion. The system setting applies unless the
    visitor turned motion on; turning it off always applies. */
 @media (prefers-reduced-motion: reduce) {

@@ -5,7 +5,6 @@ import { Footer } from "../Footer/Footer"
 import { StatusBar } from "../StatusBar/StatusBar"
 import { PaletteHost } from "@/presentation/components/palette/PaletteHost"
 import { RouteFocus } from "./RouteFocus"
-import { SmoothScroll } from "@/presentation/motion/SmoothScroll"
 
 export function AppLayout() {
   const { t } = useLanguage()
@@ -27,7 +26,6 @@ export function AppLayout() {
       </main>
       <StatusBar />
       <Footer />
-      <SmoothScroll />
       <PaletteHost />
       <RouteFocus />
       {/* First loads all share the key "default": tell them apart by path. */}

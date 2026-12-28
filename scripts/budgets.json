@@ -9,5 +9,5 @@
     "lab": 127,
     "cv": 138
   },
-  "forbiddenInInitial": ["ScrollTrigger", "lenis", "cmdk-"]
+  "forbiddenInInitial": ["cmdk-"]
 }
