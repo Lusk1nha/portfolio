@@ -37,6 +37,7 @@ export const zh: Translations = {
     proof:
       "负责 Workflow 平台，从架构设计到上线运维。交付吞吐量提升至约 5 倍。",
     clients_label: "参与交付的系统",
+    hole: "坠入这个黑洞",
     portrait_alt: "Lucas Pedro da Hora 的肖像",
   },
   about: {

@@ -15,7 +15,9 @@ export interface MotionPolicy {
   /** The animation libraries may be downloaded. */
   readonly engine: boolean
   readonly smoothScroll: boolean
-  /** Spotlight and backdrop shader. */
+  /** The black hole behind the hero, moving or not. */
+  readonly scenery: boolean
+  /** Spotlight that follows the pointer. */
   readonly pointerEffects: boolean
 }
 
@@ -32,6 +34,7 @@ export function resolveMotionPolicy({
 
   return {
     animate,
+    scenery: !saveData,
     engine: desktop,
     smoothScroll: desktop,
     pointerEffects: desktop,

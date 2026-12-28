@@ -49,6 +49,16 @@ test("the home page leads to the collision", async ({ page }) => {
   await expect(button(page, "run")).toBeVisible()
 })
 
+test("the black hole on the home page leads to the one in the lab", async ({
+  page,
+}) => {
+  await page.goto("/")
+  await page.getByRole("link", { name: "Fall into this black hole" }).click()
+
+  await expect(page).toHaveURL("/lab#black-hole")
+  await expect(button(page, "run", "black-hole")).toBeVisible()
+})
+
 test("runs both universes, each in a worker, on the same stars", async ({
   page,
 }) => {

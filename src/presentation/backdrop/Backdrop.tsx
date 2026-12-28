@@ -1,26 +1,39 @@
-import { useCallback, useRef } from "react"
-import type { MotionEngine } from "@/presentation/motion/engine"
-import { useMotionEngine } from "@/presentation/motion/useMotionEngine"
+import { useEffect, useRef, type RefObject } from "react"
 import { useMotionPolicy } from "@/presentation/motion/useMotionPolicy"
-import { mountShader } from "./shader"
 
-/** Grid for everyone; the shader over it for a desktop with a fine pointer. */
-export function Backdrop() {
+/**
+ * Grid for everyone, and over it a black hole that sits on `home`. It comes
+ * after the page is up, and stands still for those who prefer less motion.
+ */
+export function Backdrop({ home }: { home: RefObject<HTMLElement | null> }) {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const enabled = useMotionPolicy()?.pointerEffects ?? false
-  const setup = useCallback(
-    (engine: MotionEngine) => mountShader(canvas.current!, engine.onFrame),
-    []
-  )
-  useMotionEngine(enabled, setup)
+  const policy = useMotionPolicy()
+  const scenery = policy?.scenery ?? false
+  const moving = policy?.animate ?? false
+
+  useEffect(() => {
+    if (!scenery) return
+    let stop: (() => void) | undefined
+    let left = false
+    void import("./blackHole").then(({ mountBlackHole }) => {
+      if (left || !canvas.current || !home.current) return
+      stop = mountBlackHole(canvas.current, home.current, moving)
+    })
+    return () => {
+      left = true
+      stop?.()
+    }
+  }, [scenery, moving, home])
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0">
       <div className="backdrop-grid absolute inset-0" />
-      {enabled && (
+      {scenery && (
         <canvas
+          // A canvas whose context was given up cannot be drawn on again.
+          key={String(moving)}
           ref={canvas}
-          className="absolute inset-0 size-full [image-rendering:pixelated]"
+          className="absolute inset-0 size-full"
         />
       )}
     </div>

@@ -23,6 +23,7 @@ O conceito é **um sistema rodando**, inspecionado ao vivo: terminal, lista de p
 - **HTML pré-renderizado**: todo o conteúdo existe sem JavaScript, com metadados, JSON-LD, sitemap e 404 reais por página
 - **Movimento opcional**: respeita `prefers-reduced-motion`, tem um botão na barra de status, e GSAP/Lenis só chegam no desktop, depois do carregamento
 - **Orçamento de bundle por rota** verificado no CI
+- **Hero** com um buraco negro em pontos da cor do tema, cada ponto um raio de luz curvado: o mouse muda a vista e solta poeira que cai em espiral. Parado com movimento reduzido, ausente com economia de dados ou sem placa de vídeo
 - **Lab** com três experimentos, cada um partido ao meio entre TypeScript e Rust/WebAssembly com SIMD: duas galáxias em colisão, um planeta esculpido pela chuva e um buraco negro com a luz calculada raio a raio. Os três dividem um só palco e um buraco de minhoca leva de um ao outro. Dá para lançar meteoros, jogar estrelas e mergulhar no buraco negro. Nada é baixado antes do "rodar"
 
 ## ✦ Stack
