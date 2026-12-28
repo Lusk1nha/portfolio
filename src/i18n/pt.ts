@@ -1,3 +1,4 @@
+import type { ExperimentId } from "@/domain/lab/experiments"
 interface PageSeo {
   title: string
   description: string
@@ -9,6 +10,7 @@ export interface Translations {
     projects: string
     experience: string
     stack: string
+    lab: string
     clients: string
     contact: string
     cv: string
@@ -249,7 +251,28 @@ export interface Translations {
     error: string
     home: string
   }
+  lab: {
+    title: string
+    subtitle: string
+    intro: string
+    experiments: Record<ExperimentId, { title: string; text: string }>
+    run: string
+    pause: string
+    resume: string
+    failed: string
+    hint: string
+    hud: {
+      engine: string
+      size: string
+      step: string
+      particles: string
+      thread: string
+      worker: string
+      main_thread: string
+    }
+  }
   seo: {
+    lab: PageSeo
     home: { description: string }
     projects: PageSeo
     experience: PageSeo
@@ -277,6 +300,7 @@ export const pt: Translations = {
     projects: "projetos",
     experience: "experiência",
     stack: "stack",
+    lab: "lab",
     clients: "clientes",
     contact: "contato",
     cv: "currículo",
@@ -527,7 +551,38 @@ export const pt: Translations = {
     error: "Arquivo ou diretório inexistente",
     home: "← voltar ao início",
   },
+  lab: {
+    title: "Lab",
+    subtitle: "$ ls ~/lab",
+    intro:
+      "Experimentos com data, abertos para mexer. Nada aqui é baixado antes de você mandar rodar.",
+    experiments: {
+      particles: {
+        title: "Partículas em Rust",
+        text: "Fios de partículas em uma integração de Verlet, rodando fora da thread principal. O mesmo algoritmo existe em Rust (WebAssembly) e em TypeScript: troque e compare o tempo de um passo no seu aparelho.",
+      },
+    },
+    run: "rodar",
+    pause: "pausar",
+    resume: "continuar",
+    failed: "A simulação não pôde iniciar neste navegador.",
+    hint: "Passe o ponteiro pela área para empurrar os fios.",
+    hud: {
+      engine: "motor",
+      size: "tamanho do .wasm",
+      step: "um passo",
+      particles: "partículas",
+      thread: "onde roda",
+      worker: "worker",
+      main_thread: "thread principal",
+    },
+  },
   seo: {
+    lab: {
+      title: "Lab",
+      description:
+        "Experimentos de Lucas Pedro da Hora: uma simulação de partículas em Rust e WebAssembly, com o mesmo algoritmo em TypeScript e os tempos medidos no seu aparelho.",
+    },
     home: {
       description:
         "{role} em São Paulo com {years} de experiência em React, TypeScript, Node.js, NestJS e PostgreSQL. Clean Architecture, DDD e automação com IA.",

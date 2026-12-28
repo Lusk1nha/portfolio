@@ -6,6 +6,7 @@ export const fr: Translations = {
     projects: "projets",
     experience: "expérience",
     stack: "stack",
+    lab: "lab",
     clients: "clients",
     contact: "contact",
     cv: "cv",
@@ -257,7 +258,38 @@ export const fr: Translations = {
     error: "Aucun fichier ou dossier de ce nom",
     home: "← retour à l'accueil",
   },
+  lab: {
+    title: "Lab",
+    subtitle: "$ ls ~/lab",
+    intro:
+      "Des expériences datées, à manipuler. Rien n'est téléchargé avant que vous ne lanciez l'exécution.",
+    experiments: {
+      particles: {
+        title: "Particules en Rust",
+        text: "Des brins de particules dans une intégration de Verlet, hors du fil principal. Le même algorithme existe en Rust (WebAssembly) et en TypeScript : changez et comparez la durée d'un pas sur votre appareil.",
+      },
+    },
+    run: "lancer",
+    pause: "pause",
+    resume: "reprendre",
+    failed: "La simulation n'a pas pu démarrer dans ce navigateur.",
+    hint: "Passez le pointeur sur la zone pour pousser les brins.",
+    hud: {
+      engine: "moteur",
+      size: "taille du .wasm",
+      step: "un pas",
+      particles: "particules",
+      thread: "s'exécute dans",
+      worker: "worker",
+      main_thread: "fil principal",
+    },
+  },
   seo: {
+    lab: {
+      title: "Lab",
+      description:
+        "Expériences de Lucas Pedro da Hora : une simulation de particules en Rust et WebAssembly, le même algorithme en TypeScript et des temps mesurés sur votre appareil.",
+    },
     home: {
       description:
         "{role} à São Paulo avec {years} d'expérience en React, TypeScript, Node.js, NestJS et PostgreSQL. Clean Architecture, DDD et automatisation par IA.",

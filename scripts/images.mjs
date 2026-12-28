@@ -203,6 +203,13 @@ function pageCards({ SITE, SITE_TITLE }, { PROJECTS }, { content }) {
       chips: stack,
     },
     {
+      file: "lab",
+      command: "ls ~/lab",
+      title: "Lab",
+      subtitle: by,
+      chips: ["Rust", "WebAssembly", "TypeScript", "Web Workers"],
+    },
+    {
       file: "clients",
       command: "ls ~/clients",
       title: "Clients",

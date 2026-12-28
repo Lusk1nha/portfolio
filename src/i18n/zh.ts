@@ -6,6 +6,7 @@ export const zh: Translations = {
     projects: "项目",
     experience: "经历",
     stack: "技术栈",
+    lab: "实验室",
     clients: "客户",
     contact: "联系",
     cv: "简历",
@@ -251,7 +252,37 @@ export const zh: Translations = {
     error: "没有那个文件或目录",
     home: "← 返回首页",
   },
+  lab: {
+    title: "实验室",
+    subtitle: "$ ls ~/lab",
+    intro: "带日期的实验，欢迎动手尝试。在你点击运行之前，不会下载任何内容。",
+    experiments: {
+      particles: {
+        title: "Rust 粒子",
+        text: "用 Verlet 积分模拟的粒子链，在主线程之外运行。同一算法分别用 Rust（WebAssembly）和 TypeScript 实现：切换后可比较在你设备上计算一步的耗时。",
+      },
+    },
+    run: "运行",
+    pause: "暂停",
+    resume: "继续",
+    failed: "模拟无法在此浏览器中启动。",
+    hint: "在区域内移动指针即可推动粒子链。",
+    hud: {
+      engine: "引擎",
+      size: ".wasm 大小",
+      step: "每步耗时",
+      particles: "粒子数",
+      thread: "运行位置",
+      worker: "Worker 线程",
+      main_thread: "主线程",
+    },
+  },
   seo: {
+    lab: {
+      title: "实验室",
+      description:
+        "Lucas Pedro da Hora 的实验：用 Rust 和 WebAssembly 编写的粒子模拟，同一算法的 TypeScript 版本，以及在你的设备上实测的耗时。",
+    },
     home: {
       description:
         "{role}，现居巴西圣保罗，拥有 {years} React、TypeScript、Node.js、NestJS 和 PostgreSQL 经验，专注 Clean Architecture、DDD 和 AI 自动化。",
