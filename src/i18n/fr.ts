@@ -37,6 +37,7 @@ export const fr: Translations = {
       "Responsable de la plateforme Workflow, de l’architecture à la maintenance. Le débit de livraison a été multiplié par environ 5.",
     clients_label: "Systèmes que j’ai aidé à livrer",
     hole: "Tomber dans ce trou noir",
+    dust: "Ici, la poussière est attirée de plus loin qu'en réalité.",
     portrait_alt: "Portrait de Lucas Pedro da Hora",
   },
   about: {
