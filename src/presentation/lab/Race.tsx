@@ -126,6 +126,7 @@ export function Race({
           width={1600}
           height={900}
           loading={first ? "eager" : "lazy"}
+          fetchPriority={first ? "high" : undefined}
           decoding="async"
           draggable={false}
           data-gone={Boolean(

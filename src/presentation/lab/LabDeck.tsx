@@ -142,15 +142,17 @@ export function LabDeck() {
             to={`#${id}`}
             preventScrollReset
             aria-current={id === current ? "true" : undefined}
+            onPointerEnter={() => void (new Image().src = posterOf(id))}
             onClick={(event) => void travel(event, id)}
             className="group pointer-events-auto flex w-24 flex-col items-center gap-1.5 text-center sm:w-32"
           >
             <span className="relative size-14 rounded-full transition-transform duration-300 group-hover:-translate-y-1 group-aria-[current=true]:translate-y-0 sm:size-16">
               <img
-                src={posterOf(id)}
+                // The whole one is only fetched for the crossing.
+                src={`/lab/${id}-small.webp`}
                 alt=""
-                width={1600}
-                height={900}
+                width={192}
+                height={192}
                 decoding="async"
                 draggable={false}
                 className="size-full rounded-full object-cover"

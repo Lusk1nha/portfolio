@@ -19,6 +19,16 @@ const dataUri = (type, buffer) =>
 
 // ─── Avatar ───────────────────────────────────────────────────────────────────
 
+/** The lab's worlds as small round links; their whole pictures are heavy. */
+async function buildWorlds() {
+  for (const id of ["galaxies", "planet", "black-hole"]) {
+    await sharp(`public/lab/${id}.webp`)
+      .resize(192, 192, { fit: "cover" })
+      .webp({ quality: 78 })
+      .toFile(`public/lab/${id}-small.webp`)
+  }
+}
+
 async function buildAvatar() {
   for (const size of [96, 192, 288]) {
     const image = sharp(PHOTO).resize(size, size)
@@ -287,4 +297,9 @@ async function buildCards({ site, projects, brand, content }) {
 }
 
 const data = await loadData()
-await Promise.all([buildAvatar(), buildIcons(data.brand), buildCards(data)])
+await Promise.all([
+  buildAvatar(),
+  buildWorlds(),
+  buildIcons(data.brand),
+  buildCards(data),
+])
