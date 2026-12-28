@@ -1,7 +1,9 @@
 import path from "node:path"
 import { expect, type Page, test } from "@playwright/test"
 import { build, type Rollup } from "vite"
+import { MOST_PROJECTS } from "../src/domain/immersive/diorama"
 import { STATIONS } from "../src/domain/immersive/stations"
+import type { ScenePalette } from "../src/domain/ports/ImmersiveScene"
 import type { createScene } from "../src/presentation/immersive/scene/createScene"
 
 /**
@@ -21,7 +23,18 @@ declare global {
   }
 }
 
-const PALETTE = { bg: "#0b0e14", surface: "#0d1017", fg: "#bfbdb6" }
+const PALETTE: ScenePalette = {
+  mode: "dark",
+  bg: "#0b0e14",
+  surface: "#0d1017",
+  surface2: "#131721",
+  surfaceHover: "#1c2433",
+  muted: "#939798",
+  fg: "#bfbdb6",
+  accent: "#ff9f38",
+  // As many as the shelf can hold: the most the scene can ever cost.
+  projects: Array.from({ length: MOST_PROJECTS }, () => "#59c2ff"),
+}
 const [boot, , , , contact] = STATIONS
 
 let code: string
@@ -66,6 +79,7 @@ function audit() {
     "VertexArray",
     "Framebuffer",
     "Renderbuffer",
+    "Texture",
   ]) {
     for (const [verb, by] of [
       ["create", 1],
@@ -150,13 +164,17 @@ const enter = (page: Page) =>
     [PALETTE, boot] as const
   )
 
-test("draws the ground, from where the stop says", async ({ page }) => {
+test("draws the diorama in few calls, from where the stop says", async ({
+  page,
+}) => {
   await open(page)
   await enter(page)
-  expect(await page.evaluate(() => window.scene.stats())).toMatchObject({
-    drawCalls: 1,
-    triangles: 12,
-  })
+  const stats = await page.evaluate(() => window.scene.stats())
+  // Lit things, bright things, the grid and the names. The rest of the sixty
+  // calls and ninety thousand triangles is for what is still to come.
+  expect(stats.drawCalls).toBe(4)
+  expect(stats.triangles).toBeGreaterThan(10_000)
+  expect(stats.triangles).toBeLessThan(25_000)
 
   const picture = () => page.locator("canvas").screenshot()
   const first = await picture()
@@ -165,13 +183,12 @@ test("draws the ground, from where the stop says", async ({ page }) => {
   const second = await picture()
   expect(second.equals(first)).toBe(false)
 
-  await page.evaluate(() =>
-    window.scene.setPalette({
-      bg: "#e8d5a0",
-      surface: "#dfca90",
-      fg: "#000000",
-    })
-  )
+  await page.evaluate((palette) => window.scene.setPalette(palette), {
+    ...PALETTE,
+    mode: "light" as const,
+    bg: "#e8d5a0",
+    surface: "#dfca90",
+  })
   await page.waitForTimeout(100)
   expect((await picture()).equals(second)).toBe(false)
 })
@@ -196,6 +213,8 @@ test("entering and leaving five times leaves nothing behind", async ({
     expect(during.Buffer).toBeGreaterThan(0)
     expect(during.Program).toBeGreaterThan(0)
     expect(during.observer).toBe(1)
+    // Its own sheet of letters, on top of the blank ones left so far.
+    expect(during.Texture).toBe(4 * (i + 1) + 1)
     expect(during["listener webglcontextlost"]).toBeGreaterThan(1)
     await page.evaluate(() => window.scene.dispose())
   }
@@ -205,10 +224,12 @@ test("entering and leaving five times leaves nothing behind", async ({
     alive: window.contexts.map((gl) => !gl.isContextLost()),
     lost: window.lost,
   }))
-  const { Framebuffer, ...rest } = held
+  const { Framebuffer, Texture, ...rest } = held
   expect(Object.entries(rest).filter(([, count]) => count !== 0)).toEqual([])
-  // three.js makes three for itself and leaves them to the context, gone below.
+  // What three.js makes for itself it leaves to the context, gone below: three
+  // framebuffers and one blank texture of each of the four kinds.
   expect(Framebuffer).toBe(3 * 5)
+  expect(Texture).toBe(4 * 5)
   expect(alive).toEqual([false, false, false, false, false])
   // Leaving is not losing: nobody is told.
   expect(lost).toBe(0)

@@ -1,7 +1,19 @@
 import type { Station } from "@/domain/immersive/stations"
+import type { ThemeMode } from "@/domain/value-objects/ThemeName"
 
-/** The theme's colours a scene paints with, as `#rrggbb`. */
-export type ScenePalette = Readonly<Record<"bg" | "surface" | "fg", string>>
+/** The theme's colours a scene paints with, all as `#rrggbb`. */
+export interface ScenePalette {
+  readonly mode: ThemeMode
+  readonly bg: string
+  readonly surface: string
+  readonly surface2: string
+  readonly surfaceHover: string
+  readonly muted: string
+  readonly fg: string
+  readonly accent: string
+  /** One per project, in the order of the shelf. */
+  readonly projects: readonly string[]
+}
 
 /** What the last second was like, for the line of readings. */
 export interface SceneStats {

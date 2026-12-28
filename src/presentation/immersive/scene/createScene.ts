@@ -1,13 +1,4 @@
-import {
-  BoxGeometry,
-  Color,
-  Mesh,
-  MeshBasicMaterial,
-  PerspectiveCamera,
-  Scene,
-  WebGLRenderer,
-} from "three"
-import { createDiorama } from "@/domain/immersive/diorama"
+import { Color, PerspectiveCamera, Scene, WebGLRenderer } from "three"
 import type {
   ImmersiveScene,
   SceneOptions,
@@ -16,6 +7,7 @@ import type {
 import { createFrameRate } from "./frameRate"
 import { eyeOf, FOV } from "./pose"
 import { createScope } from "./scope"
+import { createWorld } from "./world"
 
 /**
  * The diorama drawn by three.js, and the only door to it: what comes out is the
@@ -44,13 +36,8 @@ export function createScene(
   scene.background = background
   const camera = new PerspectiveCamera(FOV, 1, 1, 120)
 
-  // The ground everything else will stand on.
-  const [floor] = createDiorama(0).solids
-  const ground = scope.own(new MeshBasicMaterial())
-  const slab = new Mesh(scope.own(new BoxGeometry(...floor.size)), ground)
-  const [x, y, z] = floor.at
-  slab.position.set(x, y + floor.size[1] / 2, z)
-  scene.add(slab)
+  const world = createWorld(palette.projects.length, scope)
+  scene.add(world.group)
 
   let current = station
   function aim() {
@@ -58,9 +45,9 @@ export function createScene(
     camera.lookAt(...current.look)
   }
 
-  function paint({ bg, surface, fg }: ScenePalette) {
-    background.set(bg)
-    ground.color.set(surface).lerp(new Color(fg), 0.06)
+  function paint(next: ScenePalette) {
+    background.set(next.bg)
+    world.paint(next)
   }
 
   function fit() {
