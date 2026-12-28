@@ -1,0 +1,55 @@
+// @vitest-environment node
+import fs from "node:fs"
+import { describe, expect, it } from "vitest"
+import { NO_POINTER, seedState } from "@/domain/lab/particles"
+import type { SimulationEngine } from "@/domain/ports/SimulationEngine"
+import { createTypescriptEngine } from "./typescriptEngine"
+import { loadParticles } from "./wasmEngine"
+
+const bounds = { width: 640, height: 360 }
+const initial = seedState(800, bounds)
+
+const compiled = () => {
+  const file = fs.readFileSync("src/infrastructure/lab/particles.wasm")
+  return loadParticles(new Uint8Array(file).buffer)
+}
+
+function run(engine: SimulationEngine, pointer = NO_POINTER) {
+  for (let i = 0; i < 40; i++) engine.step(bounds, pointer)
+  return engine.state
+}
+
+const furthestApart = (a: Float32Array, b: Float32Array) =>
+  a.reduce((most, value, i) => Math.max(most, Math.abs(value - b[i])), 0)
+
+describe("simulation engines", () => {
+  it.each([
+    ["at rest", NO_POINTER],
+    ["pushed by the pointer", { x: 320, y: 200, radius: 80 }],
+  ])("Rust and TypeScript agree, %s", async (_, pointer) => {
+    const wasm = (await compiled()).createEngine(initial)
+    const typescript = createTypescriptEngine(initial)
+
+    // Single against double precision: less than half a pixel apart.
+    expect(
+      furthestApart(run(wasm, pointer), run(typescript, pointer))
+    ).toBeLessThan(0.5)
+  })
+
+  it("keeps every particle inside the bounds", async () => {
+    const state = run((await compiled()).createEngine(initial))
+    const count = state.length / 4
+
+    for (let i = 0; i < count; i++) {
+      expect(state[i]).toBeGreaterThanOrEqual(0)
+      expect(state[i]).toBeLessThanOrEqual(bounds.width)
+      expect(state[count + i]).toBeLessThanOrEqual(bounds.height)
+    }
+  })
+
+  it("actually moves", () => {
+    expect(
+      furthestApart(run(createTypescriptEngine(initial)), initial)
+    ).toBeGreaterThan(1)
+  })
+})
