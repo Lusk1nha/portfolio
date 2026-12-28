@@ -48,6 +48,11 @@ export default defineConfig({
     manifest: true,
     rollupOptions: {
       output: {
+        // Told apart by the budget and by the tests of what loads when.
+        chunkFileNames: ({ facadeModuleId }) =>
+          facadeModuleId?.includes("/immersive/")
+            ? "assets/immersive-[name]-[hash].js"
+            : "assets/[name]-[hash].js",
         manualChunks(id) {
           if (
             /node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(

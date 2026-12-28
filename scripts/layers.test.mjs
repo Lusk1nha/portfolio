@@ -22,6 +22,12 @@ describe("layer boundaries", () => {
     ["application", 'import "@/infrastructure/lab/host"'],
     ["infrastructure", 'import "@/presentation/lab/Race"'],
     ["infrastructure", 'import "../../presentation/lab/Race"'],
+    ["domain", 'import "three"'],
+    ["infrastructure", 'import type { Mesh } from "three"'],
+    ["infrastructure", 'export const load = () => import("three")'],
+    ["presentation", 'import type { Mesh } from "three"'],
+    ["presentation", 'import { Pass } from "three/addons/x.js"'],
+    ["presentation", 'export const load = () => import("three")'],
   ])("%s may not: %s", async (layer, code) => {
     expect(await broken(`src/${layer}/lab/x.ts`, code)).toHaveLength(1)
   })
@@ -33,5 +39,13 @@ describe("layer boundaries", () => {
     ["presentation", 'import "@/infrastructure/lab/host"'],
   ])("%s may: %s", async (layer, code) => {
     expect(await broken(`src/${layer}/lab/x.ts`, code)).toEqual([])
+  })
+
+  it("three.js stays in the scene, and does not even lend it types outside", async () => {
+    const code = 'import type { Mesh } from "three"'
+    const at = (path) => broken(`src/presentation/immersive/${path}`, code)
+    expect(await at("scene/x.ts")).toEqual([])
+    expect(await at("x.ts")).toHaveLength(1)
+    expect(await at("scenery/x.ts")).toHaveLength(1)
   })
 })
