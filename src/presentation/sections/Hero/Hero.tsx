@@ -13,6 +13,7 @@ import { useCatalog } from "@/presentation/hooks/useCatalog"
 import { LivingTerminal } from "@/presentation/terminal/LivingTerminal"
 import { SITE } from "@/infrastructure/data/site.data"
 import { Backdrop } from "@/presentation/backdrop/Backdrop"
+import { ImmersiveEntry } from "@/presentation/immersive/entry/ImmersiveEntry"
 import { Portrait } from "./Portrait"
 
 const SOCIAL_LINKS = [
@@ -113,6 +114,7 @@ export function Hero() {
             <div data-quiet>
               <LivingTerminal />
               <p className="mt-2 text-[13px] text-(--muted)">{t.hero.dust}</p>
+              <ImmersiveEntry />
             </div>
             {/* The black hole rises behind the terminal, or on phones, where that
                 comes first, at the end. Pressing it lets dust go, as anywhere

@@ -1,5 +1,8 @@
 @import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
+/* It brings its own styles along when asked for. */
+@source not "../presentation/immersive";
+@source "../presentation/immersive/entry";
 @import "./themes.css";
 
 /* Same 0.6em advance as JetBrains Mono and matching vertical metrics, so the

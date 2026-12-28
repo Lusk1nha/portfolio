@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useRef } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
-import type { CommandEffect, OutputLine } from "@/domain/terminal/command"
+import {
+  type CommandEffect,
+  error,
+  type OutputLine,
+} from "@/domain/terminal/command"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useTheme } from "@/presentation/contexts/useTheme"
+import { useEnterImmersive } from "@/presentation/immersive/entry/useImmersive"
 
 /** Long enough to read where the command is taking you. */
 const NAVIGATION_DELAY = 400
@@ -19,6 +25,8 @@ export function useCommandEffects({ print, clear }: Screen) {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const { setTheme } = useTheme()
+  const { t } = useLanguage()
+  const enterImmersive = useEnterImmersive()
   const timer = useRef<number | undefined>(undefined)
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
@@ -35,6 +43,11 @@ export function useCommandEffects({ print, clear }: Screen) {
             break
           case "theme":
             setTheme(effect.name)
+            break
+          case "immersive":
+            void enterImmersive().then((opened) => {
+              if (!opened) print([error(t.common.error)])
+            })
             break
           case "goto": {
             const { page, query } = effect
@@ -54,6 +67,6 @@ export function useCommandEffects({ print, clear }: Screen) {
         }
       }
     },
-    [print, clear, setTheme, pathname, navigate]
+    [print, clear, setTheme, pathname, navigate, enterImmersive, t]
   )
 }

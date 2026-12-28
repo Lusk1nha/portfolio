@@ -1,4 +1,5 @@
 import { type RefObject, useLayoutEffect, useRef } from "react"
+import { useImmersiveOpen } from "@/presentation/immersive/entry/useImmersive"
 import { useMotionPolicy } from "@/presentation/motion/useMotionPolicy"
 
 type Home = RefObject<HTMLElement | null>
@@ -30,12 +31,14 @@ function BlackHole({ home, moving }: { home: Home; moving: boolean }) {
  */
 export function Backdrop({ home }: { home: Home }) {
   const policy = useMotionPolicy()
+  // Behind the immersive mode it would only take the graphics card's time.
+  const covered = useImmersiveOpen()
   const moving = policy?.animate ?? false
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0">
       <div className="backdrop-grid absolute inset-0" />
-      {policy?.scenery && (
+      {policy?.scenery && !covered && (
         <BlackHole key={String(moving)} home={home} moving={moving} />
       )}
     </div>
