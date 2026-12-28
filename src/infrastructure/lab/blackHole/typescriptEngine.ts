@@ -1,11 +1,12 @@
-import { MAX_RAYS, VALUES } from "@/domain/lab/blackHole"
+import {
+  BEYOND,
+  HORIZON,
+  MAX_RAYS,
+  STEPS,
+  STRIDE,
+  VALUES,
+} from "@/domain/lab/constants/light"
 import type { LightEngine } from "@/domain/ports/Engine"
-
-// The same constants as wasm/light/src/lib.rs, explained there.
-const STRIDE = 0.1
-const STEPS = 150
-const HORIZON = 0.5
-const BEYOND = -0.02
 
 // Every ray advances by the same angles: work their sines out once.
 const COS = Float64Array.from({ length: STEPS + 1 }, (_, i) =>

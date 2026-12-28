@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { dot } from "./camera"
 import { presetsOf } from "./experiments"
+import { MAX_RAYS } from "@/domain/lab/constants/light"
 import {
   calibratedRays,
   DIVE,
@@ -8,7 +9,6 @@ import {
   holeCamera,
   INNER,
   lightAt,
-  MAX_RAYS,
   onDisc,
   OUTER,
 } from "./blackHole"

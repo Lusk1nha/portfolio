@@ -1,12 +1,12 @@
 // @vitest-environment node
 import fs from "node:fs"
 import { describe, expect, it } from "vitest"
+import { SOURCES } from "@/domain/lab/constants/gravity"
 import {
   HOLES,
   launchHole,
   seedGalaxies,
   separation,
-  SOURCES,
 } from "@/domain/lab/galaxy"
 import type { GravityEngine } from "@/domain/ports/Engine"
 import { createTypescriptEngine } from "./typescriptEngine"

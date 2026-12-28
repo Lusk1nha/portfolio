@@ -11,6 +11,7 @@ import {
   type ScreenPoint,
   type Vector,
 } from "./camera"
+import { LANES, MAX_RAYS } from "./constants/light"
 
 /**
  * A black hole that does not spin, with distances in units of its mass: the
@@ -19,13 +20,6 @@ import {
 export const INNER = 6
 export const OUTER = 23
 
-/** Engines trace four rays at once, so grids are multiples of this wide. */
-export const LANES = 4
-
-/** Values per ray: three meetings with the disc and the angle it leaves at. */
-export const VALUES = 4
-
-export const MAX_RAYS = 1_048_576
 const MIN_RAYS = 16_384
 
 /** The grid of about this many rays that has the shape of the picture. */

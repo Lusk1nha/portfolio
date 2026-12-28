@@ -1,7 +1,8 @@
 // @vitest-environment node
 import fs from "node:fs"
 import { describe, expect, it } from "vitest"
-import { holeCamera, VALUES, viewOf } from "@/domain/lab/blackHole"
+import { VALUES } from "@/domain/lab/constants/light"
+import { holeCamera, viewOf } from "@/domain/lab/blackHole"
 import { dot, normalize, rayThrough } from "@/domain/lab/camera"
 import { compileBytes } from "../compile"
 import { createTypescriptEngine } from "./typescriptEngine"

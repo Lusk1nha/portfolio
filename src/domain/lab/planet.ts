@@ -1,12 +1,8 @@
 import type { Vector } from "./camera"
-
-/** Engines work on four cells at once, so widths are multiples of this. */
-export const LANES = 4
+import { WIDEST } from "./constants/planet"
 
 /** The map wraps around the equator and is twice as wide as it is tall. */
-const cellsAt = (height: number) => 2 * height * height
-
-export const MAX_CELLS = cellsAt(768)
+const MAX_HEIGHT = WIDEST / 2
 const MIN_HEIGHT = 128
 
 export interface Planet {
@@ -23,7 +19,7 @@ export interface Planet {
 /** The closest map to a number of cells. */
 export function mapFor(cells: number) {
   const height = Math.round(Math.sqrt(cells / 2) / 32) * 32
-  const clamped = Math.min(Math.max(height, MIN_HEIGHT), 768)
+  const clamped = Math.min(Math.max(height, MIN_HEIGHT), MAX_HEIGHT)
   return { width: clamped * 2, height: clamped }
 }
 

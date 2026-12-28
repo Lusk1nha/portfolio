@@ -1,16 +1,16 @@
+import {
+  CAPACITY,
+  DRAG,
+  EXCHANGE,
+  PULL,
+  SLIDE,
+  SOAK,
+  SOFTEN,
+  STEEP,
+  STILL,
+} from "@/domain/lab/constants/planet"
 import type { Planet } from "@/domain/lab/planet"
 import type { ErosionEngine } from "@/domain/ports/Engine"
-
-// The same constants as wasm/planet/src/lib.rs, explained there.
-const PULL = 0.22
-const DRAG = 0.985
-const CAPACITY = 2.6
-const EXCHANGE = 0.08
-const STEEP = 0.8
-const SLIDE = 0.06
-const SOAK = 0.2
-const SOFTEN = 0.5
-const STILL = 1e-7
 
 export function createTypescriptEngine(planet: Planet): ErosionEngine {
   const { width, height } = planet

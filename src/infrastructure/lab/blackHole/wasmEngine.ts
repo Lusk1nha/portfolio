@@ -1,4 +1,4 @@
-import { MAX_RAYS, VALUES } from "@/domain/lab/blackHole"
+import { MAX_RAYS, VALUES } from "@/domain/lab/constants/light"
 import type { LightEngine } from "@/domain/ports/Engine"
 import type { Compiled } from "../world"
 

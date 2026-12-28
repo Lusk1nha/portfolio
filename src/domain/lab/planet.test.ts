@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest"
 import { presetsOf } from "./experiments"
 import type { Vector } from "./camera"
+import { MAX_CELLS } from "@/domain/lab/constants/planet"
 import {
   calibratedCells,
   directionOf,
-  MAX_CELLS,
   mapFor,
   seedPlanet,
   strike,

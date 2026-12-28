@@ -1,4 +1,4 @@
-import { VALUES } from "@/domain/lab/blackHole"
+import { VALUES } from "@/domain/lab/constants/light"
 import type { Camera } from "@/domain/lab/camera"
 import { PIECE, type Star } from "@/domain/lab/tidal"
 import {
