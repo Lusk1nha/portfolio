@@ -138,7 +138,6 @@ body {
 }
 
 html {
-  scroll-behavior: smooth;
   /* Focused and anchored elements stop above the status bar. */
   scroll-padding-bottom: 3.5rem;
 }
@@ -146,20 +145,12 @@ html {
 /* One kill switch for CSS motion. The system setting applies unless the
    visitor turned motion on; turning it off always applies. */
 @media (prefers-reduced-motion: reduce) {
-  html:not([data-motion="on"]) {
-    scroll-behavior: auto;
-  }
-
   html:not([data-motion="on"]) *,
   html:not([data-motion="on"]) *::before,
   html:not([data-motion="on"]) *::after {
     animation: none !important;
     transition: none !important;
   }
-}
-
-html[data-motion="off"] {
-  scroll-behavior: auto;
 }
 
 html[data-motion="off"] *,

@@ -60,7 +60,7 @@ export function LabDeck() {
 
     const stage = deck.querySelector<HTMLElement>(`#${current} [data-status]`)!
     const running = stage.dataset.status === "running"
-    bringIntoView(stage)
+    bringIntoView(stage, animate)
     const arrive = () => {
       // The visitor may have left the page meanwhile.
       if (!element.current) return
