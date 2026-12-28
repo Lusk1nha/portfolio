@@ -269,6 +269,9 @@ export const fr: Translations = {
         text: "Chaque étoile est attirée par 64 grandes masses, à chaque image : avec 262 000 étoiles, cela fait 17 millions d'attractions. C'est une seule collision coupée en deux : d'un côté la physique en TypeScript, de l'autre en Rust (WebAssembly avec SIMD), en partant au même instant. Faites glisser la ligne et voyez lequel prend du retard.",
       },
     },
+    spotlight:
+      "Jusqu'à 524 000 étoiles dans deux galaxies qui se déchirent et fusionnent. La même physique tourne en TypeScript et en Rust, chacune sur une moitié de l'écran, et vous pouvez lancer des trous noirs dans les deux.",
+    open: "Voir la collision",
     run: "lancer",
     pause: "pause",
     resume: "reprendre",

@@ -269,6 +269,9 @@ export const es: Translations = {
         text: "A cada estrella la atraen 64 grandes masas, en cada fotograma: con 262 mil estrellas son 17 millones de atracciones. Es una sola colisión cortada por la mitad: de un lado la física en TypeScript, del otro en Rust (WebAssembly con SIMD), saliendo en el mismo instante. Arrastra la línea y mira cuál se queda atrás.",
       },
     },
+    spotlight:
+      "Hasta 524 mil estrellas en dos galaxias que se desgarran y se fusionan. La misma física corre en TypeScript y en Rust, cada una en media pantalla, y puedes lanzar agujeros negros en las dos.",
+    open: "Ver la colisión",
     run: "ejecutar",
     pause: "pausar",
     resume: "continuar",
