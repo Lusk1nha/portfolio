@@ -267,6 +267,9 @@ export const en: Translations = {
         text: "Every star is pulled by 64 great masses, every frame: with 262 thousand stars that is 17 million pulls. It is one collision cut in half: on one side the physics in TypeScript, on the other in Rust (WebAssembly with SIMD), starting at the same instant. Drag the line and see which one falls behind.",
       },
     },
+    spotlight:
+      "Up to 524 thousand stars in two galaxies that tear apart and merge. The same physics runs in TypeScript and in Rust, each on half of the screen, and you can throw black holes into both.",
+    open: "Watch the collision",
     run: "run",
     pause: "pause",
     resume: "resume",

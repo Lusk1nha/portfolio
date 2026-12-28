@@ -31,6 +31,14 @@ test("nothing of the simulation is downloaded before it is asked for", async ({
   )
 })
 
+test("the home page leads to the collision", async ({ page }) => {
+  await page.goto("/")
+  await page.getByRole("link", { name: "Watch the collision" }).click()
+
+  await expect(page).toHaveURL("/lab")
+  await expect(button(page, "run")).toBeVisible()
+})
+
 test("runs both universes, each in a worker, on the same stars", async ({
   page,
 }) => {

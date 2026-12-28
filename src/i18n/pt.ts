@@ -256,6 +256,8 @@ export interface Translations {
     subtitle: string
     intro: string
     experiments: Record<ExperimentId, { title: string; text: string }>
+    spotlight: string
+    open: string
     run: string
     pause: string
     resume: string
@@ -567,6 +569,9 @@ export const pt: Translations = {
         text: "Cada estrela é puxada por 64 grandes massas, a cada quadro: com 262 mil estrelas, são 17 milhões de atrações. É uma colisão só, cortada ao meio: de um lado a física em TypeScript, do outro em Rust (WebAssembly com SIMD), largando no mesmo instante. Arraste a linha e veja quem fica para trás.",
       },
     },
+    spotlight:
+      "Até 524 mil estrelas em duas galáxias que se rasgam e se fundem. A mesma física roda em TypeScript e em Rust, cada uma em metade da tela, e dá para lançar buracos negros nas duas.",
+    open: "Ver a colisão",
     run: "rodar",
     pause: "pausar",
     resume: "continuar",

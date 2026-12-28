@@ -262,6 +262,9 @@ export const zh: Translations = {
         text: "每一帧，每颗恒星都受到 64 个大质量天体的牵引：26.2 万颗恒星就是 1700 万次引力计算。这是同一场碰撞，被一分为二：一边用 TypeScript 计算物理，另一边用 Rust（带 SIMD 的 WebAssembly），同时起步。拖动分界线，看看哪一边落后。",
       },
     },
+    spotlight:
+      "多达 52.4 万颗恒星，两个星系彼此撕裂又融为一体。同一套物理分别用 TypeScript 和 Rust 运行，各占半个屏幕，你还可以向两边投入黑洞。",
+    open: "观看碰撞",
     run: "运行",
     pause: "暂停",
     resume: "继续",
