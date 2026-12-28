@@ -40,17 +40,24 @@ export function startSimulation(
   }
 
   let disposed = false
-  const runner = import("./runner").then(({ createRunner }) =>
-    createRunner(canvas, options, report)
+  const runner = Promise.all([import("./runner"), import("./sky")]).then(
+    ([{ createRunner }, { createSky }]) =>
+      createRunner(createSky(canvas), options, report)
   )
   runner.catch(() => report({ type: "fail" }))
   return {
     send: (command) => {
-      void runner.then(({ send }) => !disposed && send(command))
+      runner.then(
+        ({ send }) => !disposed && send(command),
+        () => {}
+      )
     },
     dispose: () => {
       disposed = true
-      void runner.then(({ dispose }) => dispose())
+      runner.then(
+        ({ dispose }) => dispose(),
+        () => {}
+      )
     },
   }
 }

@@ -14,7 +14,7 @@ export function LabPage() {
   })
 
   return (
-    <div className="px-4 py-16 sm:px-6">
+    <div className="overflow-x-clip px-4 py-16 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <SectionTitle as="h1" title={t.lab.title} subtitle={t.lab.subtitle} />
         <p className="mb-10 max-w-2xl text-[15px] leading-relaxed text-(--muted)">

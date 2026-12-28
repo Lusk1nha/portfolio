@@ -1,21 +1,36 @@
-import { calibratedCount, launchHole, seedGalaxies } from "@/domain/lab/galaxy"
+import { cameraAt, onPlane } from "@/domain/lab/camera"
+import {
+  calibratedCount,
+  centreOf,
+  dragCores,
+  launchHole,
+  seedGalaxies,
+  type Universe,
+} from "@/domain/lab/galaxy"
 import type { SimulationEngine } from "@/domain/ports/SimulationEngine"
-import { createGlow } from "./glow"
 import type {
   SimulationCommand,
   SimulationEvent,
   StartOptions,
 } from "./protocol"
+import type { Sky } from "./sky"
 import { createTypescriptEngine } from "./typescriptEngine"
 import { loadGravity } from "./wasmEngine"
+
+/** One step of simulated time; fast screens do not hurry the universe. */
+const FRAME = 1000 / 60
 
 /** How often the readings go out, in milliseconds. */
 const REPORT = 500
 
-/** Bodies in the timed steps that size an automatic run. */
-const SAMPLE = 2_048
+/** Stars in the timed steps that size an automatic run. */
+const SAMPLE = 32_768
 
-type Canvas = HTMLCanvasElement | OffscreenCanvas
+/** Steps a drag is worth: a longer one throws the hole faster. */
+const THROW = 110
+
+/** When a camera that does not travel sees both galaxies, in seconds. */
+const WIDE_SHOT = 7
 
 async function engineFactory({ engine, wasmUrl }: StartOptions) {
   if (engine === "typescript") {
@@ -27,12 +42,16 @@ async function engineFactory({ engine, wasmUrl }: StartOptions) {
   return { size, create: createEngine }
 }
 
-function calibrate(create: (state: Float32Array) => SimulationEngine) {
+function calibrate(create: (initial: Universe) => SimulationEngine) {
   const engine = create(seedGalaxies(SAMPLE))
-  engine.step()
-  const started = performance.now()
-  for (let i = 0; i < 3; i++) engine.step()
-  return calibratedCount(SAMPLE, (performance.now() - started) / 3)
+  const time = (steps: number) => {
+    const started = performance.now()
+    for (let i = 0; i < steps; i++) engine.step()
+    return (performance.now() - started) / steps
+  }
+  // The first steps run before the code is fully optimised.
+  time(10)
+  return calibratedCount(SAMPLE, time(10))
 }
 
 /**
@@ -40,18 +59,12 @@ function calibrate(create: (state: Float32Array) => SimulationEngine) {
  * main-thread fallback both run this, so they cannot drift apart.
  */
 export async function createRunner(
-  canvas: Canvas,
+  sky: Sky,
   options: StartOptions,
   report: (event: SimulationEvent) => void
 ) {
-  const width = (canvas.width = options.bounds.width)
-  const height = (canvas.height = options.bounds.height)
-  const context = canvas.getContext("2d") as
-    | CanvasRenderingContext2D
-    | OffscreenCanvasRenderingContext2D
-    | null
-  if (!context) throw new Error("no 2d context")
-  const glow = createGlow(context, width, height)
+  let { bounds } = options
+  sky.resize(bounds.width, bounds.height)
   const { size, create } = await engineFactory(options)
 
   let engine: SimulationEngine
@@ -61,23 +74,43 @@ export async function createRunner(
   let frames = 0
   let busy = 0
   let since = 0
+  let next = 0
+  /** Real time spent running: the camera follows it, not the simulation. */
+  let elapsed = 0
+  let last = 0
+
+  const camera = () =>
+    cameraAt(
+      options.travel ? elapsed / 1000 : WIDE_SHOT,
+      bounds.width / bounds.height,
+      centreOf(engine.state)
+    )
+  const draw = () => sky.draw(engine, camera())
 
   function reset(count: number) {
-    engine = create(seedGalaxies(count))
-    steps = launched = frames = busy = 0
-    since = performance.now()
-    glow.clear()
-    glow.draw(engine.state)
+    const universe = seedGalaxies(count)
+    engine = create(universe)
+    sky.load(universe)
+    steps = launched = frames = busy = elapsed = 0
+    since = last = next = performance.now()
+    draw()
   }
 
   function loop() {
+    frame = requestAnimationFrame(loop)
     const started = performance.now()
+    if (started < next - 2) return
+    next = Math.max(next + FRAME, started)
+    elapsed += started - last
+    last = started
+
     engine.step()
+    dragCores(engine.state)
     const now = performance.now()
     busy += now - started
     steps++
     frames++
-    glow.draw(engine.state)
+    draw()
 
     if (now - since >= REPORT) {
       const fps = (frames * 1000) / (now - since)
@@ -85,7 +118,6 @@ export async function createRunner(
       frames = busy = 0
       since = now
     }
-    frame = requestAnimationFrame(loop)
   }
 
   function pause() {
@@ -96,7 +128,7 @@ export async function createRunner(
   function resume() {
     if (frame) return
     frames = busy = 0
-    since = performance.now()
+    since = last = next = performance.now()
     frame = requestAnimationFrame(loop)
   }
 
@@ -110,9 +142,18 @@ export async function createRunner(
         case "reset":
           reset(command.count)
           break
-        case "launch":
-          launchHole(engine.state, command.hole, launched++)
-          glow.draw(engine.state)
+        case "launch": {
+          const from = onPlane(camera(), command.from)
+          const to = onPlane(camera(), command.to)
+          const speed = (axis: 0 | 1) => (to[axis] - from[axis]) / THROW
+          launchHole(engine, from, [speed(0), speed(1), 0], launched++)
+          draw()
+          break
+        }
+        case "resize":
+          bounds = command.bounds
+          sky.resize(bounds.width, bounds.height)
+          draw()
           break
         case "pause":
           pause()

@@ -266,14 +266,17 @@ export const fr: Translations = {
     experiments: {
       galaxies: {
         title: "Collision de galaxies",
-        text: "Chaque étoile attire toutes les autres, à chaque image : avec 5 000, cela fait 25 millions de paires. Le même univers tourne en TypeScript et en Rust (WebAssembly avec SIMD), en partant au même instant. Voyez lequel atteint la collision en premier.",
+        text: "Chaque étoile est attirée par 64 grandes masses, à chaque image : avec 262 000 étoiles, cela fait 17 millions d'attractions. C'est une seule collision coupée en deux : d'un côté la physique en TypeScript, de l'autre en Rust (WebAssembly avec SIMD), en partant au même instant. Faites glisser la ligne et voyez lequel prend du retard.",
       },
     },
     run: "lancer",
     pause: "pause",
     resume: "reprendre",
     failed: "La simulation n'a pas pu démarrer dans ce navigateur.",
-    hint: "Touchez ou glissez sur l'un des univers pour lancer un trou noir dans les deux.",
+    hint: "Touchez ou glissez dans l'espace pour lancer un trou noir dans les deux univers.",
+    fullscreen: "plein écran",
+    leave_fullscreen: "quitter le plein écran",
+    split: "Ligne entre TypeScript et Rust",
     restart: "recommencer",
     auto: "auto",
     hud: {

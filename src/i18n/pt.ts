@@ -261,6 +261,9 @@ export interface Translations {
     resume: string
     failed: string
     hint: string
+    fullscreen: string
+    leave_fullscreen: string
+    split: string
     restart: string
     auto: string
     hud: {
@@ -561,14 +564,17 @@ export const pt: Translations = {
     experiments: {
       galaxies: {
         title: "Colisão de galáxias",
-        text: "Cada estrela puxa todas as outras, a cada quadro: com 5 mil, são 25 milhões de pares. O mesmo universo roda em TypeScript e em Rust (WebAssembly com SIMD), largando no mesmo instante. Veja quem chega primeiro à colisão.",
+        text: "Cada estrela é puxada por 64 grandes massas, a cada quadro: com 262 mil estrelas, são 17 milhões de atrações. É uma colisão só, cortada ao meio: de um lado a física em TypeScript, do outro em Rust (WebAssembly com SIMD), largando no mesmo instante. Arraste a linha e veja quem fica para trás.",
       },
     },
     run: "rodar",
     pause: "pausar",
     resume: "continuar",
     failed: "A simulação não pôde iniciar neste navegador.",
-    hint: "Toque ou arraste em um dos universos para lançar um buraco negro nos dois.",
+    hint: "Toque ou arraste no espaço para lançar um buraco negro nos dois universos.",
+    fullscreen: "tela cheia",
+    leave_fullscreen: "sair da tela cheia",
+    split: "Linha entre TypeScript e Rust",
     restart: "reiniciar",
     auto: "auto",
     hud: {

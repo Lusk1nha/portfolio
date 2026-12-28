@@ -266,14 +266,17 @@ export const es: Translations = {
     experiments: {
       galaxies: {
         title: "Colisión de galaxias",
-        text: "Cada estrella atrae a todas las demás, en cada fotograma: con 5 mil son 25 millones de pares. El mismo universo corre en TypeScript y en Rust (WebAssembly con SIMD), saliendo en el mismo instante. Mira cuál llega antes a la colisión.",
+        text: "A cada estrella la atraen 64 grandes masas, en cada fotograma: con 262 mil estrellas son 17 millones de atracciones. Es una sola colisión cortada por la mitad: de un lado la física en TypeScript, del otro en Rust (WebAssembly con SIMD), saliendo en el mismo instante. Arrastra la línea y mira cuál se queda atrás.",
       },
     },
     run: "ejecutar",
     pause: "pausar",
     resume: "continuar",
     failed: "La simulación no pudo iniciarse en este navegador.",
-    hint: "Toca o arrastra en uno de los universos para lanzar un agujero negro en los dos.",
+    hint: "Toca o arrastra en el espacio para lanzar un agujero negro en los dos universos.",
+    fullscreen: "pantalla completa",
+    leave_fullscreen: "salir de pantalla completa",
+    split: "Línea entre TypeScript y Rust",
     restart: "reiniciar",
     auto: "auto",
     hud: {

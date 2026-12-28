@@ -1,12 +1,18 @@
 // @vitest-environment node
 import fs from "node:fs"
 import { describe, expect, it } from "vitest"
-import { launchHole, seedGalaxies } from "@/domain/lab/galaxy"
+import {
+  HOLES,
+  launchHole,
+  seedGalaxies,
+  separation,
+  SOURCES,
+} from "@/domain/lab/galaxy"
 import type { SimulationEngine } from "@/domain/ports/SimulationEngine"
 import { createTypescriptEngine } from "./typescriptEngine"
 import { loadGravity } from "./wasmEngine"
 
-const COUNT = 512
+const COUNT = 2_048
 const initial = seedGalaxies(COUNT)
 
 const compiled = () => {
@@ -14,34 +20,41 @@ const compiled = () => {
   return loadGravity(new Uint8Array(file).buffer)
 }
 
-function run(engine: SimulationEngine, steps = 30) {
+function run(engine: SimulationEngine, steps: number) {
   for (let i = 0; i < steps; i++) engine.step()
-  // Positions of everything that is not waiting far away.
-  return Array.from(engine.state.subarray(0, COUNT - 4))
 }
-
-const furthestApart = (a: number[], b: number[]) =>
-  Math.max(...a.map((value, i) => Math.abs(value - b[i])))
 
 describe("gravity engines", () => {
   it("Rust and TypeScript agree, black hole included", async () => {
     const wasm = (await compiled()).createEngine(initial)
     const typescript = createTypescriptEngine(initial)
     for (const engine of [wasm, typescript]) {
-      launchHole(engine.state, { x: 500, y: 320, vx: 1, vy: 0 }, 0)
+      launchHole(engine, [0, 0, 0], [0.5, 0, 0], 0)
+      run(engine, 60)
     }
 
-    // Single against double precision: less than half a unit apart.
-    expect(furthestApart(run(wasm), run(typescript))).toBeLessThan(0.5)
+    // Slots still waiting are parked too far away for single precision.
+    const waiting = (i: number) =>
+      i % COUNT > SOURCES - HOLES && i % COUNT < SOURCES
+    const apart = wasm.state
+      .subarray(0, COUNT * 3)
+      .reduce(
+        (worst, value, i) =>
+          waiting(i)
+            ? worst
+            : Math.max(worst, Math.abs(value - typescript.state[i])),
+        0
+      )
+    // Single against double precision, in a disc a hundred units wide.
+    expect(apart).toBeLessThan(0.1)
   })
 
-  it("moves the two cores towards each other", () => {
+  it("brings the two cores together", () => {
     const engine = createTypescriptEngine(initial)
-    const gap = () => Math.abs(engine.state[0] - engine.state[1])
-    const before = gap()
-    run(engine, 120)
+    const before = separation(engine.state)
+    run(engine, 200)
 
-    expect(gap()).toBeLessThan(before)
+    expect(separation(engine.state)).toBeLessThan(before)
     expect(engine.state.every(Number.isFinite)).toBe(true)
   })
 })

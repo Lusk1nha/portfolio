@@ -264,14 +264,17 @@ export const en: Translations = {
     experiments: {
       galaxies: {
         title: "Galaxy collision",
-        text: "Every star pulls every other star, every frame: with 5 thousand that is 25 million pairs. The same universe runs in TypeScript and in Rust (WebAssembly with SIMD), starting at the same instant. See which one reaches the collision first.",
+        text: "Every star is pulled by 64 great masses, every frame: with 262 thousand stars that is 17 million pulls. It is one collision cut in half: on one side the physics in TypeScript, on the other in Rust (WebAssembly with SIMD), starting at the same instant. Drag the line and see which one falls behind.",
       },
     },
     run: "run",
     pause: "pause",
     resume: "resume",
     failed: "The simulation could not start in this browser.",
-    hint: "Tap or drag on either universe to throw a black hole into both.",
+    hint: "Tap or drag in space to throw a black hole into both universes.",
+    fullscreen: "full screen",
+    leave_fullscreen: "leave full screen",
+    split: "Line between TypeScript and Rust",
     restart: "restart",
     auto: "auto",
     hud: {

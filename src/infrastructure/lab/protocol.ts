@@ -1,18 +1,32 @@
-import type { Hole } from "@/domain/lab/galaxy"
+import type { ScreenPoint } from "@/domain/lab/camera"
 import type { EngineKind } from "@/domain/ports/SimulationEngine"
 
+/** In canvas pixels. */
+export interface Bounds {
+  readonly width: number
+  readonly height: number
+}
+
 export interface StartOptions {
-  readonly bounds: { readonly width: number; readonly height: number }
+  readonly bounds: Bounds
   /** null asks the runner to find what its engine can keep smooth. */
   readonly count: number | null
   readonly engine: EngineKind
   readonly wasmUrl: string
+  /** Whether the camera travels, or holds one wide shot. */
+  readonly travel: boolean
 }
 
 export type SimulationCommand =
-  /** Back to the first instant, with this many bodies. Stays paused or not. */
+  /** Back to the first instant, with this many stars. Stays paused or not. */
   | { readonly type: "reset"; readonly count: number }
-  | { readonly type: "launch"; readonly hole: Hole }
+  /** A black hole, thrown from one point of the picture towards another. */
+  | {
+      readonly type: "launch"
+      readonly from: ScreenPoint
+      readonly to: ScreenPoint
+    }
+  | { readonly type: "resize"; readonly bounds: Bounds }
   | { readonly type: "pause" }
   | { readonly type: "resume" }
 

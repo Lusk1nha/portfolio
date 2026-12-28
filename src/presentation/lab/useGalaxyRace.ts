@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from "react"
-import type { Hole } from "@/domain/lab/galaxy"
+import type { ScreenPoint } from "@/domain/lab/camera"
 import { IDLE, transition } from "@/domain/lab/lifecycle"
 import type { EngineKind } from "@/domain/ports/SimulationEngine"
 import {
@@ -8,6 +8,7 @@ import {
   type SimulationHost,
 } from "@/infrastructure/lab/host"
 import type {
+  Bounds,
   SimulationCommand,
   SimulationEvent,
 } from "@/infrastructure/lab/protocol"
@@ -15,11 +16,26 @@ import wasmUrl from "@/infrastructure/lab/gravity.wasm?url"
 import { useMotionPolicy } from "@/presentation/motion/useMotionPolicy"
 
 /** Without workers both universes share the page's thread: keep them small. */
-const MAIN_THREAD_COUNT = 1_024
+const MAIN_THREAD_COUNT = 16_384
 /** When Rust cannot run there is nothing to size the race by. */
-const FALLBACK_COUNT = 2_048
+const FALLBACK_COUNT = 65_536
+/** Beyond this many pixels a sharper picture is not worth its cost. */
+const MAX_PIXELS = 2_300_000
 
 export type Readings = Extract<SimulationEvent, { type: "stats" }>
+
+function pixelsOf(element: HTMLElement): Bounds {
+  const { offsetWidth: width, offsetHeight: height } = element
+  const scale = Math.min(
+    window.devicePixelRatio,
+    2,
+    Math.sqrt(MAX_PIXELS / (width * height))
+  )
+  return {
+    width: Math.round(width * scale),
+    height: Math.round(height * scale),
+  }
+}
 
 /**
  * Two universes from the same instant, one stepped by TypeScript and one by
@@ -57,10 +73,11 @@ export function useGalaxyRace() {
     hosts.current[engine] = startSimulation(
       canvas,
       {
-        bounds: { width: canvas.offsetWidth, height: canvas.offsetHeight },
+        bounds: pixelsOf(canvas),
         count: wanted,
         engine,
         wasmUrl: new URL(wasmUrl, location.href).href,
+        travel: animate !== false,
       },
       (event) => {
         if (event.type === "ready") ready(event.count, event.wasmSize)
@@ -139,9 +156,16 @@ export function useGalaxyRace() {
       update()
     })
     observer.observe(stage.current!)
+    // Also what makes the picture sharp again in full screen.
+    const resize = new ResizeObserver(([{ target }]) => {
+      const bounds = pixelsOf(target as HTMLElement)
+      if (bounds.width && bounds.height) all({ type: "resize", bounds })
+    })
+    resize.observe(stage.current!)
     document.addEventListener("visibilitychange", update)
     return () => {
       observer.disconnect()
+      resize.disconnect()
       document.removeEventListener("visibilitychange", update)
     }
   }, [])
@@ -157,6 +181,7 @@ export function useGalaxyRace() {
     readings,
     toggle: () => (status === "idle" ? start() : dispatch("toggle")),
     restart,
-    launch: (hole: Hole) => all({ type: "launch", hole }),
+    launch: (from: ScreenPoint, to: ScreenPoint) =>
+      all({ type: "launch", from, to }),
   }
 }
