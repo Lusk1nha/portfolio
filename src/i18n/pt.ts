@@ -41,6 +41,7 @@ export interface Translations {
     languages: string
     proof: string
     clients_label: string
+    hole: string
     portrait_alt: string
   }
   about: {
@@ -346,6 +347,7 @@ export const pt: Translations = {
     proof:
       "Responde pela plataforma Workflow, da arquitetura à sustentação. A vazão de entrega subiu cerca de 5x.",
     clients_label: "Sistemas que ajudei a entregar",
+    hole: "Cair neste buraco negro",
     portrait_alt: "Retrato de Lucas Pedro da Hora",
   },
   about: {

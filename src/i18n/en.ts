@@ -36,6 +36,7 @@ export const en: Translations = {
     proof:
       "Owns the Workflow platform from architecture to operation. Delivery throughput went up about 5x.",
     clients_label: "Systems I helped deliver",
+    hole: "Fall into this black hole",
     portrait_alt: "Portrait of Lucas Pedro da Hora",
   },
   about: {

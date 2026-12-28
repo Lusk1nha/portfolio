@@ -16,14 +16,18 @@ describe("motion policy", () => {
   it("allows everything on a desktop with no restrictions", () => {
     expect(policy()).toEqual({
       animate: true,
+      scenery: true,
       engine: true,
       smoothScroll: true,
       pointerEffects: true,
     })
   })
 
-  it("turns everything off for reduced motion", () => {
-    expect(Object.values(policy({ reducedMotion: true }))).not.toContain(true)
+  it("turns everything that moves off for reduced motion", () => {
+    // The scenery stays, as a picture that stands still.
+    const { scenery, ...moving } = policy({ reducedMotion: true })
+    expect(scenery).toBe(true)
+    expect(Object.values(moving)).not.toContain(true)
   })
 
   it("lets the visitor's choice win over the system, both ways", () => {
@@ -36,6 +40,7 @@ describe("motion policy", () => {
     expect(saving.animate).toBe(true)
     expect(saving.engine).toBe(false)
     expect(saving.pointerEffects).toBe(false)
+    expect(saving.scenery).toBe(false)
   })
 
   it.each([{ finePointer: false }, { wide: false }])(

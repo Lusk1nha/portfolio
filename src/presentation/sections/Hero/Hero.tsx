@@ -4,6 +4,7 @@ import {
   LinkedinLogoIcon,
   MapPinIcon,
 } from "@phosphor-icons/react"
+import { useRef } from "react"
 import { Link } from "react-router-dom"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
@@ -22,15 +23,16 @@ const SOCIAL_LINKS = [
 export function Hero() {
   const { t } = useLanguage()
   const { clients } = useCatalog()
+  const hole = useRef<HTMLAnchorElement>(null)
 
   return (
-    <section className="relative overflow-hidden px-4 py-8 sm:px-6 sm:py-16">
-      <Backdrop />
+    <section className="relative overflow-hidden px-4 py-8 sm:px-6 sm:py-16 lg:pt-12">
+      <Backdrop home={hole} />
 
       <div className="relative mx-auto max-w-6xl">
         {/* The source order is the phone order; the terminal comes last. */}
         <div className="grid gap-x-10 gap-y-6 lg:grid-cols-[1.1fr_1fr] lg:content-center lg:items-start">
-          <div>
+          <div data-quiet className="lg:self-center">
             <div className="flex items-center gap-4 lg:block">
               <Portrait />
               <div className="lg:mt-5">
@@ -106,7 +108,23 @@ export function Hero() {
             </div>
           </div>
 
-          <LivingTerminal />
+          <div className="flex flex-col">
+            <div data-quiet>
+              <LivingTerminal />
+            </div>
+            {/* The black hole itself is the way to the lab. It rises behind the
+                terminal, or on phones, where that comes first, at the end. */}
+            <Link
+              ref={hole}
+              to="/lab#black-hole"
+              className="group -mb-8 flex h-60 items-end justify-center pb-9 sm:-mb-16 lg:order-first lg:mb-0 lg:h-48 lg:pb-12"
+            >
+              {/* Inside the shadow, where there is nothing else to see. */}
+              <span className="flex min-h-11 w-32 items-center justify-center text-center text-[13px] leading-snug text-balance text-(--fg) underline decoration-(--accent) underline-offset-4 group-hover:text-(--accent)">
+                {t.hero.hole}
+              </span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>
