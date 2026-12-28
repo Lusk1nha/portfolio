@@ -77,7 +77,7 @@ export function Race({
     ...race
   } = useRace(experiment, autoStart)
   const { hud } = t.lab
-  const { title, text, hint, unit, action } =
+  const { title, text, limits, hint, unit, action } =
     t.lab.experiments[experiment.id]
   const started = status === "running" || status === "paused"
   const { ring, markAt, handlers } = useThrow(experiment, started, race)
@@ -165,7 +165,7 @@ export function Race({
               <p className="text-[14px] font-bold sm:text-base">{name}</p>
               {engine === "wasm" && wasm.failed ? (
                 <p className="text-[13px] text-white/80">
-                  {t.lab.failed}
+                  {t.lab.without_rust}
                 </p>
               ) : (
                 started && (
@@ -336,6 +336,9 @@ export function Race({
         <p className="mt-3 text-[13px] text-(--muted)">{hint}</p>
         <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-(--fg) in-[:fullscreen]:hidden">
           {text}
+        </p>
+        <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-(--muted) in-[:fullscreen]:hidden">
+          {limits} {t.lab.method}
         </p>
         <p className="mt-2 text-[13px] text-(--muted) in-[:fullscreen]:hidden">
           <time dateTime={experiment.date}>{experiment.date}</time>

@@ -262,6 +262,8 @@ export interface Translations {
       {
         title: string
         text: string
+        /** What is not real physics, or not part of the race. */
+        limits: string
         hint: string
         unit: string
         action: string
@@ -275,6 +277,10 @@ export interface Translations {
     pause: string
     resume: string
     failed: string
+    /** Says what does not run and what does. */
+    without_rust: string
+    /** How fair the race is: the same for every experiment. */
+    method: string
     fullscreen: string
     leave_fullscreen: string
     split: string
@@ -579,7 +585,9 @@ export const pt: Translations = {
     experiments: {
       galaxies: {
         title: "Colisão de galáxias",
-        text: "Cada estrela é puxada por 64 grandes massas, a cada quadro: com 262 mil estrelas, são 17 milhões de atrações. É uma colisão só, cortada ao meio: de um lado a física em TypeScript, do outro em Rust (WebAssembly com SIMD), largando no mesmo instante. Arraste a linha e veja quem fica para trás.",
+        text: "Cada estrela é puxada por 60 grandes massas, mais os buracos negros que você lançar: com 262 mil estrelas, são quase 16 milhões de atrações por quadro. É uma colisão só, cortada ao meio: de um lado a física em TypeScript, do outro em Rust (WebAssembly com SIMD), largando no mesmo instante. Arraste a linha e veja quem fica para trás.",
+        limits:
+          "O que é simplificado: as estrelas não se atraem entre si, cada galáxia pesa como poucas dezenas de pontos, e a fusão dos dois centros segue uma fórmula de atrito.",
         hint: "Toque ou arraste no espaço para lançar um buraco negro nos dois universos.",
         unit: "estrelas",
         action: "lançar um buraco negro",
@@ -587,6 +595,8 @@ export const pt: Translations = {
       planet: {
         title: "Nasce um planeta",
         text: "Um mundo de pedra recebe chuva. A cada quadro a água corre de célula em célula, arranca o solo e o deposita mais adiante, até surgirem rios, lagos e deltas. Depois vêm o verde e as luzes das cidades. A erosão roda em TypeScript de um lado e em Rust do outro: repare qual mundo ganha vida primeiro. O relevo é exagerado para dar para ver.",
+        limits:
+          "O que é simplificado: só a água e o solo são calculados. O verde, as cidades, as nuvens e o fogo do impacto são desenho.",
         hint: "Arraste para girar o planeta. Toque para lançar um meteoro nos dois mundos; segure antes de soltar para um maior.",
         unit: "células",
         action: "lançar um meteoro",
@@ -594,6 +604,8 @@ export const pt: Translations = {
       "black-hole": {
         title: "Buraco negro de perto",
         text: "Cada raio de luz é seguido do olho até onde ele termina, curvado pela gravidade: por isso o disco de gás aparece por cima e por baixo da sombra ao mesmo tempo. No mergulho, é a mesma conta que fecha o céu inteiro num círculo acima de você. A cada quadro todos os raios são traçados de novo, em TypeScript de um lado e em Rust do outro. Este não gira, ao contrário dos reais, e a luz dos jatos segue em linha reta.",
+        limits:
+          "O que é simplificado: a estrela que você joga são 5 mil pedaços sob uma gravidade aproximada, calculados em TypeScript nos dois lados. O que se compara são só os raios de luz. A poeira do mergulho é desenho.",
         hint: "Arraste para girar a visão. Toque para jogar uma estrela, segure para uma maior, ou mergulhe você mesmo.",
         unit: "raios",
         action: "jogar uma estrela",
@@ -608,6 +620,10 @@ export const pt: Translations = {
     pause: "pausar",
     resume: "continuar",
     failed: "A simulação não pôde iniciar neste navegador.",
+    without_rust:
+      "O lado em Rust não iniciou neste navegador. O TypeScript está rodando sozinho.",
+    method:
+      "Sobre a comparação: Rust faz as contas em precisão simples (f32), quatro por instrução; TypeScript faz as mesmas em precisão dupla (f64), como toda conta em JavaScript, e guarda o resultado em f32. No modo auto, o tamanho é o que cabe em um quadro para o Rust, então o TypeScript fica para trás de propósito. Os dois aquecem o mesmo número de passos antes de largar.",
     fullscreen: "tela cheia",
     leave_fullscreen: "sair da tela cheia",
     split: "Linha entre TypeScript e Rust",
