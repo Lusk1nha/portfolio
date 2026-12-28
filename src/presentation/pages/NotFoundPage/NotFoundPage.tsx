@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom"
 import { useHydrated } from "@/presentation/hooks/useHydrated"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useSeo } from "@/presentation/hooks/useSeo"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 
@@ -23,9 +23,9 @@ export function NotFoundPage() {
         <div className="rounded-sm border border-(--border) bg-(--surface) p-6 font-mono">
           {/* Chrome */}
           <div className="mb-5 flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full bg-red-500/70" />
-            <span className="size-2.5 rounded-full bg-yellow-500/70" />
-            <span className="size-2.5 rounded-full bg-green-500/70" />
+            <span className="size-2.5 rounded-full bg-(--muted)/40" />
+            <span className="size-2.5 rounded-full bg-(--muted)/40" />
+            <span className="size-2.5 rounded-full bg-(--muted)/40" />
             <span className="ml-2 text-[13px] text-(--muted)">bash — 404</span>
           </div>
 

@@ -1,5 +1,3 @@
-import type { LocalText } from "@/domain/value-objects/LocalText"
-
 export type SystemKind =
   | "learning"
   | "tickets"
@@ -8,9 +6,22 @@ export type SystemKind =
   | "crm"
   | "landing"
 
-export interface Client {
-  readonly id: string
+export type ClientId =
+  | "siemens-healthineers"
+  | "nubank-ironman"
+  | "c6-bank"
+  | "ajinomoto"
+  | "nsk"
+  | "maxion-wheels"
+  | "vedacit"
+
+export interface ClientFacts {
+  readonly id: ClientId
   readonly name: string
   readonly kind: SystemKind
-  readonly project: LocalText
+}
+
+export interface Client extends ClientFacts {
+  /** What was built, in the reader's language. */
+  readonly project: string
 }

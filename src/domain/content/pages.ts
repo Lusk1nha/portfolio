@@ -1,0 +1,10 @@
+export type PageId =
+  | "home"
+  | "projects"
+  | "project"
+  | "experience"
+  | "stack"
+  | "clients"
+  | "contact"
+  | "cv"
+  | "privacy"

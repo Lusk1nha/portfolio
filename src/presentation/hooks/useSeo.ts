@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import {
   DEFAULT_LANGUAGE,
   HREFLANG,
@@ -10,7 +10,7 @@ import {
 } from "@/domain/value-objects/Language"
 import { getYearsLabel } from "@/domain/value-objects/YearsOfExperience"
 import type { Translations } from "@/i18n/pt"
-import { SITE, SITE_DESCRIPTION } from "@/infrastructure/data/site.data"
+import { SITE } from "@/infrastructure/data/site.data"
 
 type JsonLd = Record<string, unknown>
 
@@ -44,12 +44,12 @@ export interface ResolvedSeo {
 const PERSON_ID = `${SITE.url}/#person`
 const WEBSITE_ID = `${SITE.url}/#website`
 
-const PERSON: JsonLd = {
+const person = (role: string, description: string): JsonLd => ({
   "@type": "Person",
   "@id": PERSON_ID,
   name: SITE.name,
-  jobTitle: SITE.role,
-  description: SITE_DESCRIPTION,
+  jobTitle: role,
+  description,
   url: `${SITE.url}/`,
   image: `${SITE.url}/lucas-pedro.jpg`,
   sameAs: [SITE.github, SITE.linkedin],
@@ -74,17 +74,17 @@ const PERSON: JsonLd = {
     "Domain-Driven Design",
     "AI automation",
   ],
-}
+})
 
-const WEBSITE: JsonLd = {
+const website = (description: string): JsonLd => ({
   "@type": "WebSite",
   "@id": WEBSITE_ID,
   url: `${SITE.url}/`,
   name: SITE.name,
-  description: SITE_DESCRIPTION,
+  description,
   inLanguage: Object.values(HTML_LANG),
   publisher: { "@id": PERSON_ID },
-}
+})
 
 /** Reference other nodes use to credit the site owner. */
 export const PERSON_REF = { "@id": PERSON_ID }
@@ -107,11 +107,10 @@ function resolveSeo(
 ): ResolvedSeo {
   const role = t.hero.title
   const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — ${role}`
-  const summary =
-    description ??
-    t.seo.home.description
-      .replace("{role}", role)
-      .replace("{years}", getYearsLabel(language))
+  const about = t.seo.home.description
+    .replace("{role}", role)
+    .replace("{years}", getYearsLabel(language))
+  const summary = description ?? about
   const canonical = pageUrl(language, path)
 
   return {
@@ -134,8 +133,8 @@ function resolveSeo(
     jsonLd: {
       "@context": "https://schema.org",
       "@graph": [
-        PERSON,
-        WEBSITE,
+        person(role, about),
+        website(about),
         {
           "@type": path === "/" ? "ProfilePage" : "WebPage",
           "@id": `${canonical}#webpage`,

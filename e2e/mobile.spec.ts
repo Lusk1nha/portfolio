@@ -52,3 +52,58 @@ test("the top bar fits every phone, with the widest label", async ({
     }
   }
 })
+
+for (const [width, height] of [
+  [390, 844],
+  [940, 720],
+  [1440, 900],
+]) {
+  test(`name, proof and every client are in the first screen at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto("/pt")
+    const list = page.getByRole("list", { name: /sistemas/i })
+    const bar = await page
+      .getByRole("button", { name: /^movimento/ })
+      .boundingBox()
+    for (const link of await list.getByRole("link").all()) {
+      const box = (await link.boundingBox())!
+      expect(box.y + box.height).toBeLessThanOrEqual(bar!.y)
+      expect(box.height).toBeGreaterThanOrEqual(44)
+    }
+  })
+}
+
+test.describe("touch", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+  for (const path of [
+    "/pt",
+    "/pt/projects",
+    "/pt/projects/workflow-platform",
+    "/pt/experience",
+    "/pt/cv",
+    "/pt/clients",
+  ]) {
+    test(`${path} has no target under 44px`, async ({ page }) => {
+      await page.goto(path)
+      const small = await page.evaluate(() =>
+        [...document.querySelectorAll("a, button, input, textarea")]
+          .filter((element) => !element.closest(".sr-only"))
+          .map((element) => ({ element, box: element.getBoundingClientRect() }))
+          .filter(
+            ({ box }) =>
+              box.width > 1 &&
+              box.height > 1 &&
+              (box.width < 43.5 || box.height < 43.5)
+          )
+          .map(
+            ({ element, box }) =>
+              `${element.textContent || element.getAttribute("aria-label")} ${box.width}x${box.height}`
+          )
+      )
+      expect(small).toEqual([])
+    })
+  }
+})

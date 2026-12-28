@@ -1,3 +1,4 @@
+import { useCatalog } from "@/presentation/hooks/useCatalog"
 import {
   ChatsCircleIcon,
   GraduationCapIcon,
@@ -10,11 +11,9 @@ import {
 import { Link } from "react-router-dom"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useSeo } from "@/presentation/hooks/useSeo"
-import { localText } from "@/domain/value-objects/LocalText"
 import type { SystemKind } from "@/domain/entities/Client"
-import { CLIENTS } from "@/infrastructure/data/clients.data"
 
 const KIND_ICONS: Record<SystemKind, Icon> = {
   learning: GraduationCapIcon,
@@ -26,7 +25,8 @@ const KIND_ICONS: Record<SystemKind, Icon> = {
 }
 
 export function ClientsPage() {
-  const { t, language } = useLanguage()
+  const { t } = useLanguage()
+  const { clients } = useCatalog()
 
   useSeo({
     ...t.seo.clients,
@@ -47,38 +47,25 @@ export function ClientsPage() {
           {t.clients.note}
         </p>
 
-        <div className="overflow-hidden rounded-sm border border-(--border) bg-(--surface)">
-          <div className="flex items-center gap-1.5 border-b border-(--border) bg-(--surface-2) px-4 py-2.5">
-            <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-            <span className="size-2.5 rounded-full bg-[#febc2e]" />
-            <span className="size-2.5 rounded-full bg-[#28c840]" />
-            <span className="ml-2 text-[13px] text-(--muted)">~/clients</span>
-          </div>
-          {/* The 1px gaps over the border colour draw the grid lines. */}
-          <ul className="grid gap-px bg-(--border) md:grid-cols-2">
-            {CLIENTS.map((client) => {
-              const KindIcon = KIND_ICONS[client.kind]
-              return (
-                <li
-                  key={client.id}
-                  className="group flex items-start gap-4 bg-(--surface) p-5 transition-colors hover:bg-(--surface-2) sm:p-6"
-                >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-sm border border-(--border) bg-(--bg) text-(--accent) transition-colors group-hover:border-(--accent)">
-                    <KindIcon size={22} aria-hidden />
-                  </span>
-                  <div className="min-w-0">
-                    <h2 className="text-[16px] leading-snug font-semibold text-(--fg)">
-                      {client.name}
-                    </h2>
-                    <p className="mt-1 text-[14px] leading-relaxed text-(--muted)">
-                      {localText(client.project, language)}
-                    </p>
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
+        <ul className="border-t border-(--border)">
+          {clients.map((client) => {
+            const KindIcon = KIND_ICONS[client.kind]
+            return (
+              <li
+                key={client.id}
+                className="selectable grid items-center gap-x-6 gap-y-1 border-b border-(--border) px-3 py-5 md:grid-cols-2"
+              >
+                <h2 className="text-2xl leading-tight font-extrabold text-(--fg) sm:text-3xl">
+                  {client.name}
+                </h2>
+                <p className="flex items-center gap-3 text-[14px] leading-relaxed text-(--muted)">
+                  <KindIcon size={18} aria-hidden className="shrink-0" />
+                  {client.project}
+                </p>
+              </li>
+            )
+          })}
+        </ul>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link

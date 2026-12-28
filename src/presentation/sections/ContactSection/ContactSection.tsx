@@ -1,3 +1,4 @@
+import { CopyEmail } from "@/presentation/terminal/CopyEmail"
 import { useState } from "react"
 import {
   GithubLogoIcon,
@@ -11,7 +12,7 @@ import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionT
 import { Button } from "@/presentation/components/ui/Button/Button"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { Card } from "@/presentation/components/ui/Card/Card"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 
 const CONTACT_LINKS = [
   {
@@ -91,6 +92,8 @@ export function ContactSection({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
         />
 
         <div className="space-y-8">
+          <CopyEmail />
+
           <Card accentTop className="p-6">
             <p className="mb-6 text-sm leading-relaxed text-(--muted)">
               {t.contact.description}
@@ -104,11 +107,11 @@ export function ContactSection({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-3 rounded-sm border border-(--border) bg-(--surface-2) px-3 py-3 transition-all hover:border-(--accent)/50 hover:bg-(--surface-hover)"
+                    className="selectable flex items-center gap-3 rounded-sm border border-(--border) px-3 py-3"
                   >
                     <Icon
                       size={16}
-                      className="shrink-0 text-(--muted) transition-colors group-hover:text-(--accent)"
+                      className="shrink-0 text-(--muted)"
                       style={{ color: undefined }}
                     />
                     <div className="min-w-0">
@@ -278,10 +281,10 @@ export function ContactSection({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
 
           <div className="rounded-sm border border-(--border) bg-(--surface) p-5">
             <p className="mb-3 text-[13px] font-semibold tracking-widest text-(--muted) uppercase">
-              {t.contact.open_to}
+              {t.contact.topics_title}
             </p>
             <div className="flex flex-wrap gap-2">
-              {t.contact.opportunities.map((op) => (
+              {t.contact.topics.map((op) => (
                 <span
                   key={op}
                   className="rounded-sm border border-(--accent)/30 bg-(--accent)/8 px-2.5 py-1 text-[13px] text-(--accent)"

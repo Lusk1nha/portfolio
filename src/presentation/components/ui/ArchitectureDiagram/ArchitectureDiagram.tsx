@@ -1,6 +1,4 @@
 import type { CSSProperties } from "react"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
-import { localText } from "@/domain/value-objects/LocalText"
 import type { ArchitectureLayer } from "@/domain/entities/Project"
 
 interface ArchitectureDiagramProps {
@@ -8,37 +6,37 @@ interface ArchitectureDiagramProps {
   compact?: boolean
 }
 
-/** Layers of a system from top to bottom, with a signal running through. */
+/**
+ * Layers of a system from top to bottom. A packet runs down the connectors and
+ * each layer lights up as it arrives; with motion off it is a plain diagram.
+ */
 export function ArchitectureDiagram({
   layers,
   compact = false,
 }: ArchitectureDiagramProps) {
-  const { language } = useLanguage()
-
   return (
-    <ol className="w-full">
+    <ol
+      className="live w-full"
+      style={{ "--layers": layers.length } as CSSProperties}
+    >
       {layers.map(({ label, parts }, i) => (
-        <li key={label.en}>
+        <li key={label} style={{ "--i": i } as CSSProperties}>
           {i > 0 && (
-            <span
-              aria-hidden
-              className={`signal ${compact ? "h-5" : "h-8"}`}
-              style={{ "--i": i } as CSSProperties}
-            />
+            <span aria-hidden className={`signal ${compact ? "h-5" : "h-8"}`} />
           )}
           <div
-            className={`rounded-md border border-(--border) bg-(--surface) ${compact ? "p-2.5" : "p-3 sm:p-4"}`}
+            className={`node rounded-md border border-(--border) bg-(--surface) ${compact ? "p-2.5" : "p-3 sm:p-4"}`}
           >
             <span
               className={`block text-(--muted) ${compact ? "mb-1.5 text-[13px]" : "mb-2.5 text-[13px]"}`}
             >
-              {localText(label, language)}
+              {label}
             </span>
             <span className="flex flex-wrap gap-2">
               {parts.map((part) => (
                 <span
                   key={part}
-                  className={`flex-auto rounded-sm bg-(--accent)/10 text-center font-medium text-(--fg) ${
+                  className={`selectable flex-auto rounded-sm bg-(--accent)/10 text-center font-medium text-(--fg) ${
                     compact
                       ? "px-2 py-1 text-[13px]"
                       : "px-3 py-2.5 text-[14px]"

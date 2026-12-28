@@ -11,18 +11,18 @@
 
 ## ✦ Visão geral
 
-Site portfolio com estética **terminal/DEV** — fonte monospace, grid background, multi-tema e animações. Construído com arquitetura **DDD + Clean Architecture + SOLID** e interface em **EN, PT-BR, ES, FR e chinês simplificado**.
+O conceito é **um sistema rodando**, inspecionado ao vivo: terminal, lista de processos, histórico em grafo. O gesto de interface é a seleção de um terminal, a linha ativa invertida em âmbar. Mono é a voz do sistema; a sans é a da pessoa. Construído com arquitetura **DDD + Clean Architecture + SOLID** e interface em **EN, PT-BR, ES, FR e chinês simplificado**.
 
 ## ✦ Funcionalidades
 
-- **29 temas**, todos com contraste WCAG AA verificado por teste
-- **5 idiomas**, cada um com URLs próprias e indexáveis: inglês (padrão), PT-BR, ES, FR e chinês simplificado
-- **Projetos como estudos de caso**: cada um tem página própria em `/projects/:slug`
+- **Terminal vivo** no hero, com `help`, `projects --nest`, `theme --all`, `deploy --status` e alguns segredos
+- **Paleta de comandos** em Ctrl/Cmd+K, baixada só na primeira abertura
+- **Projetos como processos**, com filtro na URL (`/projects?stack=rust`) e prévias rotuladas como demonstração
+- **5 temas** no seletor; os demais (29 no total) seguem em `theme --all`, todos com contraste AA verificado por teste
+- **5 idiomas**, cada um com URLs próprias: inglês (padrão), PT-BR, ES, FR e chinês simplificado
 - **HTML pré-renderizado**: todo o conteúdo existe sem JavaScript, com metadados, JSON-LD, sitemap e 404 reais por página
-- **Splash de boot**: uma vez por sessão, dispensável com qualquer toque ou tecla, desligado com `prefers-reduced-motion`
-- **Currículo online**: `/cv` com impressão e download em PDF
-- **Performance**: code splitting por rota, gráficos e PDF sob demanda, Brotli + gzip
-- **Mobile-first**: testado em 390px
+- **Movimento opcional**: respeita `prefers-reduced-motion`, tem um botão na barra de status, e GSAP/Lenis só chegam no desktop, depois do carregamento
+- **Orçamento de bundle por rota** verificado no CI
 
 ## ✦ Stack
 
@@ -30,10 +30,10 @@ Site portfolio com estética **terminal/DEV** — fonte monospace, grid backgrou
 | -------------- | ------------------------------------------------------ |
 | **Framework**  | React 19 + TypeScript 6 + Vite 8                       |
 | **Estilo**     | Tailwind CSS v4 + CSS Custom Properties                |
-| **Animações**  | CSS (scroll-driven, `prefers-reduced-motion`)          |
+| **Animações**  | CSS; GSAP + Lenis atrás de uma interface própria       |
 | **Roteamento** | React Router v7                                        |
 | **Ícones**     | Phosphor Icons                                         |
-| **Fonte**      | JetBrains Mono Variable                                |
+| **Fontes**     | JetBrains Mono + subset de Archivo para títulos        |
 | **Testes**     | Vitest + Playwright                                    |
 | **Build**      | vite-plugin-compression2 + vite-plugin-image-optimizer |
 
@@ -41,12 +41,12 @@ Site portfolio com estética **terminal/DEV** — fonte monospace, grid backgrou
 
 ```
 src/
-  domain/          # Entidades e value-objects puros
+  domain/          # Regras puras: comandos do terminal, movimento, carreira, evidências
   application/     # Use-cases
-  infrastructure/  # Dados estáticos + repositórios
-  presentation/    # React (componentes, páginas, contextos, router)
-  i18n/            # Traduções EN, PT, ES, FR e ZH
-  styles/          # Temas CSS (29 temas via data-theme)
+  infrastructure/  # Dados estáticos, repositórios e adaptadores do navegador
+  presentation/    # React: páginas, seções, terminal, paleta, movimento
+  i18n/            # Textos da interface nos 5 idiomas
+  styles/          # themes.json gera themes.css
 ```
 
 A separação segue **DDD**: o domínio não conhece React, a infrastructure não conhece a UI, e a presentation apenas chama use-cases ou repositórios via interfaces (princípio D do SOLID).
@@ -86,6 +86,10 @@ node scripts/serve.mjs
 pnpm test
 pnpm test:e2e
 
+# Lint e orçamento de bundle (sobre o build)
+pnpm lint
+pnpm budget
+
 # Regera cards Open Graph, ícones e avatares
 pnpm images
 
@@ -101,9 +105,16 @@ pnpm format
 
 Adicione a entrada em `src/infrastructure/data/projects.data.ts` e rode `pnpm images`. A página, os metadados, o JSON-LD e o sitemap saem do build.
 
-## ✦ Temas
+## ✦ Extensões
 
-Os temas são definidos em `src/styles/themes.css` via `data-theme` no `<html>`. Para adicionar um novo tema, basta adicionar um seletor `[data-theme="nome"]` com as CSS vars e registrar a entrada em `src/infrastructure/data/themes.data.ts`.
+Cada eixo é um registro; um teste de contrato cobre quem entra.
+
+- **Tema:** edite `src/styles/themes.json` e rode `node scripts/themes.mjs`
+- **Comando do terminal:** um objeto em `src/domain/terminal/commands/` e uma linha em `registry.ts`
+- **Página:** uma entrada em `src/presentation/router/pages.ts`
+- **Idioma:** `LANGUAGE_REGISTRY` em `src/domain/value-objects/Language.ts`, mais textos e conteúdo
+- **Habilidade:** só entra em `stack.data.ts` se um projeto, um emprego ou este site a usar (teste)
+- **Fonte dos títulos:** `node scripts/display-font.mjs`
 
 ## ✦ i18n
 

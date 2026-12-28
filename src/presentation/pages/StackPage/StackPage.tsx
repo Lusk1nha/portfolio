@@ -1,4 +1,4 @@
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { StackGrid } from "@/presentation/sections/StackGrid/StackGrid"
 import { useSeo } from "@/presentation/hooks/useSeo"
 

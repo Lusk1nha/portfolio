@@ -1,6 +1,7 @@
 import type { RouteObject } from "react-router-dom"
 import { AppLayout } from "@/presentation/components/layout/AppLayout/AppLayout"
 import { ErrorPage } from "@/presentation/pages/ErrorPage/ErrorPage"
+import { PAGES } from "./pages"
 
 const errorElement = <ErrorPage />
 
@@ -14,84 +15,11 @@ export const routes: RouteObject[] = [
     element: <AppLayout />,
     errorElement,
     children: [
-      {
-        index: true,
+      ...PAGES.map(({ path, load }) => ({
+        ...(path === "/" ? { index: true as const } : { path: path.slice(1) }),
         errorElement,
-        lazy: async () => ({
-          Component: (await import("@/presentation/pages/HomePage/HomePage"))
-            .HomePage,
-        }),
-      },
-      {
-        path: "projects",
-        errorElement,
-        lazy: async () => ({
-          Component: (
-            await import("@/presentation/pages/ProjectsPage/ProjectsPage")
-          ).ProjectsPage,
-        }),
-      },
-      {
-        path: "projects/:slug",
-        errorElement,
-        lazy: async () => ({
-          Component: (
-            await import("@/presentation/pages/ProjectPage/ProjectPage")
-          ).ProjectPage,
-        }),
-      },
-      {
-        path: "experience",
-        errorElement,
-        lazy: async () => ({
-          Component: (
-            await import("@/presentation/pages/ExperiencePage/ExperiencePage")
-          ).ExperiencePage,
-        }),
-      },
-      {
-        path: "stack",
-        errorElement,
-        lazy: async () => ({
-          Component: (await import("@/presentation/pages/StackPage/StackPage"))
-            .StackPage,
-        }),
-      },
-      {
-        path: "clients",
-        errorElement,
-        lazy: async () => ({
-          Component: (
-            await import("@/presentation/pages/ClientsPage/ClientsPage")
-          ).ClientsPage,
-        }),
-      },
-      {
-        path: "contact",
-        errorElement,
-        lazy: async () => ({
-          Component: (
-            await import("@/presentation/pages/ContactPage/ContactPage")
-          ).ContactPage,
-        }),
-      },
-      {
-        path: "cv",
-        errorElement,
-        lazy: async () => ({
-          Component: (await import("@/presentation/pages/CvPage/CvPage"))
-            .CvPage,
-        }),
-      },
-      {
-        path: "privacy",
-        errorElement,
-        lazy: async () => ({
-          Component: (
-            await import("@/presentation/pages/PrivacyPage/PrivacyPage")
-          ).PrivacyPage,
-        }),
-      },
+        lazy: async () => ({ Component: await load() }),
+      })),
       {
         path: "*",
         lazy: async () => ({

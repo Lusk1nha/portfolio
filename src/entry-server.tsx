@@ -7,58 +7,42 @@ import {
   StaticRouterProvider,
 } from "react-router-dom"
 import App from "@/App"
+import { loadLocale, localeModule } from "@/infrastructure/content/loadLocale"
 import {
   DEFAULT_LANGUAGE,
   HTML_LANG,
   LANGUAGES,
   languageBase,
   languageFromPath,
+  OG_LOCALE,
   localizedPath,
 } from "@/domain/value-objects/Language"
 import { routes as appRoutes } from "@/presentation/router/routes"
-import { PROJECTS } from "@/infrastructure/data/projects.data"
+import { INDEXABLE } from "@/presentation/router/indexable"
+import { pageModule } from "@/presentation/router/pages"
 import { lastRenderedSeo } from "@/presentation/hooks/useSeo"
-
-/** Page component behind each indexable URL. */
-const PAGES: Record<string, string> = {
-  "/": "HomePage",
-  "/projects": "ProjectsPage",
-  ...Object.fromEntries(
-    PROJECTS.map(({ slug }) => [`/projects/${slug}`, "ProjectPage"])
-  ),
-  "/experience": "ExperiencePage",
-  "/stack": "StackPage",
-  "/clients": "ClientsPage",
-  "/contact": "ContactPage",
-  "/cv": "CvPage",
-  "/privacy": "PrivacyPage",
-}
 
 /** Every page in every language. Drives both prerendering and the sitemap. */
 export const routes = [
   DEFAULT_LANGUAGE,
   ...LANGUAGES.filter((language) => language !== DEFAULT_LANGUAGE),
 ].flatMap((language) =>
-  Object.keys(PAGES).map((path) => ({
+  INDEXABLE.map(({ path, page }) => ({
     path,
     language,
     url: localizedPath(language, path),
+    modules: [localeModule(language), pageModule(page)],
   }))
 )
 
-export { HTML_LANG }
-
-/** Source module of a page, as keyed in the Vite manifest. */
-export function pageModule(path: string) {
-  const name = PAGES[path]
-  return `src/presentation/pages/${name}/${name}.tsx`
-}
+export { HTML_LANG, localeModule, OG_LOCALE }
 
 export async function render(url: string) {
   const language = languageFromPath(url)
   const handler = createStaticHandler(appRoutes, {
     basename: languageBase(language),
   })
+  const locale = await loadLocale(language)
   const context = await handler.query(new Request(`http://localhost${url}`))
 
   if (context instanceof Response) {
@@ -69,7 +53,7 @@ export async function render(url: string) {
 
   const { prelude } = await prerenderToNodeStream(
     <StrictMode>
-      <App language={language}>
+      <App locale={locale}>
         <StaticRouterProvider
           router={router}
           context={context}

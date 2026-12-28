@@ -1,0 +1,12 @@
+{
+  "pages": {
+    "": 153,
+    "pt": 153,
+    "projects": 127,
+    "projects/workflow-platform": 132,
+    "experience": 129,
+    "stack": 125,
+    "cv": 138
+  },
+  "forbiddenInInitial": ["ScrollTrigger", "lenis", "cmdk-"]
+}

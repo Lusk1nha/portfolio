@@ -4,20 +4,11 @@ import { CaretRightIcon, ListIcon, XIcon } from "@phosphor-icons/react"
 import { Logo } from "@/presentation/components/ui/Logo/Logo"
 import { ThemeSwitcher } from "../../shared/ThemeSwitcher/ThemeSwitcher"
 import { LanguageToggle } from "../../shared/LanguageToggle/LanguageToggle"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
+import { NAV_PAGES } from "@/presentation/router/pages"
 import { useActiveSection } from "@/presentation/hooks/useActiveSection"
 
-/** The logo already leads home, so home itself is not listed. */
-const NAV_ROUTES = [
-  { key: "projects", path: "/projects" },
-  { key: "experience", path: "/experience" },
-  { key: "stack", path: "/stack" },
-  { key: "clients", path: "/clients" },
-  { key: "contact", path: "/contact" },
-  { key: "cv", path: "/cv" },
-] as const
-
-type NavRoute = (typeof NAV_ROUTES)[number]
+type NavRoute = (typeof NAV_PAGES)[number]
 
 export function Header() {
   const { t } = useLanguage()
@@ -34,15 +25,15 @@ export function Header() {
   }, [mobileOpen])
 
   /** On the home page the visible section is current; elsewhere, the route. */
-  function current({ key, path }: NavRoute) {
+  function current({ id, path }: NavRoute) {
     if (pathname === path) return "page"
     const active =
-      pathname === "/" ? key === section : pathname.startsWith(`${path}/`)
+      pathname === "/" ? id === section : pathname.startsWith(`${path}/`)
     return active ? "true" : undefined
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-(--border) bg-(--bg)/90 px-4 backdrop-blur-md sm:px-6">
+    <header className="chrome-header sticky top-0 z-40 border-b border-(--border) bg-(--bg)/90 px-4 backdrop-blur-md sm:px-6">
       <div aria-hidden className="scroll-progress" />
 
       <div className="mx-auto flex h-15 max-w-6xl items-center justify-between gap-4">
@@ -60,20 +51,20 @@ export function Header() {
 
         {/* Editor tabs: the current one sits on the header's bottom border */}
         <nav aria-label="Main" className="hidden h-full lg:flex">
-          {NAV_ROUTES.map((route) => (
+          {NAV_PAGES.map((route) => (
             <Link
-              key={route.key}
+              key={route.id}
               to={route.path}
               aria-current={current(route)}
-              className="-mb-px flex items-center border-b-2 border-transparent px-3.5 text-[14px] text-(--muted) hover:text-(--fg) aria-[current]:border-(--accent) aria-[current]:bg-linear-to-t aria-[current]:from-(--accent)/10 aria-[current]:to-transparent aria-[current]:text-(--fg)"
+              className="selectable flex h-11 items-center self-center rounded-sm px-3.5 text-[14px] text-(--muted)"
             >
-              {t.nav[route.key]}
+              {t.nav[route.id]}
             </Link>
           ))}
         </nav>
 
         {/* One control group instead of loose boxes */}
-        <div className="flex h-10 shrink-0 items-stretch divide-x divide-(--border) rounded-sm border border-(--border) bg-(--surface) lg:*:nth-2:border-r-0">
+        <div className="flex h-[2.875rem] shrink-0 items-stretch divide-x divide-(--border) rounded-sm border border-(--border) bg-(--surface) lg:*:nth-2:border-r-0">
           <ThemeSwitcher />
           <LanguageToggle />
           <button
@@ -97,24 +88,24 @@ export function Header() {
       >
         <div className="overflow-hidden">
           <div className="border-b border-(--border) bg-(--bg) px-4 pb-4 shadow-2xl sm:px-6">
-            {NAV_ROUTES.map((route) => (
+            {NAV_PAGES.map((route) => (
               <Link
-                key={route.key}
+                key={route.id}
                 to={route.path}
                 aria-current={current(route)}
                 onClick={() => setMobileOpen(false)}
-                className="group flex h-13 items-center justify-between border-b border-(--border) text-[16px] text-(--fg) last:border-b-0 aria-[current]:text-(--accent)"
+                className="selectable flex h-13 items-center justify-between border-b border-(--border) px-2 text-[16px] text-(--fg) last:border-b-0"
               >
                 <span>
                   <span aria-hidden className="text-(--muted)">
                     ~/
                   </span>
-                  {t.nav[route.key]}
+                  {t.nav[route.id]}
                 </span>
                 <CaretRightIcon
                   size={14}
                   aria-hidden
-                  className="text-(--muted) group-aria-[current]:text-(--accent)"
+                  className="text-(--muted)"
                 />
               </Link>
             ))}

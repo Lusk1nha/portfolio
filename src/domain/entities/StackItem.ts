@@ -1,7 +1,6 @@
 export type StackGroup =
   | "frontend"
   | "backend"
-  | "cloud"
   | "ai"
   | "architecture"
   | "tools"
@@ -12,5 +11,4 @@ export interface StackItem {
   readonly group: StackGroup
   readonly icon?: string
   readonly featured: boolean
-  readonly level?: number
 }

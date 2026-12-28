@@ -1,3 +1,4 @@
+import { useCatalog } from "@/presentation/hooks/useCatalog"
 import type { ReactNode } from "react"
 import { Link, useParams } from "react-router-dom"
 import {
@@ -12,25 +13,19 @@ import { ProjectShot } from "@/presentation/components/ui/ProjectShot/ProjectSho
 import { ProjectStatus } from "@/presentation/components/ui/ProjectStatus/ProjectStatus"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { NotFoundPage } from "@/presentation/pages/NotFoundPage/NotFoundPage"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { SHARED_TITLE } from "@/presentation/components/projects/sharedTitle"
+import { neighbours } from "@/domain/projects/neighbours"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { PERSON_REF, useSeo } from "@/presentation/hooks/useSeo"
 import { PROJECT_SHOTS } from "@/presentation/data/projectShots"
 import { type Language, localizedPath } from "@/domain/value-objects/Language"
 import type { Translations } from "@/i18n/pt"
-import { localText, localTextArray } from "@/domain/value-objects/LocalText"
 import { SITE } from "@/infrastructure/data/site.data"
-import { StaticProjectRepository } from "@/infrastructure/repositories/StaticProjectRepository"
-import { GetAllProjects } from "@/application/use-cases/GetAllProjects"
-import { GetProjectBySlug } from "@/application/use-cases/GetProjectBySlug"
 import type { Project } from "@/domain/entities/Project"
-
-const repository = new StaticProjectRepository()
-const getAllProjects = new GetAllProjects(repository)
-const getProjectBySlug = new GetProjectBySlug(repository)
 
 export function ProjectPage() {
   const { slug = "" } = useParams()
-  const project = getProjectBySlug.execute(slug)
+  const project = useCatalog().projects.find((p) => p.slug === slug)
   return project ? <CaseStudy project={project} /> : <NotFoundPage />
 }
 
@@ -43,7 +38,7 @@ function structuredData(project: Project, language: Language, t: Translations) {
       "@type": project.links.repo ? "SoftwareSourceCode" : "CreativeWork",
       "@id": `${url}#project`,
       name: project.name,
-      description: localText(project.tagline, language),
+      description: project.tagline,
       url,
       image: `${SITE.url}/og/${project.slug}.png`,
       [project.context === "professional" ? "contributor" : "author"]:
@@ -93,10 +88,10 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
 }
 
 function CaseStudy({ project }: { project: Project }) {
-  const { t, language } = useLanguage()
+  const { t, language, content } = useLanguage()
   const { slug, name, links, outcome } = project
   const path = `/projects/${slug}`
-  const tagline = localText(project.tagline, language)
+  const { tagline } = project
 
   useSeo({
     title: `${name}: ${t.projects.case_study}`,
@@ -110,16 +105,26 @@ function CaseStudy({ project }: { project: Project }) {
     jsonLd: structuredData(project, language, t),
   })
 
-  const all = getAllProjects.execute()
-  const index = all.indexOf(project)
-  const siblings = [
-    {
-      label: t.projects.previous,
-      target: all[(index - 1 + all.length) % all.length],
-    },
-    { label: t.projects.next, target: all[(index + 1) % all.length] },
-  ]
+  const { projects: all } = useCatalog()
+  const around = neighbours(all, slug)
+  const siblings = around
+    ? [
+        { label: t.projects.previous, target: around.previous },
+        { label: t.projects.next, target: around.next },
+      ]
+    : []
   const [cover, ...shots] = PROJECT_SHOTS[slug] ?? []
+
+  const architecture = (
+    <Block title={t.projects.architecture}>
+      <ArchitectureDiagram layers={project.architecture} />
+      {!links.repo && (
+        <p className="mt-4 text-[14px] leading-relaxed text-(--muted)">
+          {t.projects.private_note}
+        </p>
+      )}
+    </Block>
+  )
 
   return (
     <article className="px-4 py-8 sm:px-6 sm:py-12">
@@ -130,7 +135,8 @@ function CaseStudy({ project }: { project: Project }) {
         >
           <Link
             to="/projects"
-            className="inline-flex items-center gap-2 py-2 text-(--muted) hover:text-(--accent)"
+            viewTransition
+            className="selectable inline-flex min-h-11 items-center gap-2 rounded-sm px-2 text-(--muted)"
           >
             <ArrowLeftIcon size={15} aria-hidden />
             ~/projects
@@ -141,7 +147,10 @@ function CaseStudy({ project }: { project: Project }) {
         </nav>
 
         <header className="rise">
-          <h1 className="text-4xl leading-[1.05] font-extrabold tracking-tighter text-balance text-(--fg) sm:text-6xl">
+          <h1
+            style={SHARED_TITLE}
+            className="text-4xl leading-[1.05] font-extrabold tracking-tighter text-balance text-(--fg) sm:text-6xl"
+          >
             {name}
           </h1>
           <p className="mt-5 max-w-3xl text-[17px] leading-relaxed text-(--muted) sm:text-xl sm:leading-relaxed">
@@ -209,6 +218,7 @@ function CaseStudy({ project }: { project: Project }) {
               <figure className="overflow-hidden rounded-lg border border-(--border) shadow-2xl">
                 <ProjectShot
                   shot={cover}
+                  alt={content.projects[slug].shots![0]}
                   priority
                   sizes="(min-width: 1024px) 800px, 100vw"
                   className="h-auto w-full"
@@ -216,9 +226,11 @@ function CaseStudy({ project }: { project: Project }) {
               </figure>
             )}
 
+            {!cover && architecture}
+
             <Block title={t.projects.problem}>
               <p className="max-w-2xl text-[17px] leading-relaxed text-(--fg)">
-                {localText(project.problem, language)}
+                {project.problem}
               </p>
             </Block>
 
@@ -230,14 +242,14 @@ function CaseStudy({ project }: { project: Project }) {
                   </p>
                 )}
                 <p className="text-[17px] leading-relaxed text-(--fg)">
-                  {localText(project.result, language)}
+                  {project.result}
                 </p>
               </div>
             </Block>
 
             <Block title={t.projects.built}>
               <ul className="border-t border-(--border)">
-                {localTextArray(project.built, language).map((item) => (
+                {project.built.map((item) => (
                   <li
                     key={item}
                     className="flex gap-4 border-b border-(--border) py-4 text-[15px] leading-relaxed text-(--fg)"
@@ -254,22 +266,16 @@ function CaseStudy({ project }: { project: Project }) {
               </ul>
             </Block>
 
-            <Block title={t.projects.architecture}>
-              <ArchitectureDiagram layers={project.architecture} />
-              {!links.repo && (
-                <p className="mt-4 text-[14px] leading-relaxed text-(--muted)">
-                  {t.projects.private_note}
-                </p>
-              )}
-            </Block>
+            {cover && architecture}
 
-            {shots.map((shot) => (
+            {shots.map((shot, i) => (
               <figure
                 key={shot.fallback}
                 className="overflow-hidden rounded-lg border border-(--border)"
               >
                 <ProjectShot
                   shot={shot}
+                  alt={content.projects[slug].shots![i + 1]}
                   sizes="(min-width: 1024px) 800px, 100vw"
                   className="h-auto w-full"
                 />
@@ -286,12 +292,13 @@ function CaseStudy({ project }: { project: Project }) {
             <Link
               key={label}
               to={`/projects/${target.slug}`}
-              className={`group bg-(--surface) p-5 hover:bg-(--surface-2) sm:p-6 ${
+              viewTransition
+              className={`selectable bg-(--surface) p-5 sm:p-6 ${
                 i === 1 ? "order-first sm:order-none sm:text-right" : ""
               }`}
             >
               <span className="block text-[13px] text-(--muted)">{label}</span>
-              <span className="mt-1 block text-lg font-bold text-(--fg) group-hover:text-(--accent)">
+              <span className="mt-1 block text-lg font-bold text-(--fg)">
                 {target.name}
               </span>
             </Link>

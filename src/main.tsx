@@ -7,6 +7,7 @@ import "@/styles/index.css"
 import App from "./App"
 import { HTML_LANG, languageFromPath } from "@/domain/value-objects/Language"
 import { createRouter } from "@/presentation/router"
+import { loadLocale } from "@/infrastructure/content/loadLocale"
 
 // Dev console easter egg — visible to anyone who opens DevTools
 console.log(
@@ -25,24 +26,26 @@ console.log(
 const language = languageFromPath(window.location.pathname)
 const container = document.getElementById("root")!
 
-createRouter(language).then((router) => {
-  const app = (
-    <StrictMode>
-      <App language={language}>
-        <RouterProvider router={router} />
-      </App>
-    </StrictMode>
-  )
+Promise.all([createRouter(language), loadLocale(language)]).then(
+  ([router, locale]) => {
+    const app = (
+      <StrictMode>
+        <App locale={locale}>
+          <RouterProvider router={router} />
+        </App>
+      </StrictMode>
+    )
 
-  // Production pages are prerendered; the dev server ships an empty root. The
-  // single 404 page is in English, so other languages render it from scratch.
-  const prerendered =
-    container.hasChildNodes() &&
-    document.documentElement.lang === HTML_LANG[language]
+    // Production pages are prerendered; the dev server ships an empty root. The
+    // single 404 page is in English, so other languages render it from scratch.
+    const prerendered =
+      container.hasChildNodes() &&
+      document.documentElement.lang === HTML_LANG[language]
 
-  if (prerendered) hydrateRoot(container, app)
-  else createRoot(container).render(app)
-})
+    if (prerendered) hydrateRoot(container, app)
+    else createRoot(container).render(app)
+  }
+)
 
 // Kept out of the hydrated tree: the prerenderer does not output these.
 const insights = document.body.appendChild(document.createElement("div"))

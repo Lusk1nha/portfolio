@@ -167,8 +167,20 @@ test("the email is never cut off on the contact page", async ({ page }) => {
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false })
 
-  test("the career chart is already painted", async ({ page }) => {
+  test("the career history is already there", async ({ page }) => {
     await page.goto("/pt/experience")
-    await expect(page.getByText("Class Solutions · Estágio")).toBeVisible()
+    const log = page.getByRole("main").getByRole("listitem")
+    await expect(log.filter({ hasText: "merge" }).first()).toContainText(
+      "HUB Brasil"
+    )
   })
 })
+
+for (const prefix of ["", "/pt", "/es", "/fr", "/zh"]) {
+  test(`${prefix || "/en"} resume is a man page, not a markdown file`, async ({
+    page,
+  }) => {
+    await page.goto(`${prefix}/cv`)
+    await expect(page.getByRole("main")).toContainText("$ man lucas")
+  })
+}

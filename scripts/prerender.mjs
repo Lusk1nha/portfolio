@@ -3,7 +3,8 @@ import fs from "node:fs"
 import path from "node:path"
 import {
   HTML_LANG,
-  pageModule,
+  localeModule,
+  OG_LOCALE,
   render,
   routes,
 } from "../dist-server/entry-server.js"
@@ -17,12 +18,19 @@ const manifest = JSON.parse(
   fs.readFileSync("dist/.vite/manifest.json", "utf-8")
 )
 
-const fontFile = fs
-  .readdirSync("dist/assets")
-  .find((f) => /^jetbrains-mono-latin-wght-normal.*\.woff2$/.test(f))
+const assets = fs.readdirSync("dist/assets")
+/** The heading and text fonts, both used above the fold. */
+const fontFiles = [
+  /^jetbrains-mono-latin-wght-normal.*\.woff2$/,
+  /^archivo-display.*\.woff2$/,
+].map((pattern) => {
+  const file = assets.find((name) => pattern.test(name))
+  if (!file) throw new Error(`No font matches ${pattern}`)
+  return file
+})
 
 /** Preloads the text font and the page's chunks, found before any JS runs. */
-function preloadTags(page) {
+function preloadTags(modules) {
   const files = new Set()
   const collect = (key) => {
     const chunk = manifest[key]
@@ -30,12 +38,15 @@ function preloadTags(page) {
     files.add(chunk.file)
     chunk.imports?.forEach(collect)
   }
-  if (page) collect(pageModule(page))
+  modules.forEach(collect)
   // Vite already preloads the entry's own imports.
   for (const file of files) if (template.includes(file)) files.delete(file)
 
   return [
-    `<link rel="preload" href="/assets/${fontFile}" as="font" type="font/woff2" crossorigin />`,
+    ...fontFiles.map(
+      (file) =>
+        `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`
+    ),
     ...[...files].map(
       (file) => `<link rel="modulepreload" crossorigin href="/${file}" />`
     ),
@@ -48,14 +59,6 @@ const escape = (value) =>
     .replaceAll('"', "&quot;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
-
-const OG_LOCALE = {
-  en: "en_US",
-  pt: "pt_BR",
-  es: "es_ES",
-  fr: "fr_FR",
-  zh: "zh_CN",
-}
 
 function seoTags(seo) {
   const meta = (attr, key, value) =>
@@ -102,13 +105,13 @@ function sitemapEntry({ canonical, alternates }) {
 }
 
 /** Replacer functions keep `$` sequences in the content literal. */
-function buildPage(appHtml, seo, page) {
+function buildPage(appHtml, seo, modules) {
   return template
     .replace('<html lang="en">', `<html lang="${HTML_LANG[seo.language]}">`)
     .replace(
       SEO_BLOCK,
       () => `${seoTags(seo)}
-    ${preloadTags(page)}`
+    ${preloadTags(modules)}`
     )
     .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`)
 }
@@ -135,9 +138,9 @@ function assertOgImageExists(seo) {
 }
 
 const entries = []
-for (const { url, path: page } of routes) {
+for (const { url, modules } of routes) {
   const { html: appHtml, seo } = await render(url)
-  const html = buildPage(appHtml, seo, page)
+  const html = buildPage(appHtml, seo, modules)
   assertInlineScriptsAllowed(html)
   assertOgImageExists(seo)
 
@@ -151,7 +154,10 @@ console.log(`prerendered ${entries.length} pages`)
 
 // Vercel serves 404.html, with a real 404 status, for any unknown path.
 const notFound = await render("/404")
-fs.writeFileSync("dist/404.html", buildPage(notFound.html, notFound.seo))
+fs.writeFileSync(
+  "dist/404.html",
+  buildPage(notFound.html, notFound.seo, [localeModule("en")])
+)
 console.log("prerendered 404.html")
 
 fs.writeFileSync(

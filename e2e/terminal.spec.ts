@@ -8,7 +8,7 @@ test.describe("interactive terminal", () => {
   })
 
   test("shows initial welcome message", async ({ page }) => {
-    await expect(page.getByText("lucas-portfolio v1.0.0")).toBeVisible()
+    await expect(page.getByText("$ whoami")).toBeVisible()
     await expect(page.getByText(/type 'help'/i)).toBeVisible()
   })
 
@@ -18,18 +18,20 @@ test.describe("interactive terminal", () => {
     await input.fill("help")
     await input.press("Enter")
 
-    await expect(output.getByText(/whoami/i)).toBeVisible()
-    await expect(output.getByText(/projects/i)).toBeVisible()
-    await expect(output.getByText(/contact/i)).toBeVisible()
+    await expect(output).toContainText("about this person")
+    await expect(output).toContainText("go to /projects")
+    await expect(output).toContainText("contact information")
   })
 
   test("whoami command outputs developer info", async ({ page }) => {
     const input = page.locator('[placeholder="type a command..."]')
     const output = page.locator('[data-testid="terminal-output"]')
+    await input.fill("clear")
+    await input.press("Enter")
     await input.fill("whoami")
     await input.press("Enter")
 
-    await expect(output.getByText(/Lucas Pedro/i)).toBeVisible()
+    await expect(output.getByText("Lucas Pedro da Hora")).toBeVisible()
     await expect(output.getByText(/Full Stack/i)).toBeVisible()
   })
 
@@ -39,7 +41,7 @@ test.describe("interactive terminal", () => {
     // First add some output
     await input.fill("help")
     await input.press("Enter")
-    await expect(output.getByText(/whoami/i)).toBeVisible()
+    await expect(output).toContainText("about this person")
 
     // Now clear
     await input.fill("clear")
@@ -70,4 +72,62 @@ test.describe("interactive terminal", () => {
     await input.press("ArrowDown")
     await expect(input).toHaveValue("")
   })
+})
+
+test("the status types itself and leaves who-am-i on screen", async ({
+  page,
+}) => {
+  await page.goto("/")
+  const output = page.getByTestId("terminal-output")
+  await expect(output).toContainText("$ whoami")
+  await expect(output).toContainText("$ deploy --status", {
+    useInnerText: true,
+  })
+  await expect(output).toContainText("lucaspedro.dev — online", {
+    useInnerText: true,
+  })
+})
+
+test("with reduced motion the status is there at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto("/")
+  await expect(page.getByTestId("terminal-output")).toContainText(
+    "lucaspedro.dev — online",
+    { timeout: 1000, useInnerText: true }
+  )
+})
+
+test("the hero stands without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false })
+  const page = await context.newPage()
+  await page.goto("/")
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Lucas Pedro da Hora"
+  )
+  await expect(page.getByTestId("terminal-output")).toContainText("$ whoami")
+  await expect(page.getByText("Siemens Healthineers").first()).toBeVisible()
+  await context.close()
+})
+
+test("turning motion off is remembered and stops the typing", async ({
+  page,
+}) => {
+  await page.goto("/")
+  const toggle = page.getByRole("button", { name: /^motion:/ })
+  await toggle.click()
+  await expect(toggle).toHaveAttribute("aria-pressed", "false")
+  await page.reload()
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "off")
+  await expect(toggle).toHaveAttribute("aria-pressed", "false")
+})
+
+test("typing the status never pushes who-am-i out of a phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto("/pt")
+  const output = page.getByTestId("terminal-output")
+  await expect(page.getByTestId("terminal-typing")).toHaveCount(0)
+  expect(await output.evaluate((el) => el.scrollTop)).toBe(0)
+  await expect(output.getByText("$ whoami")).toBeInViewport()
 })

@@ -1,7 +1,6 @@
 @import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
 @import "./themes.css";
-@import "./boot.css";
 
 /* Same 0.6em advance as JetBrains Mono and matching vertical metrics, so the
    swap to the web font does not move the layout. */
@@ -15,7 +14,37 @@
   line-gap-override: 0%;
 }
 
+@font-face {
+  font-family: "Archivo Display";
+  src: url("../assets/fonts/archivo-display.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+}
+
+/* Arial stretched to Archivo's box, so the swap does not move the layout. */
+@font-face {
+  font-family: "Archivo Fallback";
+  src:
+    local("Arial"), local("Liberation Sans"), local("Arimo"), local("Helvetica");
+  size-adjust: 99%;
+  ascent-override: 89%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
+/* The same vocabulary as domain/motion/tokens.ts; a test keeps them equal. */
+:root {
+  --motion-select: 60ms;
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 360ms;
+  --motion-route: 450ms;
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-route: cubic-bezier(0.87, 0, 0.13, 1);
+}
+
 @theme {
+  --font-display: "Archivo Display", "Archivo Fallback", sans-serif;
   --font-sans: "JetBrains Mono Variable", "JetBrains Mono Fallback", monospace;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono Fallback", monospace;
 
@@ -43,7 +72,50 @@
     "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC",
     sans-serif;
   --font-sans: var(--font-mono);
+  --font-display: var(--font-mono);
   font-family: var(--font-mono);
+}
+
+/* Mono is the machine's voice; the sans is the person's. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+/* The signature gesture: the current row is inverted in amber, like a
+   selection in a terminal. It cuts, it does not fade. */
+.selectable {
+  transition:
+    background-color var(--motion-select) linear,
+    color var(--motion-select) linear;
+}
+
+.selectable:is(:focus-visible, :active, [aria-current], [data-selected="true"]),
+.selectable:is(:focus-visible, :active, [aria-current], [data-selected="true"])
+  :is(span, p, svg, h2, h3, dt, dd) {
+  color: var(--accent-fg);
+}
+
+.selectable:is(
+  :focus-visible,
+  :active,
+  [aria-current],
+  [data-selected="true"]
+) {
+  background-color: var(--accent);
+}
+
+@media (hover: hover) {
+  /* The palette moves its own selection with the pointer: no second one. */
+  .selectable:not([cmdk-item]):hover,
+  .selectable:not([cmdk-item]):hover :is(span, p, svg, h2, h3, dt, dd) {
+    color: var(--accent-fg);
+  }
+
+  .selectable:not([cmdk-item]):hover {
+    background-color: var(--accent);
+  }
 }
 
 html {
@@ -56,22 +128,47 @@ body {
   background-color: var(--bg);
   color: var(--fg);
   font-family: var(--font-mono);
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
 }
 
 * {
-  transition-property: background-color, border-color, color, fill, stroke;
-  transition-duration: 0.2s;
-  transition-timing-function: ease;
   box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+html {
+  scroll-behavior: smooth;
+  /* Focused and anchored elements stop above the status bar. */
+  scroll-padding-bottom: 3.5rem;
+}
+
+/* Lenis does the easing itself; two smoothings would fight. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+/* One kill switch for CSS motion. The system setting applies unless the
+   visitor turned motion on; turning it off always applies. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"]) {
+    scroll-behavior: auto;
   }
+
+  html:not([data-motion="on"]) *,
+  html:not([data-motion="on"]) *::before,
+  html:not([data-motion="on"]) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html[data-motion="off"] {
+  scroll-behavior: auto;
+}
+
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
 }
 
 /* Anchor targets stop below the sticky header. */
@@ -110,63 +207,230 @@ body {
 /* Scroll-driven entrance. Pure CSS and progressive: content is never hidden,
    so it stays readable without JavaScript or timeline support. */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
+  .reveal {
+    animation: reveal-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
   }
 }
 
 /* Above-the-fold entrance: runs on load, never hides the text. */
-@media (prefers-reduced-motion: no-preference) {
-  .rise {
-    animation: reveal-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .blink {
-    animation: blink 1s steps(1) infinite;
-  }
+.rise {
+  animation: reveal-rise var(--motion-route) var(--ease-reveal) both;
 }
 
-/* Link between two architecture layers, with a pulse travelling down it. */
+.blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Grid identity: visible, subtle, fading out towards the edges. */
+.backdrop-grid {
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(
+    ellipse 90% 80% at 60% 0%,
+    rgb(0 0 0 / 45%),
+    transparent 75%
+  );
+}
+
+/* Grey photo, then multiplied by the accent: a two-colour print. */
+.duotone {
+  position: relative;
+  isolation: isolate;
+  background: var(--accent);
+}
+
+.duotone img {
+  filter: grayscale(1) contrast(1.1) brightness(1.15);
+  mix-blend-mode: multiply;
+}
+
+/* The architecture diagram runs one cycle per request: a packet travels down
+   each connector and the layer it reaches lights up. Only transform and
+   opacity move. */
+.live {
+  --step: 0.9s;
+  --cycle: calc(var(--layers) * var(--step));
+}
+
 .signal {
   position: relative;
   display: block;
-  width: 1px;
+  overflow: hidden;
+  width: 2px;
   margin-inline: auto;
   background: var(--border);
 }
 
 .signal::after {
   position: absolute;
-  inset: 0 -1px auto;
-  height: 40%;
-  border-radius: 2px;
+  inset: 0 0 auto;
+  height: 60%;
   background: var(--accent);
   content: "";
+  opacity: 0;
+  animation: packet var(--cycle) linear calc(var(--i) * var(--step) - 0.7s)
+    infinite;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .signal::after {
-    animation: signal 2.4s ease-in-out calc(var(--i) * 0.35s) infinite both;
-  }
+.live .node {
+  position: relative;
 }
 
-@keyframes signal {
-  from {
-    opacity: 0;
-    transform: translateY(0);
+.live .node::after {
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--accent);
+  border-radius: inherit;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  animation: light var(--cycle) linear calc(var(--i) * var(--step)) infinite;
+}
+
+@keyframes packet {
+  0% {
+    opacity: 1;
+    transform: translateY(-100%);
   }
   20% {
     opacity: 1;
+    transform: translateY(170%);
   }
-  35%,
+  21%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes light {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  30%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A line that draws itself; pathLength="1" on the shape. */
+.draw {
+  stroke-dasharray: 1;
+  animation: draw 900ms var(--ease-reveal) both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* The career line grows with the scroll, where the browser can do that. */
+.graph-line-gap {
+  border-left: 1px dashed var(--muted);
+}
+
+@supports (animation-timeline: view()) {
+  .graph-line {
+    transform-origin: top;
+    animation: graph-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+
+@keyframes graph-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Route changes, where the browser supports view transitions, in turns: the old
+   page leaves, the project title travels over an empty page, and only then the
+   new one shows. Text never collides. */
+/* The frame of the site is the same on every page: it does not blink. */
+.chrome-header {
+  view-transition-name: site-header;
+}
+
+.chrome-status {
+  view-transition-name: site-status;
+}
+
+::view-transition-old(root) {
+  animation: leave var(--motion-fast) linear both;
+}
+
+::view-transition-group(project-title) {
+  animation-duration: var(--motion-base);
+  animation-delay: var(--motion-fast);
+  animation-timing-function: var(--ease-route);
+  animation-fill-mode: both;
+}
+
+/* One title all the way: the arriving one, never crossfaded with the other. */
+::view-transition-old(project-title) {
+  display: none;
+}
+
+::view-transition-new(project-title) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: enter var(--motion-fast) var(--ease-reveal)
+    calc(var(--motion-fast) + var(--motion-base)) both;
+}
+
+@keyframes leave {
   to {
     opacity: 0;
-    transform: translateY(150%);
   }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+  }
+}
+
+::view-transition-group(project-title) {
+  animation-duration: var(--motion-route);
+  animation-timing-function: var(--ease-route);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"])::view-transition-group(*),
+  html:not([data-motion="on"])::view-transition-old(*),
+  html:not([data-motion="on"])::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+html[data-motion="off"]::view-transition-group(*),
+html[data-motion="off"]::view-transition-old(*),
+html[data-motion="off"]::view-transition-new(*) {
+  animation: none !important;
+}
+
+.palette {
+  transition:
+    opacity var(--motion-base) var(--ease-reveal),
+    translate var(--motion-base) var(--ease-reveal);
+
+  @starting-style {
+    opacity: 0;
+    translate: -50% 8px;
+  }
+}
+
+.reply {
+  animation: reveal-rise var(--motion-slow) var(--ease-reveal) 700ms both;
 }
 
 /* Accent line on top of the header. It fills as the page scrolls. */
@@ -179,11 +443,9 @@ body {
 }
 
 @supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-progress {
-      animation: scroll-progress linear both;
-      animation-timeline: scroll(root);
-    }
+  .scroll-progress {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
   }
 }
 
@@ -218,6 +480,6 @@ body {
 
 @keyframes reveal-rise {
   from {
-    transform: translateY(18px);
+    transform: translateY(14px);
   }
 }

@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom"
+import { Link, useViewTransitionState } from "react-router-dom"
+import { SHARED_TITLE } from "@/presentation/components/projects/sharedTitle"
 import {
   ArrowRightIcon,
   DownloadSimpleIcon,
@@ -8,9 +9,8 @@ import { ArchitectureDiagram } from "@/presentation/components/ui/ArchitectureDi
 import { ProjectShot } from "@/presentation/components/ui/ProjectShot/ProjectShot"
 import { ProjectStatus } from "@/presentation/components/ui/ProjectStatus/ProjectStatus"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { PROJECT_SHOTS } from "@/presentation/data/projectShots"
-import { localText } from "@/domain/value-objects/LocalText"
 import type { Project } from "@/domain/entities/Project"
 
 interface ProjectFeatureProps {
@@ -27,12 +27,14 @@ export function ProjectFeature({
   flip = false,
   grouped = false,
 }: ProjectFeatureProps) {
-  const { t, language } = useLanguage()
+  const { t, content } = useLanguage()
   const origin =
     project.company ??
     (grouped ? undefined : t.projects.context[project.context])
   const { slug, links, outcome } = project
   const cover = PROJECT_SHOTS[slug]?.[0]
+  const path = `/projects/${slug}`
+  const opening = useViewTransitionState(path)
 
   return (
     <article className="group relative overflow-hidden rounded-md border border-(--border) bg-(--surface) lg:grid lg:grid-cols-2">
@@ -42,13 +44,20 @@ export function ProjectFeature({
           <ProjectStatus status={project.status} />
         </p>
 
-        <h3 className="mt-4 text-2xl leading-tight font-extrabold tracking-tight text-(--fg) sm:text-4xl">
-          <Link to={`/projects/${slug}`} className="hover:text-(--accent)">
+        <h3
+          style={opening ? SHARED_TITLE : undefined}
+          className="mt-4 text-2xl leading-tight font-extrabold tracking-tight text-(--fg) sm:text-4xl"
+        >
+          <Link
+            to={path}
+            viewTransition
+            className="selectable inline-flex min-h-11 items-center rounded-sm"
+          >
             {project.name}
           </Link>
         </h3>
         <p className="mt-3 text-[15px] leading-relaxed text-(--muted) sm:text-[16px]">
-          {localText(project.tagline, language)}
+          {project.tagline}
         </p>
 
         {outcome ? (
@@ -57,12 +66,12 @@ export function ProjectFeature({
               {outcome.value}
             </span>
             <span className="max-w-36 text-[15px] leading-snug text-(--fg)">
-              {localText(outcome.label, language)}
+              {outcome.label}
             </span>
           </p>
         ) : (
           <p className="mt-5 text-[15px] leading-relaxed text-(--fg)">
-            {localText(project.result, language)}
+            {project.result}
           </p>
         )}
 
@@ -72,7 +81,8 @@ export function ProjectFeature({
 
         <div className="mt-auto flex flex-wrap gap-2.5 pt-8">
           <Link
-            to={`/projects/${slug}`}
+            to={path}
+            viewTransition
             aria-label={`${t.projects.read_case}: ${project.name}`}
             className={buttonClass()}
           >
@@ -114,6 +124,7 @@ export function ProjectFeature({
         {cover ? (
           <ProjectShot
             shot={cover}
+            alt={content.projects[slug].shots![0]}
             sizes="(min-width: 1024px) 620px, 100vw"
             className={`mt-6 ml-6 w-full max-w-none self-start rounded-tl-lg border border-(--border) shadow-2xl sm:mt-10 sm:ml-10 lg:absolute lg:top-0 lg:h-full lg:w-auto ${
               flip ? "lg:right-10 lg:left-auto lg:ml-0 lg:rounded-tr-lg" : ""

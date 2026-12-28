@@ -1,11 +1,10 @@
 import { useState, useRef, useEffect } from "react"
-import { createPortal } from "react-dom"
-import { SunIcon, MoonIcon, ShuffleIcon } from "@phosphor-icons/react"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
-import { useTheme } from "@/presentation/contexts/ThemeContext"
+import { SunIcon, MoonIcon } from "@phosphor-icons/react"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
+import { useTheme } from "@/presentation/contexts/useTheme"
 import type { Theme } from "@/domain/entities/Theme"
 
-function ThemeSwatch({
+function ThemeOption({
   theme,
   active,
   onClick,
@@ -14,56 +13,46 @@ function ThemeSwatch({
   active: boolean
   onClick: () => void
 }) {
+  const Mode = theme.mode === "dark" ? MoonIcon : SunIcon
   return (
-    <button
-      onClick={onClick}
-      title={theme.label}
-      aria-pressed={active}
-      className={`group relative flex flex-col gap-1.5 rounded-sm border p-2.5 text-left transition-all ${
-        active
-          ? "border-(--accent) bg-(--accent)/8"
-          : "border-(--border) hover:border-(--accent)/50 hover:bg-(--surface-hover)"
-      }`}
-    >
-      {/* Color preview */}
-      <div
-        className="flex h-7 w-full overflow-hidden rounded-sm border border-black/10"
-        style={{ background: theme.bg }}
+    <li>
+      <button
+        type="button"
+        onClick={onClick}
+        aria-current={active ? "true" : undefined}
+        className="selectable flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-sm px-3 text-left text-[13px] text-(--fg)"
       >
-        <div className="h-full w-1/2" style={{ background: theme.bg }} />
-        <div className="h-full w-1/2" style={{ background: theme.accent }} />
-      </div>
-
-      {/* Label */}
-      <span
-        className={`truncate text-[13px] leading-none font-medium ${
-          active ? "text-(--accent)" : "text-(--muted) group-hover:text-(--fg)"
-        }`}
-      >
-        {theme.label}
-      </span>
-
-      {/* Active indicator */}
-      {active && (
+        {/* The colours of that theme, not of the current one. */}
         <span
-          className="absolute top-1.5 right-1.5 size-1.5 rounded-full"
-          style={{ background: "var(--accent)" }}
-        />
-      )}
-    </button>
+          aria-hidden
+          className="flex size-5 shrink-0 items-center justify-center rounded-sm border border-(--border)"
+          style={{ background: theme.bg }}
+        >
+          <span
+            className="size-2 rounded-full"
+            style={{ background: theme.accent }}
+          />
+        </span>
+        <span className="flex-1">{theme.label}</span>
+        <Mode size={13} aria-hidden />
+      </button>
+    </li>
   )
 }
 
 export function ThemeSwitcher() {
-  const { theme, themeData, themes, setTheme, autoCycle, toggleAutoCycle } =
-    useTheme()
+  const { theme, themeData, themes, setTheme } = useTheme()
   const { t } = useLanguage()
   const [open, setOpen] = useState(false)
-  const [toast, setToast] = useState<string | null>(null)
   const ref = useRef<HTMLDivElement>(null)
 
-  const darkThemes = themes.filter((t) => t.mode === "dark")
-  const lightThemes = themes.filter((t) => t.mode === "light")
+  const trigger = useRef<HTMLButtonElement>(null)
+
+  function pick(name: string) {
+    setTheme(name)
+    setOpen(false)
+    trigger.current?.focus()
+  }
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -82,20 +71,12 @@ export function ThemeSwitcher() {
     }
   }, [])
 
-  // Toast whenever the theme changes while auto-cycling
-  useEffect(() => {
-    if (!autoCycle) return
-    setToast(themeData.label)
-    const id = setTimeout(() => setToast(null), 2500)
-    return () => clearTimeout(id)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [theme, autoCycle])
-
   const ModeIcon = themeData.mode === "dark" ? MoonIcon : SunIcon
 
   return (
     <div ref={ref} className="relative">
       <button
+        ref={trigger}
         onClick={() => setOpen((o) => !o)}
         className="flex h-full min-w-11 items-center justify-center gap-2 px-3 text-[13px] text-(--muted) hover:text-(--fg)"
         aria-label={`${t.theme.toggle}: ${themeData.label}`}
@@ -107,82 +88,19 @@ export function ThemeSwitcher() {
         </span>
       </button>
 
-      {typeof document !== "undefined" &&
-        createPortal(
-          toast && (
-            <div
-              className="rise fixed right-6 bottom-6 z-[100] flex items-center gap-2.5 rounded-md border-2 bg-(--surface-2) px-4 py-3 text-sm whitespace-nowrap text-(--fg) shadow-2xl"
-              style={{
-                borderColor: "var(--accent)",
-                boxShadow: "0 0 24px -4px var(--accent)",
-              }}
-            >
-              <span
-                className="size-2.5 shrink-0 animate-pulse rounded-full"
-                style={{ background: "var(--accent)" }}
-              />
-              <span className="text-(--muted)">{t.theme.label}:</span>
-              <span className="font-semibold text-(--accent)">{toast}</span>
-            </div>
-          ),
-          document.body
-        )}
-
       {open && (
-        <div className="rise fixed inset-x-4 top-16 z-50 max-h-[75dvh] overflow-y-auto rounded-sm border border-(--border) bg-(--surface-2) p-3 shadow-2xl sm:absolute sm:inset-x-auto sm:top-12 sm:right-0 sm:w-80">
-          <button
-            onClick={toggleAutoCycle}
-            aria-pressed={autoCycle}
-            className={`mb-3 flex h-10 w-full items-center justify-center gap-2 rounded-sm border text-[13px] ${
-              autoCycle
-                ? "border-(--accent) bg-(--accent)/10 text-(--accent)"
-                : "border-(--border) text-(--fg) hover:border-(--accent)"
-            }`}
-          >
-            <ShuffleIcon size={15} aria-hidden />
-            {autoCycle ? t.theme.shuffle_stop : t.theme.shuffle}
-          </button>
-
-          {/* Dark group */}
-          <div className="mb-3">
-            <p className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold tracking-widest text-(--muted) uppercase">
-              <MoonIcon size={10} />
-              Dark
-            </p>
-            <div className="grid grid-cols-4 gap-1.5">
-              {darkThemes.map((t) => (
-                <ThemeSwatch
-                  key={t.name}
-                  theme={t}
-                  active={theme === t.name}
-                  onClick={() => {
-                    setTheme(t.name)
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Light group */}
-          <div className="border-t border-(--border) pt-3">
-            <p className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold tracking-widest text-(--muted) uppercase">
-              <SunIcon size={10} />
-              Light
-            </p>
-            <div className="grid grid-cols-4 gap-1.5">
-              {lightThemes.map((t) => (
-                <ThemeSwatch
-                  key={t.name}
-                  theme={t}
-                  active={theme === t.name}
-                  onClick={() => {
-                    setTheme(t.name)
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
+        <ul className="rise absolute top-full right-0 z-50 mt-2 w-60 rounded-sm border border-(--border) bg-(--surface-2) p-1 shadow-2xl">
+          {themes
+            .filter((t) => t.signature)
+            .map((t) => (
+              <ThemeOption
+                key={t.name}
+                theme={t}
+                active={theme === t.name}
+                onClick={() => pick(t.name)}
+              />
+            ))}
+        </ul>
       )}
     </div>
   )

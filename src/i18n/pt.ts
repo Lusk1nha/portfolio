@@ -13,20 +13,33 @@ export interface Translations {
     contact: string
     cv: string
   }
+  palette: {
+    label: string
+    placeholder: string
+    empty: string
+    pages: string
+    actions: string
+    projects: string
+    themes: string
+    languages: string
+    copy_email: string
+    download_cv: string
+    open: string
+  }
+  status: { motion: string; on: string; off: string }
   hero: {
-    badge: string
-    greeting: string
     name: string
     /** Transliteration, decorative only: the name itself is never translated. */
     name_note?: string
     title: string
-    subtitle: string
-    description: string
     cta_projects: string
     cta_contact: string
     cta_cv: string
     location: string
     languages: string
+    proof: string
+    clients_label: string
+    portrait_alt: string
   }
   about: {
     title: string
@@ -35,11 +48,6 @@ export interface Translations {
       throughput: string
       response: string
       years: string
-    }
-    pillars: {
-      quality: { title: string; description: string }
-      performance: { title: string; description: string }
-      leadership: { title: string; description: string }
     }
     formation: string
     beyond: {
@@ -64,6 +72,10 @@ export interface Translations {
     view_all: string
   }
   projects: {
+    filter_all: string
+    filter_label: string
+    filter_empty: string
+    preview: { demo: string; price: string; ticket: string; reply: string }
     title: string
     subtitle: string
     view_all: string
@@ -92,20 +104,14 @@ export interface Translations {
     next: string
     origin: string
     previous: string
-    group: {
-      professional: string
-      personal: string
-    }
+    user: { professional: string; personal: string }
   }
   stack: {
     title: string
     subtitle: string
-    proficiency: string
-    radar: string
     groups: {
       frontend: string
       backend: string
-      cloud: string
       ai: string
       architecture: string
       tools: string
@@ -117,6 +123,8 @@ export interface Translations {
     note: string
   }
   contact: {
+    copy: string
+    copied: string
     title: string
     subtitle: string
     description: string
@@ -125,8 +133,8 @@ export interface Translations {
     github_label: string
     cta: string
     cta_cv: string
-    open_to: string
-    opportunities: string[]
+    topics_title: string
+    topics: string[]
     form: {
       name_label: string
       name_placeholder: string
@@ -145,6 +153,7 @@ export interface Translations {
     }
   }
   cv: {
+    man: { name: string; see_also: string }
     title: string
     subtitle: string
     print: string
@@ -182,8 +191,6 @@ export interface Translations {
   theme: {
     label: string
     toggle: string
-    shuffle: string
-    shuffle_stop: string
   }
   language: {
     toggle: string
@@ -199,7 +206,19 @@ export interface Translations {
     not_found_hint: string
     of_experience: string
     location: string
+    deploy: {
+      online: string
+      commit: string
+      pages: string
+      languages: string
+      checks: string
+      checks_value: string
+    }
+    theme: { available: string; unknown: string }
     help: {
+      filter: string
+      theme: string
+      deploy: string
       help: string
       whoami: string
       skills: string
@@ -262,19 +281,32 @@ export const pt: Translations = {
     contact: "contato",
     cv: "currículo",
   },
+  palette: {
+    label: "Paleta de comandos",
+    placeholder: "buscar ou executar...",
+    empty: "Nada encontrado.",
+    pages: "páginas",
+    actions: "ações",
+    projects: "projetos",
+    themes: "temas",
+    languages: "idiomas",
+    copy_email: "copiar e-mail",
+    download_cv: "baixar currículo (PDF)",
+    open: "comandos",
+  },
+  status: { motion: "movimento", on: "ligado", off: "desligado" },
   hero: {
-    badge: "apaixonado por arquitetura e código",
-    greeting: "Olá, eu sou",
     name: "Lucas Pedro da Hora",
     title: "Desenvolvedor Full Stack Sênior",
-    subtitle: "React · Next.js · TypeScript · Node.js · NestJS · PostgreSQL",
-    description:
-      "Projeto e entrego plataformas web de ponta a ponta, com {years} de experiência, Clean Architecture e DDD na base e automação com IA onde ela faz diferença.",
     cta_projects: "Ver projetos",
     cta_contact: "Entrar em contato",
     cta_cv: "Ver currículo",
     location: "São Paulo, SP",
     languages: "PT Nativo · EN Intermediário (leitura e escrita)",
+    proof:
+      "Responde pela plataforma Workflow, da arquitetura à sustentação. A vazão de entrega subiu cerca de 5x.",
+    clients_label: "Sistemas que ajudei a entregar",
+    portrait_alt: "Retrato de Lucas Pedro da Hora",
   },
   about: {
     title: "Sobre mim",
@@ -283,23 +315,6 @@ export const pt: Translations = {
       throughput: "mais vazão de entrega na plataforma Workflow",
       response: "menos tempo de resposta após refatorar um pacote core",
       years: "anos de experiência profissional",
-    },
-    pillars: {
-      quality: {
-        title: "Código de Qualidade",
-        description:
-          "Entusiasta de Clean Code e Clean Architecture. Aplico SOLID e Design Patterns para software escalável, testável e de fácil manutenção.",
-      },
-      performance: {
-        title: "Performance e Impacto",
-        description:
-          "Busco resultados que dá para medir: cerca de 5x mais vazão de entrega na plataforma Workflow e cerca de 70% menos tempo de resposta após refatorar um pacote core.",
-      },
-      leadership: {
-        title: "Liderança Técnica",
-        description:
-          "Como Tech Lead, desenvolvi habilidade de orientar times e definir padrões de governança, conectando tecnologia às necessidades do negócio.",
-      },
     },
     formation: "Graduado em Análise e Desenvolvimento de Sistemas pela FAM.",
     beyond: {
@@ -324,16 +339,26 @@ export const pt: Translations = {
     view_all: "Ver trajetória completa",
   },
   projects: {
+    filter_all: "tudo",
+    filter_label: "Filtrar por tecnologia",
+    filter_empty: "Nenhum processo com essa tecnologia.",
+    preview: {
+      demo: "demonstração",
+      price: "O preço caiu: hora do alerta",
+      ticket: "Chamado: não consigo acessar o sistema desde hoje cedo.",
+      reply:
+        "Sugestão da IA local: peça o horário do erro e confira o status do login.",
+    },
     title: "Projetos",
     subtitle: "$ ls -la ~/projects",
     view_all: "Ver todos os projetos",
     view_github: "Ver no GitHub",
     view_demo: "Ver demo",
     status: {
-      active: "ativo",
+      active: "em produção",
       delivered: "entregue",
       released: "publicado",
-      wip: "em andamento",
+      wip: "em evolução",
     },
     featured_title: "Projetos em Destaque",
     language_chart: "$ du -h --by-language",
@@ -353,20 +378,14 @@ export const pt: Translations = {
     next: "Próximo projeto",
     origin: "Origem",
     previous: "Projeto anterior",
-    group: {
-      professional: "No trabalho",
-      personal: "Projetos pessoais",
-    },
+    user: { professional: "trabalho", personal: "pessoal" },
   },
   stack: {
     title: "Stack",
     subtitle: "$ cat package.json | jq .dependencies",
-    proficiency: "$ top --sort=level",
-    radar: "$ radar --scan-groups",
     groups: {
       frontend: "Frontend",
       backend: "Backend",
-      cloud: "Cloud & Infra",
       ai: "Inteligência Artificial",
       architecture: "Arquitetura",
       tools: "Ferramentas",
@@ -378,21 +397,18 @@ export const pt: Translations = {
     note: "Empresas cujos sistemas ajudei a entregar. Listo apenas o nome e o tipo de sistema: detalhes internos ficam com cada empresa.",
   },
   contact: {
+    copy: "copiar",
+    copied: "copiado",
     title: "Contato",
     subtitle: "$ send --message",
-    description:
-      "Estou sempre aberto a discutir novas tecnologias, arquitetura de software e soluções baseadas em IA. Vamos conversar?",
+    description: "Fale comigo por e-mail, LinkedIn ou GitHub.",
     email_label: "Email",
     linkedin_label: "LinkedIn",
     github_label: "GitHub",
     cta: "Enviar email",
     cta_cv: "Ver currículo",
-    open_to: "Me interessa",
-    opportunities: [
-      "Arquitetura de software",
-      "Integração de IA",
-      "Open source",
-    ],
+    topics_title: "Assuntos que me interessam",
+    topics: ["Arquitetura de software", "Integração de IA", "Open source"],
     form: {
       name_label: "Nome",
       name_placeholder: "Seu nome",
@@ -413,14 +429,15 @@ export const pt: Translations = {
     },
   },
   cv: {
+    man: { name: "Nome", see_also: "Ver também" },
     title: "Currículo",
-    subtitle: "$ cat curriculo.md",
+    subtitle: "$ man lucas",
     print: "Imprimir / Salvar PDF",
     download: "Baixar PDF",
     download_loading: "Gerando PDF...",
     summary: {
       title: "Resumo Profissional",
-      text: "Desenvolvedor Full Stack Sênior com {years} de experiência na criação de sistemas web de alta performance. Especialista em React, Next.js, TypeScript, Node.js, NestJS e PostgreSQL, com sólida experiência em arquitetura de microsserviços, DDD, Clean Architecture e integração de IA. Atuei como Tech Lead, orientando times e definindo padrões de governança técnica.",
+      text: "Desenvolvedor Full Stack Sênior com {years} de experiência na criação de sistemas web de alta performance. Especialista em React, TypeScript, Node.js, NestJS e PostgreSQL, com sólida experiência em arquitetura de microsserviços, DDD, Clean Architecture e integração de IA. Atuei como Tech Lead, orientando times e definindo padrões de governança técnica.",
     },
     education: {
       title: "Formação",
@@ -452,8 +469,6 @@ export const pt: Translations = {
   theme: {
     label: "Tema",
     toggle: "Trocar tema",
-    shuffle: "Alternar temas sozinho",
-    shuffle_stop: "Parar de alternar",
   },
   language: {
     toggle: "EN",
@@ -469,7 +484,19 @@ export const pt: Translations = {
     not_found_hint: "digite 'help' para ver os comandos",
     of_experience: "de experiência",
     location: "São Paulo, Brasil (UTC-3)",
+    deploy: {
+      online: "no ar",
+      commit: "commit",
+      pages: "páginas",
+      languages: "idiomas",
+      checks: "checagens",
+      checks_value: "testes · contraste · orçamento",
+    },
+    theme: { available: "temas", unknown: "tema desconhecido" },
     help: {
+      filter: "filtra por tecnologia",
+      theme: "lista ou troca o tema",
+      deploy: "status do site no ar",
       help: "mostra esta mensagem",
       whoami: "sobre mim",
       skills: "stack técnica",
@@ -503,7 +530,7 @@ export const pt: Translations = {
   seo: {
     home: {
       description:
-        "{role} em São Paulo com {years} de experiência em React, Next.js, TypeScript, Node.js, NestJS e PostgreSQL. Clean Architecture, DDD e automação com IA.",
+        "{role} em São Paulo com {years} de experiência em React, TypeScript, Node.js, NestJS e PostgreSQL. Clean Architecture, DDD e automação com IA.",
     },
     projects: {
       title: "Projetos",
@@ -518,12 +545,12 @@ export const pt: Translations = {
     stack: {
       title: "Stack",
       description:
-        "A stack com que Lucas Pedro da Hora trabalha: React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, FastAPI, Rust, Docker, GCP, RabbitMQ e integrações com IA.",
+        "A stack com que Lucas Pedro da Hora trabalha: React, TypeScript, Node.js, NestJS, PostgreSQL, FastAPI, Rust, RabbitMQ e integrações com IA.",
     },
     clients: {
       title: "Clientes",
       description:
-        "Sistemas que Lucas Pedro da Hora ajudou a entregar para Vedacit, NSK, Maxion Wheels, Ajinomoto, Siemens Healthineers, HUB Brasil, Nubank e C6 Bank.",
+        "Sistemas que Lucas Pedro da Hora ajudou a entregar para Vedacit, NSK, Maxion Wheels, Ajinomoto, Siemens Healthineers, Nubank e C6 Bank.",
     },
     contact: {
       title: "Contato",

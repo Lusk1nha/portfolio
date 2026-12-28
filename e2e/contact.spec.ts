@@ -77,3 +77,13 @@ test.describe("contact form", () => {
     })
   })
 })
+
+test("the email is copied in one click", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await page.goto("/contact")
+  await page.getByRole("button", { name: /@gmail\.com/ }).click()
+  await expect(page.getByRole("button", { name: /copied/ })).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+    "@gmail.com"
+  )
+})

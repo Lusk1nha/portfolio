@@ -13,6 +13,8 @@
             new URLSearchParams(location.search).get("theme") ||
             localStorage.getItem("portfolio:theme")
           if (theme && /^[\w-]+$/.test(theme)) root.dataset.theme = theme
+          var motion = localStorage.getItem("portfolio:motion")
+          if (motion === "on" || motion === "off") root.dataset.motion = motion
 
           // English URLs send visitors to the language they picked before.
           var language = localStorage.getItem("portfolio:language")
@@ -29,26 +31,6 @@
                 location.hash
             )
         } catch (e) {}
-
-        // Boot splash: once per browser session, across tabs.
-        if (
-          /(^|; )booted=1/.test(document.cookie) ||
-          matchMedia("(prefers-reduced-motion: reduce)").matches
-        )
-          return
-        document.cookie = "booted=1; path=/; SameSite=Lax"
-        root.dataset.boot = ""
-        var events = ["keydown", "pointerdown", "wheel", "touchstart"]
-        function dismiss() {
-          delete root.dataset.boot
-          events.forEach(function (e) {
-            removeEventListener(e, dismiss)
-          })
-        }
-        events.forEach(function (e) {
-          addEventListener(e, dismiss, { passive: true })
-        })
-        setTimeout(dismiss, 1700)
       })()
     </script>
 
@@ -88,23 +70,6 @@
   <body>
     <div id="root"></div>
 
-    <div class="boot" aria-hidden="true" data-nosnippet>
-      <div>
-        <p style="--i: 0"><b>LUCAS/OS v1.0.0 · BIOS Terminal Edition</b></p>
-        <p style="--i: 1">Checking hardware...</p>
-        <p style="--i: 2">
-          <i>[ OK ]</i> CPU: Full Stack Engine · 5+ years uptime
-        </p>
-        <p style="--i: 3"><i>[ OK ]</i> RAM: Clean Architecture Cache</p>
-        <p style="--i: 4"><i>[ OK ]</i> SSD: PostgreSQL</p>
-        <p style="--i: 5">Loading modules...</p>
-        <p style="--i: 6"><i>[ OK ]</i> react · typescript · tailwindcss</p>
-        <p style="--i: 7"><i>[ OK ]</i> portfolio.service</p>
-        <p style="--i: 8"><b>Welcome, visitor.</b></p>
-        <div class="boot-bar"></div>
-      </div>
-      <p>tap or press any key to skip</p>
-    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

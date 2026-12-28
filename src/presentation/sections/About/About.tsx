@@ -1,11 +1,11 @@
+import { CountUp } from "@/presentation/components/shared/CountUp/CountUp"
 import {
-  SealCheckIcon,
-  RocketIcon,
-  UsersThreeIcon,
   GraduationCapIcon,
+  HeartIcon,
+  TranslateIcon,
 } from "@phosphor-icons/react"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
-import { useLanguage } from "@/presentation/contexts/LanguageContext"
+import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { getYearsOfExperience } from "@/domain/value-objects/YearsOfExperience"
 
 export function About() {
@@ -15,10 +15,14 @@ export function About() {
     { value: "~70%", label: t.about.outcomes.response },
     { value: `${getYearsOfExperience()}+`, label: t.about.outcomes.years },
   ]
-  const pillars = [
-    { icon: RocketIcon, ...t.about.pillars.performance },
-    { icon: SealCheckIcon, ...t.about.pillars.quality },
-    { icon: UsersThreeIcon, ...t.about.pillars.leadership },
+  const { running, coffee, gaming, title } = t.about.beyond
+  const facts = [
+    { icon: GraduationCapIcon, text: t.about.formation },
+    { icon: TranslateIcon, text: t.hero.languages },
+    {
+      icon: HeartIcon,
+      text: `${title}: ${[running, coffee, gaming].join(" · ")}`,
+    },
   ]
 
   return (
@@ -39,42 +43,28 @@ export function About() {
               <dt className="order-2 text-[13px] leading-relaxed text-(--muted)">
                 {label}
               </dt>
-              <dd className="order-1 w-20 shrink-0 text-3xl font-bold text-(--accent) sm:w-auto sm:text-4xl">
-                {value}
+              <dd className="order-1 w-20 shrink-0 text-3xl font-bold text-(--accent) tabular-nums sm:w-auto sm:text-4xl">
+                <CountUp>{value}</CountUp>
               </dd>
             </div>
           ))}
         </dl>
 
-        <div className="grid gap-4 md:grid-cols-3">
-          {pillars.map(({ icon: Icon, title, description }) => (
-            <div
-              key={title}
-              className="reveal rounded-sm border border-t-2 border-(--border) border-t-(--accent) bg-(--surface) p-5"
+        <ul className="space-y-2">
+          {facts.map(({ icon: Icon, text }) => (
+            <li
+              key={text}
+              className="flex items-start gap-2.5 text-[14px] leading-relaxed text-(--muted)"
             >
-              <h3 className="mb-3 flex items-center gap-2 text-[15px] font-semibold text-(--fg)">
-                <Icon
-                  size={18}
-                  aria-hidden
-                  className="shrink-0 text-(--accent)"
-                />
-                {title}
-              </h3>
-              <p className="text-[14px] leading-relaxed text-(--muted)">
-                {description}
-              </p>
-            </div>
+              <Icon
+                size={16}
+                aria-hidden
+                className="mt-1 shrink-0 text-(--accent)"
+              />
+              {text}
+            </li>
           ))}
-        </div>
-
-        <p className="mt-6 flex items-center gap-2.5 rounded-sm border border-(--border) bg-(--surface) px-4 py-3 text-[13px] text-(--muted)">
-          <GraduationCapIcon
-            size={16}
-            aria-hidden
-            className="shrink-0 text-(--accent)"
-          />
-          {t.about.formation}
-        </p>
+        </ul>
       </div>
     </section>
   )

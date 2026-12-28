@@ -8,6 +8,7 @@ import { createReadStream, readFileSync, statSync } from "node:fs"
 import { createServer } from "node:http"
 import { dirname, extname, join, normalize } from "node:path"
 import { fileURLToPath } from "node:url"
+import { createGzip } from "node:zlib"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const dist = join(root, "dist")
@@ -30,6 +31,9 @@ const TYPES = {
   ".webmanifest": "application/manifest+json",
 }
 
+/** Vercel compresses text on the way out; audits need the same weights. */
+const COMPRESSIBLE = /^(text|application\/(xml|manifest\+json)|image\/svg)/
+
 const isFile = (path) =>
   statSync(path, { throwIfNoEntry: false })?.isFile() ?? false
 
@@ -48,10 +52,15 @@ createServer((request, response) => {
   }
 
   const served = file ?? join(dist, "404.html")
-  response.setHeader(
-    "Content-Type",
-    TYPES[extname(served)] ?? "application/octet-stream"
-  )
+  const type = TYPES[extname(served)] ?? "application/octet-stream"
+  const gzip =
+    COMPRESSIBLE.test(type) &&
+    String(request.headers["accept-encoding"]).includes("gzip")
+
+  response.setHeader("Content-Type", type)
+  if (gzip) response.setHeader("Content-Encoding", "gzip")
   response.writeHead(file ? 200 : 404)
-  createReadStream(served).pipe(response)
+  const body = createReadStream(served)
+  if (gzip) body.pipe(createGzip()).pipe(response)
+  else body.pipe(response)
 }).listen(port, () => console.log(`dist/ on http://localhost:${port}`))

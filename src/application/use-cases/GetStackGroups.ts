@@ -9,7 +9,6 @@ export interface StackGroupResult {
 const GROUP_ORDER: StackGroup[] = [
   "frontend",
   "backend",
-  "cloud",
   "ai",
   "architecture",
   "tools",
