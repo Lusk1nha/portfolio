@@ -253,6 +253,7 @@ export const es: Translations = {
       coffee: "recargar energía",
       fortune: "palabras de sabiduría",
       sudo: "prueba rm -rf /",
+      startx: "mira el sistema por dentro",
     },
   },
   not_found: {

@@ -13,6 +13,7 @@ export type CommandEffect =
   | { readonly type: "clear" }
   | { readonly type: "goto"; readonly page: PageId; readonly query?: string }
   | { readonly type: "theme"; readonly name: string }
+  | { readonly type: "immersive" }
 
 /** The words the terminal speaks, in the reader's language. */
 export interface TerminalCopy {
@@ -57,6 +58,7 @@ export interface TerminalCopy {
     readonly coffee: string
     readonly fortune: string
     readonly sudo: string
+    readonly startx: string
   }
 }
 

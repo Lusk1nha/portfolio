@@ -246,6 +246,7 @@ export interface Translations {
       coffee: string
       fortune: string
       sudo: string
+      startx: string
     }
   }
   not_found: {
@@ -570,6 +571,7 @@ export const pt: Translations = {
       coffee: "reabastecer",
       fortune: "palavras de sabedoria",
       sudo: "tente rm -rf /",
+      startx: "veja o sistema por dentro",
     },
   },
   not_found: {

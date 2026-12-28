@@ -1,0 +1,437 @@
+/* Only downloaded with the immersive mode. Colours come from the theme. */
+.im-stage {
+  --im-shade: #000 30%;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.6 var(--font-mono);
+
+  &[open] {
+    display: grid;
+    grid-template: auto minmax(11rem, 42dvh) minmax(0, 1fr) auto / minmax(
+        0,
+        1fr
+      );
+  }
+
+  &::backdrop {
+    background: var(--bg);
+  }
+
+  & :is(button, a) {
+    cursor: pointer;
+  }
+
+  /* Here the system's wish for less motion wins over the site's own switch. */
+  &[data-still="true"] * {
+    transition: none;
+  }
+}
+
+/* ─── Picture ─────────────────────────────────────────────────────────────── */
+
+.im-view {
+  position: relative;
+  grid-area: 2 / 1;
+  min-width: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.im-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Over the drawing, which stays until there is something to see. */
+.im-scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s linear;
+
+  &[data-drawn="true"] {
+    opacity: 1;
+  }
+}
+.im-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+
+  &[data-pointing="true"] {
+    cursor: pointer;
+  }
+  &:active {
+    cursor: grabbing;
+  }
+}
+.im-load,
+.im-pointed {
+  position: absolute;
+  top: 0.75rem;
+  left: 1rem;
+  background: var(--bg);
+}
+.im-load {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  color: var(--accent);
+}
+.im-pointed {
+  padding: 0.1rem 0.5rem;
+  border-left: 2px solid var(--accent);
+  pointer-events: none;
+}
+
+.im-world {
+  transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+
+  & :is(polygon, ellipse, path) {
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* One colour per part; its three faces are the light on it. */
+  & [data-tone] {
+    --face: var(--tone);
+  }
+  & [data-away="true"],
+  & [data-away="true"] [data-tone] {
+    --face: color-mix(in oklab, var(--tone), var(--bg) 62%);
+  }
+  & [data-tone="floor"] {
+    --tone: color-mix(in oklab, var(--surface), var(--bg) 35%);
+  }
+  & [data-tone="body"] {
+    --tone: color-mix(in oklab, var(--surface-hover), var(--muted) 14%);
+  }
+  & [data-tone="panel"] {
+    --tone: color-mix(in oklab, var(--bg), var(--surface-2) 45%);
+  }
+  & [data-tone="line"] {
+    --tone: color-mix(in oklab, var(--muted), var(--surface-2) 58%);
+  }
+  & [data-tone="text"] {
+    --tone: var(--muted);
+  }
+  & [data-tone="accent"] {
+    --tone: var(--accent);
+  }
+  & [data-tone="project"] {
+    --tone: var(--project);
+  }
+}
+
+.im-top,
+.im-front,
+.im-right {
+  stroke: color-mix(in oklab, var(--face), var(--fg) 22%);
+  stroke-width: 1px;
+  stroke-linejoin: round;
+  transition: fill var(--motion-slow) linear;
+}
+.im-top {
+  fill: color-mix(in oklab, var(--face), var(--fg) 13%);
+}
+.im-front {
+  fill: var(--face);
+}
+.im-right {
+  fill: color-mix(in oklab, var(--face), var(--im-shade));
+}
+.im-mark {
+  fill: var(--face);
+}
+
+.im-grid {
+  fill: none;
+  stroke: color-mix(in oklab, var(--muted), transparent 84%);
+}
+.im-trail {
+  fill: none;
+  stroke: color-mix(in oklab, var(--accent), var(--bg) 45%);
+  stroke-width: 2px;
+  stroke-dasharray: 5 6;
+}
+.im-sign {
+  fill: var(--muted);
+  font: 700 0.62px var(--font-mono);
+  letter-spacing: 0.02em;
+
+  &[data-away="true"] {
+    fill: color-mix(in oklab, var(--muted), var(--bg) 62%);
+  }
+}
+
+.im-cartridge {
+  cursor: pointer;
+
+  &:is(:hover, [data-chosen="true"]) {
+    --tone: color-mix(in oklab, var(--surface-hover), var(--project) 34%);
+  }
+  &[data-chosen="true"] :is(.im-top, .im-front, .im-right) {
+    stroke: var(--accent);
+    stroke-width: 2px;
+  }
+}
+
+/* ─── Text around it ──────────────────────────────────────────────────────── */
+
+.im-bar {
+  grid-area: 1 / 1;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.25rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 13px;
+}
+.im-title {
+  display: none;
+  color: var(--fg);
+}
+.im-status {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+.im-exit {
+  min-height: 2.75rem;
+  color: var(--accent);
+  white-space: nowrap;
+
+  & kbd {
+    display: none;
+    color: var(--muted);
+    font: inherit;
+  }
+}
+
+.im-panel {
+  grid-area: 3 / 1;
+  z-index: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+
+  & h2 {
+    margin-bottom: 0.5rem;
+    color: var(--fg);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  & h3 {
+    font-size: 15px;
+    font-weight: 700;
+  }
+}
+.im-command,
+.im-note,
+.im-about {
+  color: var(--muted);
+  font-size: 13px;
+}
+.im-about {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.im-accent {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.im-list li {
+  border-bottom: 1px solid var(--border);
+}
+.im-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+
+  &:is(:hover, :focus-visible, [data-pointed="true"], [aria-expanded="true"]) {
+    background: var(--accent);
+  }
+  &:is(:hover, :focus-visible, [data-pointed="true"], [aria-expanded="true"]),
+  &:is(:hover, :focus-visible, [data-pointed="true"], [aria-expanded="true"])
+    .im-note {
+    color: var(--accent-fg);
+  }
+  &:is(:hover, :focus-visible, [data-pointed="true"], [aria-expanded="true"])
+    .im-dot {
+    outline: 2px solid var(--accent-fg);
+  }
+}
+.im-dot {
+  flex: none;
+  width: 0.65rem;
+  height: 0.65rem;
+}
+.im-name {
+  flex: 1;
+  font-weight: 600;
+}
+.im-details {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0.5rem 1rem;
+}
+.im-action {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 2.75rem;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.im-links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.im-groups > div {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.im-groups dt {
+  color: var(--accent);
+  font-size: 13px;
+}
+.im-log li {
+  padding: 0.6rem 0 0.6rem 0.9rem;
+  border-left: 2px solid var(--border);
+
+  &:first-child {
+    border-color: var(--accent);
+  }
+}
+
+.im-stops {
+  grid-area: 4 / 1;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  overflow-x: auto;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.im-stop {
+  flex: 1 0 auto;
+  min-width: 2.75rem;
+  min-height: 3rem;
+  padding: 0 0.45rem;
+  color: var(--muted);
+  font-size: 13px;
+
+  & span {
+    display: none;
+  }
+  &:is(:hover, [aria-current]) {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+}
+.im-keys {
+  display: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.im-spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (min-width: 56rem) {
+  .im-stage[open] {
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) 28rem;
+  }
+  .im-bar {
+    grid-area: 1 / 1 / auto / span 2;
+  }
+  .im-view {
+    grid-area: 2 / 1 / 4 / 2;
+    overflow: visible;
+  }
+  .im-title,
+  .im-exit kbd {
+    display: inline;
+  }
+  .im-panel {
+    grid-area: 2 / 2 / 4 / 3;
+    padding: 1.5rem;
+    border: 0;
+    border-left: 1px solid var(--border);
+  }
+  .im-stops {
+    grid-area: 3 / 1;
+    align-items: center;
+    justify-content: start;
+    gap: 0.25rem;
+    padding: 1rem;
+    border: 0;
+    background: none;
+  }
+  .im-stop {
+    flex: none;
+    min-height: 2.75rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--border);
+    background: var(--bg);
+
+    & span {
+      display: inline;
+    }
+  }
+  .im-keys {
+    display: block;
+    margin-left: 0.75rem;
+  }
+}
+
+/* A landscape phone has no height for a picture over the text. */
+@media (max-width: 55.99rem) and (max-height: 30rem) {
+  .im-stage[open] {
+    grid-template: auto minmax(0, 1fr) auto / 45% minmax(0, 1fr);
+  }
+  .im-bar,
+  .im-stops {
+    grid-column: 1 / span 2;
+  }
+  .im-stops {
+    grid-row: 3;
+  }
+  .im-panel {
+    grid-area: 2 / 2;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+}

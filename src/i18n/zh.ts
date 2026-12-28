@@ -247,6 +247,7 @@ export const zh: Translations = {
       coffee: "补充能量",
       fortune: "至理名言",
       sudo: "试试 rm -rf /",
+      startx: "走进系统内部",
     },
   },
   not_found: {

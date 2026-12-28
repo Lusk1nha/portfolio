@@ -12,10 +12,34 @@ const FORBIDDEN = {
   infrastructure: ['presentation'],
 }
 
+/** The one folder that knows three.js; everyone else speaks to its port. */
+const SCENE = 'src/presentation/immersive/scene'
+const THREE = '^three(\\/|$)'
+
+const onlyInScene = {
+  files: ['src/presentation/**/*.{ts,tsx}'],
+  ignores: [`${SCENE}/**`],
+  rules: {
+    'no-restricted-imports': [
+      'error',
+      { patterns: [{ regex: THREE, message: `Only ${SCENE} knows three.js.` }] },
+    ],
+    'no-restricted-syntax': [
+      'error',
+      {
+        selector: `ImportExpression[source.value=/${THREE}/]`,
+        message: `Only ${SCENE} knows three.js.`,
+      },
+    ],
+  },
+}
+
 /** Static and dynamic imports, through the alias or by a relative path. */
 const boundary = (layer, others) => {
   const inner = layer !== 'infrastructure'
-  const packages = inner ? '|^(react|react-dom|react-router-dom)(\\/|$)' : ''
+  const packages = inner
+    ? '|^(react|react-dom|react-router-dom|three)(\\/|$)'
+    : `|${THREE}`
   const regex = `^(@|\\.{1,2}(\\/\\.\\.)*)\\/(${others.join('|')})(\\/|$)${packages}`
   const message = `The ${layer} layer cannot depend on this one.`
   return {
@@ -59,4 +83,5 @@ export default defineConfig([
     },
   },
   ...Object.entries(FORBIDDEN).map(([layer, others]) => boundary(layer, others)),
+  onlyInScene,
 ])

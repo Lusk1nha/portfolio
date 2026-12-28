@@ -45,6 +45,11 @@ describe("command grammar", () => {
 })
 
 describe("commands", () => {
+  it("startx asks for the immersive mode, by either name", () => {
+    expect(run("startx")).toEqual([{ type: "immersive" }])
+    expect(run("./run --immersive")).toEqual([{ type: "immersive" }])
+  })
+
   it("sends navigation as an effect", () => {
     expect(run("cv")).toContainEqual({ type: "goto", page: "cv" })
     expect(run("cd /experience")).toContainEqual({
@@ -143,8 +148,15 @@ const ANSWERS: Record<
   theme: { says: ({ theme }) => [theme.available, "ayu-dark"] },
   clear: { does: [{ type: "clear" }] },
   secret: {
-    says: ({ eggs }) => [eggs.matrix, eggs.hack, eggs.coffee, eggs.fortune],
+    says: ({ eggs }) => [
+      eggs.matrix,
+      eggs.hack,
+      eggs.coffee,
+      eggs.fortune,
+      eggs.startx,
+    ],
   },
+  startx: { does: [{ type: "immersive" }] },
   sudo: { says: ({ eggs }) => [eggs.denied, eggs.reported] },
   matrix: { says: () => ["ア ア ア", "Wake up, Neo..."] },
   hack: { says: ({ eggs }) => [eggs.connecting, eggs.granted, eggs.kidding] },

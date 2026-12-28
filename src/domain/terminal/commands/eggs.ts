@@ -21,9 +21,15 @@ export const eggs: readonly Command[] = [
         `coffee        — ${copy.eggs.coffee}`,
         `fortune       — ${copy.eggs.fortune}`,
         `sudo          — ${copy.eggs.sudo}`,
+        `startx        — ${copy.eggs.startx}`,
         `theme --all   — ${copy.help.theme}`
       ),
     ],
+  },
+  {
+    name: "startx",
+    aliases: ["./run"],
+    run: () => [{ type: "immersive" }],
   },
   {
     name: "sudo",

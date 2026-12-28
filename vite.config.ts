@@ -46,8 +46,21 @@ export default defineConfig({
     assetsInlineLimit: 0,
     // Read by scripts/prerender.mjs to preload each page's chunk.
     manifest: true,
+    modulePreload: {
+      // Only the home page opens the immersive mode, and it already has all the
+      // rest: listing it again is weight before the first paint.
+      resolveDependencies: (file, dependencies) =>
+        file.includes("immersive-")
+          ? dependencies.filter((name) => /immersive|diorama/i.test(name))
+          : dependencies,
+    },
     rollupOptions: {
       output: {
+        // Told apart by the budget and by the tests of what loads when.
+        chunkFileNames: ({ facadeModuleId }) =>
+          facadeModuleId?.includes("/immersive/")
+            ? "assets/immersive-[name]-[hash].js"
+            : "assets/[name]-[hash].js",
         manualChunks(id) {
           if (
             /node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(

@@ -251,6 +251,7 @@ export const en: Translations = {
       coffee: "fuel up",
       fortune: "words of wisdom",
       sudo: "try rm -rf /",
+      startx: "see the system from the inside",
     },
   },
   not_found: {
