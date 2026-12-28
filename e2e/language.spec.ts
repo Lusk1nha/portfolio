@@ -7,6 +7,7 @@ const PATHS = [
   "/experience",
   "/stack",
   "/clients",
+  "/lab",
   "/contact",
   "/cv",
   "/privacy",
@@ -184,3 +185,21 @@ for (const prefix of ["", "/pt", "/es", "/fr", "/zh"]) {
     await expect(page.getByRole("main")).toContainText("$ man lucas")
   })
 }
+
+test("English addresses with a prefix lead to the ones without", async ({
+  page,
+}) => {
+  for (const [from, to] of [
+    ["/en", "/"],
+    ["/en/lab", "/lab"],
+    ["/en/projects/workflow-platform", "/projects/workflow-platform"],
+    ["/en/projects?stack=rust", "/projects?stack=rust"],
+    ["/en/lab#planet", "/lab#planet"],
+  ]) {
+    const response = await page.goto(from)
+    expect(response!.status(), from).toBe(200)
+    await expect(page).toHaveURL(to)
+  }
+  // Only the prefix is dropped: what never existed still does not.
+  expect((await page.goto("/en/nowhere"))!.status()).toBe(404)
+})

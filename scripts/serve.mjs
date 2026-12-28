@@ -1,6 +1,6 @@
 /**
  * Serves dist/ the way Vercel does: clean URLs, the headers of vercel.json
- * (CSP included) and 404.html with a real 404 status. Used by the e2e tests.
+ * (CSP included), its redirects, and 404.html with a real 404 status. Used by the e2e tests.
  *
  *   node scripts/serve.mjs [port]
  */
@@ -13,7 +13,9 @@ import { createGzip } from "node:zlib"
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const dist = join(root, "dist")
 const port = Number(process.argv[2] ?? 4319)
-const { headers } = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"))
+const { headers, redirects } = JSON.parse(
+  readFileSync(join(root, "vercel.json"), "utf8")
+)
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -37,8 +39,24 @@ const COMPRESSIBLE = /^(text|application\/(xml|manifest\+json)|image\/svg)/
 const isFile = (path) =>
   statSync(path, { throwIfNoEntry: false })?.isFile() ?? false
 
+/** Where vercel.json sends a path; `:path*` stands for the rest of it. */
+function redirected(path) {
+  for (const { source, destination } of redirects) {
+    const found = path.match(
+      new RegExp(`^${source.replace("/:path*", "/(.+)")}$`)
+    )
+    if (found) return destination.replace(":path*", found[1])
+  }
+}
+
 createServer((request, response) => {
-  const path = normalize(new URL(request.url, "http://localhost").pathname)
+  const { pathname, search } = new URL(request.url, "http://localhost")
+  const path = normalize(pathname)
+  const moved = redirected(path)
+  if (moved) {
+    response.writeHead(308, { Location: moved + search }).end()
+    return
+  }
   const file = [path, `${path}.html`, join(path, "index.html")]
     .map((candidate) => join(dist, candidate))
     .find(isFile)
