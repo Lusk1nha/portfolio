@@ -4,6 +4,7 @@ import { EXPERIMENTS, type ExperimentId } from "@/domain/lab/experiments"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useHydrated } from "@/presentation/hooks/useHydrated"
 import { useMotionPolicy } from "@/presentation/motion/useMotionPolicy"
+import { bringIntoView } from "./bringIntoView"
 import { Race } from "./Race"
 
 const posterOf = (id: ExperimentId) => `/lab/${id}.webp`
@@ -57,10 +58,9 @@ export function LabDeck() {
     const canvas = passage.current
     if (id === current || crossing.current || !deck || !canvas) return
 
-    const stage = deck.querySelector<HTMLElement>(
-      `article[aria-labelledby="${current}"] [data-status]`
-    )!
+    const stage = deck.querySelector<HTMLElement>(`#${current} [data-status]`)!
     const running = stage.dataset.status === "running"
+    bringIntoView(stage)
     const arrive = () => {
       // The visitor may have left the page meanwhile.
       if (!element.current) return
@@ -104,7 +104,10 @@ export function LabDeck() {
         return (
           <article
             key={id}
-            aria-labelledby={id}
+            // The whole stage is the target of #id, or its top would end up
+            // under the header with only the title in sight.
+            id={id}
+            aria-labelledby={`${id}-title`}
             // Without JavaScript they are simply all there, one after another.
             className={active ? "" : "mt-24 [@media(scripting:enabled)]:hidden"}
           >

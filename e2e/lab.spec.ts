@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 const article = (page: Page, experiment = "galaxies") =>
-  page.locator(`article[aria-labelledby="${experiment}"]`)
+  page.locator(`article#${experiment}`)
 const stage = (page: Page, experiment?: string) =>
   article(page, experiment).locator("[data-status]")
 const panel = (
@@ -41,6 +41,89 @@ test("nothing of the simulation is downloaded before it is asked for", async ({
   ).toEqual([])
 })
 
+test("no reading is shown before there is something to read", async ({
+  page,
+}) => {
+  await page.goto("/lab")
+  await expect(button(page, "run")).toBeVisible()
+  await expect(article(page).locator("dl")).toHaveCount(0)
+  await expect(article(page)).not.toContainText("—")
+})
+
+test("says on the page what is simplified and how fair the race is", async ({
+  page,
+}) => {
+  for (const [id, words] of [
+    ["galaxies", "stars do not pull each other"],
+    ["planet", "only the water and the soil are computed"],
+    ["black-hole", "5 thousand pieces under approximate gravity"],
+  ]) {
+    await page.goto(`/lab#${id}`)
+    await expect(article(page, id)).toContainText(words)
+    await expect(article(page, id)).toContainText("double precision (f64)")
+    await expect(article(page, id)).toContainText("falls behind on purpose")
+  }
+})
+
+/** Where the bars at the top and at the bottom leave room. */
+const clear = async (page: Page, experiment: string) => {
+  const box = (await stage(page, experiment).boundingBox())!
+  const header = (await page.locator("header").first().boundingBox())!
+  const status = (await page.locator(".chrome-status").boundingBox())!
+  return {
+    above: box.y - (header.y + header.height),
+    below: status.y - (box.y + box.height),
+  }
+}
+
+for (const viewport of [
+  { width: 1280, height: 800 },
+  { width: 390, height: 844 },
+]) {
+  test(`the stage is clear of the bars at ${viewport.width} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport)
+    // Straight to one of them, as the link on the home page does.
+    await page.goto("/lab#black-hole")
+    await expect(article(page, "black-hole")).toBeVisible()
+    await expect
+      .poll(async () => (await clear(page, "black-hole")).above)
+      .toBeGreaterThanOrEqual(-1)
+
+    // From further down the page, where the top of the stage is out of sight.
+    await page.mouse.wheel(0, 260)
+    await world(page, "A planet is born").click()
+    await expect(article(page, "planet")).toBeVisible()
+    await expect
+      .poll(async () => Math.min(...Object.values(await clear(page, "planet"))))
+      .toBeGreaterThanOrEqual(-1)
+  })
+}
+
+test("the planet answers at once, however slow the picture is", async ({
+  page,
+}) => {
+  test.slow()
+  await run(page, "planet")
+  const aim = stage(page, "planet").locator(".aim")
+  const box = (await stage(page, "planet").boundingBox())!
+  const [x, y] = [box.x + box.width * 0.4, box.y + box.height * 0.3]
+
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await expect(aim).toHaveCSS("opacity", "1")
+  await expect(aim).toHaveAttribute("data-mark", "aiming")
+  await page.mouse.up()
+  // It stays where the meteor is going to land.
+  await expect(aim).toHaveAttribute("data-mark", "landing")
+
+  await page.mouse.down()
+  await page.mouse.move(x + 60, y, { steps: 3 })
+  await expect(aim).toHaveAttribute("data-mark", "off")
+  await page.mouse.up()
+})
+
 test("the home page leads to the collision", async ({ page }) => {
   await page.goto("/")
   await page.getByRole("link", { name: "Watch the collision" }).click()
@@ -53,7 +136,13 @@ test("the black hole on the home page leads to the one in the lab", async ({
   page,
 }) => {
   await page.goto("/")
-  await page.getByRole("link", { name: "Fall into this black hole" }).click()
+  const words = page.getByRole("link", { name: "Fall into this black hole" })
+  const box = (await words.boundingBox())!
+  // Around the words the hole is part of the header: a press throws dust.
+  await page.mouse.click(box.x + box.width / 2, box.y - 24)
+  await page.mouse.click(box.x - 60, box.y)
+  await expect(page).toHaveURL("/")
+  await words.click()
 
   await expect(page).toHaveURL("/lab#black-hole")
   await expect(button(page, "run", "black-hole")).toBeVisible()
@@ -99,7 +188,13 @@ for (const { id, unit, smallest, action } of [
       timeout: 20_000,
     })
     await expect(panel(page, "wasm", id)).toContainText(/\d+fps/)
-    await expect(reading(page, unit, id)).toHaveText(smallest)
+    // What is really computed: rays make a grid with the shape of the picture.
+    const real = Number(
+      (await reading(page, unit, id).innerText()).replace(",", "")
+    )
+    const asked = Number(smallest.replace(",", ""))
+    expect(real).toBeGreaterThan(asked * 0.97)
+    expect(real).toBeLessThanOrEqual(asked)
     await stage(page, id).click({ position: { x: 200, y: 300 } })
     await button(page, action, id).click()
     await button(page, "restart", id).click()
@@ -204,7 +299,9 @@ test("says so when Rust cannot load, and runs TypeScript alone", async ({
   await page.route("**/*.wasm", (route) => route.fulfill({ status: 404 }))
   await run(page)
 
-  await expect(panel(page, "wasm")).toContainText("could not start")
+  await expect(panel(page, "wasm")).toContainText(
+    "The Rust side did not start in this browser. TypeScript is running on its own."
+  )
   await expect(panel(page, "typescript")).toContainText(/\d+fps/)
 })
 

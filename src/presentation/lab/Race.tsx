@@ -13,6 +13,7 @@ import { HTML_LANG } from "@/domain/value-objects/Language"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useHydrated } from "@/presentation/hooks/useHydrated"
 import { useMotionPolicy } from "@/presentation/motion/useMotionPolicy"
+import { bringIntoView } from "./bringIntoView"
 import { useRace } from "./useRace"
 import { useThrow } from "./useThrow"
 
@@ -109,7 +110,7 @@ export function Race({
       <div
         ref={stage}
         data-status={status}
-        className="relative isolate h-(--stage) touch-pan-y overflow-hidden bg-[#04050a] text-white select-none"
+        className="relative isolate h-(--stage) touch-pan-y scroll-mt-[3.8125rem] overflow-hidden bg-[#04050a] text-white select-none"
         style={
           {
             "--split": 50,
@@ -241,7 +242,7 @@ export function Race({
           className="pointer-events-none absolute inset-x-4 top-[40%] flex -translate-y-1/2 flex-col items-center gap-7 text-center transition-opacity duration-700 data-[started=true]:opacity-0"
         >
           <h2
-            id={experiment.id}
+            id={`${experiment.id}-title`}
             className="max-w-4xl text-4xl leading-[1.02] font-extrabold text-balance [text-shadow:0_0_32px_#000,0_2px_6px_#000] sm:text-7xl"
           >
             {title}
@@ -251,7 +252,7 @@ export function Race({
               type="button"
               onClick={() => {
                 race.toggle()
-                stage.current?.scrollIntoView({ block: "center" })
+                bringIntoView(stage.current!)
               }}
               disabled={status === "loading"}
               className="pointer-events-auto flex min-h-14 cursor-pointer items-center gap-3 rounded-sm bg-(--accent) px-7 text-base font-bold text-(--accent-fg) disabled:opacity-70"
