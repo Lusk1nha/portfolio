@@ -81,15 +81,98 @@ describe("commands", () => {
   })
 })
 
-/** The contract every registered command keeps, in every language. */
-describe.each(LANGUAGES)("command contract in %s", (language) => {
-  it.each(COMMANDS)("$name answers without gaps", async (command) => {
-    const { t } = await loadLocale(language)
-    const effects = command.run([], context(t.terminal))
-    const help = command.help?.(t.terminal)
+type Copy = CommandContext["copy"]
 
-    expect(effects.length).toBeGreaterThan(0)
-    expect(text(effects)).not.toContain("undefined")
-    if (help) expect(help.text).not.toContain("undefined")
+/** What each command must say, in the words of the language, and then do. */
+const ANSWERS: Record<
+  string,
+  { says?: (copy: Copy) => string[]; does?: CommandEffect[] }
+> = {
+  help: {
+    says: ({ help }) => [help.whoami, help.skills, help.deploy, help.secrets],
+  },
+  whoami: {
+    says: ({ of_experience, location }) => [
+      "Lucas Pedro da Hora",
+      `5+ ${of_experience}`,
+      location,
+      "React",
+    ],
+  },
+  skills: { says: () => ["Backend", "NestJS"] },
+  contact: {
+    says: () => ["a@b.c", "/in/x", "@x"],
+    does: [{ type: "goto", page: "contact" }],
+  },
+  ...Object.fromEntries(
+    (
+      [
+        "projects",
+        "experience",
+        "stack",
+        "lab",
+        "clients",
+        "cv",
+        "home",
+      ] as const
+    ).map((page) => [
+      page,
+      {
+        says: ({ navigating }: Copy) => [`→ ${navigating} /${page}`],
+        does: [{ type: "goto" as const, page, query: undefined }],
+      },
+    ])
+  ),
+  "projects --nest": {
+    says: ({ navigating }) => [`→ ${navigating} /projects?stack=nest`],
+    does: [{ type: "goto", page: "projects", query: "nest" }],
+  },
+  cd: { does: [{ type: "goto", page: "home", query: undefined }] },
+  ls: { says: () => ["projects/", "lab/", "contact/"] },
+  deploy: {
+    says: ({ deploy }) => [
+      deploy.online,
+      deploy.commit,
+      "abc1234",
+      deploy.pages,
+      "75",
+      "en pt",
+      deploy.checks_value,
+    ],
+  },
+  theme: { says: ({ theme }) => [theme.available, "ayu-dark"] },
+  clear: { does: [{ type: "clear" }] },
+  secret: {
+    says: ({ eggs }) => [eggs.matrix, eggs.hack, eggs.coffee, eggs.fortune],
+  },
+  sudo: { says: ({ eggs }) => [eggs.denied, eggs.reported] },
+  matrix: { says: () => ["ア ア ア", "Wake up, Neo..."] },
+  hack: { says: ({ eggs }) => [eggs.connecting, eggs.granted, eggs.kidding] },
+  coffee: { says: ({ eggs }) => [eggs.fuel] },
+  fortune: { says: () => ["Fowler"] },
+}
+
+describe("what every command answers", () => {
+  it("is written down here for each of them", () => {
+    expect(Object.keys(ANSWERS).sort()).toEqual(
+      COMMANDS.map(({ name }) => name).sort()
+    )
+  })
+
+  // One test for each command, not for each language: it is one behaviour.
+  it.each(COMMANDS)("$name, in every language", async (command) => {
+    const { says, does = [] } = ANSWERS[command.name]
+    for (const language of LANGUAGES) {
+      const { t } = await loadLocale(language)
+      const effects = command.run([], context(t.terminal))
+
+      for (const words of says?.(t.terminal) ?? []) {
+        expect(words, language).toBeTruthy()
+        expect(text(effects), language).toContain(words)
+      }
+      expect(effects.filter(({ type }) => type !== "print")).toEqual(does)
+      expect(text(effects)).not.toContain("undefined")
+      expect(command.help?.(t.terminal).text ?? "easter egg").toBeTruthy()
+    }
   })
 })
