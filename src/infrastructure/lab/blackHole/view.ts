@@ -1,8 +1,10 @@
-import { VALUES, type Fallen } from "@/domain/lab/blackHole"
+import { VALUES } from "@/domain/lab/blackHole"
 import type { Camera } from "@/domain/lab/camera"
+import { PIECE, type Star } from "@/domain/lab/tidal"
 import {
   compile,
   createGlow,
+  createGrain,
   createLayers,
   createTexture,
   drawScreen,
@@ -10,12 +12,16 @@ import {
   sample,
   SCREEN_VERTEX,
 } from "../gl"
-import { LIGHT_FRAGMENT, TONE_FRAGMENT } from "./shaders"
+import {
+  DEBRIS_FRAGMENT,
+  DEBRIS_VERTEX,
+  LIGHT_FRAGMENT,
+  TONE_FRAGMENT,
+} from "./shaders"
 
-export interface FallenStar extends Fallen {
-  /** Simulated seconds since it was thrown. */
-  readonly since: number
-}
+/** Size of the map of the debris: steps around, and steps outwards. */
+const AROUND = 1024
+const OUTWARDS = 384
 
 export interface Grid {
   readonly width: number
@@ -28,6 +34,35 @@ export function createView(canvas: HTMLCanvasElement | OffscreenCanvas) {
   const tone = compile(gl, SCREEN_VERTEX, TONE_FRAGMENT)
   const layers = createLayers(gl, { picture: 1 })
   const glow = createGlow(gl)
+  const grain = createGrain(gl)
+
+  const scatter = compile(gl, DEBRIS_VERTEX, DEBRIS_FRAGMENT)
+  const map = createLayers(gl, { debris: 1 })
+  map.resize(AROUND, OUTWARDS)
+  gl.bindTexture(gl.TEXTURE_2D, map.at("debris"))
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT)
+  const places = gl.createVertexArray()
+  const pieces = gl.createBuffer()
+  gl.bindVertexArray(places)
+  gl.bindBuffer(gl.ARRAY_BUFFER, pieces)
+  gl.enableVertexAttribArray(0)
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, PIECE * 4, 0)
+
+  function drawDebris(stars: readonly Star[]) {
+    map.into("debris")
+    gl.clearColor(0, 0, 0, 1)
+    gl.clear(gl.COLOR_BUFFER_BIT)
+    scatter.start()
+    gl.bindVertexArray(places)
+    gl.bindBuffer(gl.ARRAY_BUFFER, pieces)
+    gl.enable(gl.BLEND)
+    gl.blendFunc(gl.ONE, gl.ONE)
+    for (const { pieces } of stars) {
+      gl.bufferData(gl.ARRAY_BUFFER, pieces, gl.STREAM_DRAW)
+      gl.drawArrays(gl.POINTS, 0, pieces.length / PIECE)
+    }
+    gl.disable(gl.BLEND)
+  }
   let traced: WebGLTexture | null = null
   let grid: Grid = { width: 0, height: 0 }
 
@@ -52,7 +87,9 @@ export function createView(canvas: HTMLCanvasElement | OffscreenCanvas) {
       rays: Float32Array,
       { eye, right, up, forward, lens }: Camera,
       time: number,
-      fallen: readonly FallenStar[]
+      stars: readonly Star[],
+      /** How much the hole is being fed, and how much light is left. */
+      { flare, bright }: { flare: number; bright: number }
     ) {
       gl.activeTexture(gl.TEXTURE0)
       gl.bindTexture(gl.TEXTURE_2D, traced)
@@ -68,19 +105,12 @@ export function createView(canvas: HTMLCanvasElement | OffscreenCanvas) {
         rays.subarray(0, grid.width * grid.height * VALUES)
       )
 
-      const stars = new Float32Array(16)
-      fallen.slice(-4).forEach(({ r, angle, since }, i) => {
-        stars.set([r, angle, since, 1], i * 4)
-      })
-      // What reaches the inner edge lights it up for a while.
-      const flare = fallen.reduce(
-        (sum, { since }) => sum + Math.exp(-(((since - 6) / 2.4) ** 2)),
-        0
-      )
+      drawDebris(stars)
 
       layers.into("picture")
       shine.start()
-      sample(gl, shine, { rays: traced! })
+      sample(gl, shine, { rays: traced!, debris: map.at("debris") })
+      grain(shine)
       gl.uniform2f(shine.at("grid"), grid.width, grid.height)
       gl.uniform3f(shine.at("eye"), ...eye)
       gl.uniform2f(shine.at("lens"), ...lens)
@@ -90,7 +120,7 @@ export function createView(canvas: HTMLCanvasElement | OffscreenCanvas) {
         ...forward,
       ])
       gl.uniform1f(shine.at("time"), time)
-      gl.uniform4fv(shine.at("fallen"), stars)
+      gl.uniform1f(shine.at("bright"), bright)
       gl.uniform1f(shine.at("flare"), flare)
       drawScreen(gl)
 

@@ -4,6 +4,10 @@ export interface Experiment {
   readonly id: ExperimentId
   /** The day it went up, as YYYY-MM-DD. */
   readonly date: string
+  /** What dragging does: aim a throw, or turn the view. */
+  readonly gesture: "aim" | "turn"
+  /** Whether there is something to fall into. */
+  readonly dive?: boolean
   /** Sizes the visitor can ask for. */
   readonly presets: readonly number[]
   /** Without workers both sides share the page's thread: keep them small. */
@@ -19,6 +23,7 @@ export interface Experiment {
 export const EXPERIMENTS: readonly Experiment[] = [
   {
     id: "galaxies",
+    gesture: "aim",
     date: "2026-12-27",
     presets: [65_536, 262_144, 524_288],
     onMainThread: 16_384,
@@ -26,6 +31,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
   },
   {
     id: "planet",
+    gesture: "turn",
     date: "2026-12-27",
     presets: [131_072, 524_288, 1_179_648],
     onMainThread: 131_072,
@@ -33,6 +39,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
   },
   {
     id: "black-hole",
+    gesture: "turn",
+    dive: true,
     date: "2026-12-27",
     presets: [65_536, 262_144, 921_600],
     onMainThread: 16_384,

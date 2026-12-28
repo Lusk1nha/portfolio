@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, useState } from "react"
+import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react"
 import type { ScreenPoint } from "@/domain/lab/camera"
 import type { Experiment } from "@/domain/lab/experiments"
 import { IDLE, transition } from "@/domain/lab/lifecycle"
@@ -38,11 +38,10 @@ function pixelsOf(element: HTMLElement): Bounds {
  * Nothing is downloaded until `toggle` is first called; both pause out of view
  * or when motion is turned off, and end with the component.
  */
-export function useRace({
-  id: experiment,
-  onMainThread,
-  withoutRust,
-}: Experiment) {
+export function useRace(
+  { id: experiment, onMainThread, withoutRust }: Experiment,
+  autoStart: boolean
+) {
   const canvases = {
     typescript: useRef<HTMLCanvasElement>(null),
     wasm: useRef<HTMLCanvasElement>(null),
@@ -170,6 +169,14 @@ export function useRace({
     }
   }, [])
 
+  // A tick later, so that a mount undone at once starts nothing.
+  const begin = useEffectEvent(() => status === "idle" && start())
+  useEffect(() => {
+    if (!autoStart) return
+    const timer = setTimeout(begin)
+    return () => clearTimeout(timer)
+  }, [autoStart])
+
   return {
     stage,
     canvases,
@@ -181,7 +188,9 @@ export function useRace({
     readings,
     toggle: () => (status === "idle" ? start() : dispatch("toggle")),
     restart,
-    launch: (from: ScreenPoint, to: ScreenPoint) =>
-      all({ type: "launch", from, to }),
+    launch: (from: ScreenPoint, to: ScreenPoint, power: number) =>
+      all({ type: "launch", from, to, power }),
+    turn: (by: ScreenPoint) => all({ type: "turn", ...by }),
+    dive: () => all({ type: "dive" }),
   }
 }

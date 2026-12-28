@@ -1,10 +1,13 @@
 import {
   dot,
   lookAt,
+  NO_ORBIT,
   polar,
   rayThrough,
   shotAt,
+  tilted,
   type Camera,
+  type Orbit,
   type ScreenPoint,
   type Vector,
 } from "./camera"
@@ -42,20 +45,65 @@ export function calibratedRays(sample: number, sampleMs: number, target = 9) {
 }
 
 const SHOTS = [
-  { at: 0, distance: 70, height: 0.62 },
-  { at: 7, distance: 34, height: 0.17 },
-  { at: 18, distance: 27, height: 0.1 },
-  { at: 30, distance: 32, height: 0.55 },
-  { at: 42, distance: 21, height: 0.24 },
-  { at: 60, distance: 38, height: 0.12 },
-  { at: 80, distance: 30, height: 0.3 },
+  { at: 0, distance: 60, height: 0.75 },
+  { at: 6, distance: 25, height: 0.15 },
+  { at: 16, distance: 18, height: 0.09 },
+  { at: 29, distance: 27, height: 0.62 },
+  { at: 42, distance: 16, height: 0.2 },
+  { at: 60, distance: 34, height: 0.1 },
+  { at: 80, distance: 25, height: 0.25 },
 ]
 
-export function holeCamera(seconds: number, aspect: number): Camera {
+/**
+ * The way down. Someone hovering this close sees the whole sky shrink into a
+ * circle above, so halfway there the camera turns to look back.
+ */
+const FALL = [
+  { at: 0, depth: 0, tilt: 0 },
+  { at: 4, depth: 0.1, tilt: 0 },
+  { at: 7.5, depth: 0.2, tilt: 1.15 },
+  { at: 11, depth: 0.36, tilt: 2.1 },
+  { at: 14, depth: 0.55, tilt: 3 },
+  { at: 18.5, depth: 0.85, tilt: Math.PI },
+]
+
+/** Distance at the end of the fall: a hair above the horizon. */
+const BRINK = 2.0015
+
+/** Seconds from letting go to being back in orbit. */
+export const DIVE = 19.5
+const DARK = 18.4
+
+/** How much light is left during a dive: none while crossing over. */
+export function lightAt(diving: number | null) {
+  if (diving === null || diving > DIVE + 1.5) return 1
+  const out = 1 - (diving - DARK + 1.2) / 1.2
+  return Math.min(Math.max(out, (diving - DIVE) / 1.5, 0), 1)
+}
+
+/** `diving` is the seconds since the visitor let go, if they did. */
+export function holeCamera(
+  seconds: number,
+  aspect: number,
+  { turn, lift }: Orbit = NO_ORBIT,
+  diving: number | null = null
+): Camera {
   const { distance, height } = shotAt(SHOTS, seconds)
   // Tall screens step back until the disc fits.
   const far = distance * Math.max(1, (1.5 / aspect) ** 0.7)
-  return lookAt(polar(far, 0.6 + seconds * 0.05, height), [0, 0, 0], aspect)
+  const angle = Math.min(Math.max(height + lift, -1.45), 1.45)
+  const around = 0.6 + seconds * 0.05 + turn
+  const target: Vector = [0, 0, 0]
+  if (diving === null || diving > DIVE) {
+    return lookAt(polar(far, around, angle), target, aspect)
+  }
+  const { depth, tilt } = shotAt(FALL, diving)
+  // Even steps in depth are even steps towards the horizon, not in distance.
+  const near = 2 + (far - 2) ** (1 - depth) * (BRINK - 2) ** depth
+  // Clear of the disc on the way down, and faster around as it gets closer.
+  const above = angle + (0.5 - angle) * Math.min(depth * 5, 1)
+  const eye = polar(near, around + depth * 2.2, above)
+  return tilted(lookAt(eye, target, aspect), tilt)
 }
 
 /** What an engine needs to know of the camera, in the order it reads it. */
@@ -78,9 +126,6 @@ export function viewOf({ eye, right, up, forward, lens }: Camera) {
   )
 }
 
-/** Orbits per second of simulated time, as an angle, at a distance. */
-export const orbitAt = (r: number) => 9 / r ** 1.5
-
 export interface Fallen {
   readonly r: number
   /** Where in the disc it fell. */
@@ -95,7 +140,7 @@ export function onDisc(camera: Camera, point: ScreenPoint): Fallen {
   const x = eye[0] + ray[0] * reach
   const y = eye[1] + ray[1] * reach
   return {
-    r: Math.min(Math.max(Math.hypot(x, y), INNER + 3), OUTER - 4),
+    r: Math.min(Math.max(Math.hypot(x, y), INNER + 7), OUTER + 1),
     angle: Math.atan2(y, x),
   }
 }

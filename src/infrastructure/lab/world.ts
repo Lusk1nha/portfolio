@@ -1,5 +1,5 @@
 import type { ScreenPoint } from "@/domain/lab/camera"
-import type { Bounds } from "./protocol"
+import type { Bounds, Launch } from "./protocol"
 
 /** A compiled crate, ready to be called. */
 export interface Compiled {
@@ -21,8 +21,10 @@ export interface World {
    */
   draw(seconds: number): void
   resize(bounds: Bounds): void
-  /** Something thrown from one point of the picture towards another. */
-  launch(from: ScreenPoint, to: ScreenPoint, seconds: number): void
+  launch(launch: Launch, seconds: number): void
+  /** The visitor turns the view, by this much of the picture. */
+  turn?(by: ScreenPoint): void
+  dive?(seconds: number): void
   /** The instant that shows it best, for a camera that does not travel. */
   readonly still: number
 }

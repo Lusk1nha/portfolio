@@ -11,6 +11,12 @@ const FRAME = 1000 / 60
 /** How often the readings go out, in milliseconds. */
 const REPORT = 500
 
+/** Below this many frames per second a coarser picture is worth it. */
+const SLOW = 30
+/** At least this much coarser each time, or the difference would not show. */
+const COARSER = 0.7
+const COARSEST = 0.35
+
 /**
  * Steps one world and draws it, once per frame. The worker and the main-thread
  * fallback both run this, so they cannot drift apart.
@@ -21,7 +27,17 @@ export function createRunner(
   wasmSize: number,
   report: (event: SimulationEvent) => void
 ) {
-  world.resize(options.bounds)
+  let { bounds } = options
+  /** Share of the full resolution that this machine can draw in time. */
+  let sharpness = 1
+
+  function fit() {
+    world.resize({
+      width: Math.max(Math.round(bounds.width * sharpness), 1),
+      height: Math.max(Math.round(bounds.height * sharpness), 1),
+    })
+  }
+  fit()
 
   let frame = 0
   let steps = 0
@@ -60,7 +76,16 @@ export function createRunner(
 
     if (now - since >= REPORT) {
       const fps = (frames * 1000) / (now - since)
-      report({ type: "stats", fps, stepMs: busy / frames, steps })
+      const stepMs = busy / frames
+      report({ type: "stats", fps, stepMs, steps })
+      // Slow because of the picture, not of the sums that are being compared.
+      const drawing = stepMs < 500 / fps
+      if (fps < SLOW && drawing && sharpness > COARSEST) {
+        // Half the frames wanted is twice the pixels that fit.
+        const less = Math.min(Math.sqrt(fps / SLOW), COARSER)
+        sharpness = Math.max(sharpness * less, COARSEST)
+        fit()
+      }
       frames = busy = 0
       since = now
     }
@@ -89,11 +114,20 @@ export function createRunner(
           reset(command.size)
           break
         case "launch":
-          world.launch(command.from, command.to, seconds())
+          world.launch(command, seconds())
           draw()
           break
+        case "turn":
+          world.turn?.(command)
+          // While running, the next frame shows it soon enough.
+          if (!frame) draw()
+          break
+        case "dive":
+          world.dive?.(seconds())
+          break
         case "resize":
-          world.resize(command.bounds)
+          bounds = command.bounds
+          fit()
           draw()
           break
         case "pause":

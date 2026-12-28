@@ -58,6 +58,30 @@ export function lookAt(eye: Vector, target: Vector, aspect: number): Camera {
   }
 }
 
+/** The same camera looking further up by an angle; half a turn looks back. */
+export function tilted(camera: Camera, angle: number): Camera {
+  const [cos, sin] = [Math.cos(angle), Math.sin(angle)]
+  const mix = (a: Vector, b: Vector, sin: number): Vector => [
+    a[0] * cos + b[0] * sin,
+    a[1] * cos + b[1] * sin,
+    a[2] * cos + b[2] * sin,
+  ]
+  const { forward, up } = camera
+  return {
+    ...camera,
+    forward: mix(forward, up, sin),
+    up: mix(up, forward, -sin),
+  }
+}
+
+/** How the visitor has turned the view, as angles around and up. */
+export interface Orbit {
+  readonly turn: number
+  readonly lift: number
+}
+
+export const NO_ORBIT: Orbit = { turn: 0, lift: 0 }
+
 /** Direction seen at a point of the picture; as long as it is off centre. */
 export function rayThrough(
   { right, up, forward, lens }: Camera,

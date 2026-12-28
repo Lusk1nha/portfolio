@@ -18,15 +18,22 @@ export interface StartOptions {
   readonly travel: boolean
 }
 
+/** Something thrown from one point of the picture towards another. */
+export interface Launch {
+  readonly from: ScreenPoint
+  readonly to: ScreenPoint
+  /** How long it was held back, from 0 to 1. */
+  readonly power: number
+}
+
 export type SimulationCommand =
   /** Back to the first instant, at this size. Stays paused or not. */
   | { readonly type: "reset"; readonly size: number }
-  /** Something thrown from one point of the picture towards another. */
-  | {
-      readonly type: "launch"
-      readonly from: ScreenPoint
-      readonly to: ScreenPoint
-    }
+  | ({ readonly type: "launch" } & Launch)
+  /** The view turned by this much of the picture. */
+  | ({ readonly type: "turn" } & ScreenPoint)
+  /** The camera lets go, where there is something to fall into. */
+  | { readonly type: "dive" }
   | { readonly type: "resize"; readonly bounds: Bounds }
   | { readonly type: "pause" }
   | { readonly type: "resume" }

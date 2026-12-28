@@ -63,7 +63,75 @@ vec3 tone(vec3 light) {
 }
 `
 
+/** Sides of the block of random numbers noise is read from. */
+const GRAIN = 64
+
+/** Smooth noise read from a texture: many layers of it are cheap. */
+export const NOISE = `
+precision highp sampler3D;
+uniform sampler3D grain;
+vec4 noise4(vec3 p) {
+  vec3 i = floor(p), f = p - i;
+  f = f * f * (3.0 - 2.0 * f);
+  return textureLod(grain, (i + f + 0.5) / ${GRAIN}.0, 0.0);
+}
+/** The same without the steps texture units leave when seen this close. */
+vec4 broad(vec3 p) {
+  ivec3 i = ivec3(floor(p));
+  vec3 f = p - floor(p);
+  f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  vec4 sum = vec4(0);
+  for (int k = 0; k < 8; k++) {
+    ivec3 c = ivec3(k & 1, (k >> 1) & 1, k >> 2);
+    vec3 w = mix(1.0 - f, f, vec3(c));
+    sum += texelFetch(grain, (i + c) & ${GRAIN - 1}, 0) * w.x * w.y * w.z;
+  }
+  return sum;
+}
+float noise(vec3 p) { return noise4(p).x; }
+float fbm(vec3 p, int layers) {
+  float sum = 0.0, gain = 0.5;
+  for (int i = 0; i < layers; i++) {
+    sum += noise(p) * gain;
+    p = p.yzx * 2.07 + 11.7;
+    gain *= 0.5;
+  }
+  return sum;
+}
+`
+
 type Gl = WebGL2RenderingContext
+
+/** The numbers behind `NOISE`, the same for everyone. */
+export function createGrain(gl: Gl) {
+  const values = new Uint8Array(GRAIN ** 3 * 4)
+  let seed = 1
+  for (let i = 0; i < values.length; i++) {
+    seed = Math.imul(seed ^ (seed >>> 15), 2246822519) + 1013904223
+    values[i] = seed >>> 24
+  }
+  const texture = gl.createTexture()
+  gl.bindTexture(gl.TEXTURE_3D, texture)
+  gl.texImage3D(
+    gl.TEXTURE_3D,
+    0,
+    gl.RGBA8,
+    GRAIN,
+    GRAIN,
+    GRAIN,
+    0,
+    gl.RGBA,
+    gl.UNSIGNED_BYTE,
+    values
+  )
+  gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  /** Offers it to a program, away from the units `sample` uses. */
+  return (program: Program) => {
+    gl.activeTexture(gl.TEXTURE7)
+    gl.bindTexture(gl.TEXTURE_3D, texture)
+    gl.uniform1i(program.at("grain"), 7)
+  }
+}
 
 /** Throws where there is no WebGL2 or no way to add light up beyond white. */
 export function openGl(canvas: HTMLCanvasElement | OffscreenCanvas) {

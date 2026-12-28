@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import type { SimulationEvent, StartOptions } from "./protocol"
 import { createRunner } from "./runner"
+import type { World } from "./world"
 
 let frames: FrameRequestCallback[] = []
 let clock = 0
@@ -19,8 +20,10 @@ const fakeWorld = () => ({
   reset: vi.fn(),
   step: vi.fn(),
   draw: vi.fn(),
-  resize: vi.fn(),
+  resize: vi.fn<World["resize"]>(),
   launch: vi.fn(),
+  turn: vi.fn(),
+  dive: vi.fn(),
 })
 
 const tick = (times: number, milliseconds = 100) => {
@@ -134,5 +137,49 @@ describe("simulation runner", () => {
 
     runner.dispose()
     expect(frames).toHaveLength(0)
+  })
+
+  it("passes on what the visitor does, at the time of the camera", () => {
+    const { runner, world } = start()
+    runner.send({ type: "resume" })
+    tick(4, 250)
+    const from = { x: 0.1, y: 0.2 }
+    runner.send({ type: "launch", from, to: from, power: 0.5 })
+    runner.send({ type: "dive" })
+
+    expect(world.launch).toHaveBeenCalledWith(
+      expect.objectContaining({ from, power: 0.5 }),
+      1
+    )
+    expect(world.dive).toHaveBeenCalledWith(1)
+  })
+
+  it("shows the view turning even while paused", () => {
+    const { runner, world } = start()
+    runner.send({ type: "turn", x: 0.1, y: 0 })
+
+    expect(world.turn).toHaveBeenCalled()
+    expect(world.draw).toHaveBeenCalledTimes(2)
+  })
+
+  it("draws a coarser picture where drawing is what takes long", () => {
+    const { runner, world } = start()
+    runner.send({ type: "resume" })
+    tick(12)
+
+    const { width } = world.resize.mock.lastCall![0]
+    expect(width).toBeLessThan(options.bounds.width)
+    // And stops there: a picture has to remain.
+    tick(200)
+    expect(world.resize.mock.lastCall![0].width).toBeGreaterThanOrEqual(70)
+  })
+
+  it("keeps the picture sharp where the sums are what takes long", () => {
+    const { runner, world } = start()
+    world.step.mockImplementation(() => void (clock += 90))
+    runner.send({ type: "resume" })
+    tick(30, 10)
+
+    expect(world.resize).toHaveBeenCalledTimes(1)
   })
 })

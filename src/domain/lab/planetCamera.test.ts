@@ -1,15 +1,22 @@
 import { describe, expect, it } from "vitest"
+import { dot, type Vector } from "./camera"
 import { onPlanet, planetCamera } from "./planetCamera"
 
 describe("planet camera", () => {
-  it("finds the place facing the camera under the middle of the picture", () => {
+  it("finds the place that is under the point tapped", () => {
     const camera = planetCamera(20, 1.6)
-    const place = onPlanet(camera, { x: 0, y: 0 }, 0)!
-    const distance = Math.hypot(...camera.eye)
+    const { eye, right, up, forward, lens } = camera
+    const place = onPlanet(camera, { x: 0.2, y: -0.3 }, 0)!
+    const ray: Vector = [
+      place[0] - eye[0],
+      place[1] - eye[1],
+      place[2] - eye[2],
+    ]
+    const away = dot(ray, forward)
 
-    place.forEach((value, i) =>
-      expect(value).toBeCloseTo(camera.eye[i] / distance)
-    )
+    expect(Math.hypot(...place)).toBeCloseTo(1)
+    expect((dot(ray, right) / away) * lens[0]).toBeCloseTo(0.2)
+    expect((dot(ray, up) / away) * lens[1]).toBeCloseTo(-0.3)
   })
 
   it("follows the ground as the planet turns", () => {
@@ -25,12 +32,20 @@ describe("planet camera", () => {
     expect(onPlanet(planetCamera(20, 1.6), { x: 1, y: 1 }, 0)).toBeNull()
   })
 
-  it.each([0.5, 1.6, 2.4])("sees all of it on a %f screen", (aspect) => {
-    for (let s = 5; s < 100; s += 5) {
-      const { eye, lens } = planetCamera(s, aspect)
-      // Half the width of a sphere of radius one, seen from there.
-      const half = 1 / Math.sqrt(Math.hypot(...eye) ** 2 - 1)
-      expect(half * Math.min(...lens)).toBeLessThan(1)
+  it.each([0.5, 1.6, 2.4])("stays close to it on a %f screen", (aspect) => {
+    for (let s = 0; s < 100; s += 5) {
+      const camera = planetCamera(s, aspect)
+      expect(Math.hypot(...camera.eye)).toBeGreaterThan(1.3)
+      expect(onPlanet(camera, { x: 0, y: 0 }, 0)).not.toBeNull()
     }
+  })
+
+  it("goes around it when turned, never over the poles", () => {
+    const before = planetCamera(20, 1.6).eye
+    const { eye } = planetCamera(20, 1.6, { turn: Math.PI, lift: 9 })
+
+    expect(Math.hypot(...eye)).toBeCloseTo(Math.hypot(...before))
+    expect(Math.sign(eye[0])).toBe(-Math.sign(before[0]))
+    expect(Math.hypot(eye[0], eye[1])).toBeGreaterThan(0.2)
   })
 })

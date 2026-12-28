@@ -263,3 +263,23 @@ html[data-motion="off"] *::after {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
+
+/* Strength gathering while a finger is held on a lab experiment. */
+.charge {
+  opacity: 0;
+  transition: opacity 150ms;
+}
+.charge circle + circle {
+  transform: rotate(-90deg);
+  transform-origin: center;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.charge[data-charging="true"] {
+  opacity: 1;
+  transition-delay: 120ms;
+}
+.charge[data-charging="true"] circle + circle {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1100ms linear;
+}

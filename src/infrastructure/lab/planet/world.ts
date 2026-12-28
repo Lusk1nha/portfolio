@@ -1,3 +1,4 @@
+import { NO_ORBIT } from "@/domain/lab/camera"
 import {
   calibratedCells,
   mapFor,
@@ -27,6 +28,9 @@ const createWorld: WorldModule["createWorld"] = (canvas, compiled) => {
   let strikes: Strike[] = []
   let steps = 0
   let aspect = 1
+  let orbit = NO_ORBIT
+
+  const camera = (seconds: number) => planetCamera(seconds, aspect, orbit)
 
   return {
     still: 9,
@@ -56,7 +60,7 @@ const createWorld: WorldModule["createWorld"] = (canvas, compiled) => {
     draw(seconds) {
       globe.draw(
         engine,
-        planetCamera(seconds, aspect),
+        camera(seconds),
         spinAt(seconds),
         seconds,
         steps / 60,
@@ -67,13 +71,14 @@ const createWorld: WorldModule["createWorld"] = (canvas, compiled) => {
       aspect = width / height
       globe.resize(width, height)
     },
-    launch(from, to, seconds) {
-      const camera = planetCamera(seconds, aspect)
-      const at = onPlanet(camera, from, spinAt(seconds))
+    launch({ from, power }, seconds) {
+      const at = onPlanet(camera(seconds), from, spinAt(seconds))
       if (!at) return
-      const pulled = Math.hypot(to.x - from.x, to.y - from.y)
-      const radius = Math.min(0.05 + pulled * 0.1, 0.16)
+      const radius = 0.04 + power * 0.085
       strikes = [...strikes, { at, radius, since: -FALL }].slice(-8)
+    },
+    turn({ x, y }) {
+      orbit = { turn: orbit.turn - x * 1.1, lift: orbit.lift - y * 0.8 }
     },
   }
 }

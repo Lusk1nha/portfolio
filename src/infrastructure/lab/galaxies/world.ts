@@ -1,4 +1,3 @@
-import type { ScreenPoint } from "@/domain/lab/camera"
 import {
   calibratedCount,
   centreOf,
@@ -49,7 +48,7 @@ const createWorld: WorldModule["createWorld"] = (canvas, compiled) => {
       aspect = width / height
       sky.resize(width, height)
     },
-    launch(from: ScreenPoint, to: ScreenPoint, seconds) {
+    launch({ from, to }, seconds) {
       const start = onPlane(camera(seconds), from)
       const end = onPlane(camera(seconds), to)
       const speed = (axis: 0 | 1) => (end[axis] - start[axis]) / THROW
