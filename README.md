@@ -23,6 +23,7 @@ O conceito é **um sistema rodando**, inspecionado ao vivo: terminal, lista de p
 - **HTML pré-renderizado**: todo o conteúdo existe sem JavaScript, com metadados, JSON-LD, sitemap e 404 reais por página
 - **Movimento opcional**: respeita `prefers-reduced-motion`, tem um botão na barra de status, e GSAP/Lenis só chegam no desktop, depois do carregamento
 - **Orçamento de bundle por rota** verificado no CI
+- **Lab** com uma simulação de partículas em Rust/WebAssembly e o mesmo algoritmo em TypeScript, rodando em um worker, só quando pedida
 
 ## ✦ Stack
 
@@ -60,6 +61,7 @@ A separação segue **DDD**: o domínio não conhece React, a infrastructure nã
 | `/projects/:slug` | Estudo de caso: problema, o que foi construído, resultado e arquitetura |
 | `/experience`     | Timeline completo de experiência profissional                           |
 | `/stack`          | Stack técnica agrupada por categoria                                    |
+| `/lab`            | Experimentos datados; hoje, a simulação em Rust                         |
 | `/clients`        | Clientes por tipo de sistema                                            |
 | `/contact`        | Contato + links sociais                                                 |
 | `/cv`             | Currículo completo com impressão e PDF                                  |
@@ -67,7 +69,7 @@ A separação segue **DDD**: o domínio não conhece React, a infrastructure nã
 
 ## ✦ Primeiros passos
 
-**Pré-requisitos:** Node.js 20+ e pnpm
+**Pré-requisitos:** Node.js 20+ e pnpm. Rust só é preciso para mudar a simulação: o `.wasm` compilado está no repositório, e `pnpm wasm` o recompila a partir de `wasm/particles/`.
 
 ```bash
 # Instalar dependências
