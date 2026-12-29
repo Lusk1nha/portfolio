@@ -43,7 +43,9 @@
 
     <script>
       // Microsoft Clarity, held back until the page is loaded and idle.
+      // Only the live site: local runs and previews would pollute the numbers.
       addEventListener("load", function () {
+        if (!/^(www\.)?lucaspedro\.dev$/.test(location.hostname)) return
         setTimeout(function () {
           window.clarity =
             window.clarity ||
