@@ -183,22 +183,47 @@ html[data-motion="off"] *::after {
   outline-offset: 2px;
 }
 
+/* Scrollbars take the theme's colours. The thumb keeps at least 3:1 against
+   the page and its surfaces in every theme, and turns accent under the
+   pointer. The track is clear, so it takes the colour of whatever scrolls. */
+:root {
+  --scrollbar-thumb: color-mix(in srgb, var(--muted) 75%, var(--bg));
+}
+
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 12px;
+  height: 12px;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--bg);
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
+/* The clear border is breathing room: 6px are painted, 12px can be grabbed. */
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 3px;
+  border: 3px solid transparent;
+  border-radius: 6px;
+  background: var(--scrollbar-thumb) padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
+  border-width: 2px;
+  background-color: var(--accent);
+}
+
+::-webkit-scrollbar-thumb:active {
+  border-width: 2px;
+  background-color: var(--accent-hover);
+}
+
+/* Firefox has no such pseudo-elements. The standard properties stay out of the
+   other browsers, where they would switch the rules above off. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
 }
 
 ::selection {

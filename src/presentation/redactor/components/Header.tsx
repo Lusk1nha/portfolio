@@ -85,7 +85,7 @@ export function Header(props: HeaderProps) {
         </button>
 
         <div className="flex h-12 items-stretch divide-x divide-border rounded-sm border border-border bg-surface">
-          <ThemeSwitcher label={t.theme} />
+          <ThemeSwitcher labels={t.theme} />
           <DropdownMenu>
             <DropdownMenuTrigger
               aria-label={`${t.language}: ${LANGUAGE_REGISTRY[language].name}`}

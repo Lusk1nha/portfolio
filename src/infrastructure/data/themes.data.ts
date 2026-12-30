@@ -31,4 +31,5 @@ export const THEMES: readonly Theme[] = [
   { name: "sunset", label: "Sunset", mode: "light", signature: false, accent: "#9d2700", bg: "#fce0cc" },
   { name: "amethyst", label: "Amethyst", mode: "light", signature: false, accent: "#5018b0", bg: "#ece8f8" },
   { name: "blossom", label: "Blossom", mode: "light", signature: false, accent: "#a50044", bg: "#fddce8" },
+  { name: "latte", label: "Latte", mode: "light", signature: false, accent: "#1a53c4", bg: "#eff1f5" },
 ]

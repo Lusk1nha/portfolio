@@ -66,3 +66,34 @@ for (const [path, role, name] of [
       .toBeGreaterThanOrEqual(BOUNDARY)
   })
 }
+
+for (const [width, height] of [
+  [320, 568],
+  [1280, 800],
+]) {
+  test(`every theme is one press away at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto("/")
+    const trigger = page.getByRole("button", { name: /^Switch theme/ })
+    await trigger.click()
+    const all = page.getByRole("button", { name: /See all \(\d+\)/ })
+    await all.click()
+
+    for (const group of ["Dark", "Light"]) {
+      const box = await page.getByRole("group", { name: group }).boundingBox()
+      expect(box!.x).toBeGreaterThanOrEqual(0)
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width)
+    }
+    await page.getByRole("button", { name: "Latte", exact: true }).click()
+    expect(await background(page)).toBe("#eff1f5")
+
+    // A theme from the long list is in sight the next time.
+    await trigger.click()
+    await expect(page.getByRole("button", { name: "Latte", exact: true })).toHaveAttribute(
+      "aria-current",
+      "true"
+    )
+    await page.getByRole("button", { name: "See fewer" }).click()
+    await expect(page.getByRole("button", { name: "Latte", exact: true })).toBeHidden()
+  })
+}

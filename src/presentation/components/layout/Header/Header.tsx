@@ -146,7 +146,7 @@ export function Header() {
 
         {/* One control group instead of loose boxes */}
         <div className="flex h-[2.875rem] shrink-0 items-stretch divide-x divide-(--border) rounded-sm border border-(--border) bg-(--surface) lg:*:nth-2:border-r-0">
-          <ThemeSwitcher label={t.theme.toggle} />
+          <ThemeSwitcher labels={t.theme} />
           <LanguageToggle />
           <button
             className="flex w-11 items-center justify-center text-(--fg) lg:hidden"

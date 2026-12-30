@@ -61,7 +61,13 @@ export interface Dictionary {
   problems: Record<"empty" | "too-large" | "binary" | "engine", Message>
   categories: Record<Category, string>
   markers: Partial<Record<string, string>>
-  theme: string
+  theme: {
+    toggle: string
+    all: string
+    less: string
+    dark: string
+    light: string
+  }
   language: string
   home: string
   findings: string
@@ -249,7 +255,13 @@ export const pt: Dictionary = {
     PHONE: "TELEFONE",
     TERM: "TERMO",
   },
-  theme: "Tema",
+  theme: {
+    toggle: "Tema",
+    all: "Ver todos",
+    less: "Ver menos",
+    dark: "Escuros",
+    light: "Claros",
+  },
   language: "Idioma",
   home: "Voltar ao site",
   findings: "Achados",
