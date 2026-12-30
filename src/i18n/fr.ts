@@ -7,9 +7,24 @@ export const fr: Translations = {
     experience: "expérience",
     stack: "stack",
     lab: "lab",
+    tools: "outils",
     clients: "clients",
     contact: "contact",
     cv: "cv",
+  },
+  menu: {
+    journey: "parcours",
+    submenu: "Sous-menu {name}",
+    open: "Ouvrir l'outil",
+    allTools: "tous les outils",
+    marker: "[MOT_DE_PASSE_1]",
+    hints: {
+      experience: "postes, entreprises et dates",
+      stack: "ce que j'utilise, preuves à l'appui",
+      clients: "là où le travail a tourné",
+      cv: "CV d'une page, en PDF",
+      limpaLog: "Retirez les secrets d'un log avant de le coller dans une IA",
+    },
   },
   palette: {
     label: "Palette de commandes",
@@ -195,7 +210,7 @@ export const fr: Translations = {
     recording:
       "Ce site enregistre les visites avec Microsoft Clarity pour s'améliorer.",
     privacy: "Confidentialité",
-    built_with: "Développé avec",
+    built_with: "Conçu et réalisé par Lucas Pedro da Hora avec",
     and: "et",
     source: "Code source sur GitHub",
   },
@@ -322,7 +337,24 @@ export const fr: Translations = {
       main_thread: "fil principal",
     },
   },
+  tools: {
+    title: "Outils",
+    subtitle: "$ ls ~/outils",
+    tagline: "Collez le log. Les secrets restent ici.",
+    text: "Jetons, mots de passe, CPF, CNPJ et e-mails quittent le texte avant qu’il parte vers une IA ou un ticket. Tout tourne sur votre appareil.",
+    points: [
+      "Rien n’est envoyé ni enregistré",
+      "Sans compte, publicité ni mesure d’audience",
+      "Cinq langues",
+    ],
+    open: "Ouvrir limpa-log",
+  },
   seo: {
+    tools: {
+      title: "Outils",
+      description:
+        "Outils gratuits de Lucas Pedro da Hora qui tournent dans le navigateur. limpa-log retire les secrets et les données personnelles d’un log avant de le coller dans une IA.",
+    },
     lab: {
       title: "Lab",
       description:

@@ -92,7 +92,7 @@ export const PERSON_REF = { "@id": PERSON_ID }
 const pageUrl = (language: Language, path: string) =>
   `${SITE.url}${localizedPath(language, path)}`
 
-function resolveSeo(
+export function resolveSeo(
   {
     title,
     description,

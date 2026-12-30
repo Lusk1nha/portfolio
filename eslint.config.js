@@ -84,4 +84,9 @@ export default defineConfig([
   },
   ...Object.entries(FORBIDDEN).map(([layer, others]) => boundary(layer, others)),
   onlyInScene,
+  // shadcn's files hand on the parts of a primitive next to their own.
+  {
+    files: ['src/presentation/components/ui/shadcn/**'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 ])

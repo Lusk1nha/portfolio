@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.mjs",
+    "build": "tsc -b && vite build && vite build -c vite.redactor.config.ts && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.mjs",
     "images": "node scripts/images.mjs",
     "cv-font": "node scripts/cv-font.mjs",
     "wasm": "node scripts/build-wasm.mjs",
@@ -27,13 +27,17 @@
     "@upstash/redis": "^1.38.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "prettier": "^3.0.0",
     "prettier-plugin-tailwindcss": "^0.8.0",
+    "radix-ui": "^1.10.1",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-router-dom": "^7.15.1",
     "resend": "^6.12.4",
+    "tailwind-merge": "^3.7.3",
     "three": "0.188.0"
   },
   "devDependencies": {

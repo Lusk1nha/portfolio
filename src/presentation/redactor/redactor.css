@@ -1,0 +1,273 @@
+/* The site's tokens and utilities, plus what only the tool uses. */
+@import "../../styles/index.css";
+/* The portfolio's own screens: none of their classes are used here. */
+@source not "../sections";
+@source not "../pages";
+@source not "../terminal";
+@source not "../lab";
+@source not "../components/projects";
+@source not "../components/palette";
+
+.backdrop-grid {
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--fg) 4%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--fg) 4%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 80%);
+}
+
+/* What appears, comes up a little. */
+.rise {
+  animation: rise 0.4s var(--ease-reveal) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+/* Without a GPU, or with the scenery off, the hole is drawn in still dots:
+   a ring and its disc, so the place is never left empty. */
+[data-well-anchor] {
+  position: relative;
+}
+html:not([data-well]) [data-well-anchor]::before,
+html:not([data-well]) [data-well-anchor]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent) 1.2px, transparent 1.8px)
+    center / 7px 7px;
+}
+html:not([data-well]) [data-well-anchor]::before {
+  height: min(100%, 17rem);
+  aspect-ratio: 1;
+  /* A narrow place must not push the page sideways. */
+  max-width: 100%;
+  mask-image: radial-gradient(
+    closest-side,
+    transparent 54%,
+    #000 60%,
+    #000 72%,
+    transparent 98%
+  );
+}
+html:not([data-well]) [data-well-anchor]::after {
+  width: min(84%, 34rem);
+  height: min(34%, 6rem);
+  rotate: -7deg;
+  translate: 0 12%;
+  mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+}
+
+/* Entrance in sequence: each child a beat after the one before. */
+.stagger > * {
+  animation: rise 0.5s var(--ease-reveal) both;
+}
+.stagger > :nth-child(2) {
+  animation-delay: 60ms;
+}
+.stagger > :nth-child(3) {
+  animation-delay: 120ms;
+}
+.stagger > :nth-child(n + 4) {
+  animation-delay: 180ms;
+}
+
+/* The lines of a result arrive one after the other. */
+.cascade {
+  animation: rise 0.35s var(--ease-reveal) both;
+}
+
+/* A secret turning into its marker flashes once. */
+.swapped {
+  animation: swapped 0.3s var(--ease-reveal);
+}
+@keyframes swapped {
+  from {
+    color: var(--accent-fg);
+    background: var(--accent);
+    box-shadow: 0 0 16px var(--accent);
+  }
+}
+
+.working-bar::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: var(--accent);
+  animation: sweep 0.9s ease-in-out infinite;
+}
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* The box where the log goes: light circles it, like the rim of the hole. */
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.horizon {
+  position: relative;
+}
+.horizon::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0 55%,
+    var(--accent) 82%,
+    transparent 100%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+  animation: orbit 5s linear infinite;
+}
+.horizon:focus-within::before,
+.horizon:hover::before {
+  opacity: 1;
+}
+@keyframes orbit {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* A glint crosses the second half of the title now and then. */
+.glint {
+  background: linear-gradient(
+      105deg,
+      var(--accent) 42%,
+      color-mix(in srgb, var(--accent) 35%, #fff) 50%,
+      var(--accent) 58%
+    )
+    100% 0 / 300% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glint 6s ease-in-out 0.8s infinite;
+}
+@keyframes glint {
+  0% {
+    background-position: 100% 0;
+  }
+  35%,
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* The main button catches the same light. */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.45) 50%,
+    transparent 65%
+  );
+  translate: -120% 0;
+  pointer-events: none;
+  animation: shine 4.5s ease-in-out 1.5s infinite;
+}
+@keyframes shine {
+  28%,
+  100% {
+    translate: 120% 0;
+  }
+}
+
+/* Each proof acts itself out: the value is struck, its marker lights. */
+.proof-before {
+  text-decoration: line-through transparent;
+  animation: strike 5s ease-in-out infinite both;
+}
+.proof-after {
+  animation: light 5s ease-in-out infinite both;
+}
+@keyframes strike {
+  0%,
+  25% {
+    text-decoration-color: transparent;
+  }
+  40%,
+  90% {
+    text-decoration-color: currentColor;
+    opacity: 0.75;
+  }
+}
+@keyframes light {
+  0%,
+  32% {
+    translate: -6px 0;
+    opacity: 0.25;
+  }
+  48%,
+  90% {
+    translate: 0 0;
+    opacity: 1;
+    text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+}
+
+/* Copied: a ring leaves the button. */
+.burst {
+  animation: burst 0.7s var(--ease-reveal);
+}
+@keyframes burst {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 75%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 22px transparent;
+  }
+}
+
+/* The toast drops from under the header; its line empties as time passes. */
+.toast {
+  animation: toast-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+    scale: 0.96;
+  }
+}
+.toast-time {
+  animation: toast-time linear forwards;
+}
+@keyframes toast-time {
+  to {
+    scale: 0 1;
+  }
+}

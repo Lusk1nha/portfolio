@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Added by the build: the dev server needs connections of its own. -->
+    <!-- policy -->
+
+    <!-- Runs before first paint. Its hash is in vercel.json. -->
+    <script>
+      !(function () {
+        var root = document.documentElement
+        try {
+          var theme =
+            new URLSearchParams(location.search).get("theme") ||
+            localStorage.getItem("portfolio:theme")
+          if (theme && /^[\w-]+$/.test(theme)) root.dataset.theme = theme
+          var motion = localStorage.getItem("portfolio:motion")
+          if (motion === "on" || motion === "off") root.dataset.motion = motion
+
+          // English URLs send visitors to the language they picked before.
+          var language = localStorage.getItem("portfolio:language")
+          var path = location.pathname
+          if (
+            /^(pt|es|fr|zh)$/.test(language) &&
+            !/^\/(pt|es|fr|zh)(\/|$)/.test(path)
+          )
+            return location.replace(
+              "/" +
+                language +
+                (path === "/" ? "" : path) +
+                location.search +
+                location.hash
+            )
+        } catch (e) {}
+      })()
+    </script>
+
+    <!-- seo:start -->
+    <title>limpa-log · Lucas Pedro da Hora</title>
+    <!-- seo:end -->
+
+    <meta name="author" content="Lucas Pedro da Hora" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta name="theme-color" content="#0b0e14" />
+    <meta name="color-scheme" content="dark" />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="module" src="/src/presentation/redactor/main.tsx"></script>
+  </body>
+</html>
