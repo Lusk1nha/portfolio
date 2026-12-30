@@ -1,11 +1,9 @@
-import { around, createDust, GRAIN, GRAINS } from "@/domain/motion/dust"
-import { DOTS, DUST_FRAGMENT, DUST_VERTEX, QUIET, SCREEN, SKY } from "./shaders"
+import { around, createDust } from "@/domain/motion/dust"
+import { createDotHole, SHADOW } from "./dotHole"
+import { QUIET } from "./shaders"
 
 /** A dot takes this many CSS pixels: small enough to draw, large enough to see. */
 const CELL = 4
-
-/** The shadow is this much wider than the horizon: its gravity catches light. */
-const SHADOW = 2.6
 
 /** One grain of dust every this many pixels of the pointer's way. */
 const EVERY = 2
@@ -15,34 +13,6 @@ const HANDFUL = 260
 
 /** The moment that is drawn when nothing may move. */
 const STILL = 7
-
-const rgb = (hex: string) =>
-  [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-
-function link(gl: WebGL2RenderingContext, vertex: string, fragment: string) {
-  const program = gl.createProgram()
-  for (const [type, source] of [
-    [gl.VERTEX_SHADER, vertex],
-    [gl.FRAGMENT_SHADER, fragment],
-  ] as const) {
-    const shader = gl.createShader(type)!
-    gl.shaderSource(shader, source)
-    gl.compileShader(shader)
-    gl.attachShader(program, shader)
-  }
-  gl.linkProgram(program)
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null
-  const places = new Map<string, WebGLUniformLocation | null>()
-  return {
-    program,
-    at(name: string) {
-      if (!places.has(name)) {
-        places.set(name, gl.getUniformLocation(program, name))
-      }
-      return places.get(name)!
-    },
-  }
-}
 
 /**
  * A black hole in dots of the accent colour, over `home`. The pointer turns the
@@ -55,37 +25,10 @@ export function mountBlackHole(
   home: HTMLElement,
   moving: boolean
 ): () => void {
-  const gl = canvas.getContext("webgl2", {
-    antialias: false,
-    failIfMajorPerformanceCaveat: true,
-  })
-  if (!gl) return () => {}
-  const sky = link(gl, SCREEN, SKY)
-  const dots = link(gl, SCREEN, DOTS)
-  const points = link(gl, DUST_VERTEX, DUST_FRAGMENT)
-  if (!sky || !dots || !points) return () => {}
-
-  const levels = gl.createTexture()
-  gl.bindTexture(gl.TEXTURE_2D, levels)
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST)
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
-  const frame = gl.createFramebuffer()
-
   const dust = createDust()
-  const nothing = gl.createVertexArray()
-  const cloud = gl.createVertexArray()
-  gl.bindVertexArray(cloud)
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
-  gl.bufferData(gl.ARRAY_BUFFER, dust.grains, gl.DYNAMIC_DRAW)
-  const place = gl.getAttribLocation(points.program, "dust")
-  gl.enableVertexAttribArray(place)
-  gl.vertexAttribPointer(place, 3, gl.FLOAT, false, GRAIN * 4, 0)
+  const painter = createDotHole(canvas, dust.grains, CELL)
+  if (!painter) return () => {}
 
-  let size = { width: 0, height: 0, columns: 1, rows: 1, scale: 1 }
-  let color = [0, 0, 0]
-  let heat = 0
   let quiet = new Float32Array(QUIET * 4)
   let hole = { x: 0, y: 0, radius: 1 }
   const pointer = { x: -9999, y: -9999 }
@@ -96,16 +39,7 @@ export function mountBlackHole(
 
   function measure() {
     const box = canvas.getBoundingClientRect()
-    const { width, height } = box
-    const scale = Math.min(window.devicePixelRatio, 2)
-    canvas.width = Math.round(width * scale)
-    canvas.height = Math.round(height * scale)
-    const columns = Math.ceil(width / CELL)
-    const rows = Math.ceil(height / CELL)
-    size = { width, height, columns, rows, scale }
-    gl!.bindTexture(gl!.TEXTURE_2D, levels)
-    const [r8, red, byte] = [gl!.R8, gl!.RED, gl!.UNSIGNED_BYTE]
-    gl!.texImage2D(gl!.TEXTURE_2D, 0, r8, columns, rows, 0, red, byte, null)
+    const { width } = painter!.resize()
 
     const place = home.getBoundingClientRect()
     const unit = Math.min(Math.max(width * 0.026, 27), 38)
@@ -133,59 +67,20 @@ export function mountBlackHole(
       })
   }
 
-  function recolor() {
-    const style = getComputedStyle(canvas)
-    color = rgb(style.getPropertyValue("--accent").trim())
-    const [r, g, b] = rgb(style.getPropertyValue("--bg").trim())
-    heat = r + g + b < 1.5 ? 0.35 : 0
-  }
-
   function draw(time: number, shown: number) {
-    const { columns, rows, width, height, scale } = size
-    gl!.bindFramebuffer(gl!.FRAMEBUFFER, frame)
-    gl!.framebufferTexture2D(
-      gl!.FRAMEBUFFER,
-      gl!.COLOR_ATTACHMENT0,
-      gl!.TEXTURE_2D,
-      levels,
-      0
-    )
-    gl!.viewport(0, 0, columns, rows)
-    gl!.useProgram(sky!.program)
-    gl!.bindVertexArray(nothing)
-    gl!.uniform1f(sky!.at("cell"), CELL)
-    gl!.uniform2f(sky!.at("centre"), hole.x, hole.y)
-    gl!.uniform1f(sky!.at("unit"), hole.radius / SHADOW)
-    gl!.uniform2f(sky!.at("pointer"), pointer.x, pointer.y)
-    gl!.uniform2f(
-      sky!.at("lean"),
-      0.2 + view.y * 0.24 + Math.sin(time * 0.21) * 0.025,
-      -0.2 + view.x * 0.26 + Math.sin(time * 0.16) * 0.03
-    )
-    gl!.uniform1f(sky!.at("time"), time)
-    gl!.uniform1f(sky!.at("flare"), flare)
-    gl!.drawArrays(gl!.TRIANGLES, 0, 3)
-
-    gl!.enable(gl!.BLEND)
-    gl!.blendFunc(gl!.ONE, gl!.ONE)
-    gl!.useProgram(points!.program)
-    gl!.bindVertexArray(cloud)
-    gl!.bufferSubData(gl!.ARRAY_BUFFER, 0, dust.grains)
-    gl!.uniform2f(points!.at("size"), columns * CELL, rows * CELL)
-    gl!.drawArrays(gl!.POINTS, 0, GRAINS)
-    gl!.disable(gl!.BLEND)
-
-    gl!.bindFramebuffer(gl!.FRAMEBUFFER, null)
-    gl!.viewport(0, 0, Math.round(width * scale), Math.round(height * scale))
-    gl!.useProgram(dots!.program)
-    gl!.bindVertexArray(nothing)
-    gl!.uniform1f(dots!.at("side"), CELL * scale)
-    gl!.uniform1f(dots!.at("scale"), scale)
-    gl!.uniform3f(dots!.at("color"), color[0], color[1], color[2])
-    gl!.uniform1f(dots!.at("heat"), heat)
-    gl!.uniform4fv(dots!.at("quiet"), quiet)
-    gl!.uniform1f(dots!.at("shown"), shown)
-    gl!.drawArrays(gl!.TRIANGLES, 0, 3)
+    painter!.draw({
+      centre: hole,
+      unit: hole.radius / SHADOW,
+      pointer,
+      lean: {
+        x: 0.2 + view.y * 0.24 + Math.sin(time * 0.21) * 0.025,
+        y: -0.2 + view.x * 0.26 + Math.sin(time * 0.16) * 0.03,
+      },
+      time,
+      flare,
+      quiet,
+      shown,
+    })
   }
 
   let request = 0
@@ -279,11 +174,11 @@ export function mountBlackHole(
     again()
   })
   const themed = new MutationObserver(() => {
-    recolor()
+    painter.recolor()
     again()
   })
   measure()
-  recolor()
+  painter.recolor()
   resized.observe(canvas)
   themed.observe(document.documentElement, { attributeFilter: ["data-theme"] })
   if (moving) {
@@ -299,6 +194,6 @@ export function mountBlackHole(
     themed.disconnect()
     window.removeEventListener("pointermove", follow)
     window.removeEventListener("pointerdown", burst)
-    gl.getExtension("WEBGL_lose_context")?.loseContext()
+    painter.dispose()
   }
 }

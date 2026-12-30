@@ -1,0 +1,89 @@
+import { CaretDownIcon, LockKeyIcon } from "@phosphor-icons/react"
+import {
+  HTML_LANG,
+  type Language,
+  LANGUAGE_REGISTRY,
+  LANGUAGES,
+  localizedPath,
+} from "@/domain/value-objects/Language"
+import { Flag } from "@/presentation/components/ui/Flag/Flag"
+import { Logo } from "@/presentation/components/ui/Logo/Logo"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/presentation/components/ui/shadcn/dropdown-menu"
+import { ThemeSwitcher } from "@/presentation/components/shared/ThemeSwitcher/ThemeSwitcher"
+import type { Dictionary } from "../i18n"
+
+interface HeaderProps {
+  t: Dictionary
+  language: Language
+  onLanguage: (language: Language) => void
+  onTrust: () => void
+}
+
+export function Header({ t, language, onLanguage, onTrust }: HeaderProps) {
+  return (
+    <header className="sticky top-0 z-30 border-b border-border bg-bg/90 backdrop-blur-md">
+      <div className="mx-auto flex h-15 max-w-7xl items-center gap-2 px-4 sm:px-6">
+        <a
+          href={localizedPath(language, "/")}
+          className="flex h-11 items-center gap-2.5 text-[15px] font-bold"
+          title={t.home}
+        >
+          <Logo className="h-7 w-auto text-fg" />
+          <span className="hidden sm:inline">
+            lucaspedro<span className="text-accent">.dev</span>
+          </span>
+          <span className="sr-only sm:hidden">{t.home}</span>
+        </a>
+        <span className="mr-auto text-[13px] whitespace-nowrap text-muted">
+          / limpa-log
+        </span>
+
+        <button
+          type="button"
+          onClick={onTrust}
+          className="flex h-11 cursor-pointer items-center gap-2 rounded-sm border border-border px-3 text-xs hover:border-success"
+        >
+          <LockKeyIcon size={16} className="text-success" />
+          <span className="sr-only md:not-sr-only">{t.local}</span>
+        </button>
+
+        <div className="flex h-11 items-stretch divide-x divide-border rounded-sm border border-border bg-surface">
+          <ThemeSwitcher label={t.theme} />
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              aria-label={`${t.language}: ${LANGUAGE_REGISTRY[language].name}`}
+              className="flex min-w-11 cursor-pointer items-center gap-1.5 px-3 text-[13px] font-medium text-muted hover:text-fg"
+            >
+              <Flag language={language} className="max-[389px]:hidden" />
+              {LANGUAGE_REGISTRY[language].short}
+              <CaretDownIcon size={10} />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuRadioGroup
+                value={language}
+                onValueChange={(value) => onLanguage(value as Language)}
+              >
+                {LANGUAGES.map((code) => (
+                  <DropdownMenuRadioItem
+                    key={code}
+                    value={code}
+                    lang={HTML_LANG[code]}
+                  >
+                    <Flag language={code} />
+                    {LANGUAGE_REGISTRY[code].name}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </div>
+    </header>
+  )
+}

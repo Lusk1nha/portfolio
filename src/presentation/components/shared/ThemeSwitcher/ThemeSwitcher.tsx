@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from "react"
 import { SunIcon, MoonIcon } from "@phosphor-icons/react"
-import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useTheme } from "@/presentation/contexts/useTheme"
 import type { Theme } from "@/domain/entities/Theme"
 
@@ -40,9 +39,8 @@ function ThemeOption({
   )
 }
 
-export function ThemeSwitcher() {
+export function ThemeSwitcher({ label }: { label: string }) {
   const { theme, themeData, themes, setTheme } = useTheme()
-  const { t } = useLanguage()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -79,7 +77,7 @@ export function ThemeSwitcher() {
         ref={trigger}
         onClick={() => setOpen((o) => !o)}
         className="flex h-full min-w-11 items-center justify-center gap-2 px-3 text-[13px] text-(--muted) hover:text-(--fg)"
-        aria-label={`${t.theme.toggle}: ${themeData.label}`}
+        aria-label={`${label}: ${themeData.label}`}
         aria-expanded={open}
       >
         <ModeIcon size={16} className="shrink-0 text-(--accent)" />

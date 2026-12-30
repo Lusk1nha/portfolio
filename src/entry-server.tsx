@@ -20,7 +20,9 @@ import {
 import { routes as appRoutes } from "@/presentation/router/routes"
 import { INDEXABLE } from "@/presentation/router/indexable"
 import { pageModule } from "@/presentation/router/pages"
-import { lastRenderedSeo } from "@/presentation/hooks/useSeo"
+import { lastRenderedSeo, resolveSeo } from "@/presentation/hooks/useSeo"
+import { RedactorApp } from "@/presentation/redactor/RedactorApp"
+import { DICTIONARIES } from "@/presentation/redactor/i18n"
 
 /** Every page in every language. Drives both prerendering and the sitemap. */
 export const routes = [
@@ -71,4 +73,32 @@ export async function render(url: string) {
 
   if (!lastRenderedSeo) throw new Error(`${url} declares no metadata`)
   return { html, seo: lastRenderedSeo }
+}
+
+const REDACTOR_PATH = "/limpa-log"
+
+/** The log scrubber in every language: documents apart from the app. */
+export const redactorRoutes = LANGUAGES.map((language) => ({
+  language,
+  url: localizedPath(language, REDACTOR_PATH),
+}))
+
+export async function renderRedactor(url: string) {
+  const language = languageFromPath(url)
+  const { t } = await loadLocale(language)
+  const { seoTitle, lead } = DICTIONARIES[language]
+  const seo = resolveSeo(
+    { title: seoTitle, description: lead, path: REDACTOR_PATH },
+    language,
+    t
+  )
+  const { prelude } = await prerenderToNodeStream(
+    <StrictMode>
+      <RedactorApp initialLanguage={language} />
+    </StrictMode>,
+    { progressiveChunkSize: Number.POSITIVE_INFINITY }
+  )
+  const chunks: Buffer[] = []
+  for await (const chunk of prelude) chunks.push(Buffer.from(chunk))
+  return { html: Buffer.concat(chunks).toString("utf-8"), seo }
 }

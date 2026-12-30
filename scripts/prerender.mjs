@@ -5,7 +5,9 @@ import {
   HTML_LANG,
   localeModule,
   OG_LOCALE,
+  redactorRoutes,
   render,
+  renderRedactor,
   routes,
 } from "../dist-server/entry-server.js"
 
@@ -105,8 +107,8 @@ function sitemapEntry({ canonical, alternates }) {
 }
 
 /** Replacer functions keep `$` sequences in the content literal. */
-function buildPage(appHtml, seo, modules) {
-  return template
+function buildPage(appHtml, seo, modules, shell = template) {
+  return shell
     .replace('<html lang="en">', `<html lang="${HTML_LANG[seo.language]}">`)
     .replace(
       SEO_BLOCK,
@@ -117,15 +119,18 @@ function buildPage(appHtml, seo, modules) {
 }
 
 /** The CSP allows inline scripts by hash; a stale hash would block them silently. */
-function assertInlineScriptsAllowed(html) {
-  const csp = fs.readFileSync("vercel.json", "utf-8")
+function assertInlineScriptsAllowed(
+  html,
+  csp = fs.readFileSync("vercel.json", "utf-8"),
+  where = "script-src in vercel.json"
+) {
   for (const [, attrs, body] of html.matchAll(
     /<script([^>]*)>([\s\S]*?)<\/script>/g
   )) {
     if (attrs.includes("src=") || attrs.includes("ld+json")) continue
     const hash = createHash("sha256").update(body).digest("base64")
     if (!csp.includes(`'sha256-${hash}'`)) {
-      throw new Error(`Add 'sha256-${hash}' to script-src in vercel.json`)
+      throw new Error(`Add 'sha256-${hash}' to ${where}`)
     }
   }
 }
@@ -152,6 +157,27 @@ for (const { url, modules } of routes) {
 
 console.log(`prerendered ${entries.length} pages`)
 
+const redactorShell = fs.readFileSync("dist/limpa-log.html", "utf-8")
+const policy = redactorShell.match(/Content-Security-Policy" content="([^"]+)"/)
+if (!policy) throw new Error("limpa-log.html lost its policy")
+
+for (const { url } of redactorRoutes) {
+  const { html: appHtml, seo } = await renderRedactor(url)
+  const html = buildPage(appHtml, seo, [], redactorShell)
+  // The page is held to both policies: the site's header and its own.
+  assertInlineScriptsAllowed(html)
+  assertInlineScriptsAllowed(html, policy[1], "the policy.ts of the redactor")
+  assertOgImageExists(seo)
+
+  const outDir = path.join("dist", url)
+  fs.mkdirSync(outDir, { recursive: true })
+  fs.writeFileSync(path.join(outDir, "index.html"), html)
+  entries.push(sitemapEntry(seo))
+}
+// With clean URLs the empty shell would answer /limpa-log before the page.
+fs.rmSync("dist/limpa-log.html")
+console.log(`prerendered ${redactorRoutes.length} log scrubber pages`)
+
 // Vercel serves 404.html, with a real 404 status, for any unknown path.
 const notFound = await render("/404")
 fs.writeFileSync(
@@ -164,7 +190,7 @@ fs.writeFileSync(
   "dist/sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join("\n")}\n</urlset>\n`
 )
-console.log(`sitemap.xml: ${routes.length} urls`)
+console.log(`sitemap.xml: ${entries.length} urls`)
 
 fs.rmSync("dist/.vite", { recursive: true, force: true })
 fs.rmSync("dist-server", { recursive: true, force: true })
