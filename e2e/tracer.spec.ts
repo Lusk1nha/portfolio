@@ -127,3 +127,14 @@ for (const path of ["/rastro", "/pt/rastro", "/fr/rastro", "/zh/rastro"]) {
     ).toBe(320)
   })
 }
+
+test("the home page opens each tool", async ({ page }) => {
+  for (const tool of ["limpa-log", "rastro"]) {
+    await page.goto("/pt")
+    await page
+      .locator("#tools")
+      .getByRole("link", { name: `Abrir o ${tool}` })
+      .click()
+    await expect(page).toHaveURL(`/pt/${tool}`)
+  }
+})

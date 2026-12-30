@@ -2,65 +2,8 @@ import { ArrowRightIcon, CheckIcon } from "@phosphor-icons/react"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { localizedPath } from "@/domain/value-objects/Language"
-
-/** Invented values: each line shows one of them turning into what it is. */
-const DEMOS = {
-  limpaLog: {
-    name: "limpa-log",
-    file: "app.log",
-    lines: [
-      ["user=", "ana@exemplo.com", "[EMAIL_1]"],
-      ["password=", "S3nh4!Forte", "[SECRET_1]"],
-      ["cpf=", "529.982.247-25", "[CPF_1]"],
-      ["token=", "ghp_9fK2mQ7xLp", "[GITHUB_TOKEN_1]"],
-    ],
-  },
-  rastro: {
-    name: "rastro",
-    file: "loja.example.har",
-    lines: [
-      ["ads.example ", "3Vd7CybZJ-EH9P", "ana@example.com"],
-      ["pixel.example ", "dd577b0b26d927", "ana@example.com"],
-      ["news.example ", "ana%40example", "ana@example.com"],
-    ],
-  },
-} as const
-
-type Tool = keyof typeof DEMOS
-
-function Demo({ tool }: { tool: Tool }) {
-  const { file, lines } = DEMOS[tool]
-  return (
-    <div
-      aria-hidden
-      className="overflow-hidden rounded-sm border border-(--border) bg-(--bg) font-mono text-[13px]"
-    >
-      <p className="border-b border-(--border) px-4 py-2 text-(--muted)">
-        {file}
-      </p>
-      <ul className="grid gap-2 p-4">
-        {lines.map(([key, secret, marker], i) => (
-          <li
-            key={key}
-            className="swap flex whitespace-nowrap"
-            style={{ "--i": i } as React.CSSProperties}
-          >
-            <span className="whitespace-pre text-(--muted)">{key}</span>
-            {/* Both in one cell, so the line never changes its width. */}
-            <span className="grid">
-              <span className="swap-out col-start-1 row-start-1 text-(--destructive)">
-                {secret}
-              </span>
-              <span className="swap-in col-start-1 row-start-1 font-bold text-(--accent)">
-                {marker}
-              </span>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
+import { DEMOS, type Tool } from "./demos"
+import { ToolDemo } from "./ToolDemo"
 
 /**
  * The tool is a document of its own, with its own rules: a plain link, which
@@ -103,7 +46,7 @@ export function ToolSpotlight({ tool }: { tool: Tool }) {
           <ArrowRightIcon size={16} aria-hidden />
         </a>
       </div>
-      <Demo tool={tool} />
+      <ToolDemo tool={tool} />
     </section>
   )
 }
