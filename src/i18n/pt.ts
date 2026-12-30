@@ -216,6 +216,7 @@ export interface Translations {
   }
   language: {
     toggle: string
+    title: string
   }
   terminal: {
     hint: string
@@ -570,6 +571,7 @@ export const pt: Translations = {
   },
   language: {
     toggle: "EN",
+    title: "Idioma",
   },
   terminal: {
     hint: "digite 'help' para ver os comandos",

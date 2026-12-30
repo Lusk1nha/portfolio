@@ -223,6 +223,7 @@ export const en: Translations = {
   },
   language: {
     toggle: "PT",
+    title: "Language",
   },
   terminal: {
     hint: "type 'help' to see available commands",

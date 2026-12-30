@@ -3,8 +3,8 @@ import { CaretDownIcon, MoonIcon, SunIcon } from "@phosphor-icons/react"
 import { useTheme } from "@/presentation/contexts/useTheme"
 import type { Theme } from "@/domain/entities/Theme"
 import { ThemeGallery } from "./ThemeGallery"
-import { ThemeSheet } from "./ThemeSheet"
-import { usePhone } from "./usePhone"
+import { Sheet } from "../Sheet/Sheet"
+import { usePhone } from "../Sheet/usePhone"
 
 function ThemeOption({
   theme,
@@ -67,11 +67,8 @@ export function ThemeSwitcher({ labels }: { labels: ThemeLabels }) {
   }
 
   const phone = usePhone()
-  const sheet = useRef<HTMLDialogElement>(null)
 
   function close() {
-    // While the sheet is modal, nothing behind it can take the focus.
-    sheet.current?.close()
     setOpen(false)
     trigger.current?.focus()
   }
@@ -156,14 +153,9 @@ export function ThemeSwitcher({ labels }: { labels: ThemeLabels }) {
 
       {open &&
         (phone ? (
-          <ThemeSheet
-            ref={sheet}
-            title={labels.toggle}
-            closeLabel={labels.close}
-            close={close}
-          >
+          <Sheet title={labels.toggle} closeLabel={labels.close} close={close}>
             {list}
-          </ThemeSheet>
+          </Sheet>
         ) : (
           <div
             className={`rise absolute top-full right-0 z-50 mt-2 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-lg border border-(--border) bg-(--surface-2) p-1.5 shadow-2xl ${

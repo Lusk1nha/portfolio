@@ -219,6 +219,7 @@ export const zh: Translations = {
   },
   language: {
     toggle: "中文",
+    title: "语言",
   },
   terminal: {
     hint: "输入 'help' 查看可用命令",

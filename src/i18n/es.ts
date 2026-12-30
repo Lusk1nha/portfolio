@@ -225,6 +225,7 @@ export const es: Translations = {
   },
   language: {
     toggle: "PT",
+    title: "Idioma",
   },
   terminal: {
     hint: "escribe 'help' para ver los comandos",

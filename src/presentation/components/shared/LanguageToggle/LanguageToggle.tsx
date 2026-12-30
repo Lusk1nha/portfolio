@@ -10,9 +10,12 @@ import {
   LANGUAGES,
   localizedPath,
 } from "@/domain/value-objects/Language"
+import { Sheet } from "../Sheet/Sheet"
+import { usePhone } from "../Sheet/usePhone"
 
 export function LanguageToggle() {
-  const { language } = useLanguage()
+  const { language, t } = useLanguage()
+  const phone = usePhone()
   const { pathname, search, hash } = useLocation()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -37,6 +40,28 @@ export function LanguageToggle() {
   }, [open])
 
   const current = LANGUAGE_REGISTRY[language]
+  const links = LANGUAGES.map((code) => {
+    const lang = LANGUAGE_REGISTRY[code]
+    const active = code === language
+    return (
+      // A plain link: each language is its own prerendered page.
+      <a
+        key={code}
+        href={localizedPath(code, pathname) + search + hash}
+        hrefLang={HTML_LANG[code]}
+        lang={HTML_LANG[code]}
+        aria-current={active ? "true" : undefined}
+        onClick={() => rememberLanguage(code)}
+        className="selectable flex min-h-11 w-full items-center justify-between gap-4 rounded-sm px-3 py-3 text-left text-[13px] text-(--muted)"
+      >
+        <span className="flex items-center gap-2.5 font-medium">
+          <Flag language={code} />
+          {lang.short}
+        </span>
+        <span>{lang.name}</span>
+      </a>
+    )
+  })
 
   return (
     <div ref={ref} className="relative">
@@ -56,32 +81,20 @@ export function LanguageToggle() {
         />
       </button>
 
-      {open && (
-        <div className="absolute top-full right-0 z-50 mt-2 min-w-40 overflow-hidden rounded-sm border border-(--border) bg-(--surface) shadow-lg">
-          {LANGUAGES.map((code) => {
-            const lang = LANGUAGE_REGISTRY[code]
-            const active = code === language
-            return (
-              // A plain link: each language is its own prerendered page.
-              <a
-                key={code}
-                href={localizedPath(code, pathname) + search + hash}
-                hrefLang={HTML_LANG[code]}
-                lang={HTML_LANG[code]}
-                aria-current={active ? "true" : undefined}
-                onClick={() => rememberLanguage(code)}
-                className="selectable flex w-full items-center justify-between gap-4 px-3 py-3 text-left text-[13px] text-(--muted)"
-              >
-                <span className="flex items-center gap-2.5 font-medium">
-                  <Flag language={code} />
-                  {lang.short}
-                </span>
-                <span>{lang.name}</span>
-              </a>
-            )
-          })}
-        </div>
-      )}
+      {open &&
+        (phone ? (
+          <Sheet
+            title={t.language.title}
+            closeLabel={t.theme.close}
+            close={() => setOpen(false)}
+          >
+            {links}
+          </Sheet>
+        ) : (
+          <div className="absolute top-full right-0 z-50 mt-2 min-w-40 overflow-hidden rounded-sm border border-(--border) bg-(--surface) shadow-lg">
+            {links}
+          </div>
+        ))}
     </div>
   )
 }
