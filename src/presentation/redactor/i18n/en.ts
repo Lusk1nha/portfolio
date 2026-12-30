@@ -79,6 +79,10 @@ export const en: Dictionary = {
   termsHint: "acme, internal.example.com",
   apply: "Apply",
   drop: "Drop it here",
+  madeBy: "Designed and built by",
+  madeMore: "Liked it? See what else I build.",
+  portfolio: "See portfolio",
+  code: "Code",
   retry: "Try again",
   results: {
     none: "No known secrets",

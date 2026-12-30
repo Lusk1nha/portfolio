@@ -12,6 +12,7 @@ import { Differentials } from "./components/Differentials"
 import { Header } from "./components/Header"
 import { Hero } from "./components/Hero"
 import { Result } from "./components/Result"
+import { Signature } from "./components/Signature"
 import { Toast } from "./components/Toast"
 import { TrustDialog } from "./components/TrustDialog"
 import { Well } from "./components/Well"
@@ -226,6 +227,7 @@ export function RedactorApp({
         )}
         {idle && <Differentials t={t} />}
       </main>
+      <Signature t={t} language={language} />
 
       <TrustDialog t={t} open={trust} onOpenChange={setTrust} />
       <Toast message={message} undoLabel={t.undo} dismiss={dismiss} />

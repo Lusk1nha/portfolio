@@ -24,5 +24,16 @@ pub const RULES: &[Rule] = &[
         "slack",
         r"\bxox[abpers]-[A-Za-z0-9-]{10,}|hooks\.slack\.com/services/[A-Za-z0-9_/]{20,}",
     ),
+    rule("npm", r"\bnpm_[A-Za-z0-9]{36,}"),
+    rule("gitlab", r"\bgl(pat|dt|rt|ptt|soat)-[A-Za-z0-9_-]{20,}"),
+    rule("sendgrid", r"\bSG\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{40,}"),
+    rule("huggingface", r"\bhf_[A-Za-z0-9]{30,}"),
+    rule("telegram", r"\b[0-9]{8,10}:AA[A-Za-z0-9_-]{32,}"),
+    rule(
+        "discord",
+        r"discord(app)?\.com/api/webhooks/[0-9]+/(?P<v>[A-Za-z0-9_-]{40,})",
+    ),
+    rule("vault", r"\bhv[sbr]\.[A-Za-z0-9_-]{24,}"),
+    rule("password_hash", r"\$2[aby]\$[0-9]{2}\$[./A-Za-z0-9]{53}"),
     rule("jwt", r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}"),
 ];

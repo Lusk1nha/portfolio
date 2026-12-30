@@ -7,6 +7,7 @@ export const es: Translations = {
     experience: "experiencia",
     stack: "stack",
     lab: "lab",
+    tools: "herramientas",
     clients: "clientes",
     contact: "contacto",
     cv: "cv",
@@ -195,7 +196,7 @@ export const es: Translations = {
     recording:
       "Este sitio graba las visitas con Microsoft Clarity para mejorar.",
     privacy: "Privacidad",
-    built_with: "Desarrollado con",
+    built_with: "Diseñado y creado por Lucas Pedro da Hora con",
     and: "y",
     source: "Código fuente en GitHub",
   },
@@ -322,7 +323,24 @@ export const es: Translations = {
       main_thread: "hilo principal",
     },
   },
+  tools: {
+    title: "Herramientas",
+    subtitle: "$ ls ~/herramientas",
+    tagline: "Pega el log. Los secretos se quedan aquí.",
+    text: "Tokens, contraseñas, CPF, CNPJ y correos salen del texto antes de que vaya a una IA o a un ticket. Todo se ejecuta en tu dispositivo.",
+    points: [
+      "No se envía ni se guarda nada",
+      "Sin cuenta, anuncios ni analítica",
+      "Cinco idiomas",
+    ],
+    open: "Abrir limpa-log",
+  },
   seo: {
+    tools: {
+      title: "Herramientas",
+      description:
+        "Herramientas gratuitas de Lucas Pedro da Hora que funcionan en el navegador. limpa-log quita secretos y datos personales de un log antes de pegarlo en una IA.",
+    },
     lab: {
       title: "Lab",
       description:

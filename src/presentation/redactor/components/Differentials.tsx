@@ -13,8 +13,12 @@ export function Differentials({ t }: { t: Dictionary }) {
                 <h3 className="text-base font-extrabold">{title}</h3>
                 <p className="text-[13px] text-muted">{text}</p>
                 <code className="mt-auto block rounded-lg bg-bg px-3 py-2 text-[11px] leading-relaxed break-all">
-                  <span className="block text-destructive">{before}</span>
-                  <span className="font-bold text-accent">→ {after}</span>
+                  <span className="proof-before block text-destructive">
+                    {before}
+                  </span>
+                  <span className="proof-after block font-bold text-accent">
+                    → {after}
+                  </span>
                 </code>
               </div>
             </Card>

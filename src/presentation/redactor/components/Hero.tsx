@@ -37,13 +37,13 @@ export function Hero(props: HeroProps) {
         className="text-[clamp(2rem,9vw,2.6rem)] leading-[1.05] font-extrabold text-balance lg:text-[clamp(3rem,5vw,4.4rem)]"
       >
         <span className="block">{t.title1}</span>
-        <span className="block text-accent">{t.title2}</span>
+        <span className="glint block text-accent">{t.title2}</span>
       </h1>
       <p data-quiet className="mt-3 max-w-[44ch] lg:mt-5 lg:text-base">
         {t.lead}
       </p>
 
-      <div className="mt-5 max-w-2xl rounded-2xl border border-border bg-surface p-1.5 shadow-[0_28px_60px_-34px_#000] transition-[border-color,box-shadow] focus-within:border-accent focus-within:shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_16%,transparent),0_28px_60px_-34px_#000]">
+      <div className="horizon mt-5 max-w-2xl rounded-2xl border border-border bg-surface p-1.5 shadow-[0_28px_60px_-34px_#000] transition-[border-color,box-shadow] focus-within:border-accent focus-within:shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_16%,transparent),0_28px_60px_-34px_#000]">
         <label htmlFor="log" className="sr-only">
           {t.inputLabel}
         </label>
@@ -67,7 +67,7 @@ export function Hero(props: HeroProps) {
             type="button"
             className={toolButton(
               "default",
-              "col-span-2 h-13 sm:order-last sm:ml-auto sm:h-12"
+              "shine col-span-2 h-13 sm:order-last sm:ml-auto sm:h-12"
             )}
             onClick={() => void go()}
           >

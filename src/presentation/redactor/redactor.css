@@ -117,3 +117,137 @@ html:not([data-well]) [data-well-anchor]::after {
     transform: translateX(250%);
   }
 }
+
+/* The box where the log goes: light circles it, like the rim of the hole. */
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.horizon {
+  position: relative;
+}
+.horizon::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0 55%,
+    var(--accent) 82%,
+    transparent 100%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+  animation: orbit 5s linear infinite;
+}
+.horizon:focus-within::before,
+.horizon:hover::before {
+  opacity: 1;
+}
+@keyframes orbit {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* A glint crosses the second half of the title now and then. */
+.glint {
+  background: linear-gradient(
+      105deg,
+      var(--accent) 42%,
+      color-mix(in srgb, var(--accent) 35%, #fff) 50%,
+      var(--accent) 58%
+    )
+    100% 0 / 300% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glint 6s ease-in-out 0.8s infinite;
+}
+@keyframes glint {
+  0% {
+    background-position: 100% 0;
+  }
+  35%,
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* The main button catches the same light. */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.45) 50%,
+    transparent 65%
+  );
+  translate: -120% 0;
+  pointer-events: none;
+  animation: shine 4.5s ease-in-out 1.5s infinite;
+}
+@keyframes shine {
+  28%,
+  100% {
+    translate: 120% 0;
+  }
+}
+
+/* Each proof acts itself out: the value is struck, its marker lights. */
+.proof-before {
+  text-decoration: line-through transparent;
+  animation: strike 5s ease-in-out infinite both;
+}
+.proof-after {
+  animation: light 5s ease-in-out infinite both;
+}
+@keyframes strike {
+  0%,
+  25% {
+    text-decoration-color: transparent;
+  }
+  40%,
+  90% {
+    text-decoration-color: currentColor;
+    opacity: 0.75;
+  }
+}
+@keyframes light {
+  0%,
+  32% {
+    translate: -6px 0;
+    opacity: 0.25;
+  }
+  48%,
+  90% {
+    translate: 0 0;
+    opacity: 1;
+    text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+}
+
+/* Copied: a ring leaves the button. */
+.burst {
+  animation: burst 0.7s var(--ease-reveal);
+}
+@keyframes burst {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 75%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 22px transparent;
+  }
+}

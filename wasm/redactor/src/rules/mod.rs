@@ -22,11 +22,29 @@ impl Candidate<'_> {
     pub fn before(&self, bytes: usize) -> &[u8] {
         &self.text[self.start.saturating_sub(bytes)..self.start]
     }
+
+    /// What comes before on the same line, a few hundred bytes at most.
+    pub fn line_before(&self) -> &[u8] {
+        let before = self.before(256);
+        let start = before.iter().rposition(|b| *b == b'\n').map_or(0, |i| i + 1);
+        &before[start..]
+    }
+}
+
+/// Whether the value sits in the `user:password` part of an address.
+pub fn in_url_userinfo(c: &Candidate) -> bool {
+    let before = c.before(256);
+    let authority = before
+        .iter()
+        .rposition(|b| b.is_ascii_whitespace() || *b == b'/')
+        .map_or(0, |i| i + 1);
+    before[..authority].ends_with(b"://")
 }
 
 pub struct Rule {
     pub name: &'static str,
-    /// A group called `v` marks the secret when the pattern needs what is around.
+    /// A group called `v`, `w` or `x` marks the secret when the pattern needs
+    /// what is around.
     pub pattern: &'static str,
     pub accept: fn(&Candidate) -> bool,
     pub sure: fn(&Candidate) -> bool,

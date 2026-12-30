@@ -82,6 +82,10 @@ export const es: Dictionary = {
   termsHint: "acme, interno.ejemplo.com",
   apply: "Aplicar",
   drop: "Suéltalo aquí",
+  madeBy: "Diseñado y creado por",
+  madeMore: "¿Te gustó? Mira qué más construyo.",
+  portfolio: "Ver portafolio",
+  code: "Código",
   retry: "Intentar de nuevo",
   results: {
     none: "Ningún secreto conocido",

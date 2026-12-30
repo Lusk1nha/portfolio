@@ -56,7 +56,7 @@ export function Header() {
               key={route.id}
               to={route.path}
               aria-current={current(route)}
-              className="selectable flex h-11 items-center self-center rounded-sm px-3.5 text-[14px] text-(--muted)"
+              className="selectable flex h-11 items-center self-center rounded-sm px-1.5 text-[13px] whitespace-nowrap text-(--muted) xl:px-3.5 xl:text-[14px]"
             >
               {t.nav[route.id]}
             </Link>

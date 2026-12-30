@@ -220,6 +220,20 @@ function pageCards({ SITE, SITE_TITLE }, { PROJECTS }, { content }) {
       chips: ["Rust", "WebAssembly", "TypeScript", "Web Workers"],
     },
     {
+      file: "tools",
+      command: "ls ~/tools",
+      title: "Tools",
+      subtitle: by,
+      chips: ["Runs in your browser", "No account", "No analytics"],
+    },
+    {
+      file: "limpa-log",
+      command: "limpa-log app.log",
+      title: "limpa-log",
+      subtitle: "Paste the log. The secrets stay here.",
+      chips: ["Tokens", "Passwords", "CPF", "CNPJ", "E-mails"],
+    },
+    {
       file: "clients",
       command: "ls ~/clients",
       title: "Clients",

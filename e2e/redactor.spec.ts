@@ -183,3 +183,41 @@ test.describe("on a small phone", () => {
     })
   }
 })
+
+test("the site leads to the tool, and the tool says who made it", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto("/pt")
+  await page.getByRole("link", { name: "ferramentas" }).first().click()
+  await expect(page).toHaveURL("/pt/tools")
+  await page.getByRole("link", { name: "Abrir o limpa-log" }).click()
+  await expect(page).toHaveURL("/pt/limpa-log")
+  await expect(page.getByRole("contentinfo")).toContainText(
+    "Lucas Pedro da Hora"
+  )
+})
+
+test("the header's tabs fit a small laptop in every language", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 700 })
+  for (const path of ["/", "/pt", "/es", "/fr", "/zh"]) {
+    await page.goto(path)
+    const width = await page.evaluate(
+      () => document.documentElement.scrollWidth
+    )
+    expect(width, path).toBeLessThanOrEqual(1024)
+    const tabs = await page.locator("header nav a").evaluateAll((links) =>
+      links
+        .filter((a) => a.getClientRects().length)
+        .map((a) => a.getBoundingClientRect())
+        .map((r) => [r.left, r.right, r.top])
+    )
+    const box = await page.locator("header > div > div").last().boundingBox()
+    expect(new Set(tabs.map(([, , top]) => top)).size, path).toBe(1)
+    expect(Math.max(...tabs.map(([, right]) => right)), path).toBeLessThan(
+      box!.x
+    )
+  }
+})

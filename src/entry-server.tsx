@@ -88,7 +88,12 @@ export async function renderRedactor(url: string) {
   const { t } = await loadLocale(language)
   const { seoTitle, lead } = DICTIONARIES[language]
   const seo = resolveSeo(
-    { title: seoTitle, description: lead, path: REDACTOR_PATH },
+    {
+      title: seoTitle,
+      description: lead,
+      path: REDACTOR_PATH,
+      image: "limpa-log",
+    },
     language,
     t
   )

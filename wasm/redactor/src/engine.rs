@@ -55,7 +55,7 @@ impl Engine {
         }
         for (index, (rule, pattern)) in self.rules.iter().enumerate() {
             // Captures cost more than finding: only rules with a group pay.
-            let grouped = pattern.capture_names().flatten().any(|n| n == "v");
+            let grouped = pattern.capture_names().flatten().next().is_some();
             let mut push = |start: usize, end: usize| {
                 let candidate = Candidate { text, start, end };
                 if !is_marker(candidate.value()) && (rule.accept)(&candidate) {
@@ -69,7 +69,8 @@ impl Engine {
             };
             if grouped {
                 for captures in pattern.captures_iter(text) {
-                    if let Some(v) = captures.name("v") {
+                    let secret = ["v", "w", "x"].iter().find_map(|g| captures.name(g));
+                    if let Some(v) = secret {
                         push(v.start(), v.end());
                     }
                 }

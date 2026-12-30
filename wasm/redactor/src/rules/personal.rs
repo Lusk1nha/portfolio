@@ -1,6 +1,6 @@
 //! Cards, e-mail addresses, telephones and IP addresses.
 
-use super::{rule, Candidate, Rule};
+use super::{in_url_userinfo, mentions, rule, Candidate, Rule};
 
 fn luhn(c: &Candidate) -> bool {
     let d: Vec<u32> = c
@@ -25,14 +25,14 @@ fn luhn(c: &Candidate) -> bool {
     sum % 10 == 0
 }
 
-/// `user:password@host` in an address is a credential, not an e-mail.
-fn not_in_an_address(c: &Candidate) -> bool {
-    let before = c.before(256);
-    let authority = before
+/// `user:password@host` in an address is a credential, not an e-mail, and
+/// `icon@2x.png` is a file.
+fn an_address_of_someone(c: &Candidate) -> bool {
+    let value = c.value();
+    let file = [&b".png"[..], b".jpg", b".jpeg", b".gif", b".svg", b".webp"]
         .iter()
-        .rposition(|b| b.is_ascii_whitespace() || *b == b'/')
-        .map_or(0, |i| i + 1);
-    !(before[..authority].ends_with(b"://"))
+        .any(|end| value.len() > end.len() && value[value.len() - end.len()..].eq_ignore_ascii_case(end));
+    !file && !in_url_userinfo(c)
 }
 
 /// Not a private address, and not a piece of a longer dotted number.
@@ -40,6 +40,11 @@ fn public_ip(c: &Candidate) -> bool {
     let after = &c.text[c.end..];
     let longer = matches!(c.before(1), [b'.' | b'0'..=b'9'])
         || matches!(after, [b'0'..=b'9', ..] | [b'.', b'0'..=b'9', ..]);
+    // `build=1.2.3.4-rc1` is a version.
+    let version = matches!(after, [b'-', next, ..] if next.is_ascii_alphabetic())
+        || ["version", "build", "versao"]
+            .iter()
+            .any(|word| mentions(c.before(10), word));
     let octets: Vec<u8> = std::str::from_utf8(c.value())
         .ok()
         .map(|s| s.split('.').filter_map(|o| o.parse().ok()).collect())
@@ -48,18 +53,21 @@ fn public_ip(c: &Candidate) -> bool {
         octets[..],
         [0 | 10 | 127, ..] | [192, 168, ..] | [172, 16..=31, ..]
     );
-    !longer && octets.len() == 4 && !private
+    !longer && !version && octets.len() == 4 && !private
 }
 
 pub const RULES: &[Rule] = &[
     rule("card", r"\b[0-9]([ -]?[0-9]){12,18}\b")
         .only_if(luhn)
         .to_check(),
-    rule("email", r"\b[A-Za-z0-9_.+-]+@[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+\b")
-        .only_if(not_in_an_address),
+    rule(
+        "email",
+        r"\b[A-Za-z0-9_.+-]+@[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*\.[A-Za-z]{2,}\b",
+    )
+    .only_if(an_address_of_someone),
     rule(
         "phone",
-        r"(\+55\s?\(?[0-9]{2}\)?|\([0-9]{2}\))\s?9?[0-9]{4}-?[0-9]{4}\b",
+        r"((\+55\s?\(?[0-9]{2}\)?|\([0-9]{2}\))\s?9?[0-9]{4}-?[0-9]{4}|\b[1-9]{2} 9[0-9]{4}-[0-9]{4})\b",
     )
     .to_check(),
     rule(

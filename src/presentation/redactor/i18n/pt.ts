@@ -50,6 +50,10 @@ export interface Dictionary {
   termsHint: string
   apply: string
   drop: string
+  madeBy: string
+  madeMore: string
+  portfolio: string
+  code: string
   retry: string
   results: { none: string; one: string; many: string }
   lines: string
@@ -150,6 +154,10 @@ export const pt: Dictionary = {
   termsHint: "acme, interno.exemplo.com",
   apply: "Aplicar",
   drop: "Solte aqui",
+  madeBy: "Projetado e feito por",
+  madeMore: "Gostou? Veja o que mais eu construo.",
+  portfolio: "Ver portfólio",
+  code: "Código",
   retry: "Tentar de novo",
   results: {
     none: "Nenhum segredo conhecido",

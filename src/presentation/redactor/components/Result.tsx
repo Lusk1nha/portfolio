@@ -1,5 +1,10 @@
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react"
-import { CopyIcon, DownloadSimpleIcon, PlusIcon } from "@phosphor-icons/react"
+import {
+  CheckIcon,
+  CopyIcon,
+  DownloadSimpleIcon,
+  PlusIcon,
+} from "@phosphor-icons/react"
 import { Lines } from "@/domain/redaction/lines"
 import type { Redaction } from "@/domain/redaction/redaction"
 import { cn } from "@/lib/utils"
@@ -92,9 +97,15 @@ export function Result(props: ResultProps) {
     )
   }
 
+  /** What was last copied: a later choice makes the clipboard stale. */
+  const [copied, setCopied] = useState<{ of: Redaction; times: number }>()
+  const fresh = copied?.of === redaction
+
   async function copy() {
     try {
-      await navigator.clipboard.writeText(latest.current.output())
+      const redaction = latest.current
+      await navigator.clipboard.writeText(redaction.output())
+      setCopied((last) => ({ of: redaction, times: (last?.times ?? 0) + 1 }))
       toast(t.toastCopied)
     } catch {
       toast(t.toastNoCopy)
@@ -181,10 +192,18 @@ export function Result(props: ResultProps) {
         <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-border bg-bg/95 px-3 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:static lg:border-0 lg:bg-transparent lg:p-0">
           <button
             type="button"
-            className={toolButton("default", "flex-1 lg:flex-none")}
+            className={toolButton("default", "relative flex-1 lg:flex-none")}
             onClick={() => void copy()}
           >
-            <CopyIcon size={18} />
+            {/* Its own element: remounting the button would lose the focus. */}
+            {fresh && (
+              <span
+                key={copied.times}
+                aria-hidden
+                className="burst absolute inset-0 rounded-[inherit]"
+              />
+            )}
+            {fresh ? <CheckIcon size={18} /> : <CopyIcon size={18} />}
             {t.copy}
           </button>
           <button

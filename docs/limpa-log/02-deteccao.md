@@ -31,3 +31,10 @@ O módulo tem 552 KB. Vai dentro do código do Worker (a política da página pr
 buscá-lo), em base64, o que comprime pior: a peça baixada depois da primeira
 pintura tem **282 KB em gzip e 214 KB em brotli**, acima dos 187 KB do módulo
 sozinho. A página em si tem 142 KB de JavaScript (120 KB em brotli).
+
+## Como as regras são provadas
+
+`corpus.test.ts` passa textos inteiros pelo motor: `.env`, JSON, HAR, cabeçalhos,
+strings de conexão, arquivos de configuração, comandos, dados brasileiros, logs
+comuns e código-fonte. Cada caso diz o que tem de sair e o que tem de ficar
+igual. Um formato novo que escapar entra primeiro ali, depois na regra.

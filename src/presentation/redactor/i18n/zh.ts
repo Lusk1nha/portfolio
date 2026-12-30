@@ -72,6 +72,10 @@ export const zh: Dictionary = {
   termsHint: "acme, internal.example.com",
   apply: "应用",
   drop: "拖放到这里",
+  madeBy: "设计与开发",
+  madeMore: "喜欢吗?看看我的其他作品。",
+  portfolio: "查看作品集",
+  code: "代码",
   retry: "重试",
   results: {
     none: "未发现已知秘密",

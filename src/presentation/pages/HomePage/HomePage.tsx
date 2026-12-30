@@ -4,6 +4,7 @@ import { About } from "@/presentation/sections/About/About"
 import { FeaturedProjects } from "@/presentation/sections/FeaturedProjects/FeaturedProjects"
 import { ExperienceTimeline } from "@/presentation/sections/ExperienceTimeline/ExperienceTimeline"
 import { StackGrid } from "@/presentation/sections/StackGrid/StackGrid"
+import { ToolSpotlight } from "@/presentation/sections/ToolSpotlight/ToolSpotlight"
 import { LabSpotlight } from "@/presentation/sections/LabSpotlight/LabSpotlight"
 import { ContactSection } from "@/presentation/sections/ContactSection/ContactSection"
 import { useSeo } from "@/presentation/hooks/useSeo"
@@ -28,6 +29,9 @@ export function HomePage() {
       </div>
       <HomeSection id="projects">
         <FeaturedProjects />
+      </HomeSection>
+      <HomeSection id="tools">
+        <ToolSpotlight />
       </HomeSection>
       <HomeSection id="lab">
         <LabSpotlight />
