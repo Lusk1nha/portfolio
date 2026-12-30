@@ -129,6 +129,8 @@ export const es: Dictionary = {
     term: "tus términos",
   },
   markers: {
+    SESSION: "SESION",
+    SIGNATURE: "FIRMA",
     USER: "USUARIO",
     PRIVATE_KEY: "CLAVE_PRIVADA",
     GITHUB_TOKEN: "TOKEN_GITHUB",
@@ -153,5 +155,24 @@ export const es: Dictionary = {
   previous: "Hallazgo anterior",
   next: "Hallazgo siguiente",
   base64: "Hay cuerpos en base64 que no se examinaron.",
+  pasteAnother: "Pegar otro",
+  restore: "Restaurar respuesta",
+  restoreTitle: "Restaurar la respuesta",
+  restoreLead:
+    "Pega lo que respondió la IA. Los marcadores vuelven a ser los valores reales, solo en tu dispositivo.",
+  replyLabel: "Respuesta de la IA",
+  replyPlaceholder: "Pega la respuesta aquí",
+  restored: "{n} valores devueltos",
+  unknownMarkers: "no los conozco: {list}",
+  copyRestored: "Copiar restaurado",
+  restoreWarning:
+    "Este texto vuelve a tener los secretos. No lo pegues en un lugar público.",
+  toastRestored: "Respuesta restaurada copiada.",
+  toastReplaced: "Nuevo log limpio",
+  toastCleared: "Log descartado",
+  hideWord: "Ocultar palabra",
+  hideSelection: "Ocultar “{term}”",
+  selectHint: "Selecciona un nombre en el texto para ocultarlo.",
+  toastHidden: "Oculto en todo el texto",
   seoTitle: "Limpa-log: quita secretos de un log antes de pegarlo en una IA",
 }

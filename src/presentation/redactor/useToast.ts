@@ -12,7 +12,10 @@ export function useToast() {
   const toast = useCallback((text: string, undo?: () => void) => {
     clearTimeout(timer.current)
     setMessage({ id: Date.now(), text, undo })
-    timer.current = window.setTimeout(() => setMessage(null), 3500)
+    timer.current = window.setTimeout(
+      () => setMessage(null),
+      undo ? 7000 : 3500
+    )
   }, [])
   useEffect(() => () => clearTimeout(timer.current), [])
   return { message, toast, dismiss: () => setMessage(null) }

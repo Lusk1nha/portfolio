@@ -32,7 +32,7 @@ export function RedactorApp({
 }) {
   const [language, setLanguage] = useState(initialLanguage)
   const t = DICTIONARIES[language]
-  const { state, clean, read, change, reset } = useCleaner()
+  const { state, clean, read, change, reset, restore } = useCleaner()
   const { message, toast, dismiss } = useToast()
   const [trust, setTrust] = useState(false)
   const [terms, setTerms] = useState("")
@@ -41,25 +41,46 @@ export function RedactorApp({
   const [revealed, setRevealed] = useState<string | null>(null)
   const well = useRef<WellHandle | null>(null)
 
+  /** The show is for the first time; after it, a result comes at once. */
+  const [seen, setSeen] = useState(false)
+
   const source = state.status === "done" ? state.source : null
-  const result = state.status === "done" && revealed === source?.text
-  const onDone = useCallback(() => setRevealed(source?.text ?? null), [source])
+  const result = state.status === "done" && (seen || revealed === source?.text)
+  const onDone = useCallback(() => {
+    setRevealed(source?.text ?? null)
+    setSeen(true)
+  }, [source])
+
+  /** Offers the way back to the result that is about to leave the screen. */
+  const keepWayBack = useCallback(
+    (message: string) => {
+      if (state.status !== "done") return
+      toast(message, () => {
+        setRevealed(state.source.text)
+        restore(state)
+      })
+    },
+    [state, restore, toast]
+  )
 
   const start = useCallback(
     (text: string, name: string) => {
+      keepWayBack(t.toastReplaced)
       setRevealed(null)
       void clean(text, name, terms)
     },
-    [clean, terms]
+    [clean, terms, keepWayBack, t]
   )
   const startFile = useCallback(
     (file: File) => {
+      keepWayBack(t.toastReplaced)
       setRevealed(null)
       void read(file, terms)
     },
-    [read, terms]
+    [read, terms, keepWayBack, t]
   )
   const restart = () => {
+    keepWayBack(t.toastCleared)
     setRevealed(null)
     reset()
   }
@@ -90,10 +111,13 @@ export function RedactorApp({
   // Pasting anywhere cleans. The text never passes through the field: ten
   // megabytes in a textarea would freeze the tab.
   const idle = state.status === "idle"
-  const waiting = idle || state.status === "failed"
+  const waiting = idle || state.status === "failed" || result
   useEffect(() => {
     if (!waiting) return
     const onPaste = (event: ClipboardEvent) => {
+      // A field or a dialog on the result takes its own paste.
+      const target = event.target as Element
+      if (!idle && target.closest?.("input, textarea, [role=dialog]")) return
       const file = event.clipboardData?.files[0]
       const text = event.clipboardData?.getData("text") ?? ""
       if (!file && !text) return
@@ -103,7 +127,7 @@ export function RedactorApp({
     }
     window.addEventListener("paste", onPaste)
     return () => window.removeEventListener("paste", onPaste)
-  }, [waiting, start, startFile])
+  }, [waiting, idle, start, startFile])
 
   useEffect(() => {
     let depth = 0
@@ -164,9 +188,10 @@ export function RedactorApp({
             terms={terms}
             onTerms={(next) => {
               setTerms(next)
-              setRevealed(null)
-              void clean(state.source.text, state.source.name, next)
+              setRevealed(state.source.text)
+              void clean(state.source.text, state.source.name, next, named)
             }}
+            onText={start}
             onChange={change}
             onReset={restart}
             toast={toast}

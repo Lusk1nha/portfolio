@@ -125,3 +125,31 @@ describe("Lines", () => {
     expect(Lines.firstAfter(spans, 9)).toBe(3)
   })
 })
+
+describe("restoring a reply", () => {
+  const source = "user=ana@x.com password=abc123 ana@x.com"
+  const redaction = new Redaction(source, [
+    { start: 5, end: 14, detector: "email", sure: true },
+    { start: 24, end: 30, detector: "assigned_secret", sure: false },
+    { start: 31, end: 40, detector: "email", sure: true },
+  ])
+
+  it("puts every value back, however markdown wrote the marker", () => {
+    const reply = "Reset [EMAIL_1] and rotate \\[SECRET\\_1\\]. [EMAIL_1]"
+    const back = redaction.restore(reply)
+    expect(back.text).toBe("Reset ana@x.com and rotate abc123. ana@x.com")
+    expect(back.restored).toBe(3)
+    expect(back.unknown).toEqual([])
+  })
+
+  it("leaves what it does not know and says so", () => {
+    const back = redaction.restore("see [EMAIL_9] and [1]")
+    expect(back.text).toBe("see [EMAIL_9] and [1]")
+    expect(back.unknown).toEqual(["[EMAIL_9]"])
+  })
+
+  it("does not restore what was kept, which never left", () => {
+    const back = redaction.toggleValue("abc123").restore("[SECRET_1]")
+    expect(back.restored).toBe(0)
+  })
+})

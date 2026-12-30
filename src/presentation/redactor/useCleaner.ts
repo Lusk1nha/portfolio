@@ -53,10 +53,11 @@ export function useCleaner() {
   }, [])
 
   const clean = useCallback(
-    async (text: string, name: string, terms = "") => {
+    async (text: string, name: string, terms = "", quiet?: Redaction) => {
       const mine = ++run.current
       const source = { name, text }
-      setState({ status: "working", source })
+      // Scanning the same text again keeps the result on screen.
+      if (!quiet) setState({ status: "working", source })
       const started = performance.now()
       const result = await new CleanText(scanner.current!).execute(
         text,
@@ -67,7 +68,7 @@ export function useCleaner() {
       setState({
         status: "done",
         source,
-        redaction: result.redaction,
+        redaction: quiet ? result.redaction.following(quiet) : result.redaction,
         took: performance.now() - started,
       })
     },
@@ -101,5 +102,11 @@ export function useCleaner() {
     setState({ status: "idle" })
   }, [])
 
-  return { state, clean, read, change, reset }
+  /** Brings back a result that was replaced or cleared. */
+  const restore = useCallback((previous: CleanerState) => {
+    run.current++
+    setState(previous)
+  }, [])
+
+  return { state, clean, read, change, reset, restore }
 }

@@ -1,8 +1,11 @@
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react"
 import {
+  ArrowUUpLeftIcon,
   CheckIcon,
+  ClipboardTextIcon,
   CopyIcon,
   DownloadSimpleIcon,
+  EyeSlashIcon,
   PlusIcon,
 } from "@phosphor-icons/react"
 import { Lines } from "@/domain/redaction/lines"
@@ -20,6 +23,8 @@ import { download } from "../download"
 import { fill, type Dictionary } from "../i18n"
 import { Findings } from "./Findings"
 import { LogViewer, type ViewerHandle } from "./LogViewer"
+import { RestoreDialog } from "./RestoreDialog"
+import { useSelectedTerm } from "./useSelectedTerm"
 
 /** Counts up to `target` in a little over half a second. */
 function useCountUp(target: number, animate: boolean) {
@@ -40,6 +45,16 @@ function useCountUp(target: number, animate: boolean) {
   return animate ? shown : target
 }
 
+/** The shortcut, where there is a keyboard to press it. */
+const Key = ({ children }: { children: string }) => (
+  <kbd
+    aria-hidden
+    className="hidden rounded border border-current/30 px-1.5 text-[10px] opacity-70 lg:inline"
+  >
+    {children}
+  </kbd>
+)
+
 interface ResultProps {
   t: Dictionary
   redaction: Redaction
@@ -49,6 +64,8 @@ interface ResultProps {
   onTerms: (terms: string) => void
   onChange: (redaction: Redaction) => void
   onReset: () => void
+  /** Another log, straight from the result. */
+  onText: (text: string, name: string) => void
   toast: (text: string, undo?: () => void) => void
 }
 
@@ -57,6 +74,11 @@ export function Result(props: ResultProps) {
   const animate = useMotionPolicy()?.animate ?? false
   const [tab, setTab] = useState("text")
   const [terms, setTerms] = useState(props.terms)
+  const [hiding, setHiding] = useState(props.terms !== "")
+  const [restoring, setRestoring] = useState(false)
+  const [reply, setReply] = useState("")
+  const text = useRef<HTMLDivElement>(null)
+  const picked = useSelectedTerm(text)
   const viewer = useRef<ViewerHandle>(null)
   const headline = useRef<HTMLHeadingElement>(null)
   const cursor = useRef(-1)
@@ -114,6 +136,30 @@ export function Result(props: ResultProps) {
 
   const save = () => download(latest.current.output(), name)
 
+  /** The clipboard when the browser allows it; otherwise an empty start. */
+  async function pasteAnother() {
+    try {
+      const next = await navigator.clipboard.readText()
+      if (next.trim()) return props.onText(next, "log.txt")
+    } catch {
+      // Not allowed: the start screen takes a paste.
+    }
+    props.onReset()
+  }
+
+  function hide(term: string) {
+    const before = props.terms
+    const next = before ? `${before}, ${term}` : term
+    document.getSelection()?.removeAllRanges()
+    setTerms(next)
+    setHiding(true)
+    props.onTerms(next)
+    toast(t.toastHidden, () => {
+      setTerms(before)
+      props.onTerms(before)
+    })
+  }
+
   function go(step: number) {
     const total = redaction.spans.length
     if (!total) return
@@ -127,8 +173,22 @@ export function Result(props: ResultProps) {
       const typing = (e.target as Element).closest(
         "input, textarea, [role=menu], [role=dialog]"
       )
-      if (e.ctrlKey || e.metaKey || e.altKey || typing) return
+      if (typing || e.altKey) return
       const key = e.key.toLowerCase()
+      if (e.ctrlKey || e.metaKey) {
+        // With nothing selected, copy means the clean text.
+        if (key === "c" && !document.getSelection()?.toString()) {
+          e.preventDefault()
+          void copy()
+        }
+        return
+      }
+      if (key === "v") void pasteAnother()
+      if (key === "r") {
+        e.preventDefault()
+        setRestoring(true)
+      }
+      if (key === "escape") props.onReset()
       if (key === "c") void copy()
       if (key === "b") save()
       if (key === "n") go(1)
@@ -186,41 +246,64 @@ export function Result(props: ResultProps) {
           aria-hidden
           data-well-anchor
           data-well-calm
-          className="h-20 min-w-16 flex-1 lg:h-28"
+          className="h-20 min-w-16 flex-1"
         />
-        {/* On a phone the actions stay under the thumb. */}
-        <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-border bg-bg/95 px-3 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:static lg:border-0 lg:bg-transparent lg:p-0">
+        {/* On a phone the two that leave this screen sit beside the count. */}
+        <div className="order-last flex w-full gap-2 lg:order-none lg:w-auto">
+          {/* The main ones stay under the thumb. */}
+          <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-border bg-bg/95 px-3 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:static lg:border-0 lg:bg-transparent lg:p-0">
+            <button
+              type="button"
+              className={toolButton("default", "relative flex-1 lg:flex-none")}
+              onClick={() => void copy()}
+            >
+              {/* Its own element: remounting the button would lose the focus. */}
+              {fresh && (
+                <span
+                  key={copied.times}
+                  aria-hidden
+                  className="burst absolute inset-0 rounded-[inherit]"
+                />
+              )}
+              {fresh ? <CheckIcon size={18} /> : <CopyIcon size={18} />}
+              {t.copy}
+              <Key>C</Key>
+            </button>
+            <button
+              type="button"
+              className={toolButton("secondary", "px-3.5")}
+              onClick={() => void pasteAnother()}
+            >
+              <ClipboardTextIcon size={18} />
+              <span className="max-[420px]:sr-only">{t.pasteAnother}</span>
+              <Key>V</Key>
+            </button>
+            <button
+              type="button"
+              className={toolButton("secondary", "px-3.5")}
+              onClick={() => setRestoring(true)}
+            >
+              <ArrowUUpLeftIcon size={18} />
+              <span className="max-sm:sr-only">{t.restore}</span>
+              <Key>R</Key>
+            </button>
+          </div>
           <button
             type="button"
-            className={toolButton("default", "relative flex-1 lg:flex-none")}
-            onClick={() => void copy()}
-          >
-            {/* Its own element: remounting the button would lose the focus. */}
-            {fresh && (
-              <span
-                key={copied.times}
-                aria-hidden
-                className="burst absolute inset-0 rounded-[inherit]"
-              />
-            )}
-            {fresh ? <CheckIcon size={18} /> : <CopyIcon size={18} />}
-            {t.copy}
-          </button>
-          <button
-            type="button"
-            className={toolButton("secondary", "px-4")}
+            className={toolButton("ghost", "flex-1 px-3.5 lg:flex-none")}
             onClick={save}
           >
             <DownloadSimpleIcon size={18} />
-            <span className="sr-only sm:not-sr-only">{t.download}</span>
+            {t.download}
           </button>
           <button
             type="button"
-            className={toolButton("ghost", "px-4")}
+            className={toolButton("ghost", "flex-1 px-3.5 lg:flex-none")}
             onClick={props.onReset}
           >
             <PlusIcon size={18} />
-            <span className="sr-only sm:not-sr-only">{t.again}</span>
+            {t.again}
+            <Key>Esc</Key>
           </button>
         </div>
       </div>
@@ -235,10 +318,43 @@ export function Result(props: ResultProps) {
             <b className="text-fg">{n}</b> {t.categories[category]}
           </Toggle>
         ))}
+        <button
+          type="button"
+          aria-expanded={hiding}
+          onClick={() => setHiding(!hiding)}
+          className="flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-dashed border-border px-3.5 text-xs whitespace-nowrap text-muted hover:border-accent hover:text-accent"
+        >
+          <EyeSlashIcon size={14} aria-hidden />
+          {t.hideWord}
+        </button>
       </div>
+      {hiding && (
+        <form
+          onSubmit={apply}
+          className="grid max-w-xl grid-cols-[minmax(0,1fr)] gap-1.5 text-xs text-muted"
+        >
+          <label htmlFor="terms">{t.terms}</label>
+          <div className="flex gap-2">
+            <input
+              id="terms"
+              value={terms}
+              onChange={(e) => setTerms(e.target.value)}
+              placeholder={t.termsHint}
+              autoComplete="off"
+              spellCheck={false}
+              autoCapitalize="off"
+              data-gramm="false"
+              className="h-12 min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 text-base text-fg placeholder:text-muted focus:border-accent"
+            />
+            <button type="submit" className={toolButton("secondary")}>
+              {t.apply}
+            </button>
+          </div>
+        </form>
+      )}
       <p className="border-l-[3px] border-accent pl-2.5 text-xs text-muted">
         {t.caveat}
-        {base64 && ` ${t.base64}`}
+        {base64 && ` ${t.base64}`} {t.selectHint}
       </p>
 
       <Tabs value={tab} onValueChange={setTab} className="lg:hidden">
@@ -252,6 +368,7 @@ export function Result(props: ResultProps) {
 
       <div className="h-[56dvh] min-h-80 lg:grid lg:h-auto lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-3.5">
         <div
+          ref={text}
           className={cn("h-full min-h-0", tab !== "text" && "max-lg:hidden")}
         >
           <LogViewer
@@ -282,28 +399,30 @@ export function Result(props: ResultProps) {
         </div>
       </div>
 
-      <form
-        onSubmit={apply}
-        className="grid max-w-xl grid-cols-[minmax(0,1fr)] gap-1.5 text-xs text-muted"
-      >
-        <label htmlFor="terms">{t.terms}</label>
-        <div className="flex gap-2">
-          <input
-            id="terms"
-            value={terms}
-            onChange={(e) => setTerms(e.target.value)}
-            placeholder={t.termsHint}
-            autoComplete="off"
-            spellCheck={false}
-            autoCapitalize="off"
-            data-gramm="false"
-            className="h-12 min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 text-base text-fg placeholder:text-muted focus:border-accent"
-          />
-          <button type="submit" className={toolButton("secondary")}>
-            {t.apply}
-          </button>
-        </div>
-      </form>
+      {picked && (
+        <button
+          type="button"
+          // Keeps the selection alive until the click lands.
+          onPointerDown={(e) => e.preventDefault()}
+          onClick={() => hide(picked)}
+          className="rise fixed bottom-24 left-1/2 z-50 flex min-h-12 max-w-[calc(100vw-1.5rem)] -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full bg-accent px-5 text-[13px] font-bold text-accent-fg shadow-2xl lg:bottom-6"
+        >
+          <EyeSlashIcon size={16} aria-hidden />
+          <span className="truncate">
+            {fill(t.hideSelection, { term: picked })}
+          </span>
+        </button>
+      )}
+      <RestoreDialog
+        t={t}
+        // The answer is about what was copied, even if choices changed since.
+        redaction={copied?.of ?? redaction}
+        reply={reply}
+        onReply={setReply}
+        open={restoring}
+        onOpenChange={setRestoring}
+        toast={toast}
+      />
     </section>
   )
 }

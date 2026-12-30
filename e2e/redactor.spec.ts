@@ -221,3 +221,62 @@ test("the header's tabs fit a small laptop in every language", async ({
     )
   }
 })
+
+test("restores the reply with the real values", async ({ page }) => {
+  await page.goto("/limpa-log")
+  await paste(page, LOG)
+  await page.getByRole("button", { name: "Restore reply" }).click()
+  await page.getByLabel("The AI's reply").fill("Rotate [SECRET_1] now")
+  await expect(page.getByRole("dialog")).toContainText(`Rotate ${SECRET} now`)
+})
+
+test("takes the next log from the result, with a way back", async ({
+  page,
+}) => {
+  await page.goto("/limpa-log")
+  await paste(page, LOG)
+  await expect(result(page)).toBeVisible()
+  await page.evaluate(() => {
+    const data = new DataTransfer()
+    data.setData("text", "token=Nx4-second-log-77")
+    document.body.dispatchEvent(
+      new ClipboardEvent("paste", { clipboardData: data, bubbles: true })
+    )
+  })
+  await expect(page.locator("main")).toContainText("token=[SECRET_1]")
+  await page.getByRole("button", { name: "Undo" }).click()
+  await expect(page.getByText("[EMAIL_1]").first()).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(page.getByLabel("Your log")).toBeVisible()
+})
+
+test("hides a word selected in the text", async ({ page }) => {
+  await page.goto("/limpa-log")
+  await paste(page, `${LOG}\nowner=Fulano`)
+  await expect(result(page)).toBeVisible()
+  await page.getByText("owner=Fulano").first().evaluate((element) => {
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const at = node.textContent!.indexOf("Fulano")
+      if (at < 0) continue
+      const range = document.createRange()
+      range.setStart(node, at)
+      range.setEnd(node, at + 6)
+      getSelection()!.removeAllRanges()
+      getSelection()!.addRange(range)
+    }
+  })
+  await page.getByRole("button", { name: "Hide “Fulano”" }).click()
+  await expect(page.locator("main")).toContainText("owner=[TERM_1]")
+})
+
+test("the header opens the tool straight from its card", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto("/pt")
+  await page.getByRole("button", { name: "Submenu de ferramentas" }).click()
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: /limpa-log/ })
+    .click()
+  await expect(page).toHaveURL("/pt/limpa-log")
+})

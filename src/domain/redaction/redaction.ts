@@ -37,6 +37,18 @@ function isJsonNumber(source: string, { start }: Finding, value: string) {
   )
 }
 
+/** A reply with its markers turned back into what they stood for. */
+export interface Restored {
+  readonly parts: readonly { readonly text: string; readonly real: boolean }[]
+  readonly text: string
+  readonly restored: number
+  /** Markers that this text never had. */
+  readonly unknown: readonly string[]
+}
+
+/** `[EMAIL_1]`, also as markdown writes it: `\[EMAIL\_1\]`. */
+const MARKER = /\\?\[([\p{Lu}\p{Lo}\\_]+_\d+)\\?\]/gu
+
 /**
  * A text, what was found in it and what the visitor chose to do about it.
  * Immutable: every choice answers a new one.
@@ -99,6 +111,38 @@ export class Redaction {
 
   named(names: MarkerNames) {
     return this.with({ names })
+  }
+
+  /** The same text scanned again, with what was already chosen. */
+  following(previous: Redaction) {
+    return this.with(previous.choices)
+  }
+
+  /** The way back, for the answer of whoever only saw the markers. */
+  restore(reply: string): Restored {
+    const values = new Map<string, string>()
+    for (const { marker, value } of this.spans) {
+      if (marker) values.set(marker.replaceAll('"', ""), value)
+    }
+    const parts: { text: string; real: boolean }[] = []
+    const unknown = new Set<string>()
+    let at = 0
+    let restored = 0
+    for (const match of reply.matchAll(MARKER)) {
+      const marker = `[${match[1].replaceAll("\\", "")}]`
+      const value = values.get(marker)
+      if (value === undefined) {
+        unknown.add(marker)
+        continue
+      }
+      parts.push({ text: reply.slice(at, match.index), real: false })
+      parts.push({ text: value, real: true })
+      at = match.index + match[0].length
+      restored++
+    }
+    parts.push({ text: reply.slice(at), real: false })
+    const text = parts.map((part) => part.text).join("")
+    return { parts, text, restored, unknown: [...unknown] }
   }
 
   isOff(category: Category) {

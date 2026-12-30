@@ -70,6 +70,23 @@ export interface Dictionary {
   next: string
   base64: string
   seoTitle: string
+  pasteAnother: string
+  restore: string
+  restoreTitle: string
+  restoreLead: string
+  replyLabel: string
+  replyPlaceholder: string
+  restored: string
+  unknownMarkers: string
+  copyRestored: string
+  restoreWarning: string
+  toastRestored: string
+  toastReplaced: string
+  toastCleared: string
+  hideWord: string
+  hideSelection: string
+  selectHint: string
+  toastHidden: string
 }
 
 export const pt: Dictionary = {
@@ -201,6 +218,8 @@ export const pt: Dictionary = {
     term: "seus termos",
   },
   markers: {
+    SESSION: "SESSAO",
+    SIGNATURE: "ASSINATURA",
     USER: "USUARIO",
     PRIVATE_KEY: "CHAVE_PRIVADA",
     GITHUB_TOKEN: "TOKEN_GITHUB",
@@ -225,5 +244,24 @@ export const pt: Dictionary = {
   previous: "Achado anterior",
   next: "Próximo achado",
   base64: "Há corpos em base64 que não foram examinados.",
+  pasteAnother: "Colar outro",
+  restore: "Restaurar resposta",
+  restoreTitle: "Restaurar a resposta",
+  restoreLead:
+    "Cole o que a IA respondeu. Os marcadores voltam a ser os valores reais, só no seu aparelho.",
+  replyLabel: "Resposta da IA",
+  replyPlaceholder: "Cole a resposta aqui",
+  restored: "{n} valores devolvidos",
+  unknownMarkers: "não conheço: {list}",
+  copyRestored: "Copiar restaurado",
+  restoreWarning:
+    "Este texto tem os segredos de volta. Não cole em lugar público.",
+  toastRestored: "Resposta restaurada copiada.",
+  toastReplaced: "Novo log limpo",
+  toastCleared: "Log descartado",
+  hideWord: "Esconder palavra",
+  hideSelection: "Esconder “{term}”",
+  selectHint: "Selecione um nome no texto para escondê-lo.",
+  toastHidden: "Escondido em todo o texto",
   seoTitle: "Limpa-log: tire segredos de um log antes de colar numa IA",
 }

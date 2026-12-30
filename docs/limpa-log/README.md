@@ -84,7 +84,16 @@ Uma segunda ferramenta seria outra entrada e outra pasta. Não há estrutura de
 5. Buraco negro e animações.
 6. Medições, acessibilidade, navegador de verdade e revisão do código.
 
-## Fora da primeira entrega
+## Depois da primeira entrega
 
-Restaurar os valores na resposta da IA; decodificar corpos em base64 de HAR (a
-tela avisa que não foram examinados); nomes e endereços.
+- **Restaurar a resposta.** `Redaction.restore` troca os marcadores de um texto
+  de volta pelos valores, inclusive quando o markdown os escapou. Fica só na
+  memória: fechar a aba ou limpar outro log apaga o mapa.
+- **Outro log sem voltar.** Colar na tela do resultado limpa o novo texto, com
+  desfazer. A animação de limpeza aparece só na primeira vez.
+- **Esconder pela seleção.** O trecho selecionado vira um termo.
+
+## Ainda fora
+
+Decodificar corpos em base64 de HAR (a tela avisa que não foram examinados);
+nomes e endereços; posições soltas, como os valores de um `INSERT`.

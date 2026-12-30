@@ -130,6 +130,8 @@ export const fr: Dictionary = {
     term: "vos termes",
   },
   markers: {
+    SESSION: "SESSION",
+    SIGNATURE: "SIGNATURE",
     USER: "UTILISATEUR",
     PRIVATE_KEY: "CLE_PRIVEE",
     GITHUB_TOKEN: "JETON_GITHUB",
@@ -153,6 +155,25 @@ export const fr: Dictionary = {
   previous: "Résultat précédent",
   next: "Résultat suivant",
   base64: "Certains corps en base64 n'ont pas été examinés.",
+  pasteAnother: "Coller un autre",
+  restore: "Restaurer la réponse",
+  restoreTitle: "Restaurer la réponse",
+  restoreLead:
+    "Collez la réponse de l'IA. Les marqueurs redeviennent les vraies valeurs, uniquement sur votre appareil.",
+  replyLabel: "Réponse de l'IA",
+  replyPlaceholder: "Collez la réponse ici",
+  restored: "{n} valeurs rétablies",
+  unknownMarkers: "inconnus : {list}",
+  copyRestored: "Copier la version restaurée",
+  restoreWarning:
+    "Ce texte contient de nouveau les secrets. Ne le collez pas dans un lieu public.",
+  toastRestored: "Réponse restaurée copiée.",
+  toastReplaced: "Nouveau log nettoyé",
+  toastCleared: "Log effacé",
+  hideWord: "Masquer un mot",
+  hideSelection: "Masquer « {term} »",
+  selectHint: "Sélectionnez un nom dans le texte pour le masquer.",
+  toastHidden: "Masqué dans tout le texte",
   seoTitle:
     "Limpa-log : retirez les secrets d'un log avant de le coller dans une IA",
 }
