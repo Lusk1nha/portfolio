@@ -1,6 +1,6 @@
 import { StrictMode } from "react"
 import { createRoot, hydrateRoot } from "react-dom/client"
-import "./redactor.css"
+import "@/presentation/tool/tool.css"
 import { languageFromPath } from "@/domain/value-objects/Language"
 import { RedactorApp } from "./RedactorApp"
 

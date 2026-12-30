@@ -1,10 +1,10 @@
-import type { Dictionary } from "../i18n"
+import type { About } from "../i18n"
 
 /** Where the start screen's link lands. */
 export const BRIEFING_ID = "about"
 
 /** What this is, why it exists and what it helps with, for who just arrived. */
-export function Briefing({ t }: { t: Dictionary }) {
+export function Briefing({ t }: { t: About }) {
   return (
     <section
       id={BRIEFING_ID}

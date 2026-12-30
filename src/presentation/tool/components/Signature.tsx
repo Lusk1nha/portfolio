@@ -11,18 +11,12 @@ import avatar192Webp from "@/assets/avatar-192.webp"
 import { type Language, localizedPath } from "@/domain/value-objects/Language"
 import { SITE } from "@/infrastructure/data/site.data"
 import { toolButton } from "../buttons"
-import type { Dictionary } from "../i18n"
+import type { Shell } from "../i18n"
 
 const SOURCE = `${SITE.github}/portfolio`
 
 /** Who made this, said plainly, with the ways to see more. */
-export function Signature({
-  t,
-  language,
-}: {
-  t: Dictionary
-  language: Language
-}) {
+export function Signature({ t, language }: { t: Shell; language: Language }) {
   const links = [
     { href: SITE.github, label: "GitHub", Icon: GithubLogoIcon },
     { href: SITE.linkedin, label: "LinkedIn", Icon: LinkedinLogoIcon },

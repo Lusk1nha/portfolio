@@ -1,6 +1,6 @@
-import type { Dictionary } from "./pt"
+import type { Words } from "./pt"
 
-export const fr: Dictionary = {
+export const fr: Words = {
   title1: "Collez le log.",
   title2: "Les secrets restent ici.",
   lead: "Retirez jetons, mots de passe et données personnelles avant de coller dans une IA ou un ticket.",
@@ -9,13 +9,7 @@ export const fr: Dictionary = {
     "Collez ici ou déposez un fichier (.log, .txt, .json, .har, .env)",
   paste: "Coller et nettoyer",
   clean: "Nettoyer",
-  file: "Fichier",
-  example: "Voir un exemple",
-  local: "Tourne sur votre appareil",
-  noSend: "Rien n'est envoyé",
   noSave: "Rien n'est enregistré",
-  verify: "Vérifiez",
-  howTitle: "Ne nous croyez pas, vérifiez",
   how: [
     [
       "Coupez internet",
@@ -30,9 +24,7 @@ export const fr: Dictionary = {
       "Votre texte n'existe qu'en mémoire. Ni cookie, ni stockage, jamais dans l'adresse.",
     ],
   ],
-  close: "Fermer",
   aboutTitle: "Découvrez limpa-log",
-  aboutLink: "C’est quoi ?",
   about: [
     [
       "Ce que c’est",
@@ -76,9 +68,7 @@ export const fr: Dictionary = {
   ],
   cleaning: "nettoyage",
   nothing: "rien à remplacer",
-  skip: "Passer",
   copy: "Copier",
-  download: "Télécharger",
   caveat:
     "Noms et adresses passent : sélectionnez-les dans le texte pour les masquer.",
   tabText: "Texte",
@@ -88,7 +78,6 @@ export const fr: Dictionary = {
   keep: "Garder",
   swap: "Remplacer",
   kept: "gardé",
-  undo: "Annuler",
   toastKept: "Gardé comme dans l'original",
   toastSwapped: "Remplacé à nouveau",
   toastCopied: "Copié. Relisez une dernière fois avant de coller.",
@@ -97,12 +86,6 @@ export const fr: Dictionary = {
   terms: "Masquer aussi (client, domaine interne)",
   termsHint: "acme, interne.exemple.com",
   apply: "Appliquer",
-  drop: "Déposez ici",
-  madeBy: "Conçu et réalisé par",
-  madeMore: "Ça vous plaît ? Voyez ce que je construis d’autre.",
-  portfolio: "Voir le portfolio",
-  code: "Code",
-  retry: "Réessayer",
   results: {
     none: "Aucun secret connu",
     one: "secret retiré",
@@ -110,7 +93,6 @@ export const fr: Dictionary = {
   },
   lines: "{n} lignes · {ms} ms",
   review: "{n} à vérifier",
-  requests: "Requêtes depuis l'ouverture de la page : {n}",
   problems: {
     empty: {
       title: "Rien reçu",
@@ -163,16 +145,6 @@ export const fr: Dictionary = {
     PHONE: "TELEPHONE",
     TERM: "TERME",
   },
-  theme: {
-    toggle: "Thème",
-    all: "Tout voir",
-    less: "Voir moins",
-    dark: "Sombres",
-    light: "Clairs",
-    close: "Fermer",
-  },
-  language: "Langue",
-  home: "Retour au site",
   findings: "Trouvés",
   previous: "Résultat précédent",
   next: "Résultat suivant",
@@ -195,10 +167,6 @@ export const fr: Dictionary = {
   hideSelection: "Masquer « {term} »",
   selectHint: "Sélectionnez un nom dans le texte pour le masquer.",
   toastHidden: "Masqué dans tout le texte",
-  install: "Installer",
-  installIos: "Sur iPhone : Partager, puis « Sur l'écran d'accueil ».",
-  offline: "Hors ligne, ça marche",
-  toastOfflineReady: "Prêt à fonctionner sans internet.",
   decoded: "Corps en base64 décodés et examinés : {n}.",
   newLog: "Nouveau log",
   restoreShort: "Restaurer",
@@ -214,7 +182,6 @@ export const fr: Dictionary = {
     "Restaurez la réponse",
   ],
   typed: "{n} lignes",
-  clear: "Vider le champ",
   seoTitle:
     "Limpa-log : retirez les secrets d'un log avant de le coller dans une IA",
 }

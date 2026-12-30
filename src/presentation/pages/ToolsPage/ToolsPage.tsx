@@ -17,7 +17,8 @@ export function ToolsPage() {
         <h1 className="text-lg font-extrabold text-(--fg)">{t.tools.title}</h1>
         <p className="text-[13px] text-(--muted)">{t.tools.subtitle}</p>
       </div>
-      <ToolSpotlight />
+      <ToolSpotlight tool="limpaLog" />
+      <ToolSpotlight tool="rastro" />
     </div>
   )
 }

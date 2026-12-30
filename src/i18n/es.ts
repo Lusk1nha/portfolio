@@ -17,13 +17,14 @@ export const es: Translations = {
     submenu: "Submenú de {name}",
     open: "Abrir la herramienta",
     allTools: "todas las herramientas",
-    marker: "[CONTRASEÑA_1]",
+    samples: { limpaLog: "[CONTRASEÑA_1]", rastro: "tu correo" },
     hints: {
       experience: "puestos, empresas y fechas",
       stack: "lo que uso, con evidencia",
       clients: "dónde funcionó el trabajo",
       cv: "currículum en una página, en PDF",
       limpaLog: "Quita secretos de un log antes de pegarlo en una IA",
+      rastro: "Mira quién recibe el correo que escribes en un sitio",
     },
   },
   palette: {
@@ -347,20 +348,32 @@ export const es: Translations = {
   tools: {
     title: "Herramientas",
     subtitle: "$ ls ~/herramientas",
-    tagline: "Pega el log. Los secretos se quedan aquí.",
-    text: "Tokens, contraseñas, CPF, CNPJ y correos salen del texto antes de que vaya a una IA o a un ticket. Todo se ejecuta en tu dispositivo.",
-    points: [
-      "No se envía ni se guarda nada",
-      "Sin cuenta, anuncios ni analítica",
-      "Cinco idiomas",
-    ],
-    open: "Abrir limpa-log",
+    limpaLog: {
+      tagline: "Pega el log. Los secretos se quedan aquí.",
+      text: "Tokens, contraseñas, CPF, CNPJ y correos salen del texto antes de que vaya a una IA o a un ticket. Todo se ejecuta en tu dispositivo.",
+      points: [
+        "No se envía ni se guarda nada",
+        "Sin cuenta, anuncios ni analítica",
+        "Cinco idiomas",
+      ],
+      open: "Abrir limpa-log",
+    },
+    rastro: {
+      tagline: "Escribe en un sitio. Mira quién lo recibió.",
+      text: "Graba una visita con un correo inventado y suelta el archivo. rastro muestra qué empresas lo recibieron, incluso cuando va en código.",
+      points: [
+        "La grabación no sale del navegador",
+        "Sin cuenta, anuncios ni analítica",
+        "Se graba en Chrome, en el ordenador",
+      ],
+      open: "Abrir rastro",
+    },
   },
   seo: {
     tools: {
       title: "Herramientas",
       description:
-        "Herramientas gratuitas de Lucas Pedro da Hora que funcionan en el navegador. limpa-log quita secretos y datos personales de un log antes de pegarlo en una IA.",
+        "Herramientas gratuitas de Lucas Pedro da Hora que funcionan en el navegador. limpa-log quita secretos y datos personales de un log antes de pegarlo en una IA. rastro muestra quién recibe el correo que escribes en un sitio.",
     },
     lab: {
       title: "Lab",

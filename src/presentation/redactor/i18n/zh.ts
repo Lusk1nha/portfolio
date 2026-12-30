@@ -1,6 +1,6 @@
-import type { Dictionary } from "./pt"
+import type { Words } from "./pt"
 
-export const zh: Dictionary = {
+export const zh: Words = {
   title1: "粘贴日志。",
   title2: "秘密留在这里。",
   lead: "在粘贴给 AI 或工单之前，去掉令牌、密码和个人信息。",
@@ -8,21 +8,13 @@ export const zh: Dictionary = {
   placeholder: "在此粘贴，或拖入文件（.log、.txt、.json、.har、.env）",
   paste: "粘贴并清理",
   clean: "清理",
-  file: "文件",
-  example: "查看示例",
-  local: "在你的设备上运行",
-  noSend: "不发送任何内容",
   noSave: "不保存任何内容",
-  verify: "自己验证",
-  howTitle: "别只听我们说，自己验证",
   how: [
     ["断开网络", "页面打开后，工具照常工作。"],
     ["打开网络面板", "按 F12，粘贴一段文字：没有任何请求发出。"],
     ["关闭标签页", "你的文字只存在于内存中。不写入 Cookie、存储或网址。"],
   ],
-  close: "关闭",
   aboutTitle: "认识 limpa-log",
-  aboutLink: "这是什么？",
   about: [
     [
       "是什么",
@@ -63,9 +55,7 @@ export const zh: Dictionary = {
   ],
   cleaning: "清理中",
   nothing: "没有需要替换的内容",
-  skip: "跳过",
   copy: "复制结果",
-  download: "下载",
   caveat: "人名和地址不会被识别：在文字中选中即可隐藏。",
   tabText: "文本",
   compare: "对比前后",
@@ -74,7 +64,6 @@ export const zh: Dictionary = {
   keep: "保留",
   swap: "替换",
   kept: "已保留",
-  undo: "撤销",
   toastKept: "已保留原文",
   toastSwapped: "已重新替换",
   toastCopied: "已复制。粘贴前请再看一遍。",
@@ -83,12 +72,6 @@ export const zh: Dictionary = {
   terms: "另外隐藏（客户名、内部域名）",
   termsHint: "acme, internal.example.com",
   apply: "应用",
-  drop: "拖放到这里",
-  madeBy: "设计与开发",
-  madeMore: "喜欢吗?看看我的其他作品。",
-  portfolio: "查看作品集",
-  code: "代码",
-  retry: "重试",
   results: {
     none: "未发现已知秘密",
     one: "个秘密已移除",
@@ -96,7 +79,6 @@ export const zh: Dictionary = {
   },
   lines: "{n} 行 · {ms} 毫秒",
   review: "{n} 项需确认",
-  requests: "页面打开以来的请求数：{n}",
   problems: {
     empty: {
       title: "没有内容",
@@ -131,16 +113,6 @@ export const zh: Dictionary = {
     term: "自定义词",
   },
   markers: {},
-  theme: {
-    toggle: "主题",
-    all: "查看全部",
-    less: "收起",
-    dark: "深色",
-    light: "浅色",
-    close: "关闭",
-  },
-  language: "语言",
-  home: "返回网站",
   findings: "发现项",
   previous: "上一个",
   next: "下一个",
@@ -161,10 +133,6 @@ export const zh: Dictionary = {
   hideSelection: "隐藏“{term}”",
   selectHint: "选中文字中的名字即可隐藏。",
   toastHidden: "已在全文隐藏",
-  install: "安装",
-  installIos: "iPhone：点“分享”，再选“添加到主屏幕”。",
-  offline: "离线可用中",
-  toastOfflineReady: "现在没有网络也能使用。",
   decoded: "已解码并检查的 base64 内容：{n}。",
   newLog: "新日志",
   restoreShort: "还原",
@@ -176,6 +144,5 @@ export const zh: Dictionary = {
   orPaste: "或按 Ctrl+V 粘贴下一个",
   steps: ["粘贴日志", "复制干净版给 AI", "还原回答"],
   typed: "{n} 行",
-  clear: "清空输入框",
   seoTitle: "Limpa-log：在粘贴给 AI 之前清除日志中的秘密",
 }

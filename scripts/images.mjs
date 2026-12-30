@@ -234,6 +234,13 @@ function pageCards({ SITE, SITE_TITLE }, { PROJECTS }, { content }) {
       chips: ["Tokens", "Passwords", "CPF", "CNPJ", "E-mails"],
     },
     {
+      file: "rastro",
+      command: "rastro visit.har",
+      title: "rastro",
+      subtitle: "Type it into a site. See who got it.",
+      chips: ["SHA-256", "MD5", "Base64", "Gzip", "URL"],
+    },
+    {
       file: "clients",
       command: "ls ~/clients",
       title: "Clients",

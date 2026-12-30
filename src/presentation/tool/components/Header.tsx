@@ -4,10 +4,12 @@ import { cn } from "@/lib/utils"
 import { Logo } from "@/presentation/components/ui/Logo/Logo"
 import { LanguageMenu } from "./LanguageMenu"
 import { ThemeSwitcher } from "@/presentation/components/shared/ThemeSwitcher/ThemeSwitcher"
-import type { Dictionary } from "../i18n"
+import type { Shell } from "../i18n"
 
 interface HeaderProps {
-  t: Dictionary
+  /** The tool's name, as its address writes it. */
+  name: string
+  t: Shell
   language: Language
   onLanguage: (language: Language) => void
   onTrust: () => void
@@ -17,7 +19,7 @@ interface HeaderProps {
 }
 
 export function Header(props: HeaderProps) {
-  const { t, language, onLanguage, onTrust, offline, onInstall } = props
+  const { name, t, language, onLanguage, onTrust, offline, onInstall } = props
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-bg/90 backdrop-blur-md">
       <div className="mx-auto flex h-15 max-w-7xl items-center gap-2 px-4 sm:px-6">
@@ -38,7 +40,7 @@ export function Header(props: HeaderProps) {
             onInstall && "max-[389px]:w-0"
           )}
         >
-          / limpa-log
+          / {name}
         </span>
 
         {onInstall && (

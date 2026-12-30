@@ -9,7 +9,7 @@ import {
   DialogTitle,
 } from "@/presentation/components/ui/shadcn/dialog"
 import { Textarea } from "@/presentation/components/ui/shadcn/textarea"
-import { toolButton } from "../buttons"
+import { toolButton } from "@/presentation/tool/buttons"
 import { fill, type Dictionary } from "../i18n"
 
 interface RestoreDialogProps {

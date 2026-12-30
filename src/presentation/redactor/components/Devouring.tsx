@@ -2,7 +2,7 @@ import { type RefObject, useEffect, useState } from "react"
 import { Lines } from "@/domain/redaction/lines"
 import type { Redaction, Span } from "@/domain/redaction/redaction"
 import { useMotionPolicy } from "@/presentation/motion/useMotionPolicy"
-import { toolButton } from "../buttons"
+import { toolButton } from "@/presentation/tool/buttons"
 import type { Dictionary } from "../i18n"
 import type { Well } from "../well/mountWell"
 

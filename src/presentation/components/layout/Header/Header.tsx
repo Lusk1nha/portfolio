@@ -64,16 +64,19 @@ export function Header() {
     <a
       key={tool.path}
       href={localizedPath(language, tool.path)}
-      className="selectable block rounded-sm border border-(--border) bg-(--bg) p-3"
+      className="selectable block rounded-sm border border-(--border) bg-(--bg) p-3 not-first:mt-2"
     >
       <span className="flex items-center justify-between gap-3 text-[15px] font-bold text-(--fg)">
         {tool.name}
         <span className="text-[12px] text-(--accent)">{t.menu.open} →</span>
       </span>
-      <span className={hint}>{t.menu.hints[tool.hint]}</span>
+      <span className={hint}>{t.menu.hints[tool.id]}</span>
       <span aria-hidden className="mt-2 block text-[12px] text-(--muted)">
-        password=<span className="line-through">S3nh4!</span> →{" "}
-        <span className="font-bold text-(--accent)">{t.menu.marker}</span>
+        {tool.field}
+        <span className="line-through">{tool.value}</span> →{" "}
+        <span className="font-bold text-(--accent)">
+          {t.menu.samples[tool.id]}
+        </span>
       </span>
     </a>
   ))

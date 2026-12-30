@@ -17,13 +17,14 @@ export const zh: Translations = {
     submenu: "{name}子菜单",
     open: "打开工具",
     allTools: "全部工具",
-    marker: "[密码_1]",
+    samples: { limpaLog: "[密码_1]", rastro: "你的邮箱" },
     hints: {
       experience: "职位、公司与时间",
       stack: "我在用的技术及依据",
       clients: "成果在哪里运行",
       cv: "一页简历（PDF）",
       limpaLog: "把日志发给 AI 之前，先去掉敏感信息",
+      rastro: "看看谁收到了你在网站上输入的邮箱",
     },
   },
   palette: {
@@ -339,16 +340,28 @@ export const zh: Translations = {
   tools: {
     title: "工具",
     subtitle: "$ ls ~/tools",
-    tagline: "粘贴日志。秘密留在这里。",
-    text: "在文本发给 AI 或工单之前,移除令牌、密码、CPF、CNPJ 和电子邮件。一切都在您的设备上运行。",
-    points: ["不发送,不保存", "无需账号,无广告,无统计", "五种语言"],
-    open: "打开 limpa-log",
+    limpaLog: {
+      tagline: "粘贴日志。秘密留在这里。",
+      text: "在文本发给 AI 或工单之前,移除令牌、密码、CPF、CNPJ 和电子邮件。一切都在您的设备上运行。",
+      points: ["不发送,不保存", "无需账号,无广告,无统计", "五种语言"],
+      open: "打开 limpa-log",
+    },
+    rastro: {
+      tagline: "在网站上输入。看看谁收到了。",
+      text: "用虚构的邮箱录制一次访问，再放入文件。rastro 会显示哪些公司收到了它，即使经过编码也能找到。",
+      points: [
+        "录制文件不会离开浏览器",
+        "无需账号，无广告，无统计",
+        "在电脑的 Chrome 中录制",
+      ],
+      open: "打开 rastro",
+    },
   },
   seo: {
     tools: {
       title: "工具",
       description:
-        "Lucas Pedro da Hora 开发的免费浏览器工具。limpa-log 在您把日志粘贴给 AI 之前移除其中的密钥和个人数据。",
+        "Lucas Pedro da Hora 开发的免费浏览器工具。limpa-log 在您把日志粘贴给 AI 之前移除其中的密钥和个人数据。rastro 会显示谁收到了你在网站上输入的邮箱。",
     },
     lab: {
       title: "实验室",

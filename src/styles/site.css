@@ -1,5 +1,7 @@
-/* The portfolio's stylesheet. The log scrubber is another document, with its
-   own, so its classes do not weigh on these pages. */
+/* The portfolio's stylesheet. The tools are other documents, with their own,
+   so their classes do not weigh on these pages. */
 @import "./index.css";
 @source not "../presentation/redactor";
+@source not "../presentation/tracer";
+@source not "../presentation/tool";
 @source not "../presentation/components/ui/shadcn";
