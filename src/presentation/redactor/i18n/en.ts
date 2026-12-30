@@ -121,6 +121,8 @@ export const en: Dictionary = {
     email: "emails",
     phone: "phones",
     ip: "IPs",
+    ssn: "SSN",
+    user: "usernames",
     term: "your terms",
   },
   markers: {},

@@ -114,6 +114,8 @@ export const zh: Dictionary = {
     email: "邮箱",
     phone: "电话",
     ip: "IP",
+    ssn: "SSN",
+    user: "用户名",
     term: "自定义词",
   },
   markers: {},

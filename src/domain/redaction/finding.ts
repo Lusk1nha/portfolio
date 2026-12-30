@@ -10,6 +10,8 @@ export type Category =
   | "email"
   | "phone"
   | "ip"
+  | "ssn"
+  | "user"
   | "term"
 
 /** A stretch of the source that looks sensitive. Offsets are in UTF-16. */

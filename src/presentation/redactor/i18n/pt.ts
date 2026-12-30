@@ -196,9 +196,12 @@ export const pt: Dictionary = {
     email: "e-mails",
     phone: "telefones",
     ip: "IPs",
+    ssn: "SSN",
+    user: "usuários",
     term: "seus termos",
   },
   markers: {
+    USER: "USUARIO",
     PRIVATE_KEY: "CHAVE_PRIVADA",
     GITHUB_TOKEN: "TOKEN_GITHUB",
     ANTHROPIC_KEY: "CHAVE_ANTHROPIC",

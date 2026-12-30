@@ -125,9 +125,12 @@ export const fr: Dictionary = {
     email: "e-mails",
     phone: "téléphones",
     ip: "IPs",
+    ssn: "SSN",
+    user: "utilisateurs",
     term: "vos termes",
   },
   markers: {
+    USER: "UTILISATEUR",
     PRIVATE_KEY: "CLE_PRIVEE",
     GITHUB_TOKEN: "JETON_GITHUB",
     ANTHROPIC_KEY: "CLE_ANTHROPIC",

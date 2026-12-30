@@ -54,7 +54,7 @@ pub const RULES: &[Rule] = &[
         .only_if(bare_cnpj)
         .sure_if(|c| mentions(c.before(40), "cnpj")),
     rule("cpf", r"\b[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}\b").only_if(valid_cpf),
-    rule("cpf_bare", r"\b[0-9]{11}\b")
+    rule("cpf_bare", r"(\b|_)(?P<v>[0-9]{11})\b")
         .only_if(valid_cpf)
         .sure_if(|c| mentions(c.before(40), "cpf")),
 ];
