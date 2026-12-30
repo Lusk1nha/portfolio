@@ -196,6 +196,10 @@ export const zh: Translations = {
   theme: {
     label: "主题",
     toggle: "切换主题",
+    all: "查看全部",
+    less: "收起",
+    dark: "深色",
+    light: "浅色",
   },
   language: {
     toggle: "中文",

@@ -202,6 +202,10 @@ export const fr: Translations = {
   theme: {
     label: "Thème",
     toggle: "Changer de thème",
+    all: "Tout voir",
+    less: "Voir moins",
+    dark: "Sombres",
+    light: "Clairs",
   },
   language: {
     toggle: "PT",
