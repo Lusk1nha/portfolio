@@ -1,26 +1,8 @@
-import {
-  CaretDownIcon,
-  DownloadIcon,
-  LockKeyIcon,
-  WifiSlashIcon,
-} from "@phosphor-icons/react"
-import {
-  HTML_LANG,
-  type Language,
-  LANGUAGE_REGISTRY,
-  LANGUAGES,
-  localizedPath,
-} from "@/domain/value-objects/Language"
+import { DownloadIcon, LockKeyIcon, WifiSlashIcon } from "@phosphor-icons/react"
+import { type Language, localizedPath } from "@/domain/value-objects/Language"
 import { cn } from "@/lib/utils"
-import { Flag } from "@/presentation/components/ui/Flag/Flag"
 import { Logo } from "@/presentation/components/ui/Logo/Logo"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from "@/presentation/components/ui/shadcn/dropdown-menu"
+import { LanguageMenu } from "./LanguageMenu"
 import { ThemeSwitcher } from "@/presentation/components/shared/ThemeSwitcher/ThemeSwitcher"
 import type { Dictionary } from "../i18n"
 
@@ -86,33 +68,12 @@ export function Header(props: HeaderProps) {
 
         <div className="flex h-12 items-stretch divide-x divide-border rounded-sm border border-border bg-surface">
           <ThemeSwitcher labels={t.theme} />
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              aria-label={`${t.language}: ${LANGUAGE_REGISTRY[language].name}`}
-              className="flex min-w-11 cursor-pointer items-center gap-1.5 px-3 text-[13px] font-medium text-muted hover:text-fg"
-            >
-              <Flag language={language} className="max-[389px]:hidden" />
-              {LANGUAGE_REGISTRY[language].short}
-              <CaretDownIcon size={10} />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuRadioGroup
-                value={language}
-                onValueChange={(value) => onLanguage(value as Language)}
-              >
-                {LANGUAGES.map((code) => (
-                  <DropdownMenuRadioItem
-                    key={code}
-                    value={code}
-                    lang={HTML_LANG[code]}
-                  >
-                    <Flag language={code} />
-                    {LANGUAGE_REGISTRY[code].name}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <LanguageMenu
+            language={language}
+            title={t.language}
+            closeLabel={t.close}
+            onLanguage={onLanguage}
+          />
         </div>
       </div>
     </header>

@@ -153,6 +153,7 @@ export const fr: Dictionary = {
     less: "Voir moins",
     dark: "Sombres",
     light: "Clairs",
+    close: "Fermer",
   },
   language: "Langue",
   home: "Retour au site",

@@ -67,6 +67,7 @@ export interface Dictionary {
     less: string
     dark: string
     light: string
+    close: string
   }
   language: string
   home: string
@@ -261,6 +262,7 @@ export const pt: Dictionary = {
     less: "Ver menos",
     dark: "Escuros",
     light: "Claros",
+    close: "Fechar",
   },
   language: "Idioma",
   home: "Voltar ao site",

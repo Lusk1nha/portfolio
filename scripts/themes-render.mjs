@@ -24,6 +24,8 @@ export function renderThemes(registry) {
       `signature: ${Boolean(signature)}`,
       `accent: "${tokens.accent}"`,
       `bg: "${tokens.bg}"`,
+      `surface: "${tokens.surface}"`,
+      `fg: "${tokens.fg}"`,
     ]
     return `  { ${fields.join(", ")} },`
   })

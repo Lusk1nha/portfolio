@@ -219,9 +219,11 @@ export const en: Translations = {
     less: "See fewer",
     dark: "Dark",
     light: "Light",
+    close: "Close",
   },
   language: {
     toggle: "PT",
+    title: "Language",
   },
   terminal: {
     hint: "type 'help' to see available commands",
