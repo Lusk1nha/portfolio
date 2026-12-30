@@ -361,3 +361,42 @@ test("shows every step of the trip before the first log", async ({ page }) => {
   await open(page)
   await expect(page.getByText("Restore the answer")).toBeVisible()
 })
+
+test("a focused field shows one border, not two", async ({ page }) => {
+  await open(page)
+  const outline = () =>
+    page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)
+  await field(page).focus()
+  expect(await outline()).toBe("none")
+
+  await load(page)
+  await page.getByRole("button", { name: "Restore reply" }).click()
+  await page.getByLabel("The AI's reply").focus()
+  expect(await outline()).toBe("none")
+  await page.keyboard.press("Escape")
+  await page.getByRole("button", { name: "Hide a word" }).click()
+  await page.getByRole("textbox").focus()
+  expect(await outline()).toBe("none")
+})
+
+test("the start buttons sit inside their card with the same room around", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await open(page)
+  const card = (await field(page).locator("xpath=..").boundingBox())!
+  const text = (await field(page).boundingBox())!
+  const [main, file, example] = await boxes(
+    field(page).locator("xpath=..").getByRole("button")
+  )
+  const room = (value: number) => Math.round(value)
+  const bottom = card.y + card.height
+  for (const button of [main, file, example]) {
+    expect(room(button.height)).toBe(48)
+    expect(room(bottom - button.y - button.height)).toBe(11)
+    expect(button.y).toBeGreaterThanOrEqual(text.y + text.height)
+  }
+  expect(room(file.x - card.x)).toBe(
+    room(card.x + card.width - main.x - main.width)
+  )
+})

@@ -335,7 +335,7 @@ export function Result(props: ResultProps) {
               spellCheck={false}
               autoCapitalize="off"
               data-gramm="false"
-              className="h-12 min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 text-base text-fg placeholder:text-muted focus:border-accent"
+              className="h-12 min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 text-base text-fg placeholder:text-muted focus:border-accent focus-visible:outline-none!"
             />
             <button type="submit" className={toolButton("secondary")}>
               {t.apply}

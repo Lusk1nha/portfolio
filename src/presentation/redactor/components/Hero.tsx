@@ -48,7 +48,7 @@ export function Hero(props: HeroProps) {
         {t.lead}
       </p>
 
-      <div className="horizon mt-5 max-w-2xl rounded-2xl border border-border bg-surface p-1.5 shadow-[0_28px_60px_-34px_#000] transition-[border-color,box-shadow] focus-within:border-accent focus-within:shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_16%,transparent),0_28px_60px_-34px_#000]">
+      <div className="horizon mt-5 max-w-2xl rounded-2xl border border-border bg-surface p-2.5 shadow-[0_28px_60px_-34px_#000] transition-[border-color,box-shadow] focus-within:border-accent focus-within:shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_16%,transparent),0_28px_60px_-34px_#000]">
         <label htmlFor="log" className="sr-only">
           {t.inputLabel}
         </label>
@@ -84,12 +84,12 @@ export function Hero(props: HeroProps) {
           </p>
         )}
         {/* One height for all: the main one wider, never taller. */}
-        <div className="grid grid-cols-2 gap-1.5 sm:flex">
+        <div className="grid grid-cols-2 gap-2 sm:flex">
           <button
             type="button"
             className={toolButton(
               "default",
-              "shine col-span-2 sm:order-last sm:ml-auto"
+              "shine col-span-2 shadow-none hover:shadow-[0_6px_20px_-8px_var(--accent)] sm:order-last sm:ml-auto"
             )}
             onClick={() => void go()}
           >
