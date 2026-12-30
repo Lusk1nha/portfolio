@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components -- never hot reloaded */
-import { StrictMode } from "react"
+import { type ReactNode, StrictMode } from "react"
 import { prerenderToNodeStream } from "react-dom/static"
 import {
   createStaticHandler,
@@ -22,7 +22,9 @@ import { INDEXABLE } from "@/presentation/router/indexable"
 import { pageModule } from "@/presentation/router/pages"
 import { lastRenderedSeo, resolveSeo } from "@/presentation/hooks/useSeo"
 import { RedactorApp } from "@/presentation/redactor/RedactorApp"
-import { DICTIONARIES } from "@/presentation/redactor/i18n"
+import { DICTIONARIES as REDACTOR_WORDS } from "@/presentation/redactor/i18n"
+import { DICTIONARIES as TRACER_WORDS } from "@/presentation/tracer/i18n"
+import { TracerApp } from "@/presentation/tracer/TracerApp"
 
 /** Every page in every language. Drives both prerendering and the sitemap. */
 export const routes = [
@@ -39,6 +41,17 @@ export const routes = [
 
 export { HTML_LANG, localeModule, OG_LOCALE }
 
+async function toHtml(app: ReactNode) {
+  const { prelude } = await prerenderToNodeStream(
+    <StrictMode>{app}</StrictMode>,
+    // Never outline large boundaries: that needs an inline script the CSP blocks.
+    { progressiveChunkSize: Number.POSITIVE_INFINITY }
+  )
+  const chunks: Buffer[] = []
+  for await (const chunk of prelude) chunks.push(Buffer.from(chunk))
+  return Buffer.concat(chunks).toString("utf-8")
+}
+
 export async function render(url: string) {
   const language = languageFromPath(url)
   const handler = createStaticHandler(appRoutes, {
@@ -53,57 +66,44 @@ export async function render(url: string) {
 
   const router = createStaticRouter(handler.dataRoutes, context)
 
-  const { prelude } = await prerenderToNodeStream(
-    <StrictMode>
-      <App locale={locale}>
-        <StaticRouterProvider
-          router={router}
-          context={context}
-          hydrate={false}
-        />
-      </App>
-    </StrictMode>,
-    // Never outline large boundaries: that needs an inline script the CSP blocks.
-    { progressiveChunkSize: Number.POSITIVE_INFINITY }
+  const html = await toHtml(
+    <App locale={locale}>
+      <StaticRouterProvider router={router} context={context} hydrate={false} />
+    </App>
   )
-
-  const chunks: Buffer[] = []
-  for await (const chunk of prelude) chunks.push(Buffer.from(chunk))
-  const html = Buffer.concat(chunks).toString("utf-8")
 
   if (!lastRenderedSeo) throw new Error(`${url} declares no metadata`)
   return { html, seo: lastRenderedSeo }
 }
 
-const REDACTOR_PATH = "/limpa-log"
+/** The tools: each one a document apart from the app, in every language. */
+const TOOLS = {
+  "limpa-log": { App: RedactorApp, words: REDACTOR_WORDS },
+  rastro: { App: TracerApp, words: TRACER_WORDS },
+}
 
-/** The log scrubber in every language: documents apart from the app. */
-export const redactorRoutes = LANGUAGES.map((language) => ({
+type Tool = keyof typeof TOOLS
+
+export const toolRoutes = (Object.keys(TOOLS) as Tool[]).flatMap((tool) =>
+  LANGUAGES.map((language) => ({
+    tool,
+    language,
+    url: localizedPath(language, `/${tool}`),
+  }))
+)
+
+export async function renderTool({
+  tool,
   language,
-  url: localizedPath(language, REDACTOR_PATH),
-}))
-
-export async function renderRedactor(url: string) {
-  const language = languageFromPath(url)
+}: (typeof toolRoutes)[number]) {
+  const { App, words } = TOOLS[tool]
   const { t } = await loadLocale(language)
-  const { seoTitle, lead } = DICTIONARIES[language]
+  const { seoTitle, lead } = words[language]
   const seo = resolveSeo(
-    {
-      title: seoTitle,
-      description: lead,
-      path: REDACTOR_PATH,
-      image: "limpa-log",
-    },
+    { title: seoTitle, description: lead, path: `/${tool}`, image: tool },
     language,
     t
   )
-  const { prelude } = await prerenderToNodeStream(
-    <StrictMode>
-      <RedactorApp initialLanguage={language} />
-    </StrictMode>,
-    { progressiveChunkSize: Number.POSITIVE_INFINITY }
-  )
-  const chunks: Buffer[] = []
-  for await (const chunk of prelude) chunks.push(Buffer.from(chunk))
-  return { html: Buffer.concat(chunks).toString("utf-8"), seo }
+  const html = await toHtml(<App initialLanguage={language} />)
+  return { html, seo }
 }

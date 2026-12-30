@@ -17,13 +17,14 @@ export const en: Translations = {
     submenu: "{name} submenu",
     open: "Open the tool",
     allTools: "all tools",
-    marker: "[PASSWORD_1]",
+    samples: { limpaLog: "[PASSWORD_1]", rastro: "your email" },
     hints: {
       experience: "roles, companies and dates",
       stack: "what I use, with evidence",
       clients: "where the work has run",
       cv: "one-page resume, in PDF",
       limpaLog: "Remove secrets from a log before pasting it into an AI",
+      rastro: "See who gets the email you type into a site",
     },
   },
   palette: {
@@ -345,20 +346,32 @@ export const en: Translations = {
   tools: {
     title: "Tools",
     subtitle: "$ ls ~/tools",
-    tagline: "Paste the log. The secrets stay here.",
-    text: "Tokens, passwords, CPF, CNPJ and e-mails leave the text before it goes to an AI or a ticket. It all runs on your device.",
-    points: [
-      "Nothing is sent or saved",
-      "No account, ads or analytics",
-      "Five languages",
-    ],
-    open: "Open limpa-log",
+    limpaLog: {
+      tagline: "Paste the log. The secrets stay here.",
+      text: "Tokens, passwords, CPF, CNPJ and e-mails leave the text before it goes to an AI or a ticket. It all runs on your device.",
+      points: [
+        "Nothing is sent or saved",
+        "No account, ads or analytics",
+        "Five languages",
+      ],
+      open: "Open limpa-log",
+    },
+    rastro: {
+      tagline: "Type it into a site. See who got it.",
+      text: "Record a visit with a made-up email and drop the file. rastro shows which companies got it, even when it goes in code.",
+      points: [
+        "The recording never leaves the browser",
+        "No account, ads or analytics",
+        "Records in Chrome on a computer",
+      ],
+      open: "Open rastro",
+    },
   },
   seo: {
     tools: {
       title: "Tools",
       description:
-        "Free tools by Lucas Pedro da Hora that run in your browser. limpa-log removes secrets and personal data from a log before you paste it into an AI.",
+        "Free tools by Lucas Pedro da Hora that run in your browser. limpa-log removes secrets and personal data from a log before you paste it into an AI. rastro shows who gets the email you type into a site.",
     },
     lab: {
       title: "Lab",

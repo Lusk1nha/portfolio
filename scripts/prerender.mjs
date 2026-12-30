@@ -5,10 +5,10 @@ import {
   HTML_LANG,
   localeModule,
   OG_LOCALE,
-  redactorRoutes,
   render,
-  renderRedactor,
+  renderTool,
   routes,
+  toolRoutes,
 } from "../dist-server/entry-server.js"
 
 const SEO_BLOCK = /<!-- seo:start -->[\s\S]*<!-- seo:end -->/
@@ -157,22 +157,29 @@ for (const { url, modules } of routes) {
 
 console.log(`prerendered ${entries.length} pages`)
 
-const redactorShell = fs.readFileSync("dist/limpa-log.html", "utf-8")
-const policy = redactorShell.match(/Content-Security-Policy" content="([^"]+)"/)
-if (!policy) throw new Error("limpa-log.html lost its policy")
+const tools = [...new Set(toolRoutes.map(({ tool }) => tool))]
+/** The empty document of each tool, and the policy it carries. */
+const shells = Object.fromEntries(
+  tools.map((tool) => {
+    const html = fs.readFileSync(`dist/${tool}.html`, "utf-8")
+    const policy = html.match(/Content-Security-Policy" content="([^"]+)"/)
+    if (!policy) throw new Error(`${tool}.html lost its policy`)
+    return [tool, { html, policy: policy[1] }]
+  })
+)
 
 /** One per language, all the same app: only the words and the start differ. */
-function writeAppManifest(url, seo) {
-  const file = `/limpa-log-${seo.language}.webmanifest`
+function writeAppManifest({ tool, url }, seo) {
+  const file = `/${tool}-${seo.language}.webmanifest`
   const { icons, theme_color, background_color } = JSON.parse(
     fs.readFileSync("dist/site.webmanifest", "utf-8")
   )
   fs.writeFileSync(
     path.join("dist", file),
     JSON.stringify({
-      id: "/limpa-log",
-      name: "limpa-log",
-      short_name: "limpa-log",
+      id: `/${tool}`,
+      name: tool,
+      short_name: tool,
       description: seo.description,
       lang: HTML_LANG[seo.language],
       start_url: url,
@@ -187,17 +194,22 @@ function writeAppManifest(url, seo) {
 }
 
 const appFiles = []
-for (const { url } of redactorRoutes) {
-  const { html: appHtml, seo } = await renderRedactor(url)
-  const manifestFile = writeAppManifest(url, seo)
+for (const route of toolRoutes) {
+  const { tool, url } = route
+  const { html: appHtml, seo } = await renderTool(route)
+  const manifestFile = writeAppManifest(route, seo)
   appFiles.push(url, manifestFile)
-  const html = buildPage(appHtml, seo, [], redactorShell).replace(
+  const html = buildPage(appHtml, seo, [], shells[tool].html).replace(
     'href="/site.webmanifest"',
     `href="${manifestFile}"`
   )
   // The page is held to both policies: the site's header and its own.
   assertInlineScriptsAllowed(html)
-  assertInlineScriptsAllowed(html, policy[1], "the policy.ts of the redactor")
+  assertInlineScriptsAllowed(
+    html,
+    shells[tool].policy,
+    "the policy.ts of the tools"
+  )
   assertOgImageExists(seo)
 
   const outDir = path.join("dist", url)
@@ -205,12 +217,10 @@ for (const { url } of redactorRoutes) {
   fs.writeFileSync(path.join(outDir, "index.html"), html)
   entries.push(sitemapEntry(seo))
 }
-/** The tool's files, and the version that changes when any of them does. */
+/** The files of the tools, and the version that changes when any of them does. */
 function writeOfflineWorker() {
-  const listed = JSON.parse(
-    fs.readFileSync("dist/limpa-log.files.json", "utf-8")
-  )
-  fs.rmSync("dist/limpa-log.files.json")
+  const listed = JSON.parse(fs.readFileSync("dist/tools.files.json", "utf-8"))
+  fs.rmSync("dist/tools.files.json")
   // Other alphabets are fetched when a text needs them.
   const wanted = listed.filter(
     (file) =>
@@ -225,24 +235,24 @@ function writeOfflineWorker() {
   ]
   const hash = createHash("sha256")
   for (const file of files) {
-    const onDisk = redactorRoutes.some(({ url }) => url === file)
+    const onDisk = toolRoutes.some(({ url }) => url === file)
       ? path.join(file, "index.html")
       : file
     hash.update(file).update(fs.readFileSync(path.join("dist", onDisk)))
   }
   const worker = fs
-    .readFileSync("src/presentation/redactor/offline/sw.js", "utf-8")
+    .readFileSync("src/presentation/tool/offline/sw.js", "utf-8")
     .replace("/* files */ []", () => JSON.stringify(files))
     .replace('/* version */ "dev"', () =>
       JSON.stringify(hash.digest("hex").slice(0, 12))
     )
-  fs.writeFileSync("dist/limpa-log-sw.js", worker)
+  fs.writeFileSync("dist/tools-sw.js", worker)
 }
 writeOfflineWorker()
 
-// With clean URLs the empty shell would answer /limpa-log before the page.
-fs.rmSync("dist/limpa-log.html")
-console.log(`prerendered ${redactorRoutes.length} log scrubber pages`)
+// With clean URLs the empty shell would answer /rastro before the page.
+for (const tool of tools) fs.rmSync(`dist/${tool}.html`)
+console.log(`prerendered ${toolRoutes.length} tool pages`)
 
 // Vercel serves 404.html, with a real 404 status, for any unknown path.
 const notFound = await render("/404")

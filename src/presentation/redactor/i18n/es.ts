@@ -1,6 +1,6 @@
-import type { Dictionary } from "./pt"
+import type { Words } from "./pt"
 
-export const es: Dictionary = {
+export const es: Words = {
   title1: "Pega el log.",
   title2: "Los secretos se quedan aquí.",
   lead: "Quita tokens, contraseñas y datos personales antes de pegar en una IA o en un ticket.",
@@ -8,13 +8,7 @@ export const es: Dictionary = {
   placeholder: "Pega aquí o suelta un archivo (.log, .txt, .json, .har, .env)",
   paste: "Pegar y limpiar",
   clean: "Limpiar",
-  file: "Archivo",
-  example: "Ver ejemplo",
-  local: "Funciona en tu equipo",
-  noSend: "No se envía nada",
   noSave: "No se guarda nada",
-  verify: "Compruébalo",
-  howTitle: "No te lo creas, compruébalo",
   how: [
     [
       "Desconecta internet",
@@ -29,9 +23,7 @@ export const es: Dictionary = {
       "Tu texto solo existe en memoria. Sin cookies, sin almacenamiento, nunca en la dirección.",
     ],
   ],
-  close: "Cerrar",
   aboutTitle: "Conoce limpa-log",
-  aboutLink: "¿Qué es esto?",
   about: [
     [
       "Qué es",
@@ -75,9 +67,7 @@ export const es: Dictionary = {
   ],
   cleaning: "limpiando",
   nothing: "nada que cambiar",
-  skip: "Saltar",
   copy: "Copiar limpio",
-  download: "Descargar",
   caveat:
     "Nombres y direcciones se escapan: selecciónalos en el texto para ocultarlos.",
   tabText: "Texto",
@@ -87,7 +77,6 @@ export const es: Dictionary = {
   keep: "Mantener",
   swap: "Cambiar",
   kept: "mantenido",
-  undo: "Deshacer",
   toastKept: "Se mantiene como en el original",
   toastSwapped: "Cambiado de nuevo",
   toastCopied: "Copiado. Dale una última lectura antes de pegar.",
@@ -96,12 +85,6 @@ export const es: Dictionary = {
   terms: "Ocultar también (cliente, dominio interno)",
   termsHint: "acme, interno.ejemplo.com",
   apply: "Aplicar",
-  drop: "Suéltalo aquí",
-  madeBy: "Diseñado y creado por",
-  madeMore: "¿Te gustó? Mira qué más construyo.",
-  portfolio: "Ver portafolio",
-  code: "Código",
-  retry: "Intentar de nuevo",
   results: {
     none: "Ningún secreto conocido",
     one: "secreto eliminado",
@@ -109,7 +92,6 @@ export const es: Dictionary = {
   },
   lines: "{n} líneas · {ms} ms",
   review: "{n} por revisar",
-  requests: "Peticiones desde que se abrió la página: {n}",
   problems: {
     empty: {
       title: "No llegó nada",
@@ -163,16 +145,6 @@ export const es: Dictionary = {
     PHONE: "TELEFONO",
     TERM: "TERMINO",
   },
-  theme: {
-    toggle: "Tema",
-    all: "Ver todos",
-    less: "Ver menos",
-    dark: "Oscuros",
-    light: "Claros",
-    close: "Cerrar",
-  },
-  language: "Idioma",
-  home: "Volver al sitio",
   findings: "Hallazgos",
   previous: "Hallazgo anterior",
   next: "Hallazgo siguiente",
@@ -195,10 +167,6 @@ export const es: Dictionary = {
   hideSelection: "Ocultar “{term}”",
   selectHint: "Selecciona un nombre en el texto para ocultarlo.",
   toastHidden: "Oculto en todo el texto",
-  install: "Instalar",
-  installIos: "En iPhone: Compartir y luego “Añadir a pantalla de inicio”.",
-  offline: "Sin internet, funcionando",
-  toastOfflineReady: "Listo para usar sin internet.",
   decoded: "Cuerpos en base64 decodificados y examinados: {n}.",
   newLog: "Nuevo log",
   restoreShort: "Restaurar",
@@ -210,6 +178,5 @@ export const es: Dictionary = {
   orPaste: "o pega otro con Ctrl+V",
   steps: ["Pega el log", "Cópialo limpio a tu IA", "Restaura la respuesta"],
   typed: "{n} líneas",
-  clear: "Vaciar campo",
   seoTitle: "Limpa-log: quita secretos de un log antes de pegarlo en una IA",
 }

@@ -17,13 +17,14 @@ export const fr: Translations = {
     submenu: "Sous-menu {name}",
     open: "Ouvrir l'outil",
     allTools: "tous les outils",
-    marker: "[MOT_DE_PASSE_1]",
+    samples: { limpaLog: "[MOT_DE_PASSE_1]", rastro: "votre e-mail" },
     hints: {
       experience: "postes, entreprises et dates",
       stack: "ce que j'utilise, preuves à l'appui",
       clients: "là où le travail a tourné",
       cv: "CV d'une page, en PDF",
       limpaLog: "Retirez les secrets d'un log avant de le coller dans une IA",
+      rastro: "Voyez qui reçoit l’e-mail que vous tapez sur un site",
     },
   },
   palette: {
@@ -347,20 +348,32 @@ export const fr: Translations = {
   tools: {
     title: "Outils",
     subtitle: "$ ls ~/outils",
-    tagline: "Collez le log. Les secrets restent ici.",
-    text: "Jetons, mots de passe, CPF, CNPJ et e-mails quittent le texte avant qu’il parte vers une IA ou un ticket. Tout tourne sur votre appareil.",
-    points: [
-      "Rien n’est envoyé ni enregistré",
-      "Sans compte, publicité ni mesure d’audience",
-      "Cinq langues",
-    ],
-    open: "Ouvrir limpa-log",
+    limpaLog: {
+      tagline: "Collez le log. Les secrets restent ici.",
+      text: "Jetons, mots de passe, CPF, CNPJ et e-mails quittent le texte avant qu’il parte vers une IA ou un ticket. Tout tourne sur votre appareil.",
+      points: [
+        "Rien n’est envoyé ni enregistré",
+        "Sans compte, publicité ni mesure d’audience",
+        "Cinq langues",
+      ],
+      open: "Ouvrir limpa-log",
+    },
+    rastro: {
+      tagline: "Tapez-le sur un site. Voyez qui l’a reçu.",
+      text: "Enregistrez une visite avec un e-mail inventé et déposez le fichier. rastro montre quelles entreprises l’ont reçu, même en code.",
+      points: [
+        "L’enregistrement ne quitte pas le navigateur",
+        "Sans compte, publicité ni mesure d’audience",
+        "Enregistrement dans Chrome, sur ordinateur",
+      ],
+      open: "Ouvrir rastro",
+    },
   },
   seo: {
     tools: {
       title: "Outils",
       description:
-        "Outils gratuits de Lucas Pedro da Hora qui tournent dans le navigateur. limpa-log retire les secrets et les données personnelles d’un log avant de le coller dans une IA.",
+        "Outils gratuits de Lucas Pedro da Hora qui tournent dans le navigateur. limpa-log retire les secrets et les données personnelles d’un log avant de le coller dans une IA. rastro montre qui reçoit l’e-mail que vous tapez sur un site.",
     },
     lab: {
       title: "Lab",

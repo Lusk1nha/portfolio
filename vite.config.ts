@@ -16,14 +16,14 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    // The dev server knows /limpa-log; this adds the other languages.
+    // The dev server knows /limpa-log and /rastro; this adds the other languages.
     {
-      name: "redactor-languages",
+      name: "tools-languages",
       configureServer(server) {
         server.middlewares.use((request, _response, next) => {
           request.url = request.url?.replace(
-            /^\/(pt|es|fr|zh)\/limpa-log(?=\?|$)/,
-            "/limpa-log.html"
+            /^\/(?:pt|es|fr|zh)\/(limpa-log|rastro)(?=\?|$)/,
+            "/$1.html"
           )
           next()
         })

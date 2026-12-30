@@ -19,6 +19,7 @@ const CRATES = {
   planet: "lab/planet",
   light: "lab/blackHole",
   redactor: "redaction",
+  tracer: "trace",
 }
 
 const rustc = (...args) =>

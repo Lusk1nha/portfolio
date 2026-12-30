@@ -1,0 +1,51 @@
+@import "../tool/tool.css";
+
+/* What a visitor can do depends on the device, not on how wide the window is:
+   somebody recording keeps this page in a narrow one, next to the site. */
+@custom-variant desk {
+  @media (hover: hover) and (pointer: fine) {
+    @slot;
+  }
+}
+@custom-variant touch {
+  @media not ((hover: hover) and (pointer: fine)) {
+    @slot;
+  }
+}
+/* A phone lying down. */
+@custom-variant flat {
+  @media (min-width: 640px) and (max-width: 1023px) and (max-height: 500px) {
+    @slot;
+  }
+}
+
+/* The guide's small browser. Its parts answer to the step they are in. */
+.tour-panel {
+  translate: 0 102%;
+  transition: translate 0.55s var(--ease-reveal);
+}
+[data-open] .tour-panel {
+  translate: 0 0;
+}
+.tour-tick {
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+.tour-spot {
+  transition:
+    left 0.5s var(--ease-reveal),
+    top 0.5s var(--ease-reveal),
+    width 0.5s var(--ease-reveal),
+    height 0.5s var(--ease-reveal),
+    opacity 0.3s;
+  animation: tour-pulse 1.6s infinite;
+}
+@keyframes tour-pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}

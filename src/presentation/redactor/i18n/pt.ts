@@ -1,3 +1,4 @@
+import type { Shell } from "@/presentation/tool/i18n/shell"
 import type { Category } from "@/domain/redaction/finding"
 
 interface Message {
@@ -7,7 +8,7 @@ interface Message {
 
 /** Every text of the tool. The five languages travel together: nothing is
  *  fetched after a text was pasted. */
-export interface Dictionary {
+export interface Words {
   title1: string
   title2: string
   lead: string
@@ -15,25 +16,15 @@ export interface Dictionary {
   placeholder: string
   paste: string
   clean: string
-  file: string
-  example: string
-  local: string
-  noSend: string
   noSave: string
-  verify: string
-  howTitle: string
   how: string[][]
-  close: string
   aboutTitle: string
-  aboutLink: string
   about: string[][]
   whyTitle: string
   why: string[][]
   cleaning: string
   nothing: string
-  skip: string
   copy: string
-  download: string
   caveat: string
   tabText: string
   compare: string
@@ -42,7 +33,6 @@ export interface Dictionary {
   keep: string
   swap: string
   kept: string
-  undo: string
   toastKept: string
   toastSwapped: string
   toastCopied: string
@@ -51,29 +41,12 @@ export interface Dictionary {
   terms: string
   termsHint: string
   apply: string
-  drop: string
-  madeBy: string
-  madeMore: string
-  portfolio: string
-  code: string
-  retry: string
   results: { none: string; one: string; many: string }
   lines: string
   review: string
-  requests: string
   problems: Record<"empty" | "too-large" | "binary" | "engine", Message>
   categories: Record<Category, string>
   markers: Partial<Record<string, string>>
-  theme: {
-    toggle: string
-    all: string
-    less: string
-    dark: string
-    light: string
-    close: string
-  }
-  language: string
-  home: string
   findings: string
   previous: string
   next: string
@@ -89,12 +62,7 @@ export interface Dictionary {
   orPaste: string
   steps: string[]
   typed: string
-  clear: string
   decoded: string
-  install: string
-  installIos: string
-  offline: string
-  toastOfflineReady: string
   restore: string
   restoreTitle: string
   restoreLead: string
@@ -113,7 +81,9 @@ export interface Dictionary {
   toastHidden: string
 }
 
-export const pt: Dictionary = {
+export type Dictionary = Shell & Words
+
+export const pt: Words = {
   title1: "Cole o log.",
   title2: "Os segredos ficam aqui.",
   lead: "Tire tokens, senhas e dados pessoais antes de colar numa IA ou num chamado.",
@@ -121,13 +91,7 @@ export const pt: Dictionary = {
   placeholder: "Cole aqui ou solte um arquivo (.log, .txt, .json, .har, .env)",
   paste: "Colar e limpar",
   clean: "Limpar",
-  file: "Arquivo",
-  example: "Ver exemplo",
-  local: "Roda no seu aparelho",
-  noSend: "Nada é enviado",
   noSave: "Nada é salvo",
-  verify: "Como conferir",
-  howTitle: "Não acredite, confira",
   how: [
     [
       "Desligue a internet",
@@ -142,9 +106,7 @@ export const pt: Dictionary = {
       "Seu texto só existe na memória. Não vai para cookie, armazenamento nem endereço.",
     ],
   ],
-  close: "Fechar",
   aboutTitle: "Conheça o limpa-log",
-  aboutLink: "O que é isto?",
   about: [
     [
       "O que é",
@@ -188,9 +150,7 @@ export const pt: Dictionary = {
   ],
   cleaning: "limpando",
   nothing: "nada para trocar",
-  skip: "Pular",
   copy: "Copiar limpo",
-  download: "Baixar",
   caveat: "Nomes e endereços passam: selecione no texto para esconder.",
   tabText: "Texto",
   compare: "Comparar antes e depois",
@@ -199,7 +159,6 @@ export const pt: Dictionary = {
   keep: "Manter",
   swap: "Trocar",
   kept: "mantido",
-  undo: "Desfazer",
   toastKept: "Mantido como no original",
   toastSwapped: "Voltou a ser trocado",
   toastCopied: "Copiado. Dê uma última lida antes de colar.",
@@ -208,12 +167,6 @@ export const pt: Dictionary = {
   terms: "Esconder também (cliente, domínio interno)",
   termsHint: "acme, interno.exemplo.com",
   apply: "Aplicar",
-  drop: "Solte aqui",
-  madeBy: "Projetado e feito por",
-  madeMore: "Gostou? Veja o que mais eu construo.",
-  portfolio: "Ver portfólio",
-  code: "Código",
-  retry: "Tentar de novo",
   results: {
     none: "Nenhum segredo conhecido",
     one: "segredo removido",
@@ -221,7 +174,6 @@ export const pt: Dictionary = {
   },
   lines: "{n} linhas · {ms} ms",
   review: "{n} para conferir",
-  requests: "Requisições desde que a página abriu: {n}",
   problems: {
     empty: {
       title: "Não veio nada",
@@ -275,16 +227,6 @@ export const pt: Dictionary = {
     PHONE: "TELEFONE",
     TERM: "TERMO",
   },
-  theme: {
-    toggle: "Tema",
-    all: "Ver todos",
-    less: "Ver menos",
-    dark: "Escuros",
-    light: "Claros",
-    close: "Fechar",
-  },
-  language: "Idioma",
-  home: "Voltar ao site",
   findings: "Achados",
   previous: "Achado anterior",
   next: "Próximo achado",
@@ -307,10 +249,6 @@ export const pt: Dictionary = {
   hideSelection: "Esconder “{term}”",
   selectHint: "Selecione um nome no texto para escondê-lo.",
   toastHidden: "Escondido em todo o texto",
-  install: "Instalar",
-  installIos: "No iPhone: Compartilhar e depois “Adicionar à Tela de Início”.",
-  offline: "Sem internet, funcionando",
-  toastOfflineReady: "Pronto para usar sem internet.",
   decoded: "Corpos em base64 decodificados e examinados: {n}.",
   newLog: "Novo log",
   restoreShort: "Restaurar",
@@ -322,6 +260,5 @@ export const pt: Dictionary = {
   orPaste: "ou cole outro com Ctrl+V",
   steps: ["Cole o log", "Copie limpo e mande à IA", "Restaure a resposta"],
   typed: "{n} linhas",
-  clear: "Limpar campo",
   seoTitle: "Limpa-log: tire segredos de um log antes de colar numa IA",
 }

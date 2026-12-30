@@ -20,7 +20,7 @@ addEventListener("message", ({ data }: MessageEvent<ScanRequest>) => {
   engine.then(
     ({ scan }) => {
       try {
-        postMessage({ id: data.id, findings: scan(data.text, data.terms) })
+        postMessage({ id: data.id, answer: scan(data.text, data.terms) })
       } catch {
         postMessage({ id: data.id, failed: true })
       }

@@ -55,9 +55,7 @@ export function useOffline(onReady: () => void) {
     // The dev server has no worker to register.
     if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return
     const first = !navigator.serviceWorker.controller
-    void navigator.serviceWorker
-      .register("/limpa-log-sw.js")
-      .catch(() => undefined)
+    void navigator.serviceWorker.register("/tools-sw.js").catch(() => undefined)
     if (!first) return
     navigator.serviceWorker.addEventListener("controllerchange", onReady, {
       once: true,

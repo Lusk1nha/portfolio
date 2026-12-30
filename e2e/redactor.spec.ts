@@ -312,7 +312,7 @@ test("the offline worker leaves the site alone and takes no messages", async ({
   page,
   request,
 }) => {
-  const worker = await (await request.get("/limpa-log-sw.js")).text()
+  const worker = await (await request.get("/tools-sw.js")).text()
   expect(worker).not.toContain('addEventListener("message"')
   expect(worker).not.toContain('"/pt/projects"')
   const html = await (await request.get("/pt/limpa-log")).text()

@@ -6,9 +6,9 @@ import {
   XIcon,
 } from "@phosphor-icons/react"
 import { Textarea } from "@/presentation/components/ui/shadcn/textarea"
-import { toolButton } from "../buttons"
+import { toolButton } from "@/presentation/tool/buttons"
 import { fill, type Dictionary } from "../i18n"
-import { BRIEFING_ID } from "./Briefing"
+import { BRIEFING_ID } from "@/presentation/tool/components/Briefing"
 
 interface HeroProps {
   t: Dictionary

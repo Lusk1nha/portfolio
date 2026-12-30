@@ -1,6 +1,6 @@
-import type { Dictionary } from "./pt"
+import type { Words } from "./pt"
 
-export const en: Dictionary = {
+export const en: Words = {
   title1: "Paste the log.",
   title2: "Secrets stay here.",
   lead: "Strip tokens, passwords and personal data before pasting into an AI or a ticket.",
@@ -8,13 +8,7 @@ export const en: Dictionary = {
   placeholder: "Paste here or drop a file (.log, .txt, .json, .har, .env)",
   paste: "Paste and clean",
   clean: "Clean",
-  file: "File",
-  example: "See an example",
-  local: "Runs on your device",
-  noSend: "Nothing is sent",
   noSave: "Nothing is saved",
-  verify: "Check it yourself",
-  howTitle: "Don't trust it, check it",
   how: [
     ["Go offline", "The tool keeps working once the page is open."],
     [
@@ -26,9 +20,7 @@ export const en: Dictionary = {
       "Your text only exists in memory. No cookies, no storage, never in the address.",
     ],
   ],
-  close: "Close",
   aboutTitle: "Meet limpa-log",
-  aboutLink: "What is this?",
   about: [
     [
       "What it is",
@@ -72,9 +64,7 @@ export const en: Dictionary = {
   ],
   cleaning: "cleaning",
   nothing: "nothing to replace",
-  skip: "Skip",
   copy: "Copy clean text",
-  download: "Download",
   caveat: "Names and addresses slip through: select them in the text to hide.",
   tabText: "Text",
   compare: "Compare before and after",
@@ -83,7 +73,6 @@ export const en: Dictionary = {
   keep: "Keep",
   swap: "Replace",
   kept: "kept",
-  undo: "Undo",
   toastKept: "Kept as in the original",
   toastSwapped: "Replaced again",
   toastCopied: "Copied. Give it one last read before pasting.",
@@ -92,12 +81,6 @@ export const en: Dictionary = {
   terms: "Also hide (client, internal domain)",
   termsHint: "acme, internal.example.com",
   apply: "Apply",
-  drop: "Drop it here",
-  madeBy: "Designed and built by",
-  madeMore: "Liked it? See what else I build.",
-  portfolio: "See portfolio",
-  code: "Code",
-  retry: "Try again",
   results: {
     none: "No known secrets",
     one: "secret removed",
@@ -105,7 +88,6 @@ export const en: Dictionary = {
   },
   lines: "{n} lines · {ms} ms",
   review: "{n} to check",
-  requests: "Requests since the page opened: {n}",
   problems: {
     empty: {
       title: "Nothing came in",
@@ -140,16 +122,6 @@ export const en: Dictionary = {
     term: "your terms",
   },
   markers: {},
-  theme: {
-    toggle: "Theme",
-    all: "See all",
-    less: "See fewer",
-    dark: "Dark",
-    light: "Light",
-    close: "Close",
-  },
-  language: "Language",
-  home: "Back to the site",
   findings: "Findings",
   previous: "Previous finding",
   next: "Next finding",
@@ -172,10 +144,6 @@ export const en: Dictionary = {
   hideSelection: "Hide “{term}”",
   selectHint: "Select a name in the text to hide it.",
   toastHidden: "Hidden everywhere in the text",
-  install: "Install",
-  installIos: "On iPhone: Share, then “Add to Home Screen”.",
-  offline: "Offline and working",
-  toastOfflineReady: "Ready to use without internet.",
   decoded: "Base64 bodies decoded and examined: {n}.",
   newLog: "New log",
   restoreShort: "Restore",
@@ -187,6 +155,5 @@ export const en: Dictionary = {
   orPaste: "or paste another with Ctrl+V",
   steps: ["Paste the log", "Copy it clean to your AI", "Restore the answer"],
   typed: "{n} lines",
-  clear: "Clear field",
   seoTitle: "Limpa-log: strip secrets from a log before pasting it into an AI",
 }

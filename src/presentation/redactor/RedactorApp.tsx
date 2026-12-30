@@ -1,27 +1,25 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import {
-  HTML_LANG,
-  type Language,
-  localizedPath,
-} from "@/domain/value-objects/Language"
-import { rememberLanguage } from "@/presentation/utils/rememberLanguage"
+import type { Language } from "@/domain/value-objects/Language"
 import { ThemeProvider } from "@/presentation/contexts/ThemeContext"
-import { toolButton } from "./buttons"
-import { Briefing } from "./components/Briefing"
+import { toolButton } from "@/presentation/tool/buttons"
+import { Briefing } from "@/presentation/tool/components/Briefing"
 import { Devouring } from "./components/Devouring"
 import { Differentials } from "./components/Differentials"
-import { Header } from "./components/Header"
+import { Header } from "@/presentation/tool/components/Header"
 import { Hero } from "./components/Hero"
 import { Result } from "./components/Result"
-import { Signature } from "./components/Signature"
-import { Toast } from "./components/Toast"
-import { TrustDialog } from "./components/TrustDialog"
+import { Signature } from "@/presentation/tool/components/Signature"
+import { Toast } from "@/presentation/tool/components/Toast"
+import { DropTarget } from "@/presentation/tool/components/DropTarget"
+import { useDrop } from "@/presentation/tool/useDrop"
+import { useWords } from "@/presentation/tool/useWords"
+import { TrustDialog } from "@/presentation/tool/components/TrustDialog"
 import { Well } from "./components/Well"
 import { exampleLog } from "./examples"
 import { DICTIONARIES, fill } from "./i18n"
-import { useOffline } from "./offline/useOffline"
+import { useOffline } from "@/presentation/tool/offline/useOffline"
 import { useCleaner } from "./useCleaner"
-import { useToast } from "./useToast"
+import { useToast } from "@/presentation/tool/useToast"
 import type { Well as WellHandle } from "./well/mountWell"
 
 const sizeLabel = (n: number) =>
@@ -32,15 +30,17 @@ export function RedactorApp({
 }: {
   initialLanguage: Language
 }) {
-  const [language, setLanguage] = useState(initialLanguage)
-  const t = DICTIONARIES[language]
+  const { language, t, choose } = useWords(
+    initialLanguage,
+    DICTIONARIES,
+    "/limpa-log"
+  )
   const { state, clean, read, change, reset, restore } = useCleaner()
   const { message, held, hold, toast, dismiss } = useToast()
   const [trust, setTrust] = useState(false)
   const ready = useCallback(() => toast(t.toastOfflineReady), [toast, t])
   const { offline, installable, ios, install } = useOffline(ready)
   const [terms, setTerms] = useState("")
-  const [dragging, setDragging] = useState(false)
   /** The result waits while its secrets are being eaten. */
   const [revealed, setRevealed] = useState<string | null>(null)
   const well = useRef<WellHandle | null>(null)
@@ -89,22 +89,6 @@ export function RedactorApp({
     reset()
   }
 
-  /** In place: a reload would lose the text that was pasted. */
-  function choose(next: Language) {
-    setLanguage(next)
-    rememberLanguage(next)
-    window.history.replaceState(
-      null,
-      "",
-      localizedPath(next, "/limpa-log") + window.location.search
-    )
-  }
-
-  useEffect(() => {
-    document.documentElement.lang = HTML_LANG[language]
-    document.title = DICTIONARIES[language].seoTitle
-  }, [language])
-
   const found = state.status === "done" ? state.redaction : null
   // The same object until something changes: the show must not start over.
   const named = useMemo(
@@ -133,36 +117,11 @@ export function RedactorApp({
     return () => window.removeEventListener("paste", onPaste)
   }, [waiting, idle, start, startFile])
 
-  useEffect(() => {
-    let depth = 0
-    const enter = (e: DragEvent) => {
-      e.preventDefault()
-      depth++
-      setDragging(true)
-    }
-    const leave = () => {
-      if (--depth <= 0) setDragging(false)
-    }
-    const over = (e: DragEvent) => e.preventDefault()
-    const drop = (e: DragEvent) => {
-      e.preventDefault()
-      depth = 0
-      setDragging(false)
-      const file = e.dataTransfer?.files[0]
-      const text = e.dataTransfer?.getData("text")
-      if (file) startFile(file)
-      else if (text) start(text, "log.txt")
-    }
-    const events = { dragenter: enter, dragleave: leave, dragover: over, drop }
-    for (const [name, handler] of Object.entries(events)) {
-      window.addEventListener(name, handler as EventListener)
-    }
-    return () => {
-      for (const [name, handler] of Object.entries(events)) {
-        window.removeEventListener(name, handler as EventListener)
-      }
-    }
-  }, [start, startFile])
+  const startText = useCallback(
+    (text: string) => start(text, "log.txt"),
+    [start]
+  )
+  const dragging = useDrop({ onFile: startFile, onText: startText })
 
   const working =
     state.status === "working" || (state.status === "done" && !result)
@@ -177,6 +136,7 @@ export function RedactorApp({
       />
       <Well handle={well} />
       <Header
+        name="limpa-log"
         t={t}
         language={language}
         onLanguage={choose}
@@ -279,16 +239,7 @@ export function RedactorApp({
         closeLabel={t.close}
         dismiss={dismiss}
       />
-      {dragging && (
-        <div
-          aria-hidden
-          className="pointer-events-none fixed inset-0 z-50 grid place-items-center bg-bg/85"
-        >
-          <div className="rise grid aspect-square w-[min(80vw,26rem)] animate-pulse place-items-center rounded-full border-2 border-dashed border-accent text-center font-display text-3xl font-extrabold text-accent shadow-[0_0_80px_color-mix(in_srgb,var(--accent)_35%,transparent),inset_0_0_80px_color-mix(in_srgb,var(--accent)_20%,transparent)]">
-            {t.drop}
-          </div>
-        </div>
-      )}
+      {dragging && <DropTarget label={t.drop} />}
     </ThemeProvider>
   )
 }

@@ -3,10 +3,10 @@ import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 import path from "path"
 import { compression } from "vite-plugin-compression2"
-import { POLICY } from "./src/presentation/redactor/policy"
+import { POLICY } from "./src/presentation/tool/policy"
 
 /**
- * The log scrubber is built after the site, on its own: sharing chunks with it
+ * The tools are built after the site, on their own: sharing chunks with it
  * would add weight to the pages of the portfolio.
  */
 export default defineConfig({
@@ -14,7 +14,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     {
-      name: "redactor-policy",
+      name: "tools-policy",
       transformIndexHtml: (html) =>
         html.replace(
           "<!-- policy -->",
@@ -23,11 +23,11 @@ export default defineConfig({
     },
     // What the offline worker keeps; the prerenderer reads it and removes it.
     {
-      name: "redactor-files",
+      name: "tools-files",
       generateBundle(_, bundle) {
         this.emitFile({
           type: "asset",
-          fileName: "limpa-log.files.json",
+          fileName: "tools.files.json",
           source: JSON.stringify(
             Object.keys(bundle).filter((file) => file.startsWith("assets/"))
           ),
@@ -43,6 +43,10 @@ export default defineConfig({
   build: {
     emptyOutDir: false,
     assetsInlineLimit: 0,
-    rollupOptions: { input: path.resolve(__dirname, "limpa-log.html") },
+    rollupOptions: {
+      input: ["limpa-log.html", "rastro.html"].map((page) =>
+        path.resolve(__dirname, page)
+      ),
+    },
   },
 })

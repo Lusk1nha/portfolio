@@ -31,7 +31,7 @@ export function HomePage() {
         <FeaturedProjects />
       </HomeSection>
       <HomeSection id="tools">
-        <ToolSpotlight />
+        <ToolSpotlight tool="limpaLog" />
       </HomeSection>
       <HomeSection id="lab">
         <LabSpotlight />

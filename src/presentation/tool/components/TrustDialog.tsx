@@ -7,7 +7,7 @@ import {
   DialogTitle,
 } from "@/presentation/components/ui/shadcn/dialog"
 import { toolButton } from "../buttons"
-import { fill, type Dictionary } from "../i18n"
+import { fill, type About, type Shell } from "../i18n"
 
 /** What the page asked the network for since it settled. */
 function useRequestCount() {
@@ -37,7 +37,7 @@ export function TrustDialog({
   open,
   onOpenChange,
 }: {
-  t: Dictionary
+  t: About & Shell
   open: boolean
   onOpenChange: (open: boolean) => void
 }) {

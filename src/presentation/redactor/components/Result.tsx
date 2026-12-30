@@ -18,7 +18,8 @@ import {
 } from "@/presentation/components/ui/shadcn/tabs"
 import { Toggle } from "@/presentation/components/ui/shadcn/toggle"
 import { useMotionPolicy } from "@/presentation/motion/useMotionPolicy"
-import { toolButton } from "../buttons"
+import { toolButton } from "@/presentation/tool/buttons"
+import { Key } from "@/presentation/tool/components/Key"
 import { download } from "../download"
 import { fill, type Dictionary } from "../i18n"
 import { Findings } from "./Findings"
@@ -44,16 +45,6 @@ function useCountUp(target: number, animate: boolean) {
   }, [target, animate])
   return animate ? shown : target
 }
-
-/** The shortcut, where there is a keyboard to press it. */
-const Key = ({ children }: { children: string }) => (
-  <kbd
-    aria-hidden
-    className="hidden rounded border border-current/30 px-1.5 text-[10px] opacity-70 lg:inline"
-  >
-    {children}
-  </kbd>
-)
 
 interface ResultProps {
   t: Dictionary
@@ -236,7 +227,7 @@ export function Result(props: ResultProps) {
             <h2
               ref={headline}
               tabIndex={-1}
-              className="text-base leading-tight font-extrabold outline-none sm:text-xl lg:text-3xl"
+              className="text-base leading-tight font-extrabold outline-none! sm:text-xl lg:text-3xl"
             >
               {headlineText}
             </h2>

@@ -27,7 +27,20 @@ export const JOURNEY: readonly JourneyPage[] = [
 
 /** Each tool is a document of its own, outside the app's routes. */
 export const TOOLS = [
-  { name: "limpa-log", path: "/limpa-log", hint: "limpaLog" },
+  {
+    id: "limpaLog",
+    name: "limpa-log",
+    path: "/limpa-log",
+    field: "password=",
+    value: "S3nh4!",
+  },
+  {
+    id: "rastro",
+    name: "rastro",
+    path: "/rastro",
+    field: "em=",
+    value: "3Vd7CybZ",
+  },
 ] as const
 
 export const pathOf = (page: Page) => `/${page}`

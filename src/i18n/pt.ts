@@ -4,6 +4,15 @@ interface PageSeo {
   description: string
 }
 
+export type ToolId = "limpaLog" | "rastro"
+
+interface ToolText {
+  tagline: string
+  text: string
+  points: string[]
+  open: string
+}
+
 export interface Translations {
   nav: {
     home: string
@@ -21,12 +30,9 @@ export interface Translations {
     submenu: string
     open: string
     allTools: string
-    /** What the tool turns a password into, in this language. */
-    marker: string
-    hints: Record<
-      "experience" | "stack" | "clients" | "cv" | "limpaLog",
-      string
-    >
+    /** What each tool turns a value into, in this language. */
+    samples: Record<ToolId, string>
+    hints: Record<"experience" | "stack" | "clients" | "cv" | ToolId, string>
   }
   palette: {
     label: string
@@ -319,11 +325,7 @@ export interface Translations {
   tools: {
     title: string
     subtitle: string
-    tagline: string
-    text: string
-    points: string[]
-    open: string
-  }
+  } & Record<ToolId, ToolText>
   seo: {
     tools: { title: string; description: string }
     lab: PageSeo
@@ -365,13 +367,14 @@ export const pt: Translations = {
     submenu: "Submenu de {name}",
     open: "Abrir a ferramenta",
     allTools: "todas as ferramentas",
-    marker: "[SENHA_1]",
+    samples: { limpaLog: "[SENHA_1]", rastro: "seu e-mail" },
     hints: {
       experience: "cargos, empresas e datas",
       stack: "o que uso, com evidência",
       clients: "onde o trabalho rodou",
       cv: "currículo em uma página, em PDF",
       limpaLog: "Tire segredos de um log antes de colar numa IA",
+      rastro: "Veja quem recebe o e-mail que você digita num site",
     },
   },
   palette: {
@@ -694,20 +697,32 @@ export const pt: Translations = {
   tools: {
     title: "Ferramentas",
     subtitle: "$ ls ~/ferramentas",
-    tagline: "Cole o log. Os segredos ficam aqui.",
-    text: "Tokens, senhas, CPF, CNPJ e e-mails saem do texto antes de ele ir para uma IA ou um chamado. Tudo roda no seu aparelho.",
-    points: [
-      "Nada é enviado nem salvo",
-      "Sem cadastro, anúncio ou analytics",
-      "Cinco idiomas",
-    ],
-    open: "Abrir o limpa-log",
+    limpaLog: {
+      tagline: "Cole o log. Os segredos ficam aqui.",
+      text: "Tokens, senhas, CPF, CNPJ e e-mails saem do texto antes de ele ir para uma IA ou um chamado. Tudo roda no seu aparelho.",
+      points: [
+        "Nada é enviado nem salvo",
+        "Sem cadastro, anúncio ou analytics",
+        "Cinco idiomas",
+      ],
+      open: "Abrir o limpa-log",
+    },
+    rastro: {
+      tagline: "Digite num site. Veja quem recebeu.",
+      text: "Grave uma visita com um e-mail inventado e solte o arquivo. O rastro mostra quais empresas receberam, até quando ele vai em código.",
+      points: [
+        "A gravação não sai do navegador",
+        "Sem cadastro, anúncio ou analytics",
+        "Grava no Chrome do computador",
+      ],
+      open: "Abrir o rastro",
+    },
   },
   seo: {
     tools: {
       title: "Ferramentas",
       description:
-        "Ferramentas gratuitas de Lucas Pedro da Hora que rodam no navegador. O limpa-log tira segredos e dados pessoais de um log antes de você colar numa IA.",
+        "Ferramentas gratuitas de Lucas Pedro da Hora que rodam no navegador. O limpa-log tira segredos e dados pessoais de um log antes de você colar numa IA. O rastro mostra quem recebe o e-mail que você digita num site.",
     },
     lab: {
       title: "Lab",
