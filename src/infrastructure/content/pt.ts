@@ -8,19 +8,61 @@ export const locale: Locale = {
     projects: {
       "workflow-platform": {
         tagline:
-          "Plataforma corporativa de automação de workflows, com gestão de tickets e orquestração de IA.",
+          "Sistema interno de operação de uma agência, com aprovações e IA.",
         problem:
-          "Fluxos de trabalho e tickets da empresa precisavam rodar em uma única plataforma, capaz de evoluir sem que cada serviço dependesse de todos os outros.",
+          "O trabalho passa por várias áreas e precisava de um sistema único para acompanhar o caminho inteiro.",
         built: [
-          "Microsserviços em NestJS e FastAPI, separados por domínio com DDD",
-          "Fluxos assíncronos com RabbitMQ e queries otimizadas em PostgreSQL",
-          "Interfaces complexas em React e TypeScript, montadas com componentes reutilizáveis",
-          "Gestão de custos e automação com orquestradores de IA",
-          "Um sistema completo de reserva de tickets",
+          "Backend modular em NestJS com DDD e Clean Architecture",
+          "IA em um serviço FastAPI separado, via Google Pub/Sub",
+          "Aprovações configuráveis e controle de acesso por papel",
+          "Front em React e TypeScript, com tipos compartilhados com o back",
         ],
         result: "A vazão de entrega da plataforma aumentou em cerca de 5x.",
         outcome: "mais vazão de entrega",
-        layers: ["Interface", "Serviços", "Mensageria", "Dados"],
+        layers: [
+          [
+            "Telas",
+            "Onde cada área da agência acompanha e atualiza o seu trabalho.",
+          ],
+          [
+            "Regras do negócio",
+            "O cérebro do sistema: aprova, calcula e decide quem pode ver cada coisa.",
+          ],
+          [
+            "Inteligência artificial",
+            "Lê documentos em segundo plano, sem travar a tela de quem está usando.",
+          ],
+          [
+            "Onde tudo fica",
+            "Os dados e os arquivos, guardados com segurança.",
+          ],
+        ],
+      },
+      "hub-crm": {
+        tagline: "CRM interno com bot de WhatsApp e atendimento humano.",
+        problem: "Reunir a conversa com clientes em um sistema próprio.",
+        built: [
+          "Fluxos do bot em JSON, validados com Zod e desenhados como fluxograma",
+          "Motor em que cada bloco é uma ferramenta isolada",
+          "Envio assíncrono, sem perder mensagens",
+          "Transferência do bot para atendentes",
+        ],
+        result: "Bot e atendimento humano construídos.",
+        layers: [
+          ["Telas", "Onde a equipe desenha o robô e conversa com os clientes."],
+          [
+            "Robô e atendimento",
+            "O robô responde sozinho e passa para uma pessoa quando precisa.",
+          ],
+          [
+            "Registro",
+            "Cada mensagem é anotada antes de sair, para nada se perder.",
+          ],
+          [
+            "Entrega",
+            "Leva a mensagem até o WhatsApp e traz a resposta de volta.",
+          ],
+        ],
       },
       baixou: {
         tagline:
@@ -35,7 +77,16 @@ export const locale: Locale = {
         ],
         result:
           "Publicado como código aberto (MIT), com instaladores para Linux em AppImage, .deb e .rpm.",
-        layers: ["Interface", "Desktop", "Núcleo", "Dados"],
+        layers: [
+          ["Telas", "Onde você cola o link do produto e vê o preço."],
+          [
+            "Aplicativo",
+            "Fica quietinho na bandeja do sistema, ao lado do relógio.",
+          ],
+          ["Motor", "Decide a hora de olhar o preço, sem incomodar a loja."],
+          ["Lojas e avisos", "Consulta as lojas e avisa quando o preço cai."],
+          ["Seu computador", "Todo o histórico fica em um arquivo só seu."],
+        ],
         shots: [
           "Lista do Baixou com oito produtos de demonstração, preço atual, variação em 7 dias e situação da meta",
           "Tela de alertas do Baixou com dados de demonstração",
@@ -52,8 +103,20 @@ export const locale: Locale = {
           "Monorepo com Turborepo, pnpm e Cargo, incluindo design system e multi-tema",
         ],
         result:
-          "Arquitetura base, worker de IA e RAG prontos. O gateway HTTP e os frontends por empresa estão em andamento.",
-        layers: ["Interface", "Gateway", "Domínio", "Dados"],
+          "Gateway, atualização em tempo real e app web já funcionam; o projeto segue em desenvolvimento.",
+        layers: [
+          ["Telas", "Onde a empresa se cadastra, atende e administra."],
+          [
+            "Porta de entrada",
+            "Recebe os pedidos e mantém as telas atualizadas na hora.",
+          ],
+          [
+            "Chamados",
+            "Cuida de empresas, pessoas, tickets e base de conhecimento.",
+          ],
+          ["IA local", "Sugere respostas sem mandar dados para fora."],
+          ["Banco de dados", "Os dados de cada empresa, separados entre si."],
+        ],
       },
       conduit: {
         tagline:
@@ -68,7 +131,22 @@ export const locale: Locale = {
         ],
         result:
           "Fundação pronta e design documentado. A orquestração de processos e o túnel são as próximas etapas.",
-        layers: ["Desktop", "Daemon", "Compartilhado", "Dados"],
+        layers: [
+          [
+            "Aplicativo",
+            "A janela única para acompanhar o ambiente de desenvolvimento.",
+          ],
+          [
+            "Base comum",
+            "Os conceitos que o aplicativo e o serviço vão compartilhar.",
+          ],
+          [
+            "Serviço de webhooks",
+            "Vai receber avisos da internet e tentar de novo se falhar.",
+          ],
+          ["Túnel", "Vai ligar um servidor público ao seu computador."],
+          ["Histórico", "Vai guardar cada tentativa de entrega."],
+        ],
       },
       "component-libraries": {
         tagline: "Bibliotecas de componentes React em registro npm privado.",
@@ -81,7 +159,14 @@ export const locale: Locale = {
         ],
         result:
           "Uma base de interface comum para os projetos internos. Os pacotes são privados.",
-        layers: ["Consumo", "Distribuição", "Componentes"],
+        layers: [
+          ["Quem usa", "Os projetos da empresa."],
+          [
+            "Distribuição",
+            "As peças chegam a cada projeto por um registro privado.",
+          ],
+          ["As peças", "Botões, formulários e telas prontos e documentados."],
+        ],
       },
       "ai-chatbot-platform": {
         tagline: "Chatbots com Azure OpenAI dentro do SharePoint.",
@@ -94,7 +179,14 @@ export const locale: Locale = {
         ],
         result:
           "Respostas e busca disponíveis no ambiente que as pessoas já usavam. O sistema é interno.",
-        layers: ["Interface", "Serviço", "IA e busca"],
+        layers: [
+          [
+            "Onde as pessoas conversam",
+            "O chat dentro do portal que a empresa já usa.",
+          ],
+          ["Serviço", "Recebe a pergunta e monta a resposta."],
+          ["IA e busca", "Encontra a informação e escreve a resposta."],
+        ],
       },
       "power-platform-monitor": {
         tagline:
@@ -107,7 +199,11 @@ export const locale: Locale = {
         ],
         result:
           "Uma visão única dos fluxos automatizados. O sistema é interno.",
-        layers: ["Interface", "Serviço", "Integração"],
+        layers: [
+          ["Telas", "O painel para acompanhar o que está rodando."],
+          ["Serviço", "Busca e organiza as informações."],
+          ["Fonte dos dados", "A própria plataforma da Microsoft."],
+        ],
       },
     },
     experiences: {
@@ -131,7 +227,7 @@ export const locale: Locale = {
           "Atuação estratégica no desenvolvimento e evolução contínua da plataforma Workflow, sendo responsável desde a definição da arquitetura até a implementação e sustentação do ecossistema Frontend (React) e Backend (NestJS).",
         highlights: [
           "Implementação de microsserviços com NestJS e FastAPI aplicando DDD para sistemas desacoplados",
-          "Estruturação de fluxos assíncronos com RabbitMQ e otimização de queries em PostgreSQL",
+          "Estruturação de fluxos assíncronos com Google Pub/Sub e otimização de queries em PostgreSQL",
           "Desenvolvimento de interfaces complexas com React e TypeScript focando em componentização",
           "Desenvolvimento de sistemas para gestão de custos e automação com orquestradores de IA",
           "Criação integral de sistemas de reserva de tickets e projetos de padronização técnica",

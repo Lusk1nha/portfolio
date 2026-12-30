@@ -1,6 +1,7 @@
 /** Identifiers of the portfolio's projects, in display order. */
 export const PROJECT_SLUGS = [
   "workflow-platform",
+  "hub-crm",
   "baixou",
   "nexus-helpdesk",
   "conduit",

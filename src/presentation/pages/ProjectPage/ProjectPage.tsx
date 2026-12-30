@@ -8,7 +8,7 @@ import {
   DownloadSimpleIcon,
   GithubLogoIcon,
 } from "@phosphor-icons/react"
-import { ArchitectureDiagram } from "@/presentation/components/ui/ArchitectureDiagram/ArchitectureDiagram"
+import { ArchitectureConsole } from "@/presentation/components/ui/ArchitectureDiagram/ArchitectureConsole"
 import { ProjectShot } from "@/presentation/components/ui/ProjectShot/ProjectShot"
 import { ProjectStatus } from "@/presentation/components/ui/ProjectStatus/ProjectStatus"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
@@ -117,7 +117,11 @@ function CaseStudy({ project }: { project: Project }) {
 
   const architecture = (
     <Block title={t.projects.architecture}>
-      <ArchitectureDiagram layers={project.architecture} />
+      <ArchitectureConsole
+        key={slug}
+        name={slug}
+        layers={project.architecture}
+      />
       {!links.repo && (
         <p className="mt-4 text-[14px] leading-relaxed text-(--muted)">
           {t.projects.private_note}

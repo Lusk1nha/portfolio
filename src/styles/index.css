@@ -367,3 +367,56 @@ html[data-motion="off"] *::after {
     transform: scale(0.35);
   }
 }
+
+/* The architecture's layers: a dotted line joins them, with a dot of light
+   falling through each joint. */
+.layer {
+  animation: layer-in var(--motion-slow) ease-out both;
+  animation-delay: calc(var(--i) * 120ms);
+}
+
+.layer-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: 1.5rem;
+  padding-left: 0.9rem;
+  border-left: 2px dotted color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.layer-link::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  opacity: 0;
+  animation: layer-fall 2.4s ease-in infinite;
+  animation-delay: calc(var(--i) * 500ms);
+}
+
+@keyframes layer-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+@keyframes layer-fall {
+  0% {
+    top: 0;
+    opacity: 1;
+  }
+  45% {
+    top: calc(100% - 6px);
+    opacity: 1;
+  }
+  55%,
+  100% {
+    top: calc(100% - 6px);
+    opacity: 0;
+  }
+}

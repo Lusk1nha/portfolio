@@ -17,9 +17,10 @@ export const EXPERIENCES: readonly ExperienceFacts[] = [
       "React",
       "TypeScript",
       "PostgreSQL",
-      "RabbitMQ",
+      "Google Pub/Sub",
       "FastAPI",
       "DDD",
+      "Microservices",
     ],
   },
   {
@@ -35,8 +36,9 @@ export const EXPERIENCES: readonly ExperienceFacts[] = [
       "React",
       "TypeScript",
       "PostgreSQL",
-      "RabbitMQ",
+      "Google Pub/Sub",
       "DDD",
+      "Microservices",
     ],
   },
   {

@@ -44,8 +44,8 @@ export const STACK_ITEMS: StackItem[] = [
 
   // Messaging
   {
-    id: "rabbitmq",
-    name: "RabbitMQ",
+    id: "pubsub",
+    name: "Google Pub/Sub",
     group: "backend",
     featured: true,
   },

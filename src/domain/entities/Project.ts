@@ -5,10 +5,22 @@ export type ProjectStatus = "active" | "delivered" | "released" | "wip"
 
 export type ProjectContext = "professional" | "personal"
 
-/** One row of the simplified architecture view. */
-export interface ArchitectureLayer {
+/** How a layer is built, the same in every language. */
+export interface LayerFacts {
+  readonly nodes: readonly string[]
+  /** Designed but not built yet; drawn apart. */
+  readonly planned?: readonly string[]
+  /** How it talks to the layer above. */
+  readonly via?: string
+  /** A side path off the main flow. */
+  readonly branch?: boolean
+}
+
+/** One layer of the architecture view, with its words. */
+export interface ArchitectureLayer extends LayerFacts {
   readonly label: string
-  readonly parts: readonly string[]
+  /** What the layer does, for someone who does not program. */
+  readonly note: string
 }
 
 export interface ProjectLinks {
@@ -29,8 +41,8 @@ export interface ProjectFacts {
   readonly stack: readonly string[]
   readonly language: string
   readonly outcome?: string
-  /** Parts of each architecture layer, top to bottom. */
-  readonly layers: readonly (readonly string[])[]
+  /** Architecture, top to bottom. */
+  readonly layers: readonly LayerFacts[]
   readonly links: ProjectLinks
 }
 

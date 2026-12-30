@@ -118,6 +118,7 @@ export const fr: Translations = {
     built: "Ce qui a été construit",
     result: "Résultat",
     architecture: "Architecture",
+    planned: "prévu",
     private_note:
       "Vue simplifiée. C'est un système interne : son code et ses écrans ne sont pas publics.",
     case_study: "étude de cas",
@@ -383,7 +384,7 @@ export const fr: Translations = {
     stack: {
       title: "Stack",
       description:
-        "La stack de Lucas Pedro da Hora : React, TypeScript, Node.js, NestJS, PostgreSQL, FastAPI, Rust, RabbitMQ et intégrations d'IA.",
+        "La stack de Lucas Pedro da Hora : React, TypeScript, Node.js, NestJS, PostgreSQL, FastAPI, Rust, Google Pub/Sub et intégrations d'IA.",
     },
     clients: {
       title: "Clients",

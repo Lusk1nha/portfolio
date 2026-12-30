@@ -8,20 +8,62 @@ export const locale: Locale = {
     projects: {
       "workflow-platform": {
         tagline:
-          "Plataforma corporativa de automatización de workflows, con gestión de tickets y orquestación de IA.",
+          "Sistema interno de operación de una agencia, con aprobaciones e IA.",
         problem:
-          "Los flujos de trabajo y los tickets de la empresa necesitaban una única plataforma, capaz de evolucionar sin que cada servicio dependiera de todos los demás.",
+          "El trabajo pasa por varias áreas y necesitaba un sistema único para seguir todo el camino.",
         built: [
-          "Microservicios en NestJS y FastAPI, separados por dominio con DDD",
-          "Flujos asíncronos con RabbitMQ y consultas optimizadas en PostgreSQL",
-          "Interfaces complejas en React y TypeScript, armadas con componentes reutilizables",
-          "Gestión de costos y automatización con orquestadores de IA",
-          "Un sistema completo de reserva de tickets",
+          "Backend modular en NestJS con DDD y Clean Architecture",
+          "IA en un servicio FastAPI separado, vía Google Pub/Sub",
+          "Aprobaciones configurables y control de acceso por rol",
+          "Front en React y TypeScript, con tipos compartidos con el back",
         ],
         result:
           "La capacidad de entrega de la plataforma aumentó cerca de 5 veces.",
         outcome: "más capacidad de entrega",
-        layers: ["Interfaz", "Servicios", "Mensajería", "Datos"],
+        layers: [
+          [
+            "Pantallas",
+            "Donde cada área de la agencia sigue y actualiza su trabajo.",
+          ],
+          [
+            "Reglas del negocio",
+            "El cerebro: aprueba, calcula y decide quién ve cada cosa.",
+          ],
+          [
+            "Inteligencia artificial",
+            "Lee documentos en segundo plano, sin trabar la pantalla de nadie.",
+          ],
+          [
+            "Donde todo se guarda",
+            "Datos y archivos, guardados con seguridad.",
+          ],
+        ],
+      },
+      "hub-crm": {
+        tagline: "CRM interno con bot de WhatsApp y atención humana.",
+        problem: "Reunir la conversación con clientes en un sistema propio.",
+        built: [
+          "Flujos del bot en JSON, validados con Zod y dibujados como diagrama",
+          "Motor en el que cada bloque es una herramienta aislada",
+          "Envío asíncrono, sin perder mensajes",
+          "Traspaso del bot a agentes",
+        ],
+        result: "Bot y atención humana construidos.",
+        layers: [
+          [
+            "Pantallas",
+            "Donde el equipo diseña el bot y habla con los clientes.",
+          ],
+          [
+            "Bot y atención",
+            "El bot responde solo y pasa a una persona cuando hace falta.",
+          ],
+          [
+            "Registro",
+            "Cada mensaje se anota antes de salir, para que nada se pierda.",
+          ],
+          ["Entrega", "Lleva el mensaje a WhatsApp y trae la respuesta."],
+        ],
       },
       baixou: {
         tagline:
@@ -36,7 +78,16 @@ export const locale: Locale = {
         ],
         result:
           "Publicado como código abierto (MIT), con instaladores para Linux en AppImage, .deb y .rpm.",
-        layers: ["Interfaz", "Escritorio", "Núcleo", "Datos"],
+        layers: [
+          ["Pantallas", "Donde pegas el enlace del producto y ves el precio."],
+          ["Aplicación", "Se queda en la bandeja del sistema, junto al reloj."],
+          ["Motor", "Decide cuándo mirar el precio sin molestar a la tienda."],
+          [
+            "Tiendas y avisos",
+            "Consulta las tiendas y avisa cuando el precio baja.",
+          ],
+          ["Tu computadora", "Todo el historial queda en un archivo tuyo."],
+        ],
         shots: [
           "Lista de Baixou con ocho productos de demostración, precio actual, variación en 7 días y estado de la meta (interfaz en portugués)",
           "Pantalla de alertas de Baixou con datos de demostración (interfaz en portugués)",
@@ -53,8 +104,20 @@ export const locale: Locale = {
           "Monorepo con Turborepo, pnpm y Cargo, con design system propio y varios temas",
         ],
         result:
-          "La arquitectura base, el worker de IA y el RAG están listos. El gateway HTTP y los frontends por empresa están en curso.",
-        layers: ["Interfaz", "Gateway", "Dominio", "Datos"],
+          "El gateway, la actualización en tiempo real y la app web ya existen; el proyecto sigue en desarrollo.",
+        layers: [
+          ["Pantallas", "Donde la empresa se registra, atiende y administra."],
+          [
+            "Puerta de entrada",
+            "Recibe las solicitudes y actualiza las pantallas al instante.",
+          ],
+          [
+            "Tickets",
+            "Cuida empresas, personas, tickets y base de conocimiento.",
+          ],
+          ["IA local", "Sugiere respuestas sin enviar datos fuera."],
+          ["Base de datos", "Los datos de cada empresa, separados."],
+        ],
       },
       conduit: {
         tagline:
@@ -69,7 +132,22 @@ export const locale: Locale = {
         ],
         result:
           "La base está lista y el diseño, documentado. La orquestación de procesos y el túnel son los próximos pasos.",
-        layers: ["Escritorio", "Daemon", "Compartido", "Datos"],
+        layers: [
+          [
+            "Aplicación",
+            "Una sola ventana para seguir el entorno de desarrollo.",
+          ],
+          [
+            "Base común",
+            "Los conceptos que la app y el servicio van a compartir.",
+          ],
+          [
+            "Servicio de webhooks",
+            "Recibirá avisos de internet y reintentará si fallan.",
+          ],
+          ["Túnel", "Conectará un servidor público con tu computadora."],
+          ["Historial", "Guardará cada intento de entrega."],
+        ],
       },
       "component-libraries": {
         tagline: "Bibliotecas de componentes React en un registro npm privado.",
@@ -82,7 +160,17 @@ export const locale: Locale = {
         ],
         result:
           "Una base de interfaz común para los proyectos internos. Los paquetes son privados.",
-        layers: ["Consumo", "Distribución", "Componentes"],
+        layers: [
+          ["Quién las usa", "Los proyectos de la empresa."],
+          [
+            "Distribución",
+            "Las piezas llegan a cada proyecto por un registro privado.",
+          ],
+          [
+            "Las piezas",
+            "Botones, formularios y pantallas listos y documentados.",
+          ],
+        ],
       },
       "ai-chatbot-platform": {
         tagline: "Chatbots con Azure OpenAI dentro de SharePoint.",
@@ -95,7 +183,14 @@ export const locale: Locale = {
         ],
         result:
           "Respuestas y búsqueda disponibles en el entorno que las personas ya usaban. El sistema es interno.",
-        layers: ["Interfaz", "Servicio", "IA y búsqueda"],
+        layers: [
+          [
+            "Donde la gente conversa",
+            "Un chat dentro del portal que la empresa ya usa.",
+          ],
+          ["Servicio", "Recibe la pregunta y arma la respuesta."],
+          ["IA y búsqueda", "Encuentra la información y escribe la respuesta."],
+        ],
       },
       "power-platform-monitor": {
         tagline: "Análisis y monitoreo de flujos automatizados en tiempo real.",
@@ -107,7 +202,11 @@ export const locale: Locale = {
         ],
         result:
           "Una vista única de los flujos automatizados. El sistema es interno.",
-        layers: ["Interfaz", "Servicio", "Integración"],
+        layers: [
+          ["Pantallas", "Un panel para seguir lo que está corriendo."],
+          ["Servicio", "Busca y organiza la información."],
+          ["Fuente de datos", "La propia plataforma de Microsoft."],
+        ],
       },
     },
     experiences: {
@@ -131,7 +230,7 @@ export const locale: Locale = {
           "Rol estratégico en el desarrollo y la evolución continua de la plataforma Workflow, responsable desde la definición de la arquitectura hasta la implementación y el mantenimiento del ecosistema Frontend (React) y Backend (NestJS).",
         highlights: [
           "Implementación de microservicios con NestJS y FastAPI aplicando DDD para sistemas desacoplados",
-          "Estructuración de flujos asíncronos con RabbitMQ y optimización de consultas en PostgreSQL",
+          "Estructuración de flujos asíncronos con Google Pub/Sub y optimización de consultas en PostgreSQL",
           "Desarrollo de interfaces complejas con React y TypeScript con foco en la componentización",
           "Desarrollo de sistemas de gestión de costos y automatización con orquestadores de IA",
           "Creación integral de sistemas de reserva de tickets y proyectos de estandarización técnica",
