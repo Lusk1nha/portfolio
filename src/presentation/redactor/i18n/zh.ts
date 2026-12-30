@@ -124,6 +124,7 @@ export const zh: Dictionary = {
     less: "收起",
     dark: "深色",
     light: "浅色",
+    close: "关闭",
   },
   language: "语言",
   home: "返回网站",

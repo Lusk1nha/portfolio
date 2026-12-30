@@ -222,9 +222,11 @@ export const fr: Translations = {
     less: "Voir moins",
     dark: "Sombres",
     light: "Clairs",
+    close: "Fermer",
   },
   language: {
     toggle: "PT",
+    title: "Langue",
   },
   terminal: {
     hint: "tapez 'help' pour voir les commandes",

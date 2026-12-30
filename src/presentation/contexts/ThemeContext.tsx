@@ -1,3 +1,4 @@
+import { useEffect } from "react"
 import { createStore } from "./createStore"
 import { ThemeContext, type ThemeContextValue } from "./themeContext"
 import type { ThemeName } from "@/domain/value-objects/ThemeName"
@@ -46,9 +47,18 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     window.history.replaceState(window.history.state, "", url)
   }
 
+  const themeData = THEMES.find((t) => t.name === theme)!
+
+  // The phone's browser bar takes the colour of the page, not always ours.
+  useEffect(() => {
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", themeData.bg)
+  }, [themeData.bg])
+
   const value: ThemeContextValue = {
     theme,
-    themeData: THEMES.find((t) => t.name === theme)!,
+    themeData,
     themes: THEMES,
     setTheme,
   }

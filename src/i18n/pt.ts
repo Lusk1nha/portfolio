@@ -213,9 +213,11 @@ export interface Translations {
     less: string
     dark: string
     light: string
+    close: string
   }
   language: {
     toggle: string
+    title: string
   }
   terminal: {
     hint: string
@@ -567,9 +569,11 @@ export const pt: Translations = {
     less: "Ver menos",
     dark: "Escuros",
     light: "Claros",
+    close: "Fechar",
   },
   language: {
     toggle: "EN",
+    title: "Idioma",
   },
   terminal: {
     hint: "digite 'help' para ver os comandos",

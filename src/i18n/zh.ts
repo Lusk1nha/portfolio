@@ -216,9 +216,11 @@ export const zh: Translations = {
     less: "收起",
     dark: "深色",
     light: "浅色",
+    close: "关闭",
   },
   language: {
     toggle: "中文",
+    title: "语言",
   },
   terminal: {
     hint: "输入 'help' 查看可用命令",

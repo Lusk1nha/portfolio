@@ -79,8 +79,11 @@ for (const [width, height] of [
     const all = page.getByRole("button", { name: /See all \(\d+\)/ })
     await all.click()
 
-    for (const group of ["Dark", "Light"]) {
-      const box = await page.getByRole("group", { name: group }).boundingBox()
+    await page.getByRole("button", { name: "Light", exact: true }).click()
+    for (const name of ["Coffee", "Blossom"]) {
+      const box = await page
+        .getByRole("button", { name, exact: true })
+        .boundingBox()
       expect(box!.x).toBeGreaterThanOrEqual(0)
       expect(box!.x + box!.width).toBeLessThanOrEqual(width)
     }
@@ -89,11 +92,12 @@ for (const [width, height] of [
 
     // A theme from the long list is in sight the next time.
     await trigger.click()
-    await expect(page.getByRole("button", { name: "Latte", exact: true })).toHaveAttribute(
-      "aria-current",
-      "true"
-    )
+    await expect(
+      page.getByRole("button", { name: "Latte", exact: true })
+    ).toHaveAttribute("aria-current", "true")
     await page.getByRole("button", { name: "See fewer" }).click()
-    await expect(page.getByRole("button", { name: "Latte", exact: true })).toBeHidden()
+    await expect(
+      page.getByRole("button", { name: "Latte", exact: true })
+    ).toBeHidden()
   })
 }
