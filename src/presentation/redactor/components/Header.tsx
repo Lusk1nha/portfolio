@@ -41,7 +41,7 @@ export function Header(props: HeaderProps) {
       <div className="mx-auto flex h-15 max-w-7xl items-center gap-2 px-4 sm:px-6">
         <a
           href={localizedPath(language, "/")}
-          className="flex h-11 items-center gap-2.5 text-[15px] font-bold"
+          className="flex h-12 min-w-11 items-center gap-2.5 text-[15px] font-bold"
           title={t.home}
         >
           <Logo className="h-7 w-auto text-fg" />
@@ -63,7 +63,7 @@ export function Header(props: HeaderProps) {
           <button
             type="button"
             onClick={onInstall}
-            className="flex h-11 cursor-pointer items-center gap-2 rounded-sm border border-accent px-3 text-xs text-accent hover:bg-accent/10"
+            className="flex h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-sm border border-accent px-3 text-xs text-accent hover:bg-accent/10"
           >
             <DownloadIcon size={16} aria-hidden />
             <span className="sr-only md:not-sr-only">{t.install}</span>
@@ -72,7 +72,7 @@ export function Header(props: HeaderProps) {
         <button
           type="button"
           onClick={onTrust}
-          className="flex h-11 cursor-pointer items-center gap-2 rounded-sm border border-border px-3 text-xs hover:border-success"
+          className="flex h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-sm border border-border px-3 text-xs hover:border-success"
         >
           {offline ? (
             <WifiSlashIcon size={16} className="text-success" />
@@ -84,7 +84,7 @@ export function Header(props: HeaderProps) {
           </span>
         </button>
 
-        <div className="flex h-11 items-stretch divide-x divide-border rounded-sm border border-border bg-surface">
+        <div className="flex h-12 items-stretch divide-x divide-border rounded-sm border border-border bg-surface">
           <ThemeSwitcher label={t.theme} />
           <DropdownMenu>
             <DropdownMenuTrigger

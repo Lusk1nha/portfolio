@@ -13,7 +13,7 @@ export function Toast({
   return (
     <div
       role="status"
-      className="pointer-events-none fixed inset-x-3 bottom-24 z-50 flex justify-center lg:bottom-6"
+      className="pointer-events-none fixed inset-x-3 top-17 z-[60] flex justify-center text-center"
     >
       {message && (
         <div
@@ -24,7 +24,7 @@ export function Toast({
           {message.undo && (
             <button
               type="button"
-              className="min-h-8 cursor-pointer rounded-md bg-accent px-3 font-bold text-accent-fg"
+              className="min-h-11 cursor-pointer rounded-md bg-accent px-3 font-bold text-accent-fg"
               onClick={() => {
                 dismiss()
                 message.undo?.()

@@ -31,7 +31,6 @@ export interface Dictionary {
   skip: string
   copy: string
   download: string
-  again: string
   caveat: string
   tabText: string
   compare: string
@@ -70,12 +69,22 @@ export interface Dictionary {
   next: string
   base64: string
   seoTitle: string
+  newLog: string
+  restoreShort: string
+  guideStart: string
+  guideCopied: string
+  replacing: string
+  toCheck: string
+  pasteReply: string
+  orPaste: string
+  steps: string[]
+  typed: string
+  clear: string
   decoded: string
   install: string
   installIos: string
   offline: string
   toastOfflineReady: string
-  pasteAnother: string
   restore: string
   restoreTitle: string
   restoreLead: string
@@ -156,9 +165,7 @@ export const pt: Dictionary = {
   skip: "Pular",
   copy: "Copiar limpo",
   download: "Baixar",
-  again: "Novo",
-  caveat:
-    "Leia antes de colar: nomes de pessoas, endereços, imagens e base64 não são detectados.",
+  caveat: "Nomes e endereços passam: selecione no texto para esconder.",
   tabText: "Texto",
   compare: "Comparar antes e depois",
   before: "antes",
@@ -249,7 +256,6 @@ export const pt: Dictionary = {
   previous: "Achado anterior",
   next: "Próximo achado",
   base64: "Há corpos em base64 que não foram examinados.",
-  pasteAnother: "Colar outro",
   restore: "Restaurar resposta",
   restoreTitle: "Restaurar a resposta",
   restoreLead:
@@ -273,5 +279,16 @@ export const pt: Dictionary = {
   offline: "Sem internet, funcionando",
   toastOfflineReady: "Pronto para usar sem internet.",
   decoded: "Corpos em base64 decodificados e examinados: {n}.",
+  newLog: "Novo log",
+  restoreShort: "Restaurar",
+  guideStart: "Copie e cole na IA. Depois traga a resposta de volta.",
+  guideCopied: "Copiado. Cole na IA; quando ela responder, restaure aqui.",
+  replacing: "Trocando",
+  toCheck: "Conferir {n}",
+  pasteReply: "Colar resposta",
+  orPaste: "ou cole outro com Ctrl+V",
+  steps: ["Cole o log", "Copie limpo e mande à IA", "Restaure a resposta"],
+  typed: "{n} linhas",
+  clear: "Limpar campo",
   seoTitle: "Limpa-log: tire segredos de um log antes de colar numa IA",
 }

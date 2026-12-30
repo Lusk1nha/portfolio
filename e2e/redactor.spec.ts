@@ -104,7 +104,12 @@ test("works offline once open", async ({ page, context }) => {
   await expect(result(page)).toContainText("secrets removed")
 })
 
-test("copies and downloads the clean text", async ({ page, context }) => {
+test("copies and downloads the clean text", async ({
+  page,
+  context,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "needs to read the clipboard")
   await context.grantPermissions(["clipboard-read", "clipboard-write"])
   await page.goto("/limpa-log")
   await paste(page, LOG)
@@ -232,7 +237,10 @@ test("restores the reply with the real values", async ({ page }) => {
 
 test("takes the next log from the result, with a way back", async ({
   page,
+  browserName,
 }) => {
+  // Only Chromium carries data in a paste made by a script.
+  test.skip(browserName !== "chromium", "synthetic paste")
   await page.goto("/limpa-log")
   await paste(page, LOG)
   await expect(result(page)).toBeVisible()
@@ -339,4 +347,26 @@ test("examines the base64 bodies of a HAR", async ({ page }) => {
   await expect(page.locator("main")).toContainText("decoded and examined: 1")
   await expect(page.locator("main")).toContainText("[SECRET_1]")
   await expect(page.locator("main")).not.toContainText(body)
+})
+
+test("a press on the arrow keeps a card the mouse had opened", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto("/pt")
+  const arrow = page.getByRole("button", { name: "Submenu de ferramentas" })
+  const link = page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: /limpa-log/ })
+  await arrow.hover()
+  await expect(link).toBeVisible()
+  await arrow.click()
+  await expect(link).toBeVisible()
+  await arrow.click()
+  await expect(link).toBeHidden()
+  await arrow.press("Enter")
+  await expect(link).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(link).toBeHidden()
+  await expect(arrow).toBeFocused()
 })

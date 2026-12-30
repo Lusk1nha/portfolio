@@ -1,5 +1,5 @@
 import { useMemo } from "react"
-import { CopyIcon } from "@phosphor-icons/react"
+import { ClipboardTextIcon, CopyIcon } from "@phosphor-icons/react"
 import type { Redaction } from "@/domain/redaction/redaction"
 import {
   Dialog,
@@ -26,6 +26,14 @@ interface RestoreDialogProps {
 export function RestoreDialog(props: RestoreDialogProps) {
   const { t, redaction, reply, onReply, open, onOpenChange, toast } = props
   const back = useMemo(() => redaction.restore(reply), [redaction, reply])
+
+  async function paste() {
+    try {
+      onReply(await navigator.clipboard.readText())
+    } catch {
+      toast(t.toastNoPaste)
+    }
+  }
 
   async function copy() {
     try {
@@ -57,6 +65,16 @@ export function RestoreDialog(props: RestoreDialogProps) {
           data-gramm="false"
           className="mt-4 h-28 rounded-lg border border-border bg-bg p-3 text-base focus:border-accent"
         />
+        {!reply && (
+          <button
+            type="button"
+            onClick={() => void paste()}
+            className={toolButton("secondary", "mt-2 w-full")}
+          >
+            <ClipboardTextIcon size={18} aria-hidden />
+            {t.pasteReply}
+          </button>
+        )}
         {reply && (
           <>
             <p role="status" className="mt-3 text-xs text-muted">

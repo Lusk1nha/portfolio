@@ -63,9 +63,8 @@ export const fr: Dictionary = {
   skip: "Passer",
   copy: "Copier",
   download: "Télécharger",
-  again: "Nouveau",
   caveat:
-    "Relisez avant de coller : noms de personnes, adresses, images et base64 ne sont pas détectés.",
+    "Noms et adresses passent : sélectionnez-les dans le texte pour les masquer.",
   tabText: "Texte",
   compare: "Comparer avant et après",
   before: "avant",
@@ -155,7 +154,6 @@ export const fr: Dictionary = {
   previous: "Résultat précédent",
   next: "Résultat suivant",
   base64: "Certains corps en base64 n'ont pas été examinés.",
-  pasteAnother: "Coller un autre",
   restore: "Restaurer la réponse",
   restoreTitle: "Restaurer la réponse",
   restoreLead:
@@ -179,6 +177,21 @@ export const fr: Dictionary = {
   offline: "Hors ligne, ça marche",
   toastOfflineReady: "Prêt à fonctionner sans internet.",
   decoded: "Corps en base64 décodés et examinés : {n}.",
+  newLog: "Nouveau log",
+  restoreShort: "Restaurer",
+  guideStart: "Copiez-le dans votre IA. Puis rapportez la réponse.",
+  guideCopied: "Copié. Collez-le dans l'IA ; quand elle répond, restaurez ici.",
+  replacing: "Remplacés",
+  toCheck: "Vérifier {n}",
+  pasteReply: "Coller la réponse",
+  orPaste: "ou collez-en un autre avec Ctrl+V",
+  steps: [
+    "Collez le log",
+    "Copiez-le propre vers l'IA",
+    "Restaurez la réponse",
+  ],
+  typed: "{n} lignes",
+  clear: "Vider le champ",
   seoTitle:
     "Limpa-log : retirez les secrets d'un log avant de le coller dans une IA",
 }

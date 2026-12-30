@@ -1,8 +1,13 @@
 import { useRef, useState } from "react"
-import { ClipboardTextIcon, FileIcon, PlayIcon } from "@phosphor-icons/react"
+import {
+  ClipboardTextIcon,
+  FileIcon,
+  PlayIcon,
+  XIcon,
+} from "@phosphor-icons/react"
 import { Textarea } from "@/presentation/components/ui/shadcn/textarea"
 import { toolButton } from "../buttons"
-import type { Dictionary } from "../i18n"
+import { fill, type Dictionary } from "../i18n"
 
 interface HeroProps {
   t: Dictionary
@@ -62,32 +67,55 @@ export function Hero(props: HeroProps) {
           data-gramm="false"
           className="h-24 p-3 text-base leading-relaxed placeholder:text-[13px] sm:h-32"
         />
+        {text && (
+          <p className="flex items-center justify-between px-3 text-xs text-muted">
+            <span>{fill(t.typed, { n: text.split("\n").length })}</span>
+            <button
+              type="button"
+              onClick={() => {
+                setText("")
+                field.current?.focus()
+              }}
+              className="flex min-h-11 cursor-pointer items-center gap-1.5 hover:text-fg"
+            >
+              <XIcon size={14} aria-hidden />
+              {t.clear}
+            </button>
+          </p>
+        )}
+        {/* One height for all: the main one wider, never taller. */}
         <div className="grid grid-cols-2 gap-1.5 sm:flex">
           <button
             type="button"
             className={toolButton(
               "default",
-              "shine col-span-2 h-13 sm:order-last sm:ml-auto sm:h-12"
+              "shine col-span-2 sm:order-last sm:ml-auto"
             )}
             onClick={() => void go()}
           >
-            <ClipboardTextIcon size={18} />
+            <ClipboardTextIcon size={18} aria-hidden />
             {text.trim() ? t.clean : t.paste}
           </button>
           <button
             type="button"
-            className={toolButton("ghost", "min-w-0 px-2 text-[13px] sm:px-4")}
+            className={toolButton(
+              "ghost",
+              "min-w-0 border-border px-2 text-[13px] sm:px-4"
+            )}
             onClick={() => file.current?.click()}
           >
-            <FileIcon size={18} />
+            <FileIcon size={18} aria-hidden />
             {t.file}
           </button>
           <button
             type="button"
-            className={toolButton("ghost", "min-w-0 px-2 text-[13px] sm:px-4")}
+            className={toolButton(
+              "ghost",
+              "min-w-0 border-border px-2 text-[13px] sm:px-4"
+            )}
             onClick={onExample}
           >
-            <PlayIcon size={16} />
+            <PlayIcon size={16} aria-hidden />
             {t.example}
           </button>
         </div>
@@ -103,6 +131,20 @@ export function Hero(props: HeroProps) {
           }}
         />
       </div>
+
+      {/* The whole trip, so the way back is known before it is needed. */}
+      <ol data-quiet className="mt-4 grid max-w-2xl grid-cols-3 gap-2">
+        {t.steps.map((step, i) => (
+          <li
+            key={step}
+            className="rise border-t-2 border-border pt-2 text-[11px] leading-snug text-muted sm:text-xs"
+            style={{ animationDelay: `${200 + i * 120}ms` }}
+          >
+            <b className="block text-accent">{i + 1}</b>
+            {step}
+          </li>
+        ))}
+      </ol>
 
       <ul
         data-quiet

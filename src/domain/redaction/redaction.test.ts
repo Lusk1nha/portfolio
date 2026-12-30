@@ -153,3 +153,35 @@ describe("restoring a reply", () => {
     expect(back.restored).toBe(0)
   })
 })
+
+describe("choices", () => {
+  const source = '{"cpf":52998224725,"email":"a@b.com","again":"a@b.com"}'
+  const findings = [
+    { start: 7, end: 18, detector: "cpf_bare", sure: false },
+    { start: 28, end: 35, detector: "email", sure: true },
+    { start: 46, end: 53, detector: "email", sure: true },
+  ]
+  const redaction = new Redaction(source, findings)
+
+  it("keeps JSON valid, before and after restoring", () => {
+    expect(() => JSON.parse(redaction.output())).not.toThrow()
+    expect(redaction.restore("[CPF_1]").text).toBe("52998224725")
+  })
+
+  it("counts a repeated value once", () => {
+    expect(redaction.totals()).toEqual({ replaced: 2, toCheck: 1 })
+    expect(redaction.entries().map((entry) => entry.count)).toEqual([1, 2])
+  })
+
+  it("switches a kind off and on again without losing anything", () => {
+    const off = redaction.toggleCategory("email")
+    expect(off.output()).toContain("a@b.com")
+    expect(off.toggleCategory("email").output()).toBe(redaction.output())
+  })
+
+  it("carries the choices to a new scan of the same text", () => {
+    const chosen = redaction.toggleCategory("cpf").toggleValue("a@b.com")
+    const again = new Redaction(source, findings).following(chosen)
+    expect(again.output()).toBe(source)
+  })
+})

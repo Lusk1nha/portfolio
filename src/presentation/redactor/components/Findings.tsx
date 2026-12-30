@@ -59,7 +59,7 @@ export function Findings(props: FindingsProps) {
               disabled={isOff(span.category)}
               aria-label={`${span.marker ? t.keep : t.swap} ${marker}`}
               onClick={() => onToggle(span.value)}
-              className="min-h-10 shrink-0 cursor-pointer rounded-full border border-border bg-surface-2 px-3 text-[11px] font-medium transition-transform active:scale-95 disabled:opacity-40"
+              className="min-h-11 shrink-0 cursor-pointer rounded-full border border-border bg-surface-2 px-3 text-[11px] font-medium transition-transform active:scale-95 disabled:opacity-40"
             >
               {span.marker ? t.keep : t.swap}
             </button>

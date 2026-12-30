@@ -31,11 +31,16 @@ export function HoverMenu({
   const id = useId()
   const timer = useRef<number>(undefined)
   const button = useRef<HTMLButtonElement>(null)
+  /** Opened by resting the mouse: a press on the arrow then keeps it. */
+  const hovered = useRef(false)
 
   const later = (next: boolean) => {
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(
-      () => setOpen(next),
+      () => {
+        hovered.current = next
+        setOpen(next)
+      },
       next ? OPEN_AFTER : CLOSE_AFTER
     )
   }
@@ -74,7 +79,11 @@ export function HoverMenu({
         aria-label={label}
         aria-expanded={open}
         aria-controls={id}
-        onClick={() => set(!open)}
+        onClick={() => {
+          const keep = open && hovered.current
+          hovered.current = false
+          set(keep || !open)
+        }}
         className="flex h-11 w-6 cursor-pointer items-center justify-center rounded-sm text-(--muted) hover:text-(--fg)"
       >
         <CaretDownIcon

@@ -1,8 +1,8 @@
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react"
 import {
   ArrowUUpLeftIcon,
+  CaretRightIcon,
   CheckIcon,
-  ClipboardTextIcon,
   CopyIcon,
   DownloadSimpleIcon,
   EyeSlashIcon,
@@ -137,7 +137,6 @@ export function Result(props: ResultProps) {
 
   const save = () => download(latest.current.output(), name)
 
-  /** The clipboard when the browser allows it; otherwise an empty start. */
   async function pasteAnother() {
     try {
       const next = await navigator.clipboard.readText()
@@ -199,6 +198,18 @@ export function Result(props: ResultProps) {
     return () => window.removeEventListener("keydown", onKey)
   })
 
+  /** Walks the findings that have the right shape but may be innocent. */
+  function nextToCheck() {
+    const doubtful = redaction.spans.flatMap((span, i) =>
+      span.marker && !span.sure ? [i] : []
+    )
+    if (!doubtful.length) return
+    const next = doubtful.find((i) => i > cursor.current) ?? doubtful[0]
+    cursor.current = next
+    setTab("text")
+    setTimeout(() => viewer.current?.show(next))
+  }
+
   function apply(e: FormEvent) {
     e.preventDefault()
     props.onTerms(terms)
@@ -211,21 +222,21 @@ export function Result(props: ResultProps) {
         ? t.results.one
         : t.results.many
 
+  const guide = fresh ? t.guideCopied : t.guideStart
+
   return (
-    <section className="mx-auto flex max-w-7xl flex-col gap-3 px-3 pt-4 pb-28 sm:px-6 lg:h-[calc(100dvh-3.8125rem)] lg:min-h-[640px] lg:pb-4">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        <div
-          data-quiet
-          className="flex max-w-[calc(100%-5rem)] min-w-0 items-center gap-3.5 lg:max-w-none"
-        >
-          <strong className="font-display text-5xl leading-none font-extrabold text-accent tabular-nums [text-shadow:0_0_32px_color-mix(in_srgb,var(--accent)_45%,transparent)] sm:text-6xl lg:text-8xl">
+    <section className="mx-auto flex max-w-7xl flex-col gap-3 px-3 pt-3 pb-36 sm:px-6 lg:h-[calc(100dvh-3.8125rem)] lg:min-h-[640px] lg:pt-4 lg:pb-4">
+      {/* What happened, and the one way to start over. */}
+      <div className="flex items-center gap-3">
+        <div data-quiet className="flex min-w-0 items-center gap-3">
+          <strong className="font-display text-5xl leading-none font-extrabold text-accent tabular-nums [text-shadow:0_0_32px_color-mix(in_srgb,var(--accent)_45%,transparent)] lg:text-7xl">
             {count}
           </strong>
           <div className="min-w-0">
             <h2
               ref={headline}
               tabIndex={-1}
-              className="text-lg font-extrabold outline-none sm:text-xl lg:text-3xl"
+              className="text-base leading-tight font-extrabold outline-none sm:text-xl lg:text-3xl"
             >
               {headlineText}
             </h2>
@@ -236,10 +247,7 @@ export function Result(props: ResultProps) {
                   n: lines.toLocaleString(),
                   ms: Math.max(1, Math.round(took)),
                 }),
-                toCheck ? fill(t.review, { n: toCheck }) : "",
-              ]
-                .filter(Boolean)
-                .join(" · ")}
+              ].join(" · ")}
             </p>
           </div>
         </div>
@@ -247,83 +255,65 @@ export function Result(props: ResultProps) {
           aria-hidden
           data-well-anchor
           data-well-calm
-          className="h-20 min-w-16 flex-1"
+          className="h-14 min-w-0 flex-1 lg:h-20"
         />
-        {/* On a phone the two that leave this screen sit beside the count. */}
-        <div className="order-last flex w-full gap-2 lg:order-none lg:w-auto">
-          {/* The main ones stay under the thumb. */}
-          <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-border bg-bg/95 px-3 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:static lg:border-0 lg:bg-transparent lg:p-0">
-            <button
-              type="button"
-              className={toolButton("default", "relative flex-1 lg:flex-none")}
-              onClick={() => void copy()}
-            >
-              {/* Its own element: remounting the button would lose the focus. */}
-              {fresh && (
-                <span
-                  key={copied.times}
-                  aria-hidden
-                  className="burst absolute inset-0 rounded-[inherit]"
-                />
-              )}
-              {fresh ? <CheckIcon size={18} /> : <CopyIcon size={18} />}
-              {t.copy}
-              <Key>C</Key>
-            </button>
-            <button
-              type="button"
-              className={toolButton("secondary", "px-3.5")}
-              onClick={() => void pasteAnother()}
-            >
-              <ClipboardTextIcon size={18} />
-              <span className="max-[420px]:sr-only">{t.pasteAnother}</span>
-              <Key>V</Key>
-            </button>
-            <button
-              type="button"
-              className={toolButton("secondary", "px-3.5")}
-              onClick={() => setRestoring(true)}
-            >
-              <ArrowUUpLeftIcon size={18} />
-              <span className="max-sm:sr-only">{t.restore}</span>
-              <Key>R</Key>
-            </button>
-          </div>
+        <div className="flex shrink-0 flex-col items-end gap-1">
           <button
             type="button"
-            className={toolButton("ghost", "flex-1 px-3.5 lg:flex-none")}
-            onClick={save}
-          >
-            <DownloadSimpleIcon size={18} />
-            {t.download}
-          </button>
-          <button
-            type="button"
-            className={toolButton("ghost", "flex-1 px-3.5 lg:flex-none")}
+            className={toolButton(
+              "secondary",
+              "px-4 max-sm:px-3 max-sm:text-[13px]"
+            )}
             onClick={props.onReset}
           >
-            <PlusIcon size={18} />
-            {t.again}
+            <PlusIcon size={16} aria-hidden />
+            {t.newLog}
             <Key>Esc</Key>
           </button>
+          <span className="hidden text-[11px] text-muted lg:block">
+            {t.orPaste}
+          </span>
         </div>
       </div>
 
-      <div className="stagger -mx-3 flex [scrollbar-width:none] gap-2 overflow-x-auto px-3 py-1 lg:mx-0 lg:flex-wrap lg:px-0.5">
-        {categories.map(([category, n]) => (
-          <Toggle
-            key={category}
-            pressed={!redaction.isOff(category)}
-            onPressedChange={() => onChange(redaction.toggleCategory(category))}
+      {/* What is being replaced; a press keeps that kind as it was. */}
+      <div className="-mx-3 flex [scrollbar-width:none] items-center gap-2 overflow-x-auto px-3 py-0.5 lg:mx-0 lg:flex-wrap lg:px-0.5">
+        {toCheck > 0 && (
+          <button
+            type="button"
+            onClick={nextToCheck}
+            className="flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-accent px-3.5 text-xs font-bold whitespace-nowrap text-accent-fg active:scale-95"
           >
-            <b className="text-fg">{n}</b> {t.categories[category]}
-          </Toggle>
-        ))}
+            {fill(t.toCheck, { n: toCheck })}
+            <CaretRightIcon size={13} aria-hidden />
+          </button>
+        )}
+        {categories.length > 0 && (
+          <span className="shrink-0 text-xs text-muted max-lg:sr-only">
+            {t.replacing}
+          </span>
+        )}
+        <div className="stagger contents">
+          {categories.map(([category, n]) => (
+            <Toggle
+              key={category}
+              pressed={!redaction.isOff(category)}
+              onPressedChange={() =>
+                onChange(redaction.toggleCategory(category))
+              }
+            >
+              {!redaction.isOff(category) && (
+                <CheckIcon size={12} aria-hidden className="text-accent" />
+              )}
+              {t.categories[category]} <b className="text-accent">{n}</b>
+            </Toggle>
+          ))}
+        </div>
         <button
           type="button"
           aria-expanded={hiding}
           onClick={() => setHiding(!hiding)}
-          className="flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-dashed border-border px-3.5 text-xs whitespace-nowrap text-muted hover:border-accent hover:text-accent"
+          className="flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-dashed border-border px-3.5 text-xs whitespace-nowrap text-muted hover:border-accent hover:text-accent"
         >
           <EyeSlashIcon size={14} aria-hidden />
           {t.hideWord}
@@ -332,7 +322,7 @@ export function Result(props: ResultProps) {
       {hiding && (
         <form
           onSubmit={apply}
-          className="grid max-w-xl grid-cols-[minmax(0,1fr)] gap-1.5 text-xs text-muted"
+          className="rise grid max-w-xl grid-cols-[minmax(0,1fr)] gap-1.5 text-xs text-muted"
         >
           <label htmlFor="terms">{t.terms}</label>
           <div className="flex gap-2">
@@ -356,7 +346,7 @@ export function Result(props: ResultProps) {
       <p className="border-l-[3px] border-accent pl-2.5 text-xs text-muted">
         {t.caveat}
         {decoded > 0 && ` ${fill(t.decoded, { n: decoded })}`}
-        {base64 && ` ${t.base64}`} {t.selectHint}
+        {base64 && ` ${t.base64}`}
       </p>
 
       <Tabs value={tab} onValueChange={setTab} className="lg:hidden">
@@ -401,13 +391,100 @@ export function Result(props: ResultProps) {
         </div>
       </div>
 
+      {/* The way out and the way back, always in the same place. */}
+      <div
+        data-dock
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bg/95 px-3 pt-2 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md lg:static lg:rounded-2xl lg:border lg:bg-surface lg:p-3"
+      >
+        <div className="flex flex-col gap-2 lg:flex-row-reverse lg:items-center lg:justify-between">
+          <p
+            key={guide}
+            aria-live="polite"
+            className={cn(
+              "rise text-center text-[11px] leading-snug lg:text-right lg:text-xs",
+              // A short phone gives the line to the log.
+              "max-lg:[@media(max-height:640px)]:sr-only",
+              fresh ? "font-bold text-success" : "text-muted"
+            )}
+          >
+            {guide}
+          </p>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              className={toolButton(
+                "default",
+                "relative min-w-0 flex-[1.5] px-1.5 text-xs min-[360px]:text-[13px] sm:text-[15px] lg:min-w-64 lg:flex-none lg:px-8"
+              )}
+              onClick={() => void copy()}
+            >
+              {/* Its own element: remounting the button would lose the focus. */}
+              {fresh && (
+                <span
+                  key={copied.times}
+                  aria-hidden
+                  className="burst absolute inset-0 rounded-[inherit]"
+                />
+              )}
+              {fresh ? (
+                <CheckIcon size={18} aria-hidden />
+              ) : (
+                <CopyIcon
+                  size={18}
+                  aria-hidden
+                  className="max-[399px]:hidden"
+                />
+              )}
+              {t.copy}
+              <Key>C</Key>
+            </button>
+            <button
+              type="button"
+              aria-label={t.restore}
+              className={toolButton(
+                "secondary",
+                cn(
+                  "min-w-0 flex-1 px-2 max-sm:text-[13px] lg:flex-none lg:px-5",
+                  fresh &&
+                    "border-accent text-accent shadow-[0_0_24px_-6px_var(--accent)]"
+                )
+              )}
+              onClick={() => setRestoring(true)}
+            >
+              <ArrowUUpLeftIcon
+                size={18}
+                aria-hidden
+                className="max-[399px]:hidden"
+              />
+              <span className="truncate lg:hidden">{t.restoreShort}</span>
+              <span className="max-lg:hidden">{t.restore}</span>
+              <Key>R</Key>
+            </button>
+            <button
+              type="button"
+              aria-label={t.download}
+              title={t.download}
+              className={toolButton(
+                "ghost",
+                "w-12 shrink-0 border-border px-0 lg:w-auto lg:px-5"
+              )}
+              onClick={save}
+            >
+              <DownloadSimpleIcon size={18} aria-hidden />
+              <span className="max-lg:hidden">{t.download}</span>
+              <Key>B</Key>
+            </button>
+          </div>
+        </div>
+      </div>
+
       {picked && (
         <button
           type="button"
           // Keeps the selection alive until the click lands.
           onPointerDown={(e) => e.preventDefault()}
           onClick={() => hide(picked)}
-          className="rise fixed bottom-24 left-1/2 z-50 flex min-h-12 max-w-[calc(100vw-1.5rem)] -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full bg-accent px-5 text-[13px] font-bold text-accent-fg shadow-2xl lg:bottom-6"
+          className="rise fixed bottom-32 left-1/2 z-50 flex min-h-12 max-w-[calc(100vw-1.5rem)] -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full bg-accent px-5 text-[13px] font-bold text-accent-fg shadow-2xl lg:bottom-24"
         >
           <EyeSlashIcon size={16} aria-hidden />
           <span className="truncate">
