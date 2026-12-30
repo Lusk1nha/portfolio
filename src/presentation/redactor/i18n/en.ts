@@ -27,6 +27,22 @@ export const en: Dictionary = {
     ],
   ],
   close: "Close",
+  aboutTitle: "Meet limpa-log",
+  aboutLink: "What is this?",
+  about: [
+    [
+      "What it is",
+      "A log cleaner. It swaps passwords, tokens and personal data for markers, like [EMAIL_1].",
+    ],
+    [
+      "Why it exists",
+      "To get help, we paste the whole log into an AI or a ticket. Passwords and customer data go with it.",
+    ],
+    [
+      "How it helps",
+      "You share the log with less risk. When the answer arrives, it puts the real values back.",
+    ],
+  ],
   whyTitle: "Why this one is different",
   why: [
     [
