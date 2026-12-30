@@ -8,20 +8,59 @@ export const locale: Locale = {
     projects: {
       "workflow-platform": {
         tagline:
-          "Plateforme d'entreprise d'automatisation de workflows, avec gestion de tickets et orchestration d'IA.",
+          "Le système interne d'exploitation d'une agence, avec validations et IA.",
         problem:
-          "Les workflows et les tickets de l'entreprise avaient besoin d'une plateforme unique, capable d'évoluer sans que chaque service dépende de tous les autres.",
+          "Le travail passe par plusieurs services et il fallait un système unique pour suivre tout le parcours.",
         built: [
-          "Microservices en NestJS et FastAPI, découpés par domaine avec DDD",
-          "Flux asynchrones avec RabbitMQ et requêtes PostgreSQL optimisées",
-          "Interfaces complexes en React et TypeScript, assemblées à partir de composants réutilisables",
-          "Gestion des coûts et automatisation avec des orchestrateurs d'IA",
-          "Un système complet de réservation de tickets",
+          "Backend NestJS modulaire, en DDD et Clean Architecture",
+          "L'IA dans un service FastAPI séparé, via Google Pub/Sub",
+          "Validations configurables et accès par rôle",
+          "Front en React et TypeScript, types partagés avec le back",
         ],
         result:
           "Le débit de livraison de la plateforme a été multiplié par environ 5.",
         outcome: "de débit de livraison en plus",
-        layers: ["Interface", "Services", "Messagerie", "Données"],
+        layers: [
+          [
+            "Écrans",
+            "Là où chaque service de l'agence suit et met à jour son travail.",
+          ],
+          [
+            "Règles métier",
+            "Le cerveau : il valide, calcule et décide qui voit quoi.",
+          ],
+          [
+            "Intelligence artificielle",
+            "Lit les documents en arrière-plan, sans bloquer l'écran.",
+          ],
+          ["Là où tout est gardé", "Les données et les fichiers, en sécurité."],
+        ],
+      },
+      "hub-crm": {
+        tagline: "Un CRM interne avec bot WhatsApp et prise en charge humaine.",
+        problem: "Réunir les échanges avec les clients dans un système maison.",
+        built: [
+          "Parcours du bot en JSON, validés par Zod et dessinés en organigramme",
+          "Un moteur où chaque bloc est un outil à part",
+          "Envoi asynchrone, sans perdre de messages",
+          "Passage du bot à des conseillers",
+        ],
+        result: "Le bot et la prise en charge humaine sont construits.",
+        layers: [
+          ["Écrans", "Là où l'équipe dessine le bot et parle aux clients."],
+          [
+            "Bot et conseillers",
+            "Le bot répond seul et passe la main à une personne au besoin.",
+          ],
+          [
+            "Registre",
+            "Chaque message est noté avant de partir, pour ne rien perdre.",
+          ],
+          [
+            "Livraison",
+            "Porte le message jusqu'à WhatsApp et rapporte la réponse.",
+          ],
+        ],
       },
       baixou: {
         tagline:
@@ -36,7 +75,19 @@ export const locale: Locale = {
         ],
         result:
           "Publié en open source (MIT), avec des installateurs Linux en AppImage, .deb et .rpm.",
-        layers: ["Interface", "Bureau", "Noyau", "Données"],
+        layers: [
+          ["Écrans", "Là où vous collez le lien du produit et voyez son prix."],
+          ["Application", "Reste discrète dans la zone de notification."],
+          ["Moteur", "Choisit quand vérifier un prix sans gêner la boutique."],
+          [
+            "Boutiques et alertes",
+            "Consulte les boutiques et prévient quand le prix baisse.",
+          ],
+          [
+            "Votre ordinateur",
+            "Tout l'historique tient dans un fichier à vous.",
+          ],
+        ],
         shots: [
           "Liste de Baixou avec huit produits de démonstration, prix actuel, variation sur 7 jours et état de l'objectif (interface en portugais)",
           "Écran d'alertes de Baixou avec des données de démonstration (interface en portugais)",
@@ -53,8 +104,23 @@ export const locale: Locale = {
           "Monorepo avec Turborepo, pnpm et Cargo, avec son propre design system et plusieurs thèmes",
         ],
         result:
-          "L'architecture de base, le worker d'IA et le RAG sont prêts. Le gateway HTTP et les frontends par entreprise sont en cours.",
-        layers: ["Interface", "Gateway", "Domaine", "Données"],
+          "La passerelle, le temps réel et l'application web existent ; le projet est toujours en développement.",
+        layers: [
+          ["Écrans", "Là où l'entreprise s'inscrit, répond et administre."],
+          [
+            "Porte d'entrée",
+            "Reçoit les demandes et actualise les écrans en direct.",
+          ],
+          [
+            "Tickets",
+            "Gère entreprises, personnes, tickets et base de connaissances.",
+          ],
+          [
+            "IA locale",
+            "Propose des réponses sans envoyer les données ailleurs.",
+          ],
+          ["Base de données", "Les données de chaque entreprise, séparées."],
+        ],
       },
       conduit: {
         tagline:
@@ -69,7 +135,22 @@ export const locale: Locale = {
         ],
         result:
           "Les fondations sont en place et la conception est documentée. L'orchestration des processus et le tunnel sont les prochaines étapes.",
-        layers: ["Bureau", "Daemon", "Partagé", "Données"],
+        layers: [
+          [
+            "Application",
+            "Une seule fenêtre pour suivre l'environnement de développement.",
+          ],
+          [
+            "Socle commun",
+            "Les notions que l'application et le service partageront.",
+          ],
+          [
+            "Service de webhooks",
+            "Recevra les appels d'internet et réessaiera en cas d'échec.",
+          ],
+          ["Tunnel", "Reliera un serveur public à votre ordinateur."],
+          ["Historique", "Gardera chaque tentative de livraison."],
+        ],
       },
       "component-libraries": {
         tagline: "Bibliothèques de composants React sur un registre npm privé.",
@@ -82,7 +163,14 @@ export const locale: Locale = {
         ],
         result:
           "Une base d'interface commune pour les projets internes. Les paquets sont privés.",
-        layers: ["Consommation", "Distribution", "Composants"],
+        layers: [
+          ["Qui les utilise", "Les projets de l'entreprise."],
+          ["Distribution", "Les composants arrivent par un registre privé."],
+          [
+            "Les composants",
+            "Boutons, formulaires et écrans prêts et documentés.",
+          ],
+        ],
       },
       "ai-chatbot-platform": {
         tagline: "Chatbots avec Azure OpenAI dans SharePoint.",
@@ -95,7 +183,14 @@ export const locale: Locale = {
         ],
         result:
           "Réponses et recherche disponibles là où les gens travaillaient déjà. Le système est interne.",
-        layers: ["Interface", "Service", "IA et recherche"],
+        layers: [
+          [
+            "Là où l'on discute",
+            "Un chat dans le portail que l'entreprise utilise déjà.",
+          ],
+          ["Service", "Reçoit la question et compose la réponse."],
+          ["IA et recherche", "Trouve l'information et rédige la réponse."],
+        ],
       },
       "power-platform-monitor": {
         tagline: "Analyse et suivi en temps réel de flux automatisés.",
@@ -106,7 +201,11 @@ export const locale: Locale = {
           "Analyse, édition et suivi en temps réel des données et des flux",
         ],
         result: "Une vue unique des flux automatisés. Le système est interne.",
-        layers: ["Interface", "Service", "Intégration"],
+        layers: [
+          ["Écrans", "Un tableau pour suivre ce qui tourne."],
+          ["Service", "Récupère et organise les informations."],
+          ["Source des données", "La plateforme de Microsoft elle-même."],
+        ],
       },
     },
     experiences: {
@@ -130,7 +229,7 @@ export const locale: Locale = {
           "Rôle stratégique dans le développement et l'évolution continue de la plateforme Workflow, de la définition de l'architecture à la mise en œuvre et à la maintenance de l'écosystème Frontend (React) et Backend (NestJS).",
         highlights: [
           "Mise en œuvre de microservices avec NestJS et FastAPI en appliquant DDD pour des systèmes découplés",
-          "Structuration de flux asynchrones avec RabbitMQ et optimisation de requêtes PostgreSQL",
+          "Structuration de flux asynchrones avec Google Pub/Sub et optimisation de requêtes PostgreSQL",
           "Développement d'interfaces complexes avec React et TypeScript, axé sur la réutilisation de composants",
           "Développement de systèmes de gestion des coûts et d'automatisation avec des orchestrateurs d'IA",
           "Création complète de systèmes de réservation de tickets et de projets de standardisation technique",

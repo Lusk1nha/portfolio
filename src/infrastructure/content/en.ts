@@ -8,19 +8,58 @@ export const locale: Locale = {
     projects: {
       "workflow-platform": {
         tagline:
-          "Corporate workflow automation platform with ticket management and AI orchestration.",
+          "An agency's internal operations system, with approvals and AI.",
         problem:
-          "The company's workflows and tickets needed a single platform to run on, one that could keep evolving without every service depending on all the others.",
+          "Work goes through several areas and needed one system to follow the whole path.",
         built: [
-          "NestJS and FastAPI microservices, split by domain with DDD",
-          "Asynchronous flows on RabbitMQ and tuned PostgreSQL queries",
-          "Complex React and TypeScript interfaces assembled from reusable components",
-          "Cost management and automation with AI orchestrators",
-          "A complete ticket booking system",
+          "NestJS modular backend with DDD and Clean Architecture",
+          "AI in a separate FastAPI service, over Google Pub/Sub",
+          "Configurable approvals and role-based access",
+          "React and TypeScript front end, types shared with the back end",
         ],
         result: "Delivery throughput on the platform went up by about 5x.",
         outcome: "delivery throughput",
-        layers: ["Interface", "Services", "Messaging", "Data"],
+        layers: [
+          [
+            "Screens",
+            "Where each area of the agency follows and updates its work.",
+          ],
+          [
+            "Business rules",
+            "The brain: it approves, calculates and decides who sees what.",
+          ],
+          [
+            "Artificial intelligence",
+            "Reads documents in the background, without freezing anyone's screen.",
+          ],
+          ["Where it all lives", "Data and files, kept safe."],
+        ],
+      },
+      "hub-crm": {
+        tagline: "An internal CRM with a WhatsApp bot and human support.",
+        problem: "Bringing customer conversations into a system of our own.",
+        built: [
+          "Bot flows as JSON, validated by Zod and drawn as a flowchart",
+          "A bot engine where each block is its own tool",
+          "Asynchronous sending that does not lose messages",
+          "Handoff from the bot to human agents",
+        ],
+        result: "The bot and human support are built.",
+        layers: [
+          ["Screens", "Where the team designs the bot and talks to customers."],
+          [
+            "Bot and support",
+            "The bot answers on its own and hands over to a person when needed.",
+          ],
+          [
+            "Record",
+            "Every message is written down before it leaves, so none gets lost.",
+          ],
+          [
+            "Delivery",
+            "Takes the message to WhatsApp and brings the reply back.",
+          ],
+        ],
       },
       baixou: {
         tagline:
@@ -35,7 +74,19 @@ export const locale: Locale = {
         ],
         result:
           "Released as open source (MIT), with Linux installers as AppImage, .deb and .rpm.",
-        layers: ["Interface", "Desktop", "Core", "Data"],
+        layers: [
+          ["Screens", "Where you paste a product link and see its price."],
+          ["App", "Sits quietly in the system tray, next to the clock."],
+          [
+            "Engine",
+            "Decides when to check a price without bothering the store.",
+          ],
+          [
+            "Stores and alerts",
+            "Reads the stores and tells you when a price drops.",
+          ],
+          ["Your computer", "The whole history lives in a file that is yours."],
+        ],
         shots: [
           "Baixou's watchlist with eight demo products, their current price, 7-day change and goal status (interface in Portuguese)",
           "Baixou's alerts screen with demo data (interface in Portuguese)",
@@ -52,8 +103,17 @@ export const locale: Locale = {
           "A Turborepo, pnpm and Cargo monorepo with its own design system and theming",
         ],
         result:
-          "The base architecture, AI worker and RAG core are done. The HTTP gateway and the per-tenant front ends are in progress.",
-        layers: ["Interface", "Gateway", "Domain", "Data"],
+          "The gateway, live updates and the web app are in place; the project is still in development.",
+        layers: [
+          ["Screens", "Where a company signs up, answers and manages."],
+          ["Front door", "Takes requests and keeps screens up to date live."],
+          [
+            "Tickets",
+            "Looks after companies, people, tickets and the knowledge base.",
+          ],
+          ["Local AI", "Suggests answers without sending data away."],
+          ["Database", "Each company's data, kept apart."],
+        ],
       },
       conduit: {
         tagline:
@@ -68,7 +128,16 @@ export const locale: Locale = {
         ],
         result:
           "The foundation is in place and the design is documented. Process orchestration and the tunnel come next.",
-        layers: ["Desktop", "Daemon", "Shared", "Data"],
+        layers: [
+          ["App", "One window to watch your development environment."],
+          ["Shared base", "The concepts the app and the service will share."],
+          [
+            "Webhook service",
+            "Will receive calls from the internet and retry failures.",
+          ],
+          ["Tunnel", "Will link a public server to your computer."],
+          ["History", "Will keep every delivery attempt."],
+        ],
       },
       "component-libraries": {
         tagline: "React component libraries on a private npm registry.",
@@ -81,7 +150,14 @@ export const locale: Locale = {
         ],
         result:
           "One shared interface base for internal projects. The packages are private.",
-        layers: ["Consumers", "Distribution", "Components"],
+        layers: [
+          ["Who uses it", "The company's projects."],
+          [
+            "Distribution",
+            "Components reach each project through a private registry.",
+          ],
+          ["The components", "Ready, documented buttons, forms and screens."],
+        ],
       },
       "ai-chatbot-platform": {
         tagline: "Azure OpenAI chatbots inside SharePoint.",
@@ -94,7 +170,14 @@ export const locale: Locale = {
         ],
         result:
           "Answers and search available where people already worked. The system is internal.",
-        layers: ["Interface", "Service", "AI and search"],
+        layers: [
+          [
+            "Where people chat",
+            "A chat inside the portal the company already uses.",
+          ],
+          ["Service", "Takes the question and builds the answer."],
+          ["AI and search", "Finds the information and writes the reply."],
+        ],
       },
       "power-platform-monitor": {
         tagline: "Real-time analysis and monitoring of automated flows.",
@@ -106,7 +189,11 @@ export const locale: Locale = {
         ],
         result:
           "A single view over the automated flows. The system is internal.",
-        layers: ["Interface", "Service", "Integration"],
+        layers: [
+          ["Screens", "A panel to follow what is running."],
+          ["Service", "Fetches and organizes the information."],
+          ["Data source", "Microsoft's own platform."],
+        ],
       },
     },
     experiences: {
@@ -130,7 +217,7 @@ export const locale: Locale = {
           "Strategic role in the development and continuous evolution of the Workflow platform, responsible from architecture definition to implementation and sustainment of the Frontend (React) and Backend (NestJS) ecosystem.",
         highlights: [
           "Microservices implementation with NestJS and FastAPI applying DDD for decoupled systems",
-          "Asynchronous flow structuring with RabbitMQ and PostgreSQL query optimization",
+          "Asynchronous flow structuring with Google Pub/Sub and PostgreSQL query optimization",
           "Complex interface development with React and TypeScript focusing on componentization",
           "Development of cost management systems and automation with AI orchestrators",
           "Full creation of ticket booking systems and technical standardization projects",

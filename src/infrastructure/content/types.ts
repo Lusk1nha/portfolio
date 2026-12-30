@@ -10,8 +10,8 @@ export interface ProjectText {
   readonly built: readonly string[]
   readonly result: string
   readonly outcome?: string
-  /** One label per architecture layer, top to bottom. */
-  readonly layers: readonly string[]
+  /** Name and plain explanation of each architecture layer, top to bottom. */
+  readonly layers: readonly (readonly [label: string, note: string])[]
   /** Alt text of the public screenshots, in their order. */
   readonly shots?: readonly string[]
 }

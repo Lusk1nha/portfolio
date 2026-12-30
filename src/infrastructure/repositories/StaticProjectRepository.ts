@@ -35,6 +35,9 @@ function localize(
     built: text.built,
     result: text.result,
     outcome: outcome ? { value: outcome, label: text.outcome! } : undefined,
-    architecture: layers.map((parts, i) => ({ label: text.layers[i], parts })),
+    architecture: layers.map((layer, i) => {
+      const [label, note] = text.layers[i]
+      return { ...layer, label, note }
+    }),
   }
 }

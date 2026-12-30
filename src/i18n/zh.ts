@@ -117,6 +117,7 @@ export const zh: Translations = {
     built: "构建内容",
     result: "结果",
     architecture: "架构",
+    planned: "规划中",
     private_note: "简化视图。这是内部系统，代码和界面不对外公开。",
     case_study: "案例研究",
     read_case: "阅读案例",
@@ -369,7 +370,7 @@ export const zh: Translations = {
     stack: {
       title: "技术栈",
       description:
-        "Lucas Pedro da Hora 使用的技术栈：React、TypeScript、Node.js、NestJS、PostgreSQL、FastAPI、Rust、RabbitMQ 以及 AI 集成。",
+        "Lucas Pedro da Hora 使用的技术栈：React、TypeScript、Node.js、NestJS、PostgreSQL、FastAPI、Rust、Google Pub/Sub 以及 AI 集成。",
     },
     clients: {
       title: "客户",
