@@ -4,6 +4,7 @@
  *
  *   pnpm wasm
  */
+import os from "node:os"
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
@@ -31,6 +32,9 @@ const rustc = (...args) =>
 const commit = rustc("-vV").match(/commit-hash: (\w+)/)[1]
 const sources = path.join(rustc("--print", "sysroot"), "lib/rustlib/src/rust")
 
+// The same goes for the crates fetched by cargo, which live under its home.
+const cargoHome = process.env.CARGO_HOME ?? path.join(os.homedir(), ".cargo")
+
 for (const [name, folder] of Object.entries(CRATES)) {
   const crate = path.join(root, "wasm", name)
   execFileSync(
@@ -42,7 +46,7 @@ for (const [name, folder] of Object.entries(CRATES)) {
       env: {
         ...process.env,
         // Four values per instruction; a browser without SIMD gets TypeScript.
-        RUSTFLAGS: `-C target-feature=+simd128 --remap-path-prefix=${sources}=/rustc/${commit} --remap-path-prefix=${root}=.`,
+        RUSTFLAGS: `-C target-feature=+simd128 --remap-path-prefix=${sources}=/rustc/${commit} --remap-path-prefix=${cargoHome}=/cargo --remap-path-prefix=${root}=.`,
       },
     }
   )

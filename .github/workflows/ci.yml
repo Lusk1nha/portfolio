@@ -88,4 +88,4 @@ jobs:
         run: node scripts/build-wasm.mjs
 
       - name: Compare with the committed ones
-        run: git diff --exit-code src/infrastructure/lab src/domain/lab
+        run: git diff --exit-code src/infrastructure/lab src/infrastructure/redaction src/domain/lab
