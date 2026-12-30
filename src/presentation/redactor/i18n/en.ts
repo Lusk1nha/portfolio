@@ -156,5 +156,6 @@ export const en: Dictionary = {
   installIos: "On iPhone: Share, then “Add to Home Screen”.",
   offline: "Offline and working",
   toastOfflineReady: "Ready to use without internet.",
+  decoded: "Base64 bodies decoded and examined: {n}.",
   seoTitle: "Limpa-log: strip secrets from a log before pasting it into an AI",
 }

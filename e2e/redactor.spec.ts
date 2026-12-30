@@ -328,3 +328,15 @@ test("offers to install, and the bar still fits a small phone", async ({
     320
   )
 })
+
+test("examines the base64 bodies of a HAR", async ({ page }) => {
+  const body = Buffer.from(`{"password":"${SECRET}"}`).toString("base64")
+  await page.goto("/limpa-log")
+  await paste(
+    page,
+    JSON.stringify({ content: { text: body, encoding: "base64" } })
+  )
+  await expect(page.locator("main")).toContainText("decoded and examined: 1")
+  await expect(page.locator("main")).toContainText("[SECRET_1]")
+  await expect(page.locator("main")).not.toContainText(body)
+})

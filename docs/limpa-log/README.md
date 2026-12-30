@@ -93,7 +93,11 @@ Uma segunda ferramenta seria outra entrada e outra pasta. Não há estrutura de
   desfazer. A animação de limpeza aparece só na primeira vez.
 - **Esconder pela seleção.** O trecho selecionado vira um termo.
 
+- **Corpos em base64 de HAR.** `expandEncodedBodies` decodifica os que são
+  texto antes da varredura; a cópia limpa sai com eles legíveis. Imagens e
+  binários ficam como estavam, e a tela avisa.
+
 ## Ainda fora
 
-Decodificar corpos em base64 de HAR (a tela avisa que não foram examinados);
+Base64 solto, fora do campo `encoding` de um HAR;
 nomes e endereços; posições soltas, como os valores de um `INSERT`.

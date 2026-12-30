@@ -70,6 +70,7 @@ export interface Dictionary {
   next: string
   base64: string
   seoTitle: string
+  decoded: string
   install: string
   installIos: string
   offline: string
@@ -271,5 +272,6 @@ export const pt: Dictionary = {
   installIos: "No iPhone: Compartilhar e depois “Adicionar à Tela de Início”.",
   offline: "Sem internet, funcionando",
   toastOfflineReady: "Pronto para usar sem internet.",
+  decoded: "Corpos em base64 decodificados e examinados: {n}.",
   seoTitle: "Limpa-log: tire segredos de um log antes de colar numa IA",
 }

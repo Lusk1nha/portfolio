@@ -147,5 +147,6 @@ export const zh: Dictionary = {
   installIos: "iPhone：点“分享”，再选“添加到主屏幕”。",
   offline: "离线可用中",
   toastOfflineReady: "现在没有网络也能使用。",
+  decoded: "已解码并检查的 base64 内容：{n}。",
   seoTitle: "Limpa-log：在粘贴给 AI 之前清除日志中的秘密",
 }

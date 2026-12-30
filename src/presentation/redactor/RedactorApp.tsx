@@ -194,6 +194,7 @@ export function RedactorApp({
             redaction={named}
             name={state.source.name}
             took={state.took}
+            decoded={state.decoded}
             terms={terms}
             onTerms={(next) => {
               setTerms(next)

@@ -178,6 +178,7 @@ export const fr: Dictionary = {
   installIos: "Sur iPhone : Partager, puis « Sur l'écran d'accueil ».",
   offline: "Hors ligne, ça marche",
   toastOfflineReady: "Prêt à fonctionner sans internet.",
+  decoded: "Corps en base64 décodés et examinés : {n}.",
   seoTitle:
     "Limpa-log : retirez les secrets d'un log avant de le coller dans une IA",
 }

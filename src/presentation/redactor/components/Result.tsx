@@ -60,6 +60,7 @@ interface ResultProps {
   redaction: Redaction
   name: string
   took: number
+  decoded: number
   terms: string
   onTerms: (terms: string) => void
   onChange: (redaction: Redaction) => void
@@ -70,7 +71,7 @@ interface ResultProps {
 }
 
 export function Result(props: ResultProps) {
-  const { t, redaction, name, took, toast, onChange } = props
+  const { t, redaction, name, took, decoded, toast, onChange } = props
   const animate = useMotionPolicy()?.animate ?? false
   const [tab, setTab] = useState("text")
   const [terms, setTerms] = useState(props.terms)
@@ -354,6 +355,7 @@ export function Result(props: ResultProps) {
       )}
       <p className="border-l-[3px] border-accent pl-2.5 text-xs text-muted">
         {t.caveat}
+        {decoded > 0 && ` ${fill(t.decoded, { n: decoded })}`}
         {base64 && ` ${t.base64}`} {t.selectHint}
       </p>
 

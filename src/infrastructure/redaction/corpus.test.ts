@@ -382,6 +382,12 @@ at 10:15:30:123 offset +0300 = +1.5 total +100000
     stays: [],
   },
   {
+    name: "secrets right after an escaped line break",
+    text: `{"body":"a\\n${gh}\\tAKIAZZABCDEFGHIJKLMN\\r\\nAuthorization: Bearer ${made(40)}\\nfim"}`,
+    gone: [gh, "AKIAZZABCDEFGHIJKLMN", made(40)],
+    stays: ['{"body":"a\\n', "\\nfim"],
+  },
+  {
     name: "CI and tool output",
     text: `remote: https://x-access-token:${gh}@github.com/a/b.git
 Login with password "correct horse battery staple" failed

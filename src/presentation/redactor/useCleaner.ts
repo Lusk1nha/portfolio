@@ -18,7 +18,13 @@ export type Problem = SourceProblem | "engine"
 export type CleanerState =
   | { status: "idle" }
   | { status: "working"; source: Source }
-  | { status: "done"; source: Source; redaction: Redaction; took: number }
+  | {
+      status: "done"
+      source: Source
+      redaction: Redaction
+      took: number
+      decoded: number
+    }
   | { status: "failed"; problem: Problem; name: string; size: number }
 
 /** The adapter and its worker arrive after the first paint. */
@@ -70,6 +76,7 @@ export function useCleaner() {
         source,
         redaction: quiet ? result.redaction.following(quiet) : result.redaction,
         took: performance.now() - started,
+        decoded: result.decoded,
       })
     },
     [fail]

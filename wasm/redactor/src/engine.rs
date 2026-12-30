@@ -2,6 +2,7 @@
 
 use crate::rules::{self, Candidate};
 use regex::bytes::{Regex, RegexBuilder};
+use std::borrow::Cow;
 
 pub struct Found {
     pub start: usize,
@@ -16,6 +17,26 @@ fn compile(pattern: &str) -> Regex {
         .unicode(false)
         .build()
         .expect("a rule with a broken pattern")
+}
+
+/// In a JSON string a line break is written `\n`, and its letter would glue
+/// to the key that follows. The rules see two spaces there instead: same
+/// length, so what they find still points into the real text.
+fn unescaped_breaks(text: &[u8]) -> Cow<'_, [u8]> {
+    let mut seen = Cow::Borrowed(text);
+    let mut i = 0;
+    while i + 1 < text.len() {
+        if text[i] != b'\\' {
+            i += 1;
+            continue;
+        }
+        // `\\n` is a backslash and a letter, as in a Windows path.
+        if matches!(text[i + 1], b'n' | b'r' | b't') {
+            seen.to_mut()[i..i + 2].fill(b' ');
+        }
+        i += 2;
+    }
+    seen
 }
 
 /// A marker left by an earlier cleaning is not a secret.
@@ -43,6 +64,8 @@ impl Engine {
 
     /// Sorted by start and never overlapping. `terms` come one per line.
     pub fn scan(&self, text: &[u8], terms: &str) -> Vec<Found> {
+        let seen = unescaped_breaks(text);
+        let text = seen.as_ref();
         let mut found = Vec::new();
         for term in terms.lines().filter(|t| !t.is_empty()) {
             let pattern = compile(&format!("(?i){}", regex::escape(term)));
