@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from "react"
 import { CaretDownIcon, MoonIcon, SunIcon } from "@phosphor-icons/react"
-import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useTheme } from "@/presentation/contexts/useTheme"
 import type { Theme } from "@/domain/entities/Theme"
 
@@ -45,9 +44,17 @@ function ThemeOption({
 
 const MODES = ["dark", "light"] as const
 
-export function ThemeSwitcher() {
+/** The words come from whoever places it: each document has its own. */
+export interface ThemeLabels {
+  toggle: string
+  all: string
+  less: string
+  dark: string
+  light: string
+}
+
+export function ThemeSwitcher({ labels }: { labels: ThemeLabels }) {
   const { theme, themeData, themes, setTheme } = useTheme()
-  const { t } = useLanguage()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -92,7 +99,7 @@ export function ThemeSwitcher() {
         ref={trigger}
         onClick={toggle}
         className="flex h-full min-w-11 items-center justify-center gap-2 px-3 text-[13px] text-(--muted) hover:text-(--fg)"
-        aria-label={`${t.theme.toggle}: ${themeData.label}`}
+        aria-label={`${labels.toggle}: ${themeData.label}`}
         aria-expanded={open}
       >
         <ModeIcon size={16} className="shrink-0 text-(--accent)" />
@@ -127,7 +134,7 @@ export function ThemeSwitcher() {
             onClick={() => setAll((shown) => !shown)}
             className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 border-t border-(--border) px-3 text-left text-[13px] text-(--accent)"
           >
-            {all ? t.theme.less : `${t.theme.all} (${rest.length})`}
+            {all ? labels.less : `${labels.all} (${rest.length})`}
             <CaretDownIcon
               size={13}
               aria-hidden
@@ -136,12 +143,12 @@ export function ThemeSwitcher() {
           </button>
           {all &&
             MODES.map((mode) => (
-              <div key={mode} role="group" aria-label={t.theme[mode]}>
+              <div key={mode} role="group" aria-label={labels[mode]}>
                 <p
                   aria-hidden
                   className="px-3 pt-2 pb-1 text-[11px] tracking-widest text-(--muted) uppercase"
                 >
-                  {t.theme[mode]}
+                  {labels[mode]}
                 </p>
                 <ul className="grid grid-cols-2">
                   {rest

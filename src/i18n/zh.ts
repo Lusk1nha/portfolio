@@ -7,9 +7,24 @@ export const zh: Translations = {
     experience: "经历",
     stack: "技术栈",
     lab: "实验室",
+    tools: "工具",
     clients: "客户",
     contact: "联系",
     cv: "简历",
+  },
+  menu: {
+    journey: "经历",
+    submenu: "{name}子菜单",
+    open: "打开工具",
+    allTools: "全部工具",
+    marker: "[密码_1]",
+    hints: {
+      experience: "职位、公司与时间",
+      stack: "我在用的技术及依据",
+      clients: "成果在哪里运行",
+      cv: "一页简历（PDF）",
+      limpaLog: "把日志发给 AI 之前，先去掉敏感信息",
+    },
   },
   palette: {
     label: "命令面板",
@@ -189,7 +204,7 @@ export const zh: Translations = {
   footer: {
     recording: "本站使用 Microsoft Clarity 记录访问情况，以便改进。",
     privacy: "隐私",
-    built_with: "用心构建",
+    built_with: "设计与开发:Lucas Pedro da Hora,使用",
     and: "和",
     source: "GitHub 源代码",
   },
@@ -318,7 +333,20 @@ export const zh: Translations = {
       main_thread: "主线程",
     },
   },
+  tools: {
+    title: "工具",
+    subtitle: "$ ls ~/tools",
+    tagline: "粘贴日志。秘密留在这里。",
+    text: "在文本发给 AI 或工单之前,移除令牌、密码、CPF、CNPJ 和电子邮件。一切都在您的设备上运行。",
+    points: ["不发送,不保存", "无需账号,无广告,无统计", "五种语言"],
+    open: "打开 limpa-log",
+  },
   seo: {
+    tools: {
+      title: "工具",
+      description:
+        "Lucas Pedro da Hora 开发的免费浏览器工具。limpa-log 在您把日志粘贴给 AI 之前移除其中的密钥和个人数据。",
+    },
     lab: {
       title: "实验室",
       description:

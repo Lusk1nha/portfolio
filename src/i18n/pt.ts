@@ -11,9 +11,22 @@ export interface Translations {
     experience: string
     stack: string
     lab: string
+    tools: string
     clients: string
     contact: string
     cv: string
+  }
+  menu: {
+    journey: string
+    submenu: string
+    open: string
+    allTools: string
+    /** What the tool turns a password into, in this language. */
+    marker: string
+    hints: Record<
+      "experience" | "stack" | "clients" | "cv" | "limpaLog",
+      string
+    >
   }
   palette: {
     label: string
@@ -300,7 +313,16 @@ export interface Translations {
       main_thread: string
     }
   }
+  tools: {
+    title: string
+    subtitle: string
+    tagline: string
+    text: string
+    points: string[]
+    open: string
+  }
   seo: {
+    tools: { title: string; description: string }
     lab: PageSeo
     home: { description: string }
     projects: PageSeo
@@ -330,9 +352,24 @@ export const pt: Translations = {
     experience: "experiência",
     stack: "stack",
     lab: "lab",
+    tools: "ferramentas",
     clients: "clientes",
     contact: "contato",
     cv: "currículo",
+  },
+  menu: {
+    journey: "trajetória",
+    submenu: "Submenu de {name}",
+    open: "Abrir a ferramenta",
+    allTools: "todas as ferramentas",
+    marker: "[SENHA_1]",
+    hints: {
+      experience: "cargos, empresas e datas",
+      stack: "o que uso, com evidência",
+      clients: "onde o trabalho rodou",
+      cv: "currículo em uma página, em PDF",
+      limpaLog: "Tire segredos de um log antes de colar numa IA",
+    },
   },
   palette: {
     label: "Paleta de comandos",
@@ -517,7 +554,7 @@ export const pt: Translations = {
     recording:
       "Este site grava as visitas com o Microsoft Clarity para melhorar.",
     privacy: "Privacidade",
-    built_with: "Feito com",
+    built_with: "Projetado e feito por Lucas Pedro da Hora com",
     and: "e",
     source: "Código fonte no GitHub",
   },
@@ -648,7 +685,24 @@ export const pt: Translations = {
       main_thread: "thread principal",
     },
   },
+  tools: {
+    title: "Ferramentas",
+    subtitle: "$ ls ~/ferramentas",
+    tagline: "Cole o log. Os segredos ficam aqui.",
+    text: "Tokens, senhas, CPF, CNPJ e e-mails saem do texto antes de ele ir para uma IA ou um chamado. Tudo roda no seu aparelho.",
+    points: [
+      "Nada é enviado nem salvo",
+      "Sem cadastro, anúncio ou analytics",
+      "Cinco idiomas",
+    ],
+    open: "Abrir o limpa-log",
+  },
   seo: {
+    tools: {
+      title: "Ferramentas",
+      description:
+        "Ferramentas gratuitas de Lucas Pedro da Hora que rodam no navegador. O limpa-log tira segredos e dados pessoais de um log antes de você colar numa IA.",
+    },
     lab: {
       title: "Lab",
       description:

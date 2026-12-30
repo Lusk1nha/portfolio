@@ -27,16 +27,21 @@ test.describe("navigation", () => {
 
   test("navigates to experience page", async ({ page }) => {
     await page.goto("/")
+    await page.getByRole("button", { name: "career submenu" }).click()
     await page
+      .getByRole("navigation", { name: "Main" })
       .getByRole("link", { name: /experience/i })
-      .first()
       .click()
     await expect(page).toHaveURL("/experience")
   })
 
   test("navigates to stack page", async ({ page }) => {
     await page.goto("/")
-    await page.getByRole("link", { name: /stack/i }).first().click()
+    await page.getByRole("button", { name: "career submenu" }).click()
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: /stack/i })
+      .click()
     await expect(page).toHaveURL("/stack")
   })
 

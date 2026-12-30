@@ -5,13 +5,13 @@ import { Logo } from "@/presentation/components/ui/Logo/Logo"
 import { ThemeSwitcher } from "../../shared/ThemeSwitcher/ThemeSwitcher"
 import { LanguageToggle } from "../../shared/LanguageToggle/LanguageToggle"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
-import { NAV_PAGES } from "@/presentation/router/pages"
+import { localizedPath } from "@/domain/value-objects/Language"
 import { useActiveSection } from "@/presentation/hooks/useActiveSection"
-
-type NavRoute = (typeof NAV_PAGES)[number]
+import { HoverMenu } from "./HoverMenu"
+import { JOURNEY, MENU, pathOf, TOOLS } from "./menu"
 
 export function Header() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const { pathname } = useLocation()
   const section = useActiveSection(pathname === "/")
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -25,12 +25,58 @@ export function Header() {
   }, [mobileOpen])
 
   /** On the home page the visible section is current; elsewhere, the route. */
-  function current({ id, path }: NavRoute) {
+  function current(id: (typeof MENU)[number]["id"]) {
+    const path = pathOf(id)
     if (pathname === path) return "page"
     const active =
       pathname === "/" ? id === section : pathname.startsWith(`${path}/`)
     return active ? "true" : undefined
   }
+
+  const inJourney = JOURNEY.some((id) => current(id))
+  const close = () => setMobileOpen(false)
+
+  const tab =
+    "selectable flex h-11 items-center self-center rounded-sm px-2 text-[14px] whitespace-nowrap text-(--muted) xl:px-3.5"
+  const row =
+    "selectable flex min-h-12 items-center justify-between gap-3 rounded-sm px-2.5 py-1.5 text-[15px] text-(--fg)"
+  const hint = "block text-[12px] text-(--muted)"
+
+  const journeyLinks = (onClick?: () => void) =>
+    JOURNEY.map((id) => (
+      <Link
+        key={id}
+        to={pathOf(id)}
+        aria-current={pathname === pathOf(id) ? "page" : undefined}
+        onClick={onClick}
+        className={row}
+      >
+        <span>
+          {t.nav[id]}
+          <span className={hint}>{t.menu.hints[id]}</span>
+        </span>
+        <CaretRightIcon size={14} aria-hidden className="shrink-0" />
+      </Link>
+    ))
+
+  /* A plain link: the tool is another document and has to be loaded. */
+  const toolLinks = TOOLS.map((tool) => (
+    <a
+      key={tool.path}
+      href={localizedPath(language, tool.path)}
+      className="selectable block rounded-sm border border-(--border) bg-(--bg) p-3"
+    >
+      <span className="flex items-center justify-between gap-3 text-[15px] font-bold text-(--fg)">
+        {tool.name}
+        <span className="text-[12px] text-(--accent)">{t.menu.open} →</span>
+      </span>
+      <span className={hint}>{t.menu.hints[tool.hint]}</span>
+      <span aria-hidden className="mt-2 block text-[12px] text-(--muted)">
+        password=<span className="line-through">S3nh4!</span> →{" "}
+        <span className="font-bold text-(--accent)">{t.menu.marker}</span>
+      </span>
+    </a>
+  ))
 
   return (
     <header className="chrome-header sticky top-0 z-40 border-b border-(--border) bg-(--bg)/90 px-4 backdrop-blur-md sm:px-6">
@@ -50,22 +96,57 @@ export function Header() {
         </Link>
 
         {/* Editor tabs: the current one sits on the header's bottom border */}
-        <nav aria-label="Main" className="hidden h-full lg:flex">
-          {NAV_PAGES.map((route) => (
-            <Link
-              key={route.id}
-              to={route.path}
-              aria-current={current(route)}
-              className="selectable flex h-11 items-center self-center rounded-sm px-3.5 text-[14px] text-(--muted)"
-            >
-              {t.nav[route.id]}
-            </Link>
-          ))}
+        <nav aria-label="Main" className="hidden h-full lg:flex lg:gap-1">
+          {MENU.map(({ id, group }) => {
+            const label = group === "journey" ? t.menu.journey : t.nav[id]
+            const link = (
+              <Link
+                to={pathOf(id)}
+                aria-current={
+                  group === "journey"
+                    ? inJourney
+                      ? "true"
+                      : undefined
+                    : current(id)
+                }
+                className={tab}
+              >
+                {label}
+              </Link>
+            )
+            if (!group) {
+              return (
+                <span key={id} className="flex">
+                  {link}
+                </span>
+              )
+            }
+            return (
+              <HoverMenu
+                // A new page starts with the card closed.
+                key={`${id}:${pathname}`}
+                label={t.menu.submenu.replace("{name}", label)}
+                trigger={link}
+              >
+                {group === "journey" ? (
+                  journeyLinks()
+                ) : (
+                  <>
+                    {toolLinks}
+                    <Link to="/tools" className={`${row} mt-1 text-[13px]`}>
+                      {t.menu.allTools}
+                      <CaretRightIcon size={14} aria-hidden />
+                    </Link>
+                  </>
+                )}
+              </HoverMenu>
+            )
+          })}
         </nav>
 
         {/* One control group instead of loose boxes */}
         <div className="flex h-[2.875rem] shrink-0 items-stretch divide-x divide-(--border) rounded-sm border border-(--border) bg-(--surface) lg:*:nth-2:border-r-0">
-          <ThemeSwitcher />
+          <ThemeSwitcher labels={t.theme} />
           <LanguageToggle />
           <button
             className="flex w-11 items-center justify-center text-(--fg) lg:hidden"
@@ -87,27 +168,38 @@ export function Header() {
         className={`drawer absolute inset-x-0 top-full grid lg:hidden ${mobileOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
       >
         <div className="overflow-hidden">
-          <div className="border-b border-(--border) bg-(--bg) px-4 pb-4 shadow-2xl sm:px-6">
-            {NAV_PAGES.map((route) => (
-              <Link
-                key={route.id}
-                to={route.path}
-                aria-current={current(route)}
-                onClick={() => setMobileOpen(false)}
-                className="selectable flex h-13 items-center justify-between border-b border-(--border) px-2 text-[16px] text-(--fg) last:border-b-0"
+          <div className="max-h-[calc(100dvh-3.75rem)] overflow-y-auto border-b border-(--border) bg-(--bg) px-4 pb-4 shadow-2xl sm:px-6">
+            {MENU.map(({ id, group }) => (
+              <div
+                key={id}
+                className="border-b border-(--border) py-0.5 last:border-b-0"
               >
-                <span>
-                  <span aria-hidden className="text-(--muted)">
-                    ~/
-                  </span>
-                  {t.nav[route.id]}
-                </span>
-                <CaretRightIcon
-                  size={14}
-                  aria-hidden
-                  className="text-(--muted)"
-                />
-              </Link>
+                {group === "journey" ? (
+                  <>
+                    <p className="px-2.5 pt-2 text-[12px] text-(--muted)">
+                      ~/{t.menu.journey}
+                    </p>
+                    <div className="grid grid-cols-2 [&_span>span]:hidden">
+                      {journeyLinks(close)}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      to={pathOf(id)}
+                      aria-current={current(id)}
+                      onClick={close}
+                      className={row}
+                    >
+                      {t.nav[id]}
+                      <CaretRightIcon size={14} aria-hidden />
+                    </Link>
+                    {group === "tools" && (
+                      <div className="pb-2">{toolLinks}</div>
+                    )}
+                  </>
+                )}
+              </div>
             ))}
           </div>
         </div>

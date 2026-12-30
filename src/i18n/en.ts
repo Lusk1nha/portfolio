@@ -7,9 +7,24 @@ export const en: Translations = {
     experience: "experience",
     stack: "stack",
     lab: "lab",
+    tools: "tools",
     clients: "clients",
     contact: "contact",
     cv: "resume",
+  },
+  menu: {
+    journey: "career",
+    submenu: "{name} submenu",
+    open: "Open the tool",
+    allTools: "all tools",
+    marker: "[PASSWORD_1]",
+    hints: {
+      experience: "roles, companies and dates",
+      stack: "what I use, with evidence",
+      clients: "where the work has run",
+      cv: "one-page resume, in PDF",
+      limpaLog: "Remove secrets from a log before pasting it into an AI",
+    },
   },
   palette: {
     label: "Command palette",
@@ -193,7 +208,7 @@ export const en: Translations = {
   footer: {
     recording: "This site records visits with Microsoft Clarity to improve it.",
     privacy: "Privacy",
-    built_with: "Built with",
+    built_with: "Designed and built by Lucas Pedro da Hora with",
     and: "and",
     source: "Source code on GitHub",
   },
@@ -324,7 +339,24 @@ export const en: Translations = {
       main_thread: "main thread",
     },
   },
+  tools: {
+    title: "Tools",
+    subtitle: "$ ls ~/tools",
+    tagline: "Paste the log. The secrets stay here.",
+    text: "Tokens, passwords, CPF, CNPJ and e-mails leave the text before it goes to an AI or a ticket. It all runs on your device.",
+    points: [
+      "Nothing is sent or saved",
+      "No account, ads or analytics",
+      "Five languages",
+    ],
+    open: "Open limpa-log",
+  },
   seo: {
+    tools: {
+      title: "Tools",
+      description:
+        "Free tools by Lucas Pedro da Hora that run in your browser. limpa-log removes secrets and personal data from a log before you paste it into an AI.",
+    },
     lab: {
       title: "Lab",
       description:

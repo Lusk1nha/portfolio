@@ -1,15 +1,15 @@
 {
   "pages": {
-    "": 148.4,
-    "pt": 148.8,
+    "": 151.8,
+    "pt": 152.3,
     "projects": 127,
     "projects/workflow-platform": 132,
     "experience": 129,
     "stack": 125,
-    "lab": 127,
+    "lab": 128.4,
     "cv": 138
   },
-  "styles": 14,
+  "styles": 14.4,
   "lazy": { "immersive-": 260 },
   "forbiddenInInitial": ["cmdk-", "im-stage", "WebGLRenderer"]
 }

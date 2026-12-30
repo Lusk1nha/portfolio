@@ -16,6 +16,19 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    // The dev server knows /limpa-log; this adds the other languages.
+    {
+      name: "redactor-languages",
+      configureServer(server) {
+        server.middlewares.use((request, _response, next) => {
+          request.url = request.url?.replace(
+            /^\/(pt|es|fr|zh)\/limpa-log(?=\?|$)/,
+            "/limpa-log.html"
+          )
+          next()
+        })
+      },
+    },
     ViteImageOptimizer({
       jpg: { quality: 80 },
       jpeg: { quality: 80 },

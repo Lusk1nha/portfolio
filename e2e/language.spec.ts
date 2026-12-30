@@ -149,8 +149,8 @@ test("the terminal speaks the page's language", async ({ page }) => {
 
 test("the sitemap lists every page in every language", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text()
-  expect(xml.match(/<loc>/g)).toHaveLength(80)
-  expect(xml.match(/<xhtml:link/g)).toHaveLength(480)
+  expect(xml.match(/<loc>/g)).toHaveLength(90)
+  expect(xml.match(/<xhtml:link/g)).toHaveLength(540)
 })
 
 test("the email is never cut off on the contact page", async ({ page }) => {

@@ -88,6 +88,19 @@ h3 {
 
 /* The signature gesture: the current row is inverted in amber, like a
    selection in a terminal. It cuts, it does not fade. */
+/* The header's hover card grows out of its item. */
+.menu-card {
+  translate: -50% 0;
+  animation: menu-card var(--motion-select) ease-out;
+}
+@keyframes menu-card {
+  from {
+    opacity: 0;
+    scale: 0.97;
+    translate: -50% -4px;
+  }
+}
+
 .selectable {
   transition:
     background-color var(--motion-select) linear,
@@ -228,6 +241,50 @@ html[data-motion="off"] *::after {
     }
   }
 }
+/* A secret turning into its marker, line after line. With motion off only the
+   marker shows: the end of the story. */
+.swap-out {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .swap-out {
+    animation: swap-out 7s ease-in-out calc(var(--i) * 0.5s) infinite both;
+  }
+  html:not([data-motion="off"]) .swap-in {
+    animation: swap-in 7s ease-in-out calc(var(--i) * 0.5s) infinite both;
+  }
+}
+@keyframes swap-out {
+  0%,
+  28% {
+    opacity: 1;
+  }
+  36%,
+  92% {
+    opacity: 0;
+    filter: blur(6px);
+    translate: 14px -6px;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes swap-in {
+  0%,
+  30% {
+    opacity: 0;
+    scale: 0.9;
+  }
+  42%,
+  90% {
+    opacity: 1;
+    scale: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+}
+
 @keyframes drift-in-view {
   from {
     transform: scale(1.04) translateY(-1.5%);

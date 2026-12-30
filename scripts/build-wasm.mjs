@@ -4,6 +4,7 @@
  *
  *   pnpm wasm
  */
+import os from "node:os"
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
@@ -12,11 +13,12 @@ import { constantsModule } from "./wasm-constants.mjs"
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
 
-/** Crate in wasm/, and the experiment it belongs to. */
+/** Crate in wasm/, and the folder of infrastructure/ that loads it. */
 const CRATES = {
-  gravity: "galaxies",
-  planet: "planet",
-  light: "blackHole",
+  gravity: "lab/galaxies",
+  planet: "lab/planet",
+  light: "lab/blackHole",
+  redactor: "redaction",
 }
 
 const rustc = (...args) =>
@@ -30,7 +32,10 @@ const rustc = (...args) =>
 const commit = rustc("-vV").match(/commit-hash: (\w+)/)[1]
 const sources = path.join(rustc("--print", "sysroot"), "lib/rustlib/src/rust")
 
-for (const [name, experiment] of Object.entries(CRATES)) {
+// The same goes for the crates fetched by cargo, which live under its home.
+const cargoHome = process.env.CARGO_HOME ?? path.join(os.homedir(), ".cargo")
+
+for (const [name, folder] of Object.entries(CRATES)) {
   const crate = path.join(root, "wasm", name)
   execFileSync(
     "cargo",
@@ -41,25 +46,23 @@ for (const [name, experiment] of Object.entries(CRATES)) {
       env: {
         ...process.env,
         // Four values per instruction; a browser without SIMD gets TypeScript.
-        RUSTFLAGS: `-C target-feature=+simd128 --remap-path-prefix=${sources}=/rustc/${commit} --remap-path-prefix=${root}=.`,
+        RUSTFLAGS: `-C target-feature=+simd128 --remap-path-prefix=${sources}=/rustc/${commit} --remap-path-prefix=${cargoHome}=/cargo --remap-path-prefix=${root}=.`,
       },
     }
   )
 
-  const output = path.join(
-    root,
-    `src/infrastructure/lab/${experiment}/${name}.wasm`
-  )
+  const output = path.join(root, `src/infrastructure/${folder}/${name}.wasm`)
   fs.copyFileSync(
     path.join(crate, `target/wasm32-unknown-unknown/release/${name}.wasm`),
     output
   )
-  fs.writeFileSync(
-    path.join(root, `src/domain/lab/constants/${name}.ts`),
-    constantsModule(
-      name,
-      fs.readFileSync(path.join(crate, "src/constants.rs"), "utf8")
+  // Only the lab's crates share constants with the domain.
+  const constants = path.join(crate, "src/constants.rs")
+  if (fs.existsSync(constants)) {
+    fs.writeFileSync(
+      path.join(root, `src/domain/lab/constants/${name}.ts`),
+      constantsModule(name, fs.readFileSync(constants, "utf8"))
     )
-  )
+  }
   console.log(`${name}.wasm: ${fs.statSync(output).size} bytes`)
 }

@@ -71,6 +71,14 @@ export const PAGES: readonly PageDefinition[] = [
       (await import("@/presentation/pages/LabPage/LabPage")).LabPage,
   },
   {
+    id: "tools",
+    path: "/tools",
+    component: "ToolsPage",
+    nav: true,
+    load: async () =>
+      (await import("@/presentation/pages/ToolsPage/ToolsPage")).ToolsPage,
+  },
+  {
     id: "clients",
     path: "/clients",
     component: "ClientsPage",
