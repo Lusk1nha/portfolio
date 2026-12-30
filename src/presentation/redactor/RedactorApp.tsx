@@ -34,7 +34,7 @@ export function RedactorApp({
   const [language, setLanguage] = useState(initialLanguage)
   const t = DICTIONARIES[language]
   const { state, clean, read, change, reset, restore } = useCleaner()
-  const { message, toast, dismiss } = useToast()
+  const { message, held, hold, toast, dismiss } = useToast()
   const [trust, setTrust] = useState(false)
   const ready = useCallback(() => toast(t.toastOfflineReady), [toast, t])
   const { offline, installable, ios, install } = useOffline(ready)
@@ -265,7 +265,14 @@ export function RedactorApp({
       <Signature t={t} language={language} />
 
       <TrustDialog t={t} open={trust} onOpenChange={setTrust} />
-      <Toast message={message} undoLabel={t.undo} dismiss={dismiss} />
+      <Toast
+        message={message}
+        held={held}
+        hold={hold}
+        undoLabel={t.undo}
+        closeLabel={t.close}
+        dismiss={dismiss}
+      />
       {dragging && (
         <div
           aria-hidden

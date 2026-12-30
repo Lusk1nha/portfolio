@@ -400,3 +400,17 @@ test("the start buttons sit inside their card with the same room around", async 
     room(card.x + card.width - main.x - main.width)
   )
 })
+
+test("the notice waits while the pointer is on it, and can be closed", async ({
+  page,
+}) => {
+  await open(page)
+  await load(page)
+  await page.getByRole("button", { name: "New log" }).click()
+  const notice = page.getByRole("status").filter({ hasText: "Log cleared" })
+  await notice.getByText("Log cleared").hover()
+  await page.waitForTimeout(8000)
+  await expect(notice.getByRole("button", { name: "Undo" })).toBeVisible()
+  await notice.getByRole("button", { name: "Close" }).click()
+  await expect(notice).toHaveCount(0)
+})
