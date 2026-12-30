@@ -6,10 +6,10 @@
     "projects/workflow-platform": 132,
     "experience": 129,
     "stack": 125,
-    "lab": 128.4,
+    "lab": 128.8,
     "cv": 138
   },
-  "styles": 14.4,
+  "styles": 14.6,
   "lazy": { "immersive-": 260 },
   "forbiddenInInitial": ["cmdk-", "im-stage", "WebGLRenderer"]
 }
