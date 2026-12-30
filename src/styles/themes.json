@@ -612,5 +612,27 @@
       "warning": "#886000",
       "destructive": "#880000"
     }
+  },
+  "latte": {
+    "label": "Latte",
+    "description": "Cool Catppuccin Light",
+    "mode": "light",
+    "signature": false,
+    "tokens": {
+      "bg": "#eff1f5",
+      "surface": "#e6e9ef",
+      "surface-2": "#dce0e8",
+      "surface-hover": "#ccd0da",
+      "border": "#bcc0cc",
+      "fg": "#4c4f69",
+      "muted": "#51546b",
+      "accent": "#1a53c4",
+      "accent-hover": "#1746a8",
+      "accent-fg": "#ffffff",
+      "ring": "#1a53c440",
+      "success": "#2a6b1c",
+      "warning": "#8a5400",
+      "destructive": "#b80d33"
+    }
   }
 }
