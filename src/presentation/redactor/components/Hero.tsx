@@ -8,6 +8,7 @@ import {
 import { Textarea } from "@/presentation/components/ui/shadcn/textarea"
 import { toolButton } from "../buttons"
 import { fill, type Dictionary } from "../i18n"
+import { BRIEFING_ID } from "./Briefing"
 
 interface HeroProps {
   t: Dictionary
@@ -158,6 +159,14 @@ export function Hero(props: HeroProps) {
             {promise}
           </li>
         ))}
+        <li>
+          <a
+            href={`#${BRIEFING_ID}`}
+            className="flex min-h-11 items-center text-accent underline underline-offset-4"
+          >
+            {t.aboutLink}
+          </a>
+        </li>
         <li>
           <button
             type="button"

@@ -9,6 +9,7 @@ describe("the five dictionaries", () => {
     const t = DICTIONARIES[l]
     for (const value of Object.values(t)) expect(value).not.toBe("")
     expect(t.why).toHaveLength(DICTIONARIES.en.why.length)
+    expect(t.about).toHaveLength(DICTIONARIES.en.about.length)
     expect(t.how).toHaveLength(DICTIONARIES.en.how.length)
     const markers = new Set(Object.values(CATALOG).map((d) => d.marker))
     for (const [from, to] of Object.entries(t.markers)) {

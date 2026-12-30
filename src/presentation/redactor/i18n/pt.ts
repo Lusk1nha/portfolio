@@ -24,6 +24,9 @@ export interface Dictionary {
   howTitle: string
   how: string[][]
   close: string
+  aboutTitle: string
+  aboutLink: string
+  about: string[][]
   whyTitle: string
   why: string[][]
   cleaning: string
@@ -140,6 +143,22 @@ export const pt: Dictionary = {
     ],
   ],
   close: "Fechar",
+  aboutTitle: "Conheça o limpa-log",
+  aboutLink: "O que é isto?",
+  about: [
+    [
+      "O que é",
+      "Um limpador de logs. Ele troca senhas, tokens e dados pessoais por marcadores, como [EMAIL_1].",
+    ],
+    [
+      "Por que existe",
+      "Para pedir ajuda, a gente cola o log inteiro numa IA ou num chamado. Senhas e dados de clientes vão junto.",
+    ],
+    [
+      "No que ajuda",
+      "Você compartilha o log com menos risco. Quando a resposta chega, ele devolve os valores reais.",
+    ],
+  ],
   whyTitle: "Por que esta é diferente",
   why: [
     [

@@ -7,6 +7,7 @@ import {
 import { rememberLanguage } from "@/presentation/utils/rememberLanguage"
 import { ThemeProvider } from "@/presentation/contexts/ThemeContext"
 import { toolButton } from "./buttons"
+import { Briefing } from "./components/Briefing"
 import { Devouring } from "./components/Devouring"
 import { Differentials } from "./components/Differentials"
 import { Header } from "./components/Header"
@@ -260,7 +261,12 @@ export function RedactorApp({
             )}
           </section>
         )}
-        {idle && <Differentials t={t} />}
+        {idle && (
+          <>
+            <Briefing t={t} />
+            <Differentials t={t} />
+          </>
+        )}
       </main>
       <Signature t={t} language={language} />
 

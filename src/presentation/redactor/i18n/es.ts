@@ -30,6 +30,22 @@ export const es: Dictionary = {
     ],
   ],
   close: "Cerrar",
+  aboutTitle: "Conoce limpa-log",
+  aboutLink: "¿Qué es esto?",
+  about: [
+    [
+      "Qué es",
+      "Un limpiador de logs. Cambia contraseñas, tokens y datos personales por marcadores, como [EMAIL_1].",
+    ],
+    [
+      "Por qué existe",
+      "Para pedir ayuda, pegamos el log entero en una IA o en un ticket. Las contraseñas y los datos de clientes van con él.",
+    ],
+    [
+      "En qué ayuda",
+      "Compartes el log con menos riesgo. Cuando llega la respuesta, devuelve los valores reales.",
+    ],
+  ],
   whyTitle: "Por qué esta es distinta",
   why: [
     [

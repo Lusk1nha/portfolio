@@ -31,6 +31,22 @@ export const fr: Dictionary = {
     ],
   ],
   close: "Fermer",
+  aboutTitle: "Découvrez limpa-log",
+  aboutLink: "C’est quoi ?",
+  about: [
+    [
+      "Ce que c’est",
+      "Un nettoyeur de logs. Il remplace mots de passe, jetons et données personnelles par des repères, comme [EMAIL_1].",
+    ],
+    [
+      "Pourquoi il existe",
+      "Pour demander de l’aide, on colle le log entier dans une IA ou un ticket. Mots de passe et données clients partent avec.",
+    ],
+    [
+      "À quoi il sert",
+      "Vous partagez le log avec moins de risques. Quand la réponse arrive, il remet les vraies valeurs.",
+    ],
+  ],
   whyTitle: "Ce qui le distingue",
   why: [
     [
