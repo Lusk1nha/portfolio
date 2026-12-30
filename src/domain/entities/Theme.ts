@@ -8,4 +8,6 @@ export interface Theme {
   readonly signature: boolean
   readonly accent: string
   readonly bg: string
+  readonly surface: string
+  readonly fg: string
 }

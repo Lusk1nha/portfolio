@@ -48,12 +48,26 @@ export function ThemeGallery(props: ThemeGalleryProps) {
               >
                 <span
                   aria-hidden
-                  className="relative flex h-10 flex-col justify-center gap-1 rounded-md border border-(--border) px-2.5 transition-transform group-hover:-translate-y-0.5 group-aria-current:border-(--accent) group-aria-current:ring-1 group-aria-current:ring-(--accent)"
+                  className="relative flex h-11 gap-1.5 overflow-hidden rounded-md border border-(--border) p-1.5 transition-transform group-hover:-translate-y-0.5 group-active:scale-95 group-aria-current:border-(--accent) group-aria-current:ring-1 group-aria-current:ring-(--accent)"
                   style={{ background: theme.bg, color: theme.accent }}
                 >
-                  <span className="h-1 w-3/5 rounded-full bg-current" />
-                  <span className="h-1 w-4/5 rounded-full bg-current opacity-35" />
-                  <span className="h-1 w-2/5 rounded-full bg-current opacity-35" />
+                  <span className="flex flex-1 flex-col justify-center gap-1">
+                    <span className="h-1 w-3/4 rounded-full bg-current" />
+                    <span
+                      className="h-1 w-full rounded-full opacity-70"
+                      style={{ background: theme.fg }}
+                    />
+                    <span
+                      className="h-1 w-1/2 rounded-full opacity-40"
+                      style={{ background: theme.fg }}
+                    />
+                  </span>
+                  <span
+                    className="flex w-1/3 items-end justify-center rounded-sm pb-1"
+                    style={{ background: theme.surface }}
+                  >
+                    <span className="size-2 rounded-full bg-current" />
+                  </span>
                   {theme.name === active.name && (
                     <CheckIcon
                       size={12}

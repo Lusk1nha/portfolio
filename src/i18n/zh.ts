@@ -215,6 +215,7 @@ export const zh: Translations = {
     less: "收起",
     dark: "深色",
     light: "浅色",
+    close: "关闭",
   },
   language: {
     toggle: "中文",

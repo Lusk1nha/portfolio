@@ -3,6 +3,8 @@ import { CaretDownIcon, MoonIcon, SunIcon } from "@phosphor-icons/react"
 import { useTheme } from "@/presentation/contexts/useTheme"
 import type { Theme } from "@/domain/entities/Theme"
 import { ThemeGallery } from "./ThemeGallery"
+import { ThemeSheet } from "./ThemeSheet"
+import { usePhone } from "./usePhone"
 
 function ThemeOption({
   theme,
@@ -47,6 +49,7 @@ export interface ThemeLabels {
   less: string
   dark: string
   light: string
+  close: string
 }
 
 export function ThemeSwitcher({ labels }: { labels: ThemeLabels }) {
@@ -63,10 +66,19 @@ export function ThemeSwitcher({ labels }: { labels: ThemeLabels }) {
     setOpen(!open)
   }
 
-  function pick(name: string) {
-    setTheme(name)
+  const phone = usePhone()
+  const sheet = useRef<HTMLDialogElement>(null)
+
+  function close() {
+    // While the sheet is modal, nothing behind it can take the focus.
+    sheet.current?.close()
     setOpen(false)
     trigger.current?.focus()
+  }
+
+  function pick(name: string) {
+    setTheme(name)
+    close()
   }
 
   useEffect(() => {
@@ -86,6 +98,45 @@ export function ThemeSwitcher({ labels }: { labels: ThemeLabels }) {
     }
   }, [])
 
+  const list = (
+    <>
+      {all ? (
+        <ThemeGallery
+          themes={themes}
+          active={themeData}
+          labels={labels}
+          pick={pick}
+        />
+      ) : (
+        <ul>
+          {themes
+            .filter((option) => option.signature)
+            .map((option) => (
+              <ThemeOption
+                key={option.name}
+                theme={option}
+                active={theme === option.name}
+                onClick={() => pick(option.name)}
+              />
+            ))}
+        </ul>
+      )}
+      <button
+        type="button"
+        aria-expanded={all}
+        onClick={() => setAll((shown) => !shown)}
+        className="mt-1 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 border-t border-(--border) text-[13px] text-(--accent)"
+      >
+        {all ? labels.less : `${labels.all} (${themes.length})`}
+        <CaretDownIcon
+          size={13}
+          aria-hidden
+          className={all ? "rotate-180" : undefined}
+        />
+      </button>
+    </>
+  )
+
   const ModeIcon = themeData.mode === "dark" ? MoonIcon : SunIcon
 
   return (
@@ -103,50 +154,25 @@ export function ThemeSwitcher({ labels }: { labels: ThemeLabels }) {
         </span>
       </button>
 
-      {open && (
-        <div
-          className={`rise absolute top-full right-0 z-50 mt-2 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-lg border border-(--border) bg-(--surface-2) p-1.5 shadow-2xl ${
-            all
-              ? "w-88 max-sm:fixed max-sm:inset-x-2 max-sm:top-14 max-sm:w-auto"
-              : "w-60"
-          }`}
-        >
-          {all ? (
-            <ThemeGallery
-              themes={themes}
-              active={themeData}
-              labels={labels}
-              pick={pick}
-            />
-          ) : (
-            <ul>
-              {themes
-                .filter((option) => option.signature)
-                .map((option) => (
-                  <ThemeOption
-                    key={option.name}
-                    theme={option}
-                    active={theme === option.name}
-                    onClick={() => pick(option.name)}
-                  />
-                ))}
-            </ul>
-          )}
-          <button
-            type="button"
-            aria-expanded={all}
-            onClick={() => setAll((shown) => !shown)}
-            className="mt-1 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 border-t border-(--border) text-[13px] text-(--accent)"
+      {open &&
+        (phone ? (
+          <ThemeSheet
+            ref={sheet}
+            title={labels.toggle}
+            closeLabel={labels.close}
+            close={close}
           >
-            {all ? labels.less : `${labels.all} (${themes.length})`}
-            <CaretDownIcon
-              size={13}
-              aria-hidden
-              className={all ? "rotate-180" : undefined}
-            />
-          </button>
-        </div>
-      )}
+            {list}
+          </ThemeSheet>
+        ) : (
+          <div
+            className={`rise absolute top-full right-0 z-50 mt-2 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-lg border border-(--border) bg-(--surface-2) p-1.5 shadow-2xl ${
+              all ? "w-88" : "w-60"
+            }`}
+          >
+            {list}
+          </div>
+        ))}
     </div>
   )
 }

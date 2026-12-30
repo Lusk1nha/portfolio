@@ -130,6 +130,7 @@ export const en: Dictionary = {
     less: "See fewer",
     dark: "Dark",
     light: "Light",
+    close: "Close",
   },
   language: "Language",
   home: "Back to the site",

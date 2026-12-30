@@ -221,6 +221,7 @@ export const fr: Translations = {
     less: "Voir moins",
     dark: "Sombres",
     light: "Clairs",
+    close: "Fermer",
   },
   language: {
     toggle: "PT",

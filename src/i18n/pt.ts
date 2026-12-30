@@ -212,6 +212,7 @@ export interface Translations {
     less: string
     dark: string
     light: string
+    close: string
   }
   language: {
     toggle: string
@@ -565,6 +566,7 @@ export const pt: Translations = {
     less: "Ver menos",
     dark: "Escuros",
     light: "Claros",
+    close: "Fechar",
   },
   language: {
     toggle: "EN",
