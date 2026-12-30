@@ -161,9 +161,40 @@ const redactorShell = fs.readFileSync("dist/limpa-log.html", "utf-8")
 const policy = redactorShell.match(/Content-Security-Policy" content="([^"]+)"/)
 if (!policy) throw new Error("limpa-log.html lost its policy")
 
+/** One per language, all the same app: only the words and the start differ. */
+function writeAppManifest(url, seo) {
+  const file = `/limpa-log-${seo.language}.webmanifest`
+  const { icons, theme_color, background_color } = JSON.parse(
+    fs.readFileSync("dist/site.webmanifest", "utf-8")
+  )
+  fs.writeFileSync(
+    path.join("dist", file),
+    JSON.stringify({
+      id: "/limpa-log",
+      name: "limpa-log",
+      short_name: "limpa-log",
+      description: seo.description,
+      lang: HTML_LANG[seo.language],
+      start_url: url,
+      scope: "/",
+      display: "standalone",
+      theme_color,
+      background_color,
+      icons,
+    })
+  )
+  return file
+}
+
+const appFiles = []
 for (const { url } of redactorRoutes) {
   const { html: appHtml, seo } = await renderRedactor(url)
-  const html = buildPage(appHtml, seo, [], redactorShell)
+  const manifestFile = writeAppManifest(url, seo)
+  appFiles.push(url, manifestFile)
+  const html = buildPage(appHtml, seo, [], redactorShell).replace(
+    'href="/site.webmanifest"',
+    `href="${manifestFile}"`
+  )
   // The page is held to both policies: the site's header and its own.
   assertInlineScriptsAllowed(html)
   assertInlineScriptsAllowed(html, policy[1], "the policy.ts of the redactor")
@@ -174,6 +205,41 @@ for (const { url } of redactorRoutes) {
   fs.writeFileSync(path.join(outDir, "index.html"), html)
   entries.push(sitemapEntry(seo))
 }
+/** The tool's files, and the version that changes when any of them does. */
+function writeOfflineWorker() {
+  const listed = JSON.parse(
+    fs.readFileSync("dist/limpa-log.files.json", "utf-8")
+  )
+  fs.rmSync("dist/limpa-log.files.json")
+  // Other alphabets are fetched when a text needs them.
+  const wanted = listed.filter(
+    (file) =>
+      !file.endsWith(".woff2") || /latin-wght|archivo-display/.test(file)
+  )
+  const files = [
+    ...appFiles,
+    ...wanted.map((file) => `/${file}`),
+    "/favicon.svg",
+    "/favicon.ico",
+    "/icon-192.png",
+  ]
+  const hash = createHash("sha256")
+  for (const file of files) {
+    const onDisk = redactorRoutes.some(({ url }) => url === file)
+      ? path.join(file, "index.html")
+      : file
+    hash.update(file).update(fs.readFileSync(path.join("dist", onDisk)))
+  }
+  const worker = fs
+    .readFileSync("src/presentation/redactor/offline/sw.js", "utf-8")
+    .replace("/* files */ []", () => JSON.stringify(files))
+    .replace('/* version */ "dev"', () =>
+      JSON.stringify(hash.digest("hex").slice(0, 12))
+    )
+  fs.writeFileSync("dist/limpa-log-sw.js", worker)
+}
+writeOfflineWorker()
+
 // With clean URLs the empty shell would answer /limpa-log before the page.
 fs.rmSync("dist/limpa-log.html")
 console.log(`prerendered ${redactorRoutes.length} log scrubber pages`)

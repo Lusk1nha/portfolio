@@ -10,6 +10,7 @@ continua em `domain/motion/dust.ts`.
 **Motivo:** um só buraco negro para manter. A home precisa continuar igual.
 
 **Animações**
+
 - Entrada: título e caixa sobem em sequência.
 - Limpando: cada segredo se desfaz em poeira no lugar onde está e o buraco
   incandesce.

@@ -174,5 +174,9 @@ export const es: Dictionary = {
   hideSelection: "Ocultar “{term}”",
   selectHint: "Selecciona un nombre en el texto para ocultarlo.",
   toastHidden: "Oculto en todo el texto",
+  install: "Instalar",
+  installIos: "En iPhone: Compartir y luego “Añadir a pantalla de inicio”.",
+  offline: "Sin internet, funcionando",
+  toastOfflineReady: "Listo para usar sin internet.",
   seoTitle: "Limpa-log: quita secretos de un log antes de pegarlo en una IA",
 }

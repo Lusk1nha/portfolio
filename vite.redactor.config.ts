@@ -21,6 +21,19 @@ export default defineConfig({
           `<meta http-equiv="Content-Security-Policy" content="${POLICY}" />`
         ),
     },
+    // What the offline worker keeps; the prerenderer reads it and removes it.
+    {
+      name: "redactor-files",
+      generateBundle(_, bundle) {
+        this.emitFile({
+          type: "asset",
+          fileName: "limpa-log.files.json",
+          source: JSON.stringify(
+            Object.keys(bundle).filter((file) => file.startsWith("assets/"))
+          ),
+        })
+      },
+    },
     compression({ algorithms: ["gzip"], exclude: /\.html$/ }),
     compression({ algorithms: ["brotliCompress"], exclude: /\.html$/ }),
   ],

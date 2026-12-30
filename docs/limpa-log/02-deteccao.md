@@ -2,12 +2,12 @@
 
 Medido com os mesmos sete padrões, em um log de 9,6 MB (Node, neste computador).
 
-| Opção | gzip | tempo |
-|---|---|---|
+| Opção                         | gzip   | tempo |
+| ----------------------------- | ------ | ----- |
 | `regex` completo, com Unicode | 214 KB | 30 ms |
-| `regex` sem tabelas Unicode | 187 KB | 22 ms |
+| `regex` sem tabelas Unicode   | 187 KB | 22 ms |
 | `regex` sem Unicode e sem DFA | 154 KB | 2,1 s |
-| `regex-lite` | 34 KB | 1,6 s |
+| `regex-lite`                  | 34 KB  | 1,6 s |
 
 Varredores escritos à mão ficam abaixo de 3 KB, mas cada detector novo vira
 código de análise, e é aí que entram os erros.
@@ -19,6 +19,7 @@ travamento por entrada maliciosa) e 20 MB cabem em menos de um segundo. O peso
 só recai em quem abre a ferramenta.
 
 **Também decidido**
+
 - Só Rust, sem versão reserva em TypeScript: duas implementações de uma regra de
   segurança divergem. Sem WebAssembly, a tela diz que não dá para limpar.
 - O Rust devolve posições em unidades UTF-16, as do JavaScript. Há testes com

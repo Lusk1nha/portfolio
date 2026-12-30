@@ -174,6 +174,10 @@ export const fr: Dictionary = {
   hideSelection: "Masquer « {term} »",
   selectHint: "Sélectionnez un nom dans le texte pour le masquer.",
   toastHidden: "Masqué dans tout le texte",
+  install: "Installer",
+  installIos: "Sur iPhone : Partager, puis « Sur l'écran d'accueil ».",
+  offline: "Hors ligne, ça marche",
+  toastOfflineReady: "Prêt à fonctionner sans internet.",
   seoTitle:
     "Limpa-log : retirez les secrets d'un log avant de le coller dans une IA",
 }

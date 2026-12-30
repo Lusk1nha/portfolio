@@ -152,5 +152,9 @@ export const en: Dictionary = {
   hideSelection: "Hide “{term}”",
   selectHint: "Select a name in the text to hide it.",
   toastHidden: "Hidden everywhere in the text",
+  install: "Install",
+  installIos: "On iPhone: Share, then “Add to Home Screen”.",
+  offline: "Offline and working",
+  toastOfflineReady: "Ready to use without internet.",
   seoTitle: "Limpa-log: strip secrets from a log before pasting it into an AI",
 }

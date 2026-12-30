@@ -70,6 +70,10 @@ export interface Dictionary {
   next: string
   base64: string
   seoTitle: string
+  install: string
+  installIos: string
+  offline: string
+  toastOfflineReady: string
   pasteAnother: string
   restore: string
   restoreTitle: string
@@ -263,5 +267,9 @@ export const pt: Dictionary = {
   hideSelection: "Esconder “{term}”",
   selectHint: "Selecione um nome no texto para escondê-lo.",
   toastHidden: "Escondido em todo o texto",
+  install: "Instalar",
+  installIos: "No iPhone: Compartilhar e depois “Adicionar à Tela de Início”.",
+  offline: "Sem internet, funcionando",
+  toastOfflineReady: "Pronto para usar sem internet.",
   seoTitle: "Limpa-log: tire segredos de um log antes de colar numa IA",
 }

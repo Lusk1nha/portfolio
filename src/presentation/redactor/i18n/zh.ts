@@ -143,5 +143,9 @@ export const zh: Dictionary = {
   hideSelection: "隐藏“{term}”",
   selectHint: "选中文字中的名字即可隐藏。",
   toastHidden: "已在全文隐藏",
+  install: "安装",
+  installIos: "iPhone：点“分享”，再选“添加到主屏幕”。",
+  offline: "离线可用中",
+  toastOfflineReady: "现在没有网络也能使用。",
   seoTitle: "Limpa-log：在粘贴给 AI 之前清除日志中的秘密",
 }

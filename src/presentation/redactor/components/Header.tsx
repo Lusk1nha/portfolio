@@ -1,4 +1,9 @@
-import { CaretDownIcon, LockKeyIcon } from "@phosphor-icons/react"
+import {
+  CaretDownIcon,
+  DownloadIcon,
+  LockKeyIcon,
+  WifiSlashIcon,
+} from "@phosphor-icons/react"
 import {
   HTML_LANG,
   type Language,
@@ -6,6 +11,7 @@ import {
   LANGUAGES,
   localizedPath,
 } from "@/domain/value-objects/Language"
+import { cn } from "@/lib/utils"
 import { Flag } from "@/presentation/components/ui/Flag/Flag"
 import { Logo } from "@/presentation/components/ui/Logo/Logo"
 import {
@@ -23,9 +29,13 @@ interface HeaderProps {
   language: Language
   onLanguage: (language: Language) => void
   onTrust: () => void
+  offline: boolean
+  /** Absent when the browser cannot install, or already has. */
+  onInstall?: () => void
 }
 
-export function Header({ t, language, onLanguage, onTrust }: HeaderProps) {
+export function Header(props: HeaderProps) {
+  const { t, language, onLanguage, onTrust, offline, onInstall } = props
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-bg/90 backdrop-blur-md">
       <div className="mx-auto flex h-15 max-w-7xl items-center gap-2 px-4 sm:px-6">
@@ -40,17 +50,38 @@ export function Header({ t, language, onLanguage, onTrust }: HeaderProps) {
           </span>
           <span className="sr-only sm:hidden">{t.home}</span>
         </a>
-        <span className="mr-auto text-[13px] whitespace-nowrap text-muted">
+        <span
+          className={cn(
+            "mr-auto overflow-hidden text-[13px] whitespace-nowrap text-muted",
+            onInstall && "max-[389px]:w-0"
+          )}
+        >
           / limpa-log
         </span>
 
+        {onInstall && (
+          <button
+            type="button"
+            onClick={onInstall}
+            className="flex h-11 cursor-pointer items-center gap-2 rounded-sm border border-accent px-3 text-xs text-accent hover:bg-accent/10"
+          >
+            <DownloadIcon size={16} aria-hidden />
+            <span className="sr-only md:not-sr-only">{t.install}</span>
+          </button>
+        )}
         <button
           type="button"
           onClick={onTrust}
           className="flex h-11 cursor-pointer items-center gap-2 rounded-sm border border-border px-3 text-xs hover:border-success"
         >
-          <LockKeyIcon size={16} className="text-success" />
-          <span className="sr-only md:not-sr-only">{t.local}</span>
+          {offline ? (
+            <WifiSlashIcon size={16} className="text-success" />
+          ) : (
+            <LockKeyIcon size={16} className="text-success" />
+          )}
+          <span className="sr-only md:not-sr-only">
+            {offline ? t.offline : t.local}
+          </span>
         </button>
 
         <div className="flex h-11 items-stretch divide-x divide-border rounded-sm border border-border bg-surface">

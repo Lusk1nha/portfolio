@@ -254,18 +254,21 @@ test("hides a word selected in the text", async ({ page }) => {
   await page.goto("/limpa-log")
   await paste(page, `${LOG}\nowner=Fulano`)
   await expect(result(page)).toBeVisible()
-  await page.getByText("owner=Fulano").first().evaluate((element) => {
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      const at = node.textContent!.indexOf("Fulano")
-      if (at < 0) continue
-      const range = document.createRange()
-      range.setStart(node, at)
-      range.setEnd(node, at + 6)
-      getSelection()!.removeAllRanges()
-      getSelection()!.addRange(range)
-    }
-  })
+  await page
+    .getByText("owner=Fulano")
+    .first()
+    .evaluate((element) => {
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const at = node.textContent!.indexOf("Fulano")
+        if (at < 0) continue
+        const range = document.createRange()
+        range.setStart(node, at)
+        range.setEnd(node, at + 6)
+        getSelection()!.removeAllRanges()
+        getSelection()!.addRange(range)
+      }
+    })
   await page.getByRole("button", { name: "Hide “Fulano”" }).click()
   await expect(page.locator("main")).toContainText("owner=[TERM_1]")
 })
@@ -279,4 +282,49 @@ test("the header opens the tool straight from its card", async ({ page }) => {
     .getByRole("link", { name: /limpa-log/ })
     .click()
   await expect(page).toHaveURL("/pt/limpa-log")
+})
+
+test("opens again without a network, in any language", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/limpa-log")
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller)
+  await context.setOffline(true)
+  await page.reload()
+  await page.getByRole("button", { name: "See an example" }).click()
+  await expect(result(page)).toContainText("secrets removed")
+  await page.goto("/pt/limpa-log")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Cole o log."
+  )
+})
+
+test("the offline worker leaves the site alone and takes no messages", async ({
+  page,
+  request,
+}) => {
+  const worker = await (await request.get("/limpa-log-sw.js")).text()
+  expect(worker).not.toContain('addEventListener("message"')
+  expect(worker).not.toContain('"/pt/projects"')
+  const html = await (await request.get("/pt/limpa-log")).text()
+  expect(html).toContain('href="/limpa-log-pt.webmanifest"')
+  await page.goto("/limpa-log")
+  const app = await (await request.get("/limpa-log-en.webmanifest")).json()
+  expect(app.start_url).toBe("/limpa-log")
+})
+
+test("offers to install, and the bar still fits a small phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto("/fr/limpa-log")
+  await page.waitForLoadState("networkidle")
+  await page.evaluate(() =>
+    window.dispatchEvent(new Event("beforeinstallprompt", { cancelable: true }))
+  )
+  await expect(page.getByRole("button", { name: "Installer" })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320
+  )
 })

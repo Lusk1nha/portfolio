@@ -18,6 +18,7 @@ import { TrustDialog } from "./components/TrustDialog"
 import { Well } from "./components/Well"
 import { exampleLog } from "./examples"
 import { DICTIONARIES, fill } from "./i18n"
+import { useOffline } from "./offline/useOffline"
 import { useCleaner } from "./useCleaner"
 import { useToast } from "./useToast"
 import type { Well as WellHandle } from "./well/mountWell"
@@ -35,6 +36,8 @@ export function RedactorApp({
   const { state, clean, read, change, reset, restore } = useCleaner()
   const { message, toast, dismiss } = useToast()
   const [trust, setTrust] = useState(false)
+  const ready = useCallback(() => toast(t.toastOfflineReady), [toast, t])
+  const { offline, installable, ios, install } = useOffline(ready)
   const [terms, setTerms] = useState("")
   const [dragging, setDragging] = useState(false)
   /** The result waits while its secrets are being eaten. */
@@ -177,6 +180,12 @@ export function RedactorApp({
         language={language}
         onLanguage={choose}
         onTrust={() => setTrust(true)}
+        offline={offline}
+        onInstall={
+          installable
+            ? () => (ios ? toast(t.installIos) : install())
+            : undefined
+        }
       />
       <main id="main" className="relative">
         {result && named && state.status === "done" ? (

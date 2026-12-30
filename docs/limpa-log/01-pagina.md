@@ -1,6 +1,7 @@
 # 1. Página própria, fora do app
 
 **Opções**
+
 - Rota dentro do app React: navegação sem recarregar, mas herda o Clarity, o
   Vercel Analytics e a CSP do site.
 - Documento próprio, como segunda entrada do Vite: recarrega ao entrar e sair.
@@ -15,6 +16,7 @@ regras mais duras. O código continua sendo o do site (tema, componentes,
 idiomas, física da poeira).
 
 **Consequências**
+
 - URLs como as do site: `/limpa-log`, `/pt/limpa-log` e os outros idiomas,
   pré-renderizadas.
 - A troca de idioma acontece sem recarregar, para não perder o texto colado. Os
