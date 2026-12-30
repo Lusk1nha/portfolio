@@ -88,6 +88,19 @@ h3 {
 
 /* The signature gesture: the current row is inverted in amber, like a
    selection in a terminal. It cuts, it does not fade. */
+/* The header's hover card grows out of its item. */
+.menu-card {
+  translate: -50% 0;
+  animation: menu-card var(--motion-select) ease-out;
+}
+@keyframes menu-card {
+  from {
+    opacity: 0;
+    scale: 0.97;
+    translate: -50% -4px;
+  }
+}
+
 .selectable {
   transition:
     background-color var(--motion-select) linear,

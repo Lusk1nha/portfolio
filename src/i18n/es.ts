@@ -12,6 +12,20 @@ export const es: Translations = {
     contact: "contacto",
     cv: "cv",
   },
+  menu: {
+    journey: "trayectoria",
+    submenu: "Submenú de {name}",
+    open: "Abrir la herramienta",
+    allTools: "todas las herramientas",
+    marker: "[CONTRASEÑA_1]",
+    hints: {
+      experience: "puestos, empresas y fechas",
+      stack: "lo que uso, con evidencia",
+      clients: "dónde funcionó el trabajo",
+      cv: "currículum en una página, en PDF",
+      limpaLog: "Quita secretos de un log antes de pegarlo en una IA",
+    },
+  },
   palette: {
     label: "Paleta de comandos",
     placeholder: "buscar o ejecutar...",

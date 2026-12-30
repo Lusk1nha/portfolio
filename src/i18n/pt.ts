@@ -16,6 +16,18 @@ export interface Translations {
     contact: string
     cv: string
   }
+  menu: {
+    journey: string
+    submenu: string
+    open: string
+    allTools: string
+    /** What the tool turns a password into, in this language. */
+    marker: string
+    hints: Record<
+      "experience" | "stack" | "clients" | "cv" | "limpaLog",
+      string
+    >
+  }
   palette: {
     label: string
     placeholder: string
@@ -340,6 +352,20 @@ export const pt: Translations = {
     clients: "clientes",
     contact: "contato",
     cv: "currículo",
+  },
+  menu: {
+    journey: "trajetória",
+    submenu: "Submenu de {name}",
+    open: "Abrir a ferramenta",
+    allTools: "todas as ferramentas",
+    marker: "[SENHA_1]",
+    hints: {
+      experience: "cargos, empresas e datas",
+      stack: "o que uso, com evidência",
+      clients: "onde o trabalho rodou",
+      cv: "currículo em uma página, em PDF",
+      limpaLog: "Tire segredos de um log antes de colar numa IA",
+    },
   },
   palette: {
     label: "Paleta de comandos",

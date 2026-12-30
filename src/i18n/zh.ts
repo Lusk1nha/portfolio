@@ -12,6 +12,20 @@ export const zh: Translations = {
     contact: "联系",
     cv: "简历",
   },
+  menu: {
+    journey: "经历",
+    submenu: "{name}子菜单",
+    open: "打开工具",
+    allTools: "全部工具",
+    marker: "[密码_1]",
+    hints: {
+      experience: "职位、公司与时间",
+      stack: "我在用的技术及依据",
+      clients: "成果在哪里运行",
+      cv: "一页简历（PDF）",
+      limpaLog: "把日志发给 AI 之前，先去掉敏感信息",
+    },
+  },
   palette: {
     label: "命令面板",
     placeholder: "搜索或执行...",

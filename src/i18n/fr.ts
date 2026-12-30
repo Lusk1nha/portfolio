@@ -12,6 +12,20 @@ export const fr: Translations = {
     contact: "contact",
     cv: "cv",
   },
+  menu: {
+    journey: "parcours",
+    submenu: "Sous-menu {name}",
+    open: "Ouvrir l'outil",
+    allTools: "tous les outils",
+    marker: "[MOT_DE_PASSE_1]",
+    hints: {
+      experience: "postes, entreprises et dates",
+      stack: "ce que j'utilise, preuves à l'appui",
+      clients: "là où le travail a tourné",
+      cv: "CV d'une page, en PDF",
+      limpaLog: "Retirez les secrets d'un log avant de le coller dans une IA",
+    },
+  },
   palette: {
     label: "Palette de commandes",
     placeholder: "chercher ou lancer...",

@@ -12,6 +12,20 @@ export const en: Translations = {
     contact: "contact",
     cv: "resume",
   },
+  menu: {
+    journey: "career",
+    submenu: "{name} submenu",
+    open: "Open the tool",
+    allTools: "all tools",
+    marker: "[PASSWORD_1]",
+    hints: {
+      experience: "roles, companies and dates",
+      stack: "what I use, with evidence",
+      clients: "where the work has run",
+      cv: "one-page resume, in PDF",
+      limpaLog: "Remove secrets from a log before pasting it into an AI",
+    },
+  },
   palette: {
     label: "Command palette",
     placeholder: "search or run...",
