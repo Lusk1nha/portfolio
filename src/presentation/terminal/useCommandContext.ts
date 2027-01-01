@@ -8,6 +8,7 @@ import { SITE } from "@/infrastructure/data/site.data"
 import { THEMES } from "@/infrastructure/data/themes.data"
 import { StaticStackRepository } from "@/infrastructure/repositories/StaticStackRepository"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
+import { useToday } from "@/presentation/hooks/useToday"
 import { PRERENDERED_PAGES } from "@/presentation/router/indexable"
 
 const groups = new GetStackGroups(new StaticStackRepository()).execute()
@@ -20,6 +21,7 @@ const THEME_LISTS = {
 /** Everything a command may know, gathered from the page's locale. */
 export function useCommandContext(): CommandContext {
   const { t, language } = useLanguage()
+  const years = getYearsLabel(language, useToday())
 
   return useMemo(
     () => ({
@@ -27,7 +29,7 @@ export function useCommandContext(): CommandContext {
       profile: {
         name: SITE.name,
         role: t.hero.title,
-        years: getYearsLabel(language),
+        years,
         stack: SITE.stack,
         email: SITE.email,
         linkedin: new URL(SITE.linkedin).pathname.replace(/\/$/, ""),
@@ -49,6 +51,6 @@ export function useCommandContext(): CommandContext {
       commands: COMMANDS,
       random: Math.random,
     }),
-    [t, language]
+    [t, years]
   )
 }

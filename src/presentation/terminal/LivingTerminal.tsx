@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Link } from "react-router-dom"
-import type { LineType, OutputLine } from "@/domain/terminal/command"
+import type {
+  CommandContext,
+  LineType,
+  OutputLine,
+} from "@/domain/terminal/command"
 import { complete, recall } from "@/domain/terminal/input"
 import { COMMAND_NAMES, runCommand } from "@/domain/terminal/registry"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
@@ -36,8 +40,13 @@ function Line({ type, content }: OutputLine) {
  * `deploy --status` types itself, and then it takes commands.
  */
 export function LivingTerminal() {
-  const { t } = useLanguage()
   const context = useCommandContext()
+  // The session keeps its first lines: start over if the years in them changed.
+  return <Session key={context.profile.years} context={context} />
+}
+
+function Session({ context }: { context: CommandContext }) {
+  const { t } = useLanguage()
 
   const [intro, script] = useMemo(() => {
     const lines = (input: string): OutputLine[] =>

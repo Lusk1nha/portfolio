@@ -1,9 +1,8 @@
 import type { Language } from "./Language"
 
-const CAREER_START = new Date("2021-09-01")
+const CAREER_START = new Date(2021, 8, 1)
 
-export function getYearsOfExperience(): number {
-  const now = new Date()
+export function getYearsOfExperience(now = new Date()): number {
   const years = now.getFullYear() - CAREER_START.getFullYear()
   const hasCompletedAnniversary =
     now.getMonth() > CAREER_START.getMonth() ||
@@ -20,7 +19,7 @@ const YEARS_LABELS: Record<Language, (n: number) => string> = {
   zh: (n) => `${n}+ 年`,
 }
 
-export function getYearsLabel(lang: Language): string {
-  const years = getYearsOfExperience()
+export function getYearsLabel(lang: Language, now?: Date): string {
+  const years = getYearsOfExperience(now)
   return YEARS_LABELS[lang](years)
 }

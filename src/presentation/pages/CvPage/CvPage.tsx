@@ -3,6 +3,7 @@ import { useMemo, type ReactNode } from "react"
 import { PrinterIcon } from "@phosphor-icons/react"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useSeo } from "@/presentation/hooks/useSeo"
+import { useToday } from "@/presentation/hooks/useToday"
 import { getYearsLabel } from "@/domain/value-objects/YearsOfExperience"
 import { SITE } from "@/infrastructure/data/site.data"
 import { STACK_ITEMS } from "@/infrastructure/data/stack.data"
@@ -63,6 +64,7 @@ function Entry({ exp, present }: { exp: Experience; present: string }) {
 }
 
 export function CvPage() {
+  const today = useToday()
   const locale = useLanguage()
   const { t, language } = locale
   const { experiences, interludes } = useCatalog()
@@ -118,7 +120,12 @@ export function CvPage() {
         </Section>
 
         <Section title={t.cv.summary.title}>
-          <p>{t.cv.summary.text.replace("{years}", getYearsLabel(language))}</p>
+          <p>
+            {t.cv.summary.text.replace(
+              "{years}",
+              getYearsLabel(language, today)
+            )}
+          </p>
         </Section>
 
         <Section title={t.cv.experience.title}>
