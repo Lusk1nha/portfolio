@@ -8,6 +8,7 @@ import {
 import { useRef } from "react"
 import { Link } from "react-router-dom"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
+import { WhatsappIcon } from "@/presentation/components/ui/WhatsappIcon/WhatsappIcon"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useCatalog } from "@/presentation/hooks/useCatalog"
 import { LivingTerminal } from "@/presentation/terminal/LivingTerminal"
@@ -19,6 +20,7 @@ import { Portrait } from "./Portrait"
 const SOCIAL_LINKS = [
   { icon: GithubLogoIcon, href: SITE.github, label: "GitHub" },
   { icon: LinkedinLogoIcon, href: SITE.linkedin, label: "LinkedIn" },
+  { icon: WhatsappIcon, href: SITE.whatsapp.href, label: "WhatsApp" },
   { icon: EnvelopeIcon, href: `mailto:${SITE.email}`, label: "Email" },
 ]
 

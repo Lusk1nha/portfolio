@@ -20,6 +20,9 @@ test.describe("contact form", () => {
   test("shows social links", async ({ page }) => {
     await expect(page.getByRole("link", { name: /github/i })).toBeVisible()
     await expect(page.getByRole("link", { name: /linkedin/i })).toBeVisible()
+    await expect(
+      page.getByRole("link", { name: /whatsapp.*94763-2796/i })
+    ).toHaveAttribute("href", "https://wa.me/5511947632796")
   })
 
   test("submits form and shows success state", async ({ page }) => {

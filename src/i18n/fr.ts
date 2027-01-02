@@ -151,9 +151,11 @@ export const fr: Translations = {
     copied: "copié",
     title: "Contact",
     subtitle: "$ send --message",
-    description: "Vous pouvez me joindre par e-mail, LinkedIn ou GitHub.",
+    description:
+      "Vous pouvez me joindre par e-mail, WhatsApp, LinkedIn ou GitHub.",
     email_label: "Email",
     linkedin_label: "LinkedIn",
+    whatsapp_label: "WhatsApp professionnel",
     github_label: "GitHub",
     cta: "Envoyer un email",
     cta_cv: "Voir le CV",

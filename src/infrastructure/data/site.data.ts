@@ -7,6 +7,8 @@ export const SITE = {
   email: "lucaspedro517@gmail.com",
   github: "https://github.com/Lusk1nha",
   linkedin: "https://www.linkedin.com/in/olucaspedro/",
+  /** The business line. */
+  whatsapp: { href: "https://wa.me/5511947632796", label: "+55 11 94763-2796" },
 } as const
 
 export const SITE_TITLE = `${SITE.name} — ${SITE.role}`
