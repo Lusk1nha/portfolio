@@ -1,6 +1,6 @@
 import {
   ArrowRightIcon,
-  EnvelopeIcon,
+  EnvelopeSimpleIcon,
   GithubLogoIcon,
   LinkedinLogoIcon,
   MapPinIcon,
@@ -21,7 +21,7 @@ const SOCIAL_LINKS = [
   { icon: GithubLogoIcon, href: SITE.github, label: "GitHub" },
   { icon: LinkedinLogoIcon, href: SITE.linkedin, label: "LinkedIn" },
   { icon: WhatsappIcon, href: SITE.whatsapp.href, label: "WhatsApp" },
-  { icon: EnvelopeIcon, href: `mailto:${SITE.email}`, label: "Email" },
+  { icon: EnvelopeSimpleIcon, href: `mailto:${SITE.email}`, label: "Email" },
 ]
 
 export function Hero() {
