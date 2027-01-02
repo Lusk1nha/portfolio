@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom"
-import { HeartIcon } from "@phosphor-icons/react"
 import { Logo } from "@/presentation/components/ui/Logo/Logo"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
 import { useToday } from "@/presentation/hooks/useToday"
@@ -17,12 +16,19 @@ export function Footer() {
         </p>
         <p className="flex items-center gap-1.5 text-[13px] text-(--muted)">
           {t.footer.built_with}
-          <HeartIcon
+          {/* Phosphor's filled heart. Its component brings all six weights to
+              every page. */}
+          <svg
+            role="img"
             aria-label="love"
-            size={11}
-            style={{ color: "var(--accent)" }}
-            weight="fill"
-          />
+            viewBox="0 0 256 256"
+            width={11}
+            height={11}
+            className="text-(--accent)"
+            fill="currentColor"
+          >
+            <path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z" />
+          </svg>
           React {t.footer.and} TypeScript
         </p>
       </div>
