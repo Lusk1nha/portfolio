@@ -109,3 +109,39 @@ test.describe("touch", () => {
     })
   }
 })
+
+test.describe("contacts on a phone", () => {
+  test.use({ viewport: { width: 360, height: 780 } })
+
+  /** How many lines of text an element takes. */
+  const lines = (element: Element) => {
+    const range = document.createRange()
+    range.selectNodeContents(element)
+    return new Set(
+      [...range.getClientRects()].map(({ top }) => Math.round(top))
+    ).size
+  }
+
+  for (const path of ["/", "/pt", "/es", "/fr", "/zh"]) {
+    test(`no contact breaks across lines in ${path}`, async ({ page }) => {
+      await page.goto(`${path === "/" ? "" : path}/contact`)
+      const email = page
+        .getByRole("button", { name: /@gmail\.com/ })
+        .locator("span")
+        .first()
+      expect(await email.evaluate(lines)).toBe(1)
+
+      await page.goto(path)
+      await page.getByRole("button", { name: /--immersive/ }).click()
+      await page.getByRole("dialog").waitFor()
+      await page.keyboard.press("5")
+      const links = page.getByRole("dialog").locator(".im-links a")
+      await expect(links).toHaveCount(3)
+      for (const link of await links.all()) {
+        expect(await link.evaluate(lines)).toBe(1)
+        const box = await link.boundingBox()
+        expect(box!.x + box!.width).toBeLessThanOrEqual(360)
+      }
+    })
+  }
+})
