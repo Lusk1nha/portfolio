@@ -154,6 +154,7 @@ export interface Translations {
     description: string
     email_label: string
     linkedin_label: string
+    whatsapp_label: string
     github_label: string
     cta: string
     cta_cv: string
@@ -500,9 +501,10 @@ export const pt: Translations = {
     copied: "copiado",
     title: "Contato",
     subtitle: "$ send --message",
-    description: "Fale comigo por e-mail, LinkedIn ou GitHub.",
+    description: "Fale comigo por e-mail, WhatsApp, LinkedIn ou GitHub.",
     email_label: "Email",
     linkedin_label: "LinkedIn",
+    whatsapp_label: "WhatsApp comercial",
     github_label: "GitHub",
     cta: "Enviar email",
     cta_cv: "Ver currículo",

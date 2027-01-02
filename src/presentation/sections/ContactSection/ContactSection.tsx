@@ -12,28 +12,37 @@ import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionT
 import { Button } from "@/presentation/components/ui/Button/Button"
 import { buttonClass } from "@/presentation/components/ui/Button/buttonClass"
 import { Card } from "@/presentation/components/ui/Card/Card"
+import { WhatsappIcon } from "@/presentation/components/ui/WhatsappIcon/WhatsappIcon"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
+import { SITE } from "@/infrastructure/data/site.data"
 
 const CONTACT_LINKS = [
   {
+    key: "whatsapp",
+    icon: WhatsappIcon,
+    href: SITE.whatsapp.href,
+    handle: SITE.whatsapp.label,
+    labelKey: "whatsapp_label" as const,
+  },
+  {
     key: "github",
     icon: GithubLogoIcon,
-    href: "https://github.com/Lusk1nha",
+    href: SITE.github,
     handle: "@Lusk1nha",
     labelKey: "github_label" as const,
   },
   {
     key: "linkedin",
     icon: LinkedinLogoIcon,
-    href: "https://www.linkedin.com/in/olucaspedro/",
+    href: SITE.linkedin,
     handle: "/in/olucaspedro",
     labelKey: "linkedin_label" as const,
   },
   {
     key: "email",
     icon: EnvelopeSimpleIcon,
-    href: "mailto:lucaspedro517@gmail.com",
-    handle: "lucaspedro517@gmail.com",
+    href: `mailto:${SITE.email}`,
+    handle: SITE.email,
     labelKey: "email_label" as const,
   },
 ]
@@ -99,7 +108,7 @@ export function ContactSection({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
               {t.contact.description}
             </p>
 
-            <div className="grid gap-3 md:grid-cols-[1fr_1fr_auto]">
+            <div className="grid gap-3 sm:grid-cols-2">
               {CONTACT_LINKS.map(
                 ({ key, icon: Icon, href, handle, labelKey }) => (
                   <a
@@ -129,7 +138,7 @@ export function ContactSection({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
 
             <div className="mt-6 flex flex-wrap gap-3">
               <a
-                href="mailto:lucaspedro517@gmail.com"
+                href={`mailto:${SITE.email}`}
                 className={buttonClass({
                   variant: "default",
                   size: "lg",

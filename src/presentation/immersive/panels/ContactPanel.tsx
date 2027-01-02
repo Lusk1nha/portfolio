@@ -11,6 +11,7 @@ export function ContactPanel() {
       <CopyEmail />
       <p className="im-links">
         {[
+          [t.contact.whatsapp_label, SITE.whatsapp.href],
           [t.contact.linkedin_label, SITE.linkedin],
           [t.contact.github_label, SITE.github],
         ].map(([label, href]) => (
