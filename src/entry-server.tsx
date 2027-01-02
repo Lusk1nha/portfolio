@@ -39,6 +39,7 @@ export const routes = [
   }))
 )
 
+export { toCalendarDay } from "@/domain/value-objects/CalendarDay"
 export { HTML_LANG, localeModule, OG_LOCALE }
 
 async function toHtml(app: ReactNode) {
@@ -52,7 +53,7 @@ async function toHtml(app: ReactNode) {
   return Buffer.concat(chunks).toString("utf-8")
 }
 
-export async function render(url: string) {
+export async function render(url: string, buildDay: string) {
   const language = languageFromPath(url)
   const handler = createStaticHandler(appRoutes, {
     basename: languageBase(language),
@@ -67,7 +68,7 @@ export async function render(url: string) {
   const router = createStaticRouter(handler.dataRoutes, context)
 
   const html = await toHtml(
-    <App locale={locale}>
+    <App locale={locale} buildDay={buildDay}>
       <StaticRouterProvider router={router} context={context} hydrate={false} />
     </App>
   )

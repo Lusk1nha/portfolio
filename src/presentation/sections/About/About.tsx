@@ -6,14 +6,16 @@ import {
 } from "@phosphor-icons/react"
 import { SectionTitle } from "@/presentation/components/ui/SectionTitle/SectionTitle"
 import { useLanguage } from "@/presentation/contexts/useLanguage"
+import { useToday } from "@/presentation/hooks/useToday"
 import { getYearsOfExperience } from "@/domain/value-objects/YearsOfExperience"
 
 export function About() {
   const { t } = useLanguage()
+  const today = useToday()
   const outcomes = [
     { value: "~5x", label: t.about.outcomes.throughput },
     { value: "~70%", label: t.about.outcomes.response },
-    { value: `${getYearsOfExperience()}+`, label: t.about.outcomes.years },
+    { value: `${getYearsOfExperience(today)}+`, label: t.about.outcomes.years },
   ]
   const { running, coffee, gaming, title } = t.about.beyond
   const facts = [

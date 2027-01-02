@@ -9,6 +9,7 @@ import { HTML_LANG, languageFromPath } from "@/domain/value-objects/Language"
 import { createRouter } from "@/presentation/router"
 import { loadLocale } from "@/infrastructure/content/loadLocale"
 import { allowSkippedTransitions } from "@/infrastructure/browser/skippedTransitions"
+import { rootErrorOptions } from "@/infrastructure/browser/rootErrorOptions"
 
 // Dev console easter egg — visible to anyone who opens DevTools
 console.log(
@@ -33,7 +34,7 @@ Promise.all([createRouter(language), loadLocale(language)]).then(
   ([router, locale]) => {
     const app = (
       <StrictMode>
-        <App locale={locale}>
+        <App locale={locale} buildDay={container.dataset.built}>
           <RouterProvider router={router} />
         </App>
       </StrictMode>
@@ -45,8 +46,8 @@ Promise.all([createRouter(language), loadLocale(language)]).then(
       container.hasChildNodes() &&
       document.documentElement.lang === HTML_LANG[language]
 
-    if (prerendered) hydrateRoot(container, app)
-    else createRoot(container).render(app)
+    if (prerendered) hydrateRoot(container, app, rootErrorOptions)
+    else createRoot(container, rootErrorOptions).render(app)
   }
 )
 

@@ -9,7 +9,11 @@ import {
   renderTool,
   routes,
   toolRoutes,
+  toCalendarDay,
 } from "../dist-server/entry-server.js"
+
+/** One day for the whole build, written on every page for hydration. */
+const buildDay = toCalendarDay(new Date())
 
 const SEO_BLOCK = /<!-- seo:start -->[\s\S]*<!-- seo:end -->/
 const template = fs.readFileSync("dist/index.html", "utf-8")
@@ -115,7 +119,10 @@ function buildPage(appHtml, seo, modules, shell = template) {
       () => `${seoTags(seo)}
     ${preloadTags(modules)}`
     )
-    .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`)
+    .replace(
+      '<div id="root"></div>',
+      () => `<div id="root" data-built="${buildDay}">${appHtml}</div>`
+    )
 }
 
 /** The CSP allows inline scripts by hash; a stale hash would block them silently. */
@@ -144,7 +151,7 @@ function assertOgImageExists(seo) {
 
 const entries = []
 for (const { url, modules } of routes) {
-  const { html: appHtml, seo } = await render(url)
+  const { html: appHtml, seo } = await render(url, buildDay)
   const html = buildPage(appHtml, seo, modules)
   assertInlineScriptsAllowed(html)
   assertOgImageExists(seo)
@@ -255,7 +262,7 @@ for (const tool of tools) fs.rmSync(`dist/${tool}.html`)
 console.log(`prerendered ${toolRoutes.length} tool pages`)
 
 // Vercel serves 404.html, with a real 404 status, for any unknown path.
-const notFound = await render("/404")
+const notFound = await render("/404", buildDay)
 fs.writeFileSync(
   "dist/404.html",
   buildPage(notFound.html, notFound.seo, [localeModule("en")])
